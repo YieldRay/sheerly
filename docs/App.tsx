@@ -143,6 +143,7 @@ export function App() {
   const [dark, setDark] = useState(false)
   const [copied, setCopied] = useState(false)
   const [snippet, setSnippet] = useState('')
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
 
   // Active component synced to ?c=<slug>.
@@ -207,7 +208,10 @@ export function App() {
   }, [active])
 
   const idx = components.findIndex((c) => c.slug === activeSlug)
-  const select = (slug: string) => setActiveSlug(slug)
+  const select = (slug: string) => {
+    setActiveSlug(slug)
+    setDrawerOpen(false)
+  }
   const go = (delta: number) =>
     select(components[(idx + delta + components.length) % components.length].slug)
 
@@ -250,10 +254,38 @@ export function App() {
         </div>
       </aside>
 
+      {/* Compact nav drawer (opened by the topbar hamburger). */}
+      <div className="drawer-root" data-open={drawerOpen ? 'true' : 'false'}>
+        <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)} />
+        <aside className="drawer" role="dialog" aria-label="Components">
+          <div className="drawer-head">
+            <div className="brand">{LOGO}</div>
+            <button className="icon-btn" onClick={() => setDrawerOpen(false)} aria-label="Close navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+            </button>
+          </div>
+          <nav className="nav">
+            {components.map((c) => (
+              <button
+                key={c.slug}
+                className="nav-item"
+                data-active={c.slug === activeSlug ? 'true' : 'false'}
+                onClick={() => select(c.slug)}
+              >
+                {c.name}
+              </button>
+            ))}
+          </nav>
+        </aside>
+      </div>
+
       {/* Center */}
       <main className="center">
         <div className="topbar">
-          <span className="topbar-title">{active.name}</span>
+          {/* Hamburger opens the component nav drawer (compact only). */}
+          <button className="icon-btn topbar-menu" onClick={() => setDrawerOpen(true)} aria-label="Open navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+          </button>
           <div className="nav-arrows">
             <button className="icon-btn" onClick={() => go(-1)} aria-label="Previous">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
@@ -261,6 +293,12 @@ export function App() {
             <button className="icon-btn" onClick={() => go(1)} aria-label="Next">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
             </button>
+          </div>
+          <span className="topbar-title">{active.name}</span>
+          {/* Dark-mode toggle lives in the sidebar on wide screens; surface it
+              in the topbar on compact where the sidebar is hidden. */}
+          <div className="topbar-darkmode">
+            <Toggle on={dark} onChange={setDark} />
           </div>
         </div>
 
