@@ -59,9 +59,14 @@
   }
 }
 
-/* Picker icon (arrow) */
+/* Picker icon (thin chevron, replacing the default triangle glyph) */
 .sheerly-select::picker-icon {
+  width: 16px;
+  height: 16px;
   color: var(--sheerly-color-muted-foreground);
+  content: "";
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: rotate 0.2s ease;
 }
 

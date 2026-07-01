@@ -7,9 +7,11 @@ Sheerly is a CSS-only component library. No Tailwind. No shadcn runtime. Pure CS
 ## Commands
 
 ```bash
-bun run dev      # Vite dev server
-bun run build    # tsc -b && vite build
-bun run lint     # oxlint
+bun run dev         # Vite dev server (static showcase, index.html)
+bun run build       # tsc -b && vite build
+bun run lint        # oxlint
+bun run docs        # Vite+React docs explorer (docs/)
+bun run docs:build  # Build the docs site to docs/dist
 ```
 
 ## Architecture
@@ -18,6 +20,7 @@ bun run lint     # oxlint
 - `src/{component}.css` — One file per component.
 - `src/index.css` — Barrel that `@import`s root + all components.
 - `index.html` — Static showcase of all components (no React rendering yet).
+- `docs/` — Vite+React docs explorer (Dimsum-style). Three panes: component nav, live preview canvas, and a right panel with realtime prop controls + a props table. `docs/registry.tsx` is the single source of truth: each component is a **named `export const`** (`Component`) declaring `controls`, a `props` reference table, and a `render(state)` that returns **JSX**. `docs/App.tsx` does `import * as registry` and collects every exported `Component`, so adding a new `export const` auto-surfaces it in the nav (alphabetical). The live preview renders the JSX directly; the code snippet is derived from the mounted DOM node's `outerHTML` (pretty-printed) so preview and snippet always match. All control/prop values are **strings** (HTML has no other type; the props table `type` column is a doc hint only). State is a presence map (`Record<string,string>`): a key present (incl. `""`) means the attribute is set (`""` renders as a bare attribute); a key absent means it's omitted. A "boolean" control therefore toggles between `""` (on) and absent (off) — in the URL, absent is `null` (nuqs's "not in the query string"), with no sentinel; all booleans default off. A prop whose name starts with `--` is a CSS custom property applied via inline `style` (e.g. `--sheerly-tooltip-position`), otherwise it's a plain HTML attribute. State (active component `?c=` + each control) is synced to the URL via **nuqs** (`SingleParserBuilder`/`parseAsString`, `NuqsAdapter` from `nuqs/adapters/react` wraps `<App>` in `docs/main.tsx`); parsers use no `withDefault` so a control's declared default is applied at read time and only non-default values appear in the query string, keeping URLs clean and shareable. The docs select control reuses `.sheerly-select` (borderless trigger + native picker with checkmark). `docs/vite.d.ts` augments React JSX types for cutting-edge HTML (`<selectedcontent>`, `interestfor`, `popover="hint"`). `docs/app.css` is the styling.
 
 ## Components
 

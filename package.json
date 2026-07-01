@@ -7,9 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "docs": "vite --config docs/vite.config.ts",
+    "docs:build": "vite build --config docs/vite.config.ts"
   },
   "dependencies": {
+    "nuqs": "^2.9.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
