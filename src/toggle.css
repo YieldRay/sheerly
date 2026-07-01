@@ -1,0 +1,77 @@
+/* Toggle */
+.sheerly-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--sheerly-radius-sm);
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  background-color: transparent;
+  color: var(--sheerly-color-muted-foreground);
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  /* Default size */
+  height: 36px;
+  min-width: 36px;
+  padding: 0 8px;
+
+  &:hover {
+    background-color: var(--sheerly-color-muted);
+    color: var(--sheerly-color-muted-foreground);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Active / pressed state */
+  &[aria-pressed="true"],
+  &[data-state="on"] {
+    background-color: var(--sheerly-color-muted);
+    color: var(--sheerly-color-foreground);
+  }
+
+  /* Outline variant */
+  &[data-variant="outline"] {
+    border-color: var(--sheerly-color-input);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    &:hover {
+      background-color: var(--sheerly-color-muted);
+      color: var(--sheerly-color-foreground);
+    }
+  }
+
+  /* Size: sm */
+  &[data-size="sm"] {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 6px;
+  }
+
+  /* Size: lg */
+  &[data-size="lg"] {
+    height: 40px;
+    min-width: 40px;
+    padding: 0 10px;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}

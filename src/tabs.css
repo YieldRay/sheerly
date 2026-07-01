@@ -1,0 +1,113 @@
+/* Tabs container */
+.sheerly-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Tabs list (trigger bar) */
+.sheerly-tabs-list {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 3px;
+  background-color: var(--sheerly-color-muted);
+  height: 36px;
+
+  /* Line variant */
+  &[data-variant="line"] {
+    background-color: transparent;
+    border-radius: 0;
+    gap: 4px;
+    padding: 0;
+    border-bottom: 1px solid var(--sheerly-color-border);
+    height: auto;
+    padding-bottom: 0;
+  }
+}
+
+/* Tabs trigger (individual tab) */
+.sheerly-tabs-trigger {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--sheerly-color-muted-foreground);
+  background-color: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: var(--sheerly-color-foreground);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Active state */
+  &[aria-selected="true"],
+  &[data-state="active"] {
+    background-color: var(--sheerly-color-background);
+    color: var(--sheerly-color-foreground);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Line variant trigger */
+  .sheerly-tabs-list[data-variant="line"] & {
+    border-radius: 0;
+    padding: 8px 12px;
+    box-shadow: none;
+
+    &[aria-selected="true"],
+    &[data-state="active"] {
+      background-color: transparent;
+      box-shadow: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--sheerly-color-foreground);
+      }
+    }
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Tabs content panel */
+.sheerly-tabs-content {
+  flex: 1;
+  outline: none;
+
+  &[hidden] {
+    display: none;
+  }
+}

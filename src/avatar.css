@@ -1,0 +1,75 @@
+.sheerly-avatar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--sheerly-radius-full);
+  user-select: none;
+
+  /* Default size (32px) */
+  width: 32px;
+  height: 32px;
+
+  &[data-size="sm"] {
+    width: 24px;
+    height: 24px;
+  }
+
+  &[data-size="lg"] {
+    width: 40px;
+    height: 40px;
+  }
+
+  &[data-size="xl"] {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Avatar image */
+.sheerly-avatar img {
+  aspect-ratio: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Avatar fallback */
+.sheerly-avatar-fallback {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sheerly-radius-full);
+  background-color: var(--sheerly-color-muted);
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sheerly-color-muted-foreground);
+}
+
+.sheerly-avatar[data-size="sm"] .sheerly-avatar-fallback {
+  font-size: 11px;
+}
+
+.sheerly-avatar[data-size="lg"] .sheerly-avatar-fallback {
+  font-size: 16px;
+}
+
+.sheerly-avatar[data-size="xl"] .sheerly-avatar-fallback {
+  font-size: 20px;
+}
+
+/* Avatar group */
+.sheerly-avatar-group {
+  display: flex;
+
+  & .sheerly-avatar {
+    box-shadow: 0 0 0 2px var(--sheerly-color-background);
+  }
+
+  & .sheerly-avatar + .sheerly-avatar {
+    margin-left: -8px;
+  }
+}

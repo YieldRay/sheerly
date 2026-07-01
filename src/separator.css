@@ -1,0 +1,15 @@
+/* Separator */
+.sheerly-separator {
+  flex-shrink: 0;
+  background-color: var(--sheerly-color-border);
+
+  /* Horizontal (default) */
+  height: 1px;
+  width: 100%;
+
+  /* Vertical */
+  &[data-orientation="vertical"] {
+    height: 100%;
+    width: 1px;
+  }
+}

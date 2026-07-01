@@ -1,0 +1,161 @@
+/* Opt-in to customizable select */
+.sheerly-select,
+.sheerly-select::picker(select) {
+  appearance: base-select;
+}
+
+/* Select button (trigger) */
+.sheerly-select {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--sheerly-radius-lg);
+  border: 1px solid var(--sheerly-color-input);
+  background-color: transparent;
+  padding: 0 12px;
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--sheerly-color-foreground);
+  
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+  cursor: pointer;
+
+  /* Default size (32px) */
+  height: 32px;
+
+  &:focus-visible {
+    border-color: var(--sheerly-color-ring);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--sheerly-color-destructive);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-color-destructive) l c h / 20%);
+  }
+
+  &:invalid,
+  &[data-placeholder] {
+    color: var(--sheerly-color-muted-foreground);
+  }
+
+  /* Sizes */
+  &[data-size="sm"] {
+    height: 32px;
+  }
+
+  &[data-size="lg"] {
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* Picker icon (arrow) */
+.sheerly-select::picker-icon {
+  color: var(--sheerly-color-muted-foreground);
+  transition: rotate 0.2s ease;
+}
+
+.sheerly-select:open::picker-icon {
+  rotate: 180deg;
+}
+
+/* Selectedcontent (current value display) */
+.sheerly-select selectedcontent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Placeholder styling */
+.sheerly-select option[value=""] {
+  color: var(--sheerly-color-muted-foreground);
+}
+
+/* Drop-down picker */
+.sheerly-select::picker(select) {
+  border: 1px solid var(--sheerly-color-border);
+  border-radius: var(--sheerly-radius-xl);
+  background-color: var(--sheerly-color-popover);
+  color: var(--sheerly-color-popover-foreground);
+  box-shadow: 0 4px 16px -4px oklch(0 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 4%);
+  padding: 4px;
+  max-height: 256px;
+  overflow-y: auto;
+  opacity: 0;
+  transition: all 0.2s allow-discrete;
+}
+
+.sheerly-select:open::picker(select) {
+  opacity: 1;
+}
+
+@starting-style {
+  .sheerly-select:open::picker(select) {
+    opacity: 0;
+  }
+}
+
+/* Option items */
+.sheerly-select option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--sheerly-radius-md);
+  padding: 6px 8px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: default;
+  user-select: none;
+  transition: background-color 0.1s ease;
+
+  &:hover,
+  &:focus {
+    background-color: var(--sheerly-color-accent);
+  }
+
+  &:checked {
+    font-weight: 500;
+  }
+
+  &:disabled {
+    color: var(--sheerly-color-muted-foreground);
+    pointer-events: none;
+  }
+}
+
+/* Checkmark on selected option */
+.sheerly-select option::checkmark {
+  color: var(--sheerly-color-foreground);
+  order: 1;
+  margin-left: auto;
+}
+
+/* Optgroup styling */
+.sheerly-select optgroup {
+  padding: 4px 0;
+}
+
+.sheerly-select optgroup legend {
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--sheerly-color-muted-foreground);
+}
+
+/* Separator between groups */
+.sheerly-select optgroup + optgroup {
+  border-top: 1px solid var(--sheerly-color-border);
+  margin-top: 4px;
+  padding-top: 4px;
+}

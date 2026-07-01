@@ -1,0 +1,82 @@
+/* native <progress> element */
+.sheerly-progress {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: none;
+  border-radius: var(--sheerly-radius-full);
+  overflow: hidden;
+  background-color: var(--sheerly-color-border);
+
+  /* WebKit track (background) */
+  &::-webkit-progress-bar {
+    background-color: var(--sheerly-color-border);
+    border-radius: var(--sheerly-radius-full);
+  }
+
+  /* WebKit fill (indicator) */
+  &::-webkit-progress-value {
+    background-color: var(--sheerly-color-foreground);
+    border-radius: var(--sheerly-radius-full);
+    transition: width 0.3s ease;
+  }
+
+  /* Indeterminate state */
+  &:indeterminate {
+    &::-webkit-progress-bar {
+      background-color: var(--sheerly-color-border);
+    }
+  }
+
+  /* Variant: primary (default - uses gray-1000) */
+
+  /* Variant: blue */
+  &[data-variant="blue"] {
+    &::-webkit-progress-value {
+      background-color: oklch(0.546 0.245 262.88);
+    }
+  }
+
+  /* Variant: green / success */
+  &[data-variant="green"],
+  &[data-variant="success"] {
+    &::-webkit-progress-value {
+      background-color: oklch(0.527 0.154 150.07);
+    }
+  }
+
+  /* Variant: red / error */
+  &[data-variant="red"],
+  &[data-variant="error"] {
+    &::-webkit-progress-value {
+      background-color: var(--sheerly-color-destructive);
+    }
+  }
+
+  /* Variant: amber / warning */
+  &[data-variant="amber"],
+  &[data-variant="warning"] {
+    &::-webkit-progress-value {
+      background-color: oklch(0.666 0.179 58.32);
+    }
+  }
+
+  /* Size: sm */
+  &[data-size="sm"] {
+    height: 4px;
+  }
+
+  /* Size: lg */
+  &[data-size="lg"] {
+    height: 12px;
+  }
+}
+
+/* Dark mode */
+.dark .sheerly-progress {
+  background-color: var(--sheerly-color-border);
+
+  &::-webkit-progress-bar {
+    background-color: var(--sheerly-color-border);
+  }
+}

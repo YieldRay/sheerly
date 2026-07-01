@@ -1,0 +1,158 @@
+/* Dialog (native <dialog> element) */
+.sheerly-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 50;
+  flex-direction: column;
+  width: calc(100% - 32px);
+  max-width: 384px;
+  max-height: calc(100dvh - 64px);
+  border: none;
+  border-radius: var(--sheerly-radius-xl);
+  background-color: var(--sheerly-color-popover);
+  color: var(--sheerly-color-popover-foreground);
+  box-shadow: inset 0 0 0 1px oklch(from var(--sheerly-color-foreground) l c h / 10%);
+  padding: 0;
+  margin: 0;
+  outline: none;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+
+  /* Closed state */
+  display: none;
+  opacity: 0;
+  scale: 0.95;
+
+  transition:
+    opacity 0.1s ease,
+    scale 0.1s ease,
+    display 0.1s allow-discrete,
+    overlay 0.1s allow-discrete;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  /* Backdrop */
+  &::backdrop {
+    background-color: oklch(0 0 0 / 10%);
+    backdrop-filter: blur(1px);
+    opacity: 0;
+    transition: opacity 0.1s ease, overlay 0.1s allow-discrete, display 0.1s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Dialog header */
+.sheerly-dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 16px 0;
+  flex-shrink: 0;
+}
+
+/* Dialog title */
+.sheerly-dialog-title {
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sheerly-color-popover-foreground);
+  margin: 0;
+  padding-right: 32px;
+}
+
+/* Dialog description */
+.sheerly-dialog-description {
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--sheerly-color-muted-foreground);
+  margin: 0;
+}
+
+/* Dialog body (scrollable content area) */
+.sheerly-dialog-body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Dialog footer */
+.sheerly-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--sheerly-color-border);
+  border-radius: 0 0 var(--sheerly-radius-xl) var(--sheerly-radius-xl);
+  background-color: oklch(from var(--sheerly-color-muted) l c h / 50%);
+
+  &[data-direction="column"] {
+    flex-direction: column;
+
+    & > * {
+      width: 100%;
+    }
+  }
+}
+
+/* Dialog close button */
+.sheerly-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sheerly-radius-md);
+  background-color: transparent;
+  color: var(--sheerly-color-muted-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  outline: none;
+  z-index: 1;
+
+  &:hover {
+    background-color: var(--sheerly-color-muted);
+    color: var(--sheerly-color-foreground);
+  }
+
+  &:focus-visible {
+    border-color: var(--sheerly-color-ring);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  & svg {
+    width: 16px;
+    height: 16px;
+  }
+}

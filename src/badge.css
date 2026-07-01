@@ -1,0 +1,78 @@
+.sheerly-badge {
+  display: inline-flex;
+  width: fit-content;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  border-radius: var(--sheerly-radius-full);
+  border: 1px solid transparent;
+  padding: 2px 8px;
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  /* Default variant */
+  background-color: var(--sheerly-color-foreground);
+  color: var(--sheerly-color-background);
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Secondary */
+  &[data-variant="secondary"] {
+    background-color: var(--sheerly-color-muted);
+    color: var(--sheerly-color-muted-foreground);
+  }
+
+  /* Destructive */
+  &[data-variant="destructive"] {
+    background-color: var(--sheerly-color-destructive);
+    color: #ffffff;
+  }
+
+  /* Outline */
+  &[data-variant="outline"] {
+    border-color: var(--sheerly-color-border);
+    background-color: transparent;
+    color: var(--sheerly-color-foreground);
+  }
+
+  /* Ghost */
+  &[data-variant="ghost"] {
+    background-color: transparent;
+    color: var(--sheerly-color-foreground);
+  }
+
+  /* Success */
+  &[data-variant="success"] {
+    background-color: oklch(0.962 0.044 156.64);
+    color: oklch(0.393 0.095 152.53);
+  }
+
+  /* Warning */
+  &[data-variant="warning"] {
+    background-color: oklch(0.962 0.059 95.27);
+    color: oklch(0.553 0.135 66.44);
+  }
+
+  /* Error */
+  &[data-variant="error"] {
+    background-color: oklch(0.936 0.032 17.72);
+    color: oklch(0.444 0.177 26.9);
+  }
+
+  /* Blue / Info */
+  &[data-variant="blue"] {
+    background-color: oklch(0.932 0.032 255.59);
+    color: oklch(0.488 0.243 264.38);
+  }
+}

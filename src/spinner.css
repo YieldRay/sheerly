@@ -1,0 +1,31 @@
+/* Spinner */
+.sheerly-spinner {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  animation: sheerly-spin 1s linear infinite;
+
+  &[data-size="sm"] {
+    width: 12px;
+    height: 12px;
+  }
+
+  &[data-size="md"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  &[data-size="lg"] {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@keyframes sheerly-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}

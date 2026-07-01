@@ -1,0 +1,31 @@
+.sheerly-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 20px;
+  min-width: 20px;
+  width: fit-content;
+  padding: 0 4px;
+  border-radius: 4px;
+  background-color: var(--sheerly-color-muted);
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--sheerly-color-muted-foreground);
+  user-select: none;
+  pointer-events: none;
+
+  & svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Kbd group (multiple keys together) */
+.sheerly-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

@@ -1,0 +1,83 @@
+/* Table container (for horizontal scroll) */
+.sheerly-table-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Table */
+.sheerly-table {
+  width: 100%;
+  caption-side: bottom;
+  border-collapse: collapse;
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheerly-color-foreground);
+}
+
+/* Caption */
+.sheerly-table caption {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheerly-color-muted-foreground);
+}
+
+/* Header */
+.sheerly-table thead tr {
+  border-bottom: 1px solid var(--sheerly-color-border);
+}
+
+/* Header cells */
+.sheerly-table th {
+  height: 40px;
+  padding: 0 8px;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--sheerly-color-foreground);
+}
+
+/* Body rows */
+.sheerly-table tbody tr {
+  border-bottom: 1px solid var(--sheerly-color-border);
+  transition: background-color 0.1s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: var(--sheerly-color-accent);
+  }
+
+  &[data-state="selected"] {
+    background-color: var(--sheerly-color-muted);
+  }
+}
+
+/* Body cells */
+.sheerly-table td {
+  padding: 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Footer */
+.sheerly-table tfoot {
+  border-top: 1px solid var(--sheerly-color-border);
+  background-color: var(--sheerly-color-accent);
+  font-weight: 500;
+
+  & tr:last-child {
+    border-bottom: none;
+  }
+}
+
+.sheerly-table tfoot td,
+.sheerly-table tfoot th {
+  padding: 8px;
+  vertical-align: middle;
+}

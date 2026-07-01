@@ -1,0 +1,72 @@
+/* native <details> with shared name attribute */
+.sheerly-accordion {
+  border-top: 1px solid var(--sheerly-color-border);
+
+  &:last-of-type {
+    border-bottom: 1px solid var(--sheerly-color-border);
+  }
+
+  /* Remove default marker */
+  & summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--sheerly-color-foreground);
+    cursor: pointer;
+    list-style: none;
+    outline: none;
+    transition: color 0.15s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+
+    /* Chevron icon */
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      background-color: var(--sheerly-color-muted-foreground);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      transition: rotate 0.2s ease;
+    }
+
+    &:hover {
+      color: var(--sheerly-color-muted-foreground);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--sheerly-focus-ring);
+      border-radius: var(--sheerly-radius-sm);
+    }
+  }
+
+  /* Content area */
+  & .sheerly-accordion-content {
+    font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--sheerly-color-muted-foreground);
+    padding-bottom: 16px;
+  }
+
+  /* Open state — rotate chevron */
+  &[open] > summary::after {
+    rotate: 180deg;
+  }
+}

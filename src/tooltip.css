@@ -1,0 +1,60 @@
+/*
+ * Tooltip — uses popover="hint" + anchor positioning + interestfor
+ *
+ * Usage:
+ *   <span class="sheerly-tooltip">
+ *     <button interestfor="my-tip">Hover me</button>
+ *     <span class="sheerly-tooltip-content" id="my-tip" popover="hint">Tooltip text</span>
+ *   </span>
+ *
+ * Position via --sheerly-tooltip-position: block-start | block-end | inline-start | inline-end
+ */
+
+.sheerly-tooltip {
+  anchor-name: --sheerly-tip;
+  anchor-scope: --sheerly-tip;
+  display: inline-block;
+  width: fit-content;
+}
+
+.sheerly-tooltip-content {
+  position: fixed;
+  position-anchor: --sheerly-tip;
+  position-area: var(--sheerly-tooltip-position, block-start);
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  position-visibility: anchors-visible;
+  inset: unset;
+  margin: 6px;
+
+  /* Visual style */
+  background-color: var(--sheerly-color-foreground);
+  color: var(--sheerly-color-background);
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+  white-space: normal;
+  text-wrap: pretty;
+  max-width: 200px;
+  padding: 4px 8px;
+  border-radius: var(--sheerly-radius-sm);
+  border: none;
+  overflow: visible;
+  pointer-events: none;
+
+  /* Popover animation */
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    display 0.15s allow-discrete,
+    overlay 0.15s allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}

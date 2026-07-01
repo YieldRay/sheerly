@@ -1,0 +1,68 @@
+/* Slider (native <input type="range">) */
+.sheerly-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background-color: var(--sheerly-color-border);
+  border-radius: var(--sheerly-radius-full);
+  outline: none;
+  cursor: pointer;
+  margin: 8px 0;
+
+  &::-webkit-slider-runnable-track {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background-color: var(--sheerly-color-border);
+    border-radius: var(--sheerly-radius-full);
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background-color: #ffffff;
+    border: 2px solid var(--sheerly-color-foreground);
+    border-radius: 50%;
+    cursor: grab;
+    margin-top: -6px;
+    transform: scale(0.85);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  &:active::-webkit-slider-thumb {
+    transform: scale(1);
+    cursor: grabbing;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    transform: scale(1);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:disabled::-webkit-slider-thumb {
+    cursor: not-allowed;
+    border-color: var(--sheerly-color-input);
+  }
+}
+
+/* Dark mode */
+.dark .sheerly-slider {
+  background-color: var(--sheerly-color-border);
+
+  &::-webkit-slider-runnable-track {
+    background-color: var(--sheerly-color-border);
+  }
+
+  &::-webkit-slider-thumb {
+    background-color: var(--sheerly-color-foreground);
+    border-color: var(--sheerly-color-foreground);
+  }
+}
