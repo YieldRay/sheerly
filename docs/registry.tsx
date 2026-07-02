@@ -34,11 +34,12 @@ export interface PropRow {
   /** HTML attribute, or a CSS custom property when it starts with "--". */
   name: string
   /**
-   * Documentation hint only — HTML values are always strings at runtime.
-   * Use the JS constructor (String, Number, Boolean) for the common types,
-   * or a plain string label for anything else (e.g. "Method", "Class").
+   * A TypeScript-style type string (documentation hint only — HTML values are
+   * always strings at runtime). Use a primitive (`string`, `number`, `boolean`),
+   * a union of literals (`'"xs" | "sm" | "default" | "lg"'`), or a plain label
+   * for anything else (e.g. `"Method"`, `"Class"`, `"Inline"`).
    */
-  type: StringConstructor | NumberConstructor | BooleanConstructor | string
+  type: string
   default: string
   desc: string
 }
@@ -65,24 +66,19 @@ export function initialState(c: Component): State {
 
 // ---------- render helpers ----------
 
-// Empty-string default shown in the props table (HTML has no nil).
-const EMPTY = '""'
+// Placeholders for the props table's Default column.
+// UNSET: the attribute has no default — it's absent (or "") unless set. Shown
+// as "" since HTML has no nil.
+const UNSET = '""'
+// NONE: the prop isn't a value-bearing attribute (a method, class, or inline
+// style), so a default is not applicable. Shown as an em dash.
+const NONE = '\u2014'
 
-/** True when a boolean-style key is present (on). */
-export const on = (s: State, key: string): boolean => key in s
-
-/**
- * Attribute value for JSX: returns the string if the key is present (so ""
- * renders as a bare attribute), or undefined to omit it. Pass `implicitDefault`
- * to also omit the attribute when it equals that value (e.g. data-size="default"
- * renders nothing). The suppressed value is scoped per call, not global.
- */
-const attr = (s: State, key: string, implicitDefault?: string): string | undefined => {
-  if (!(key in s)) return undefined
-  const v = s[key]
-  if (implicitDefault !== undefined && v === implicitDefault) return undefined
-  return v
-}
+// State is a presence map of strings: a key present (incl. "") means the
+// attribute is set, absent means omitted. So a plain `s.propName` already
+// yields the string value or undefined — no accessor helper is needed. For a
+// React boolean prop (disabled/checked/open) or a presence-conditional, test
+// `'key' in s` directly (a bare "" would be falsy in React).
 
 /**
  * Merge "--*" custom-property props from state into a style object. A key is
@@ -151,22 +147,22 @@ const button: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'label', type: String, default: EMPTY, desc: 'Button text. Also accepts child content.' },
-    { name: 'data-variant', type: String, default: '"primary"', desc: 'primary, secondary, muted, ghost, outline, destructive, link.' },
-    { name: 'data-size', type: String, default: '"default"', desc: 'xs (24px), sm (28px), default (32px), lg (36px).' },
-    { name: 'data-rounded', type: String, default: EMPTY, desc: '"full" for a pill shape.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables the element.' },
+    { name: 'label', type: 'string', default: UNSET, desc: 'Button text. Also accepts child content.' },
+    { name: 'data-variant', type: '"primary" | "secondary" | "muted" | "ghost" | "outline" | "destructive" | "link"', default: '"primary"', desc: 'Visual style.' },
+    { name: 'data-size', type: '"xs" | "sm" | "default" | "lg"', default: '"default"', desc: 'xs (24px), sm (28px), default (32px), lg (36px).' },
+    { name: 'data-rounded', type: '"full"', default: UNSET, desc: 'Pill shape.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the element.' },
   ],
   render(s) {
     return (
       <button
         className="sheerly-button"
-        data-variant={attr(s, 'data-variant', 'primary')}
-        data-size={attr(s, 'data-size', 'default')}
-        data-rounded={attr(s, 'data-rounded', 'square')}
-        disabled={on(s, 'disabled')}
+        data-variant={s['data-variant']}
+        data-size={s['data-size']}
+        data-rounded={s['data-rounded']}
+        disabled={'disabled' in s}
       >
-        {on(s, 'icon') ? <IconPlus /> : null}
+        {'icon' in s ? <IconPlus /> : null}
         {s.label ?? ''}
       </button>
     )
@@ -199,22 +195,21 @@ const input: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'type', type: String, default: '"text"', desc: 'Native input type.' },
-    { name: 'placeholder', type: String, default: EMPTY, desc: 'Placeholder text.' },
-    { name: 'data-size', type: String, default: '"default"', desc: 'sm (28px), default (32px), lg (36px).' },
-    { name: 'aria-invalid', type: Boolean, default: EMPTY, desc: 'Shows the destructive error ring.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables the field.' },
+    { name: 'type', type: 'string', default: '"text"', desc: 'Native input type.' },
+    { name: 'placeholder', type: 'string', default: UNSET, desc: 'Placeholder text.' },
+    { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (28px), default (32px), lg (36px).' },
+    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the destructive error ring.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the field.' },
   ],
   render(s) {
     return (
       <input
-        className="sheerly-input"
+        className="sheerly-input w-[260px]"
         type={s.type ?? 'text'}
         placeholder={s.placeholder ?? ''}
-        data-size={attr(s, 'data-size', 'default')}
-        aria-invalid={on(s, 'aria-invalid') ? 'true' : undefined}
-        disabled={on(s, 'disabled')}
-        style={{ width: 260 }}
+        data-size={s['data-size']}
+        aria-invalid={'aria-invalid' in s ? 'true' : undefined}
+        disabled={'disabled' in s}
         readOnly
       />
     )
@@ -243,12 +238,12 @@ const badge: Component = {
     },
   ],
   props: [
-    { name: 'label', type: String, default: EMPTY, desc: 'Badge text.' },
-    { name: 'data-variant', type: String, default: '"default"', desc: 'default, secondary, destructive, outline, ghost, success, warning, error, blue.' },
+    { name: 'label', type: 'string', default: UNSET, desc: 'Badge text.' },
+    { name: 'data-variant', type: '"default" | "secondary" | "destructive" | "outline" | "ghost" | "success" | "warning" | "error" | "blue"', default: '"default"', desc: 'Color variant.' },
   ],
   render(s) {
     return (
-      <span className="sheerly-badge" data-variant={attr(s, 'data-variant', 'default')}>
+      <span className="sheerly-badge" data-variant={s['data-variant']}>
         {s.label ?? ''}
       </span>
     )
@@ -268,25 +263,25 @@ const switchComp: Component = {
         { label: 'SM', value: 'sm' },
       ],
     },
-    { key: 'checked', label: 'Checked', type: 'boolean', default: '' },
+    { key: 'checked', label: 'Checked', type: 'boolean' },
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'checked', type: Boolean, default: EMPTY, desc: 'On/off state.' },
-    { name: 'data-size', type: String, default: '"default"', desc: 'default or sm.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables the switch.' },
+    { name: 'checked', type: 'boolean', default: UNSET, desc: 'On/off state.' },
+    { name: 'data-size', type: '"default" | "sm"', default: '"default"', desc: 'Size.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the switch.' },
   ],
   render(s) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div className="flex items-center gap-2">
         <input
           className="sheerly-switch"
           type="checkbox"
           role="switch"
           id="sw"
-          data-size={attr(s, 'data-size', 'default')}
-          checked={on(s, 'checked')}
-          disabled={on(s, 'disabled')}
+          data-size={s['data-size']}
+          checked={'checked' in s}
+          disabled={'disabled' in s}
           readOnly
         />
         <label className="sheerly-label" htmlFor="sw">{s.label ?? ''}</label>
@@ -319,13 +314,13 @@ const avatar: Component = {
     { key: 'initials', label: 'Initials', type: 'text', default: 'CN' },
   ],
   props: [
-    { name: 'data-size', type: String, default: '"default"', desc: 'sm (24px), default (32px), lg (40px), xl (56px).' },
-    { name: 'img', type: String, default: EMPTY, desc: 'Avatar image URL.' },
-    { name: 'fallback', type: String, default: EMPTY, desc: 'Initials shown when no image.' },
+    { name: 'data-size', type: '"sm" | "default" | "lg" | "xl"', default: '"default"', desc: 'sm (24px), default (32px), lg (40px), xl (56px).' },
+    { name: 'img', type: 'string', default: UNSET, desc: 'Avatar image URL.' },
+    { name: 'fallback', type: 'string', default: UNSET, desc: 'Initials shown when no image.' },
   ],
   render(s) {
     return (
-      <div className="sheerly-avatar" data-size={attr(s, 'data-size', 'default')}>
+      <div className="sheerly-avatar" data-size={s['data-size']}>
         {s.kind === 'fallback'
           ? <span className="sheerly-avatar-fallback">{s.initials ?? ''}</span>
           : <img src="https://github.com/shadcn.png" alt="avatar" />}
@@ -360,19 +355,18 @@ const progress: Component = {
     },
   ],
   props: [
-    { name: 'value', type: Number, default: EMPTY, desc: 'Current value (0-max).' },
-    { name: 'data-variant', type: String, default: '"default"', desc: 'default, blue, success, error, warning.' },
-    { name: 'data-size', type: String, default: '"default"', desc: 'sm (4px), default (8px), lg (12px).' },
+    { name: 'value', type: 'number', default: UNSET, desc: 'Current value (0-max).' },
+    { name: 'data-variant', type: '"default" | "blue" | "success" | "error" | "warning"', default: '"default"', desc: 'Color variant.' },
+    { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (4px), default (8px), lg (12px).' },
   ],
   render(s) {
     return (
       <progress
-        className="sheerly-progress"
-        data-variant={attr(s, 'data-variant', 'default')}
-        data-size={attr(s, 'data-size', 'default')}
+        className="sheerly-progress w-[280px]"
+        data-variant={s['data-variant']}
+        data-size={s['data-size']}
         value={Number(s.value ?? '0') || 0}
         max={100}
-        style={{ width: 280 }}
       />
     )
   },
@@ -393,10 +387,10 @@ const spinner: Component = {
       ],
     },
   ],
-  props: [{ name: 'data-size', type: String, default: '"default"', desc: 'sm, default, md, lg.' }],
+  props: [{ name: 'data-size', type: '"sm" | "default" | "md" | "lg"', default: '"default"', desc: 'Size.' }],
   render(s) {
     return (
-      <svg className="sheerly-spinner" data-size={attr(s, 'data-size', 'default')} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+      <svg className="sheerly-spinner" data-size={s['data-size']} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
     )
   },
 }
@@ -410,12 +404,12 @@ const label: Component = {
     { key: 'data-disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'for', type: String, default: EMPTY, desc: 'ID of the associated control.' },
-    { name: 'data-disabled', type: Boolean, default: EMPTY, desc: '"true" for muted state.' },
+    { name: 'for', type: 'string', default: UNSET, desc: 'ID of the associated control.' },
+    { name: 'data-disabled', type: '"true"', default: UNSET, desc: 'Muted state.' },
   ],
   render(s) {
     return (
-      <label className="sheerly-label" data-disabled={on(s, 'data-disabled') ? 'true' : undefined}>
+      <label className="sheerly-label" data-disabled={'data-disabled' in s ? 'true' : undefined}>
         {s.text ?? ''}
       </label>
     )
@@ -432,18 +426,17 @@ const textarea: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'placeholder', type: String, default: EMPTY, desc: 'Placeholder text.' },
-    { name: 'aria-invalid', type: Boolean, default: EMPTY, desc: 'Shows the error ring.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables the field.' },
+    { name: 'placeholder', type: 'string', default: UNSET, desc: 'Placeholder text.' },
+    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the error ring.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the field.' },
   ],
   render(s) {
     return (
       <textarea
-        className="sheerly-textarea"
+        className="sheerly-textarea w-[300px]"
         placeholder={s.placeholder ?? ''}
-        aria-invalid={on(s, 'aria-invalid') ? 'true' : undefined}
-        disabled={on(s, 'disabled')}
-        style={{ width: 300 }}
+        aria-invalid={'aria-invalid' in s ? 'true' : undefined}
+        disabled={'disabled' in s}
         readOnly
       />
     )
@@ -456,25 +449,25 @@ const checkbox: Component = {
   description: 'A checkbox with checked, disabled and invalid states.',
   controls: [
     { key: 'label', label: 'Label', type: 'text', default: 'Accept terms' },
-    { key: 'checked', label: 'Checked', type: 'boolean', default: '' },
+    { key: 'checked', label: 'Checked', type: 'boolean' },
     { key: 'aria-invalid', label: 'Invalid', type: 'boolean' },
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'checked', type: Boolean, default: EMPTY, desc: 'Checked state.' },
-    { name: 'aria-invalid', type: Boolean, default: EMPTY, desc: 'Shows the error ring.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables the checkbox.' },
+    { name: 'checked', type: 'boolean', default: UNSET, desc: 'Checked state.' },
+    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the error ring.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the checkbox.' },
   ],
   render(s) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div className="flex items-center gap-2">
         <input
           className="sheerly-checkbox"
           type="checkbox"
           id="cb"
-          checked={on(s, 'checked')}
-          aria-invalid={on(s, 'aria-invalid') ? 'true' : undefined}
-          disabled={on(s, 'disabled')}
+          checked={'checked' in s}
+          aria-invalid={'aria-invalid' in s ? 'true' : undefined}
+          disabled={'disabled' in s}
           readOnly
         />
         <label className="sheerly-label" htmlFor="cb">{s.label ?? ''}</label>
@@ -488,7 +481,7 @@ const kbd: Component = {
   name: 'Kbd',
   description: 'Keyboard key hints, optionally grouped into a combo.',
   controls: [{ key: 'keys', label: 'Keys (comma sep)', type: 'text', default: '\u2318, K' }],
-  props: [{ name: 'kbd', type: String, default: EMPTY, desc: 'A single key. Wrap in .sheerly-kbd-group for a combo.' }],
+  props: [{ name: 'kbd', type: 'string', default: UNSET, desc: 'A single key. Wrap in .sheerly-kbd-group for a combo.' }],
   render(s) {
     const keys = (s.keys ?? '').split(',').map((k) => k.trim()).filter(Boolean)
     return (
@@ -512,22 +505,22 @@ const separator: Component = {
       ],
     },
   ],
-  props: [{ name: 'data-orientation', type: String, default: '"horizontal"', desc: '"vertical" for a vertical line.' }],
+  props: [{ name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Line direction.' }],
   render(s) {
     if (s['data-orientation'] === 'vertical') {
       return (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, height: 24 }}>
-          <span style={{ fontSize: 14 }}>Docs</span>
+        <div className="flex h-6 items-center gap-3">
+          <span className="text-sm">Docs</span>
           <div className="sheerly-separator" data-orientation="vertical" />
-          <span style={{ fontSize: 14 }}>Source</span>
+          <span className="text-sm">Source</span>
         </div>
       )
     }
     return (
-      <div style={{ width: 280 }}>
-        <p style={{ fontSize: 14 }}>Above</p>
-        <div className="sheerly-separator" style={{ margin: '8px 0' }} />
-        <p style={{ fontSize: 14 }}>Below</p>
+      <div className="w-[280px]">
+        <p className="text-sm">Above</p>
+        <div className="sheerly-separator my-2" />
+        <p className="text-sm">Below</p>
       </div>
     )
   },
@@ -542,20 +535,19 @@ const slider: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'value', type: Number, default: EMPTY, desc: 'Current value.' },
-    { name: 'min / max', type: Number, default: '0 / 100', desc: 'Range bounds.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables the slider.' },
+    { name: 'value', type: 'number', default: UNSET, desc: 'Current value.' },
+    { name: 'min / max', type: 'number', default: '0 / 100', desc: 'Range bounds.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the slider.' },
   ],
   render(s) {
     return (
       <input
-        className="sheerly-slider"
+        className="sheerly-slider w-[280px]"
         type="range"
         min={0}
         max={100}
         value={Number(s.value ?? '0') || 0}
-        disabled={on(s, 'disabled')}
-        style={{ width: 280 }}
+        disabled={'disabled' in s}
         readOnly
       />
     )
@@ -579,17 +571,17 @@ const select: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'data-size', type: String, default: '"default"', desc: 'sm, default, lg.' },
-    { name: 'aria-invalid', type: Boolean, default: EMPTY, desc: 'Shows the error ring.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables the select.' },
+    { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'Size.' },
+    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the error ring.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the select.' },
   ],
   render(s) {
     return (
       <select
         className="sheerly-select"
-        data-size={attr(s, 'data-size', 'default')}
-        aria-invalid={on(s, 'aria-invalid') ? 'true' : undefined}
-        disabled={on(s, 'disabled')}
+        data-size={s['data-size']}
+        aria-invalid={'aria-invalid' in s ? 'true' : undefined}
+        disabled={'disabled' in s}
         defaultValue=""
       >
         <button><selectedcontent></selectedcontent></button>
@@ -616,18 +608,18 @@ const tabs: Component = {
     },
   ],
   props: [
-    { name: 'data-variant', type: String, default: '"default"', desc: 'default or line (on the list).' },
-    { name: 'aria-selected', type: Boolean, default: EMPTY, desc: 'Marks the active trigger.' },
+    { name: 'data-variant', type: '"default" | "line"', default: '"default"', desc: 'Variant (on the list).' },
+    { name: 'aria-selected', type: 'boolean', default: UNSET, desc: 'Marks the active trigger.' },
   ],
   render(s) {
     return (
-      <div className="sheerly-tabs" style={{ width: '100%', maxWidth: 400 }}>
-        <div className="sheerly-tabs-list" data-variant={attr(s, 'data-variant', 'default')} role="tablist">
+      <div className="sheerly-tabs w-full max-w-[400px]">
+        <div className="sheerly-tabs-list" data-variant={s['data-variant']} role="tablist">
           <button className="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Account</button>
           <button className="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
         </div>
         <div className="sheerly-tabs-content">
-          <p style={{ fontSize: 14, padding: '8px 0' }}>Make changes to your account here.</p>
+          <p className="py-2 text-sm">Make changes to your account here.</p>
         </div>
       </div>
     )
@@ -651,8 +643,8 @@ const tooltip: Component = {
     },
   ],
   props: [
-    { name: 'text', type: String, default: EMPTY, desc: 'Tooltip label.' },
-    { name: '--sheerly-tooltip-position', type: String, default: '"block-start"', desc: 'CSS var: block-start (top), block-end, inline-start, inline-end.' },
+    { name: 'text', type: 'string', default: UNSET, desc: 'Tooltip label.' },
+    { name: '--sheerly-tooltip-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-start"', desc: 'CSS var: top, bottom, left, right.' },
   ],
   render(s) {
     const style = cssVars(s, ['--sheerly-tooltip-position'], { '--sheerly-tooltip-position': 'block-start' })
@@ -679,24 +671,24 @@ const card: Component = {
         { label: 'SM', value: 'sm' },
       ],
     },
-    { key: 'footer', label: 'Footer', type: 'boolean', default: '' },
+    { key: 'footer', label: 'Footer', type: 'boolean' },
   ],
   props: [
-    { name: 'title', type: String, default: EMPTY, desc: '.sheerly-card-title inside header.' },
-    { name: 'description', type: String, default: EMPTY, desc: '.sheerly-card-description inside header.' },
-    { name: 'data-size', type: String, default: '"default"', desc: '"sm" for a tighter card.' },
+    { name: 'title', type: 'string', default: UNSET, desc: '.sheerly-card-title inside header.' },
+    { name: 'description', type: 'string', default: UNSET, desc: '.sheerly-card-description inside header.' },
+    { name: 'data-size', type: '"default" | "sm"', default: '"default"', desc: 'sm is a tighter card.' },
   ],
   render(s) {
     return (
-      <div className="sheerly-card" data-size={attr(s, 'data-size', 'default')} style={{ width: 340 }}>
+      <div className="sheerly-card w-[340px]" data-size={s['data-size']}>
         <div className="sheerly-card-header">
           <h3 className="sheerly-card-title">{s.title ?? ''}</h3>
           <p className="sheerly-card-description">{s.description ?? ''}</p>
         </div>
         <div className="sheerly-card-content">
-          <p style={{ fontSize: 14 }}>Manage how you receive updates.</p>
+          <p className="text-sm">Manage how you receive updates.</p>
         </div>
-        {on(s, 'footer') ? (
+          {'footer' in s ? (
           <div className="sheerly-card-footer">
             <button className="sheerly-button">Save</button>
           </div>
@@ -710,15 +702,15 @@ const accordion: Component = {
   slug: 'accordion',
   name: 'Accordion',
   description: 'A stack of native details items with exclusive-open behaviour.',
-  controls: [{ key: 'open', label: 'First open', type: 'boolean', default: '' }],
+  controls: [{ key: 'open', label: 'First open', type: 'boolean' }],
   props: [
-    { name: 'name', type: String, default: EMPTY, desc: 'Shared name for exclusive open behaviour.' },
-    { name: 'open', type: Boolean, default: EMPTY, desc: 'Opens the item by default.' },
+    { name: 'name', type: 'string', default: UNSET, desc: 'Shared name for exclusive open behaviour.' },
+    { name: 'open', type: 'boolean', default: UNSET, desc: 'Opens the item by default.' },
   ],
   render(s) {
     return (
-      <div style={{ width: '100%', maxWidth: 480 }}>
-        <details className="sheerly-accordion" name="faq" open={on(s, 'open')}>
+      <div className="w-full max-w-[480px]">
+        <details className="sheerly-accordion" name="faq" open={'open' in s}>
           <summary>What are your shipping options?</summary>
           <div className="sheerly-accordion-content">
             <p>We offer standard, express, and overnight shipping.</p>
@@ -744,8 +736,8 @@ const dialog: Component = {
     { key: 'destructive', label: 'Destructive', type: 'boolean' },
   ],
   props: [
-    { name: 'title', type: String, default: EMPTY, desc: '.sheerly-dialog-title inside header.' },
-    { name: '.showModal()', type: 'Method', default: '\u2014', desc: 'Call to open the dialog.' },
+    { name: 'title', type: 'string', default: UNSET, desc: '.sheerly-dialog-title inside header.' },
+    { name: '.showModal()', type: 'Method', default: NONE, desc: 'Call to open the dialog.' },
   ],
   render(s) {
     const openDialog = (e: React.MouseEvent<HTMLButtonElement>) =>
@@ -763,9 +755,21 @@ const dialog: Component = {
             <h3 className="sheerly-dialog-title">{s.title ?? ''}</h3>
             <p className="sheerly-dialog-description">Make changes here. Click save when you're done.</p>
           </div>
+          <div className="sheerly-dialog-body">
+            <form className="flex flex-col gap-4">
+              <div className="grid gap-2">
+                <label className="sheerly-label" htmlFor="dialog-name">Name</label>
+                <input className="sheerly-input" id="dialog-name" type="text" defaultValue="Pedro Duarte" />
+              </div>
+              <div className="grid gap-2">
+                <label className="sheerly-label" htmlFor="dialog-username">Username</label>
+                <input className="sheerly-input" id="dialog-username" type="text" defaultValue="@peduarte" />
+              </div>
+            </form>
+          </div>
           <div className="sheerly-dialog-footer">
             <button className="sheerly-button" data-variant="secondary" onClick={close}>Cancel</button>
-            <button className="sheerly-button" data-variant={on(s, 'destructive') ? 'destructive' : undefined} onClick={close}>Confirm</button>
+            <button className="sheerly-button" data-variant={'destructive' in s ? 'destructive' : undefined} onClick={close}>Confirm</button>
           </div>
         </dialog>
       </>
@@ -779,37 +783,37 @@ const table: Component = {
   description: 'A semantic data table with an optional scroll container.',
   controls: [{ key: 'footer', label: 'Total row', type: 'boolean' }],
   props: [
-    { name: '.sheerly-table', type: 'Class', default: '\u2014', desc: 'Applied to table. Inner elements are semantic HTML.' },
-    { name: 'data-state', type: String, default: EMPTY, desc: '"selected" on a tr to highlight it.' },
+    { name: '.sheerly-table', type: 'Class', default: NONE, desc: 'Applied to table. Inner elements are semantic HTML.' },
+    { name: 'data-state', type: '"selected"', default: UNSET, desc: 'On a tr to highlight it.' },
   ],
   render(s) {
     return (
-      <div className="sheerly-table-container" style={{ maxWidth: 520 }}>
+      <div className="sheerly-table-container max-w-[520px]">
         <table className="sheerly-table">
           <thead>
             <tr>
               <th>Invoice</th>
               <th>Status</th>
-              <th style={{ textAlign: 'right' }}>Amount</th>
+              <th className="text-right">Amount</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style={{ fontWeight: 500 }}>INV001</td>
+              <td className="font-medium">INV001</td>
               <td>Paid</td>
-              <td style={{ textAlign: 'right' }}>$250.00</td>
+              <td className="text-right">$250.00</td>
             </tr>
             <tr>
-              <td style={{ fontWeight: 500 }}>INV002</td>
+              <td className="font-medium">INV002</td>
               <td>Pending</td>
-              <td style={{ textAlign: 'right' }}>$150.00</td>
+              <td className="text-right">$150.00</td>
             </tr>
           </tbody>
-          {on(s, 'footer') ? (
+          {'footer' in s ? (
             <tfoot>
               <tr>
                 <td colSpan={2}>Total</td>
-                <td style={{ textAlign: 'right', fontWeight: 500 }}>$400.00</td>
+                <td className="text-right font-medium">$400.00</td>
               </tr>
             </tfoot>
           ) : null}
@@ -833,16 +837,16 @@ const skeleton: Component = {
       ],
     },
   ],
-  props: [{ name: 'style', type: 'Inline', default: '\u2014', desc: 'Set width / height / border-radius inline.' }],
+  props: [{ name: 'style', type: 'Inline', default: NONE, desc: 'Set width / height / border-radius inline.' }],
   render(s) {
-    if (s.shape === 'line') return <div className="sheerly-skeleton" style={{ width: 240, height: 14 }} />
-    if (s.shape === 'circle') return <div className="sheerly-skeleton" style={{ width: 48, height: 48, borderRadius: 9999 }} />
+    if (s.shape === 'line') return <div className="sheerly-skeleton h-[14px] w-[240px]" />
+    if (s.shape === 'circle') return <div className="sheerly-skeleton h-12 w-12 rounded-full" />
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div className="sheerly-skeleton" style={{ width: 40, height: 40, borderRadius: 9999 }} />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <div className="sheerly-skeleton" style={{ width: 200, height: 14 }} />
-          <div className="sheerly-skeleton" style={{ width: 140, height: 14 }} />
+      <div className="flex items-center gap-4">
+        <div className="sheerly-skeleton h-10 w-10 rounded-full" />
+        <div className="flex flex-col gap-2">
+          <div className="sheerly-skeleton h-[14px] w-[200px]" />
+          <div className="sheerly-skeleton h-[14px] w-[140px]" />
         </div>
       </div>
     )
@@ -855,23 +859,23 @@ const radio: Component = {
   description: 'A group of mutually-exclusive radio buttons.',
   controls: [{ key: 'disabled', label: 'Disable last', type: 'boolean' }],
   props: [
-    { name: 'name', type: String, default: EMPTY, desc: 'Shared name groups the radios.' },
-    { name: 'checked', type: Boolean, default: EMPTY, desc: 'Selected option.' },
-    { name: 'disabled', type: Boolean, default: EMPTY, desc: 'Disables an option.' },
+    { name: 'name', type: 'string', default: UNSET, desc: 'Shared name groups the radios.' },
+    { name: 'checked', type: 'boolean', default: UNSET, desc: 'Selected option.' },
+    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables an option.' },
   ],
   render(s) {
     return (
       <div className="sheerly-radio-group">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="flex items-center gap-2">
           <input className="sheerly-radio" type="radio" name="plan" id="free" value="free" defaultChecked />
           <label className="sheerly-label" htmlFor="free">Free</label>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="flex items-center gap-2">
           <input className="sheerly-radio" type="radio" name="plan" id="pro" value="pro" />
           <label className="sheerly-label" htmlFor="pro">Pro</label>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <input className="sheerly-radio" type="radio" name="plan" id="ent" value="ent" disabled={on(s, 'disabled')} />
+        <div className="flex items-center gap-2">
+          <input className="sheerly-radio" type="radio" name="plan" id="ent" value="ent" disabled={'disabled' in s} />
           <label className="sheerly-label" htmlFor="ent">Enterprise</label>
         </div>
       </div>
