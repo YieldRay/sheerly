@@ -648,11 +648,21 @@ const tooltip: Component = {
   ],
   render(s) {
     const style = cssVars(s, ['--sheerly-tooltip-position'], { '--sheerly-tooltip-position': 'block-start' })
+    // Flat (wrapper-free) variant: the trigger declares its own unique
+    // anchor-name and the content points at it via position-anchor. No
+    // .sheerly-tooltip wrapper / anchor-scope needed since the name is unique.
+    const flatContentStyle = { ...style, positionAnchor: '--tip-flat' } as React.CSSProperties
     return (
-      <span className="sheerly-tooltip" style={style}>
-        <button className="sheerly-button" data-variant="secondary" interestfor="tip">Hover me</button>
-        <span className="sheerly-tooltip-content" id="tip" popover="hint">{s.text ?? ''}</span>
-      </span>
+      <div className="flex gap-4">
+        {/* Wrapper variant: shared --sheerly-tip name, scoped by .sheerly-tooltip */}
+        <span className="sheerly-tooltip" style={style}>
+          <button className="sheerly-button" data-variant="secondary" interestfor="tip-1">Hover me</button>
+          <span className="sheerly-tooltip-content" id="tip-1" popover="hint">{s.text ?? ''}</span>
+        </span>
+        {/* Flat variant: unique anchor-name, no wrapper */}
+        <button className="sheerly-button" data-variant="secondary" interestfor="tip-2" style={{ anchorName: '--tip-flat' } as React.CSSProperties}>Hover me too</button>
+        <span className="sheerly-tooltip-content" id="tip-2" popover="hint" style={flatContentStyle}>Second tooltip</span>
+      </div>
     )
   },
 }
@@ -682,8 +692,8 @@ const popover: Component = {
     const style = cssVars(s, ['--sheerly-popover-position'], { '--sheerly-popover-position': 'block-end' })
     return (
       <span className="sheerly-popover" style={style}>
-        <button className="sheerly-button" data-variant="outline" commandfor="pop" command="toggle-popover">Open popover</button>
-        <div className="sheerly-popover-content" id="pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
+        <button className="sheerly-button" data-variant="outline" commandfor="$pop" command="toggle-popover">Open popover</button>
+        <div className="sheerly-popover-content" id="$pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
           <div className="flex flex-col gap-1">
             <h4 className="text-sm font-medium leading-none">Dimensions</h4>
             <p className="text-sm text-[var(--sheerly-color-muted-foreground)]">Set the dimensions for the layer.</p>
@@ -785,25 +795,22 @@ const accordion: Component = {
 const dialog: Component = {
   slug: 'dialog',
   name: 'Dialog',
-  description: 'A modal dialog built on the native dialog element. Click the trigger to open.',
+  description: 'A modal dialog built on the native dialog element. Opened via the command/commandfor invoker API.',
   controls: [
     { key: 'title', label: 'Title', type: 'text', default: 'Edit Profile' },
     { key: 'destructive', label: 'Destructive', type: 'boolean' },
   ],
   props: [
     { name: 'title', type: 'string', default: UNSET, desc: '.sheerly-dialog-title inside header.' },
-    { name: '.showModal()', type: 'Method', default: NONE, desc: 'Call to open the dialog.' },
+    { name: 'command', type: '"show-modal" | "close"', default: NONE, desc: 'Invoker command on the trigger/close button.' },
+    { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the dialog the button controls.' },
   ],
   render(s) {
-    const openDialog = (e: React.MouseEvent<HTMLButtonElement>) =>
-      (e.currentTarget.nextElementSibling as HTMLDialogElement).showModal()
-    const close = (e: React.MouseEvent<HTMLButtonElement>) =>
-      e.currentTarget.closest('dialog')!.close()
     return (
       <>
-        <button className="sheerly-button" onClick={openDialog}>{s.title ?? ''}</button>
-        <dialog className="sheerly-dialog">
-          <button className="sheerly-dialog-close" onClick={close} aria-label="Close">
+        <button className="sheerly-button" commandfor="$dialog" command="show-modal">{s.title ?? ''}</button>
+        <dialog className="sheerly-dialog" id="$dialog" closedby="any">
+          <button className="sheerly-dialog-close" commandfor="$dialog" command="close" aria-label="Close">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           </button>
           <div className="sheerly-dialog-header">
@@ -823,8 +830,62 @@ const dialog: Component = {
             </form>
           </div>
           <div className="sheerly-dialog-footer">
-            <button className="sheerly-button" data-variant="outline" onClick={close}>Cancel</button>
-            <button className="sheerly-button" data-variant={'destructive' in s ? 'destructive' : undefined} onClick={close}>Confirm</button>
+            <button className="sheerly-button" data-variant="outline" commandfor="$dialog" command="close">Cancel</button>
+            <button className="sheerly-button" data-variant={'destructive' in s ? 'destructive' : undefined} commandfor="$dialog" command="close">Confirm</button>
+          </div>
+        </dialog>
+      </>
+    )
+  },
+}
+
+const sheet: Component = {
+  slug: 'sheet',
+  name: 'Sheet',
+  description: 'A native dialog that slides in from an edge of the screen. Opened via the command/commandfor invoker API.',
+  controls: [
+    {
+      key: 'data-side', label: 'Side', type: 'select', default: 'right',
+      options: [
+        { label: 'Right', value: 'right' },
+        { label: 'Left', value: 'left' },
+        { label: 'Top', value: 'top' },
+        { label: 'Bottom', value: 'bottom' },
+      ],
+    },
+  ],
+  props: [
+    { name: 'data-side', type: '"right" | "left" | "top" | "bottom"', default: '"right"', desc: 'Edge the sheet slides in from.' },
+    { name: 'command', type: '"show-modal" | "close"', default: NONE, desc: 'Invoker command on the trigger/close button.' },
+    { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the dialog the button controls.' },
+  ],
+  render(s) {
+    return (
+      <>
+        <button className="sheerly-button" data-variant="outline" commandfor="$sheet" command="show-modal">Open</button>
+        <dialog className="sheerly-sheet" id="$sheet" data-side={s['data-side']} closedby="any">
+          <button className="sheerly-sheet-close" commandfor="$sheet" command="close" aria-label="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          </button>
+          <div className="sheerly-sheet-header">
+            <h3 className="sheerly-sheet-title">Edit profile</h3>
+            <p className="sheerly-sheet-description">Make changes to your profile here. Click save when you're done.</p>
+          </div>
+          <div className="sheerly-sheet-body">
+            <div className="grid gap-6">
+              <div className="grid gap-3">
+                <label className="sheerly-label" htmlFor="sheet-name">Name</label>
+                <input className="sheerly-input" id="sheet-name" type="text" defaultValue="Pedro Duarte" />
+              </div>
+              <div className="grid gap-3">
+                <label className="sheerly-label" htmlFor="sheet-username">Username</label>
+                <input className="sheerly-input" id="sheet-username" type="text" defaultValue="@peduarte" />
+              </div>
+            </div>
+          </div>
+          <div className="sheerly-sheet-footer">
+            <button className="sheerly-button">Save changes</button>
+            <button className="sheerly-button" data-variant="outline" commandfor="$sheet" command="close">Close</button>
           </div>
         </dialog>
       </>
@@ -943,5 +1004,5 @@ const radio: Component = {
 export {
   button, badge, card, checkbox, dialog, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
-  tabs, textarea, tooltip, avatar, popover,
+  tabs, textarea, tooltip, avatar, popover, sheet,
 }

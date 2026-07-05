@@ -34,7 +34,8 @@ bun run docs:build  # Build the docs site to docs/dist
 | `radio.css` | `.sheerly-radio` | `<input type="radio">` | `.sheerly-radio-group` wrapper. |
 | `switch.css` | `.sheerly-switch` | `<input type="checkbox" role="switch">` | Sizes: default, sm. |
 | `select.css` | `.sheerly-select` | `<select>` | Uses `appearance: base-select`. Requires `<button><selectedcontent></selectedcontent></button>` as first child. `::picker(select)`, `::picker-icon`, `::checkmark`. Animated picker. |
-| `dialog.css` | `.sheerly-dialog` | `<dialog>` | `.showModal()` to open. Sub-classes: `-header`, `-title`, `-description`, `-body` (scrollable), `-footer` (sticky), `-close`. `@starting-style` animations. |
+| `dialog.css` | `.sheerly-dialog` | `<dialog>` | Open via invoker command (`commandfor`/`command="show-modal"`/`close`); `.showModal()` / `.close()` also work. `closedby="any"` for light-dismiss. Sub-classes: `-header`, `-title`, `-description`, `-body` (scrollable), `-footer` (sticky), `-close`. `@starting-style` animations. |
+| `sheet.css` | `.sheerly-sheet` | `<dialog>` | Slides in from an edge. Open via invoker command (`commandfor`/`command="show-modal"`/`close`); `.showModal()` / `.close()` also work. `closedby="any"` for light-dismiss. `data-side="right"` (default) / `left` / `top` / `bottom`. Sub-classes: `-header`, `-title`, `-description`, `-body` (scrollable), `-footer`, `-close`. `translate` + `@starting-style` slide animations. |
 | `accordion.css` | `.sheerly-accordion` | `<details>` | Uses `name` attribute for exclusive open. `.sheerly-accordion-content` for body. |
 | `slider.css` | `.sheerly-slider` | `<input type="range">` | Chrome-only `::-webkit-slider-*` pseudo-elements. |
 | `progress.css` | `.sheerly-progress` | `<progress>` | Variants: default, blue, green/success, red/error, amber/warning. Sizes: sm/lg. |

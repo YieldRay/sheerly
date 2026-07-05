@@ -1,0 +1,221 @@
+/*
+ * Sheet — a native <dialog> that slides in from an edge of the screen.
+ * Extends the Dialog pattern; open with `.showModal()`.
+ *
+ * Side via data-side: right (default) | left | top | bottom.
+ *
+ * Usage:
+ *   <dialog class="sheerly-sheet" data-side="right">
+ *     <button class="sheerly-sheet-close" aria-label="Close">…</button>
+ *     <div class="sheerly-sheet-header">
+ *       <h3 class="sheerly-sheet-title">Edit profile</h3>
+ *       <p class="sheerly-sheet-description">Make changes here.</p>
+ *     </div>
+ *     <div class="sheerly-sheet-body">…</div>
+ *     <div class="sheerly-sheet-footer">…</div>
+ *   </dialog>
+ */
+
+.sheerly-sheet {
+  position: fixed;
+  z-index: 50;
+  flex-direction: column;
+  gap: 16px;
+  border: none;
+  background-color: var(--sheerly-color-background);
+  color: var(--sheerly-color-foreground);
+  box-shadow: inset 0 0 0 1px oklch(from var(--sheerly-color-foreground) l c h / 10%);
+  padding: 0;
+  margin: 0;
+  outline: none;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+
+  /* Closed state */
+  display: none;
+  opacity: 0;
+  max-height: 100dvh;
+  max-width: 100vw;
+
+  transition:
+    translate 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.3s ease,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* Backdrop */
+  &::backdrop {
+    background-color: oklch(0 0 0 / 10%);
+    backdrop-filter: blur(1px);
+    opacity: 0;
+    transition: opacity 0.3s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* --- Sides ------------------------------------------------------------ */
+
+  /* Right (default) */
+  inset: 0 0 0 auto;
+  height: 100dvh;
+  width: 100%;
+  max-width: 384px;
+  translate: 100% 0;
+
+  &[open] {
+    translate: 0 0;
+
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+
+  &[data-side="left"] {
+    inset: 0 auto 0 0;
+    height: 100dvh;
+    width: 100%;
+    max-width: 384px;
+    translate: -100% 0;
+
+    &[open] {
+      translate: 0 0;
+
+      @starting-style {
+        translate: -100% 0;
+      }
+    }
+  }
+
+  &[data-side="top"] {
+    inset: 0 0 auto 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    translate: 0 -100%;
+
+    &[open] {
+      translate: 0 0;
+
+      @starting-style {
+        translate: 0 -100%;
+      }
+    }
+  }
+
+  &[data-side="bottom"] {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    translate: 0 100%;
+
+    &[open] {
+      translate: 0 0;
+
+      @starting-style {
+        translate: 0 100%;
+      }
+    }
+  }
+}
+
+/* Sheet header */
+.sheerly-sheet-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  flex-shrink: 0;
+}
+
+/* Sheet title */
+.sheerly-sheet-title {
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sheerly-color-foreground);
+  margin: 0;
+  padding-right: 32px;
+}
+
+/* Sheet description */
+.sheerly-sheet-description {
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--sheerly-color-muted-foreground);
+  margin: 0;
+}
+
+/* Sheet body (scrollable content area) */
+.sheerly-sheet-body {
+  padding: 0 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Sheet footer */
+.sheerly-sheet-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  flex-shrink: 0;
+  margin-top: auto;
+
+  & > * {
+    width: 100%;
+  }
+}
+
+/* Sheet close button */
+.sheerly-sheet-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sheerly-radius-md);
+  background-color: transparent;
+  color: var(--sheerly-color-muted-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  outline: none;
+  z-index: 1;
+
+  &:hover {
+    background-color: var(--sheerly-color-muted);
+    color: var(--sheerly-color-foreground);
+  }
+
+  &:focus-visible {
+    border-color: var(--sheerly-color-ring);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  & svg {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -742,20 +742,20 @@
     <div class="section">
       <h2>Dialog</h2>
       <div class="row">
-        <button class="sheerly-button" onclick="document.getElementById('demo-dialog').showModal()">
+        <button class="sheerly-button" commandfor="demo-dialog" command="show-modal">
           Edit Profile
         </button>
-        <button class="sheerly-button" data-variant="destructive" onclick="document.getElementById('confirm-dialog').showModal()">
+        <button class="sheerly-button" data-variant="destructive" commandfor="confirm-dialog" command="show-modal">
           Delete Project
         </button>
-        <button class="sheerly-button" data-variant="secondary" onclick="document.getElementById('scroll-dialog').showModal()">
+        <button class="sheerly-button" data-variant="secondary" commandfor="scroll-dialog" command="show-modal">
           Scrollable
         </button>
       </div>
 
       <!-- Edit profile dialog -->
-      <dialog class="sheerly-dialog" id="demo-dialog">
-        <button class="sheerly-dialog-close" onclick="this.closest('dialog').close()" aria-label="Close">
+      <dialog class="sheerly-dialog" id="demo-dialog" closedby="any">
+        <button class="sheerly-dialog-close" commandfor="demo-dialog" command="close" aria-label="Close">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
         <div class="sheerly-dialog-header">
@@ -775,14 +775,14 @@
           </form>
         </div>
         <div class="sheerly-dialog-footer">
-          <button class="sheerly-button" data-variant="secondary" onclick="this.closest('dialog').close()">Cancel</button>
-          <button class="sheerly-button" onclick="this.closest('dialog').close()">Save Changes</button>
+          <button class="sheerly-button" data-variant="secondary" commandfor="demo-dialog" command="close">Cancel</button>
+          <button class="sheerly-button" commandfor="demo-dialog" command="close">Save Changes</button>
         </div>
       </dialog>
 
       <!-- Confirm delete dialog -->
-      <dialog class="sheerly-dialog" id="confirm-dialog">
-        <button class="sheerly-dialog-close" onclick="this.closest('dialog').close()" aria-label="Close">
+      <dialog class="sheerly-dialog" id="confirm-dialog" closedby="any">
+        <button class="sheerly-dialog-close" commandfor="confirm-dialog" command="close" aria-label="Close">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
         <div class="sheerly-dialog-header">
@@ -790,14 +790,14 @@
           <p class="sheerly-dialog-description">This action cannot be undone. This will permanently delete your project and remove all associated data from our servers.</p>
         </div>
         <div class="sheerly-dialog-footer">
-          <button class="sheerly-button" data-variant="secondary" onclick="this.closest('dialog').close()">Cancel</button>
-          <button class="sheerly-button" data-variant="destructive" onclick="this.closest('dialog').close()">Delete Project</button>
+          <button class="sheerly-button" data-variant="secondary" commandfor="confirm-dialog" command="close">Cancel</button>
+          <button class="sheerly-button" data-variant="destructive" commandfor="confirm-dialog" command="close">Delete Project</button>
         </div>
       </dialog>
 
       <!-- Scrollable content dialog with sticky footer -->
-      <dialog class="sheerly-dialog" id="scroll-dialog">
-        <button class="sheerly-dialog-close" onclick="this.closest('dialog').close()" aria-label="Close">
+      <dialog class="sheerly-dialog" id="scroll-dialog" closedby="any">
+        <button class="sheerly-dialog-close" commandfor="scroll-dialog" command="close" aria-label="Close">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
         <div class="sheerly-dialog-header">
@@ -814,6 +814,74 @@
         <div class="sheerly-dialog-footer">
           <button class="sheerly-button" data-variant="secondary" onclick="this.closest('dialog').close()">Decline</button>
           <button class="sheerly-button" onclick="this.closest('dialog').close()">Accept</button>
+        </div>
+      </dialog>
+    </div>
+
+    <!-- Sheet -->
+    <div class="section">
+      <h2>Sheet</h2>
+      <div class="row">
+        <button class="sheerly-button" data-variant="outline" commandfor="sheet-right" command="show-modal">Right</button>
+        <button class="sheerly-button" data-variant="outline" commandfor="sheet-left" command="show-modal">Left</button>
+        <button class="sheerly-button" data-variant="outline" commandfor="sheet-top" command="show-modal">Top</button>
+        <button class="sheerly-button" data-variant="outline" commandfor="sheet-bottom" command="show-modal">Bottom</button>
+      </div>
+
+      <dialog class="sheerly-sheet" id="sheet-right" data-side="right" closedby="any">
+        <button class="sheerly-sheet-close" commandfor="sheet-right" command="close" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="sheerly-sheet-header">
+          <h3 class="sheerly-sheet-title">Edit profile</h3>
+          <p class="sheerly-sheet-description">Make changes to your profile here. Click save when you're done.</p>
+        </div>
+        <div class="sheerly-sheet-body">
+          <div style="display: grid; gap: 24px;">
+            <div style="display: grid; gap: 12px;">
+              <label class="sheerly-label" for="sheet-name">Name</label>
+              <input class="sheerly-input" id="sheet-name" type="text" value="Pedro Duarte" />
+            </div>
+            <div style="display: grid; gap: 12px;">
+              <label class="sheerly-label" for="sheet-username">Username</label>
+              <input class="sheerly-input" id="sheet-username" type="text" value="@peduarte" />
+            </div>
+          </div>
+        </div>
+        <div class="sheerly-sheet-footer">
+          <button class="sheerly-button">Save changes</button>
+          <button class="sheerly-button" data-variant="outline" commandfor="sheet-right" command="close">Close</button>
+        </div>
+      </dialog>
+
+      <dialog class="sheerly-sheet" id="sheet-left" data-side="left" closedby="any">
+        <button class="sheerly-sheet-close" commandfor="sheet-left" command="close" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="sheerly-sheet-header">
+          <h3 class="sheerly-sheet-title">Navigation</h3>
+          <p class="sheerly-sheet-description">A left-side sheet.</p>
+        </div>
+        <div class="sheerly-sheet-body"></div>
+      </dialog>
+
+      <dialog class="sheerly-sheet" id="sheet-top" data-side="top" closedby="any">
+        <button class="sheerly-sheet-close" commandfor="sheet-top" command="close" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="sheerly-sheet-header">
+          <h3 class="sheerly-sheet-title">Notifications</h3>
+          <p class="sheerly-sheet-description">A top-side sheet.</p>
+        </div>
+      </dialog>
+
+      <dialog class="sheerly-sheet" id="sheet-bottom" data-side="bottom" closedby="any">
+        <button class="sheerly-sheet-close" commandfor="sheet-bottom" command="close" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="sheerly-sheet-header">
+          <h3 class="sheerly-sheet-title">Share</h3>
+          <p class="sheerly-sheet-description">A bottom-side sheet.</p>
         </div>
       </dialog>
     </div>

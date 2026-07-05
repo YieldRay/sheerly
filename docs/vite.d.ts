@@ -11,10 +11,14 @@ declare module 'react' {
     interestfor?: string
     popover?: '' | 'auto' | 'manual' | 'hint'
   }
-  // Invoker Commands API (command/commandfor) used by the popover.
+  // Invoker Commands API (command/commandfor) used by the popover & sheet.
   interface ButtonHTMLAttributes<T> {
     command?: string
     commandfor?: string
+  }
+  // <dialog closedby> (light-dismiss) — not yet in React's types.
+  interface DialogHTMLAttributes<T> {
+    closedby?: 'any' | 'closerequest' | 'none'
   }
 }
 
