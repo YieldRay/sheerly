@@ -543,6 +543,40 @@
       </div>
     </div>
 
+    <!-- Popover -->
+    <div class="section">
+      <h2>Popover</h2>
+      <div class="row">
+        <span class="sheerly-popover">
+          <button class="sheerly-button" data-variant="secondary" commandfor="pop-dim" command="toggle-popover">Open popover</button>
+          <div class="sheerly-popover-content" id="pop-dim" popover style="width: 320px; max-width: none;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <h4 style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1;">Dimensions</h4>
+              <p style="margin: 0; font-size: 14px; color: var(--sheerly-color-muted-foreground);">Set the dimensions for the layer.</p>
+            </div>
+            <div style="display: grid; gap: 8px; margin-top: 12px;">
+              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+                <label class="sheerly-label" for="pop-w">Width</label>
+                <input class="sheerly-input" id="pop-w" value="100%" />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+                <label class="sheerly-label" for="pop-maxw">Max. width</label>
+                <input class="sheerly-input" id="pop-maxw" value="300px" />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+                <label class="sheerly-label" for="pop-h">Height</label>
+                <input class="sheerly-input" id="pop-h" value="25px" />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+                <label class="sheerly-label" for="pop-maxh">Max. height</label>
+                <input class="sheerly-input" id="pop-maxh" value="none" />
+              </div>
+            </div>
+          </div>
+        </span>
+      </div>
+    </div>
+
     <!-- Tabs -->
     <div class="section">
       <h2>Tabs</h2>

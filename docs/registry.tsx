@@ -657,6 +657,61 @@ const tooltip: Component = {
   },
 }
 
+const popover: Component = {
+  slug: 'popover',
+  name: 'Popover',
+  description: 'Displays rich content in a floating panel, triggered by a button (command/commandfor + anchor positioning).',
+  controls: [
+    {
+      key: '--sheerly-popover-position', label: 'Position', type: 'select', default: 'block-end',
+      options: [
+        { label: 'Top', value: 'block-start' },
+        { label: 'Bottom', value: 'block-end' },
+        { label: 'Left', value: 'inline-start' },
+        { label: 'Right', value: 'inline-end' },
+      ],
+    },
+  ],
+  props: [
+    { name: 'command', type: '"toggle-popover" | "show-popover" | "hide-popover"', default: NONE, desc: 'Invoker command on the trigger/close button.' },
+    { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the popover the button controls.' },
+    { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-popover-content.' },
+    { name: '--sheerly-popover-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-end"', desc: 'CSS var: top, bottom, left, right.' },
+  ],
+  render(s) {
+    const style = cssVars(s, ['--sheerly-popover-position'], { '--sheerly-popover-position': 'block-end' })
+    return (
+      <span className="sheerly-popover" style={style}>
+        <button className="sheerly-button" data-variant="outline" commandfor="pop" command="toggle-popover">Open popover</button>
+        <div className="sheerly-popover-content" id="pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
+          <div className="flex flex-col gap-1">
+            <h4 className="text-sm font-medium leading-none">Dimensions</h4>
+            <p className="text-sm text-[var(--sheerly-color-muted-foreground)]">Set the dimensions for the layer.</p>
+          </div>
+          <div className="grid gap-2" style={{ marginTop: 12 }}>
+            <div className="grid grid-cols-3 items-center gap-4">
+              <label className="sheerly-label" htmlFor="pop-w">Width</label>
+              <input className="sheerly-input col-span-2 h-8" id="pop-w" defaultValue="100%" />
+            </div>
+            <div className="grid grid-cols-3 items-center gap-4">
+              <label className="sheerly-label" htmlFor="pop-maxw">Max. width</label>
+              <input className="sheerly-input col-span-2 h-8" id="pop-maxw" defaultValue="300px" />
+            </div>
+            <div className="grid grid-cols-3 items-center gap-4">
+              <label className="sheerly-label" htmlFor="pop-h">Height</label>
+              <input className="sheerly-input col-span-2 h-8" id="pop-h" defaultValue="25px" />
+            </div>
+            <div className="grid grid-cols-3 items-center gap-4">
+              <label className="sheerly-label" htmlFor="pop-maxh">Max. height</label>
+              <input className="sheerly-input col-span-2 h-8" id="pop-maxh" defaultValue="none" />
+            </div>
+          </div>
+        </div>
+      </span>
+    )
+  },
+}
+
 const card: Component = {
   slug: 'card',
   name: 'Card',
@@ -768,7 +823,7 @@ const dialog: Component = {
             </form>
           </div>
           <div className="sheerly-dialog-footer">
-            <button className="sheerly-button" data-variant="secondary" onClick={close}>Cancel</button>
+            <button className="sheerly-button" data-variant="outline" onClick={close}>Cancel</button>
             <button className="sheerly-button" data-variant={'destructive' in s ? 'destructive' : undefined} onClick={close}>Confirm</button>
           </div>
         </dialog>
@@ -888,5 +943,5 @@ const radio: Component = {
 export {
   button, badge, card, checkbox, dialog, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
-  tabs, textarea, tooltip, avatar,
+  tabs, textarea, tooltip, avatar, popover,
 }

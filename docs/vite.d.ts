@@ -11,6 +11,11 @@ declare module 'react' {
     interestfor?: string
     popover?: '' | 'auto' | 'manual' | 'hint'
   }
+  // Invoker Commands API (command/commandfor) used by the popover.
+  interface ButtonHTMLAttributes<T> {
+    command?: string
+    commandfor?: string
+  }
 }
 
 declare module 'react/jsx-runtime' {

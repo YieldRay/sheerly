@@ -1,0 +1,65 @@
+/*
+ * Popover — a click-triggered floating panel using the invoker command API
+ * (command/commandfor) + anchor positioning.
+ *
+ * Unlike the tooltip, the content is NOT given a dark label style — it's a
+ * neutral popover surface (card-like) you fill with arbitrary content.
+ *
+ * Usage:
+ *   <span class="sheerly-popover">
+ *     <button class="sheerly-button" commandfor="pop" command="toggle-popover">Toggle</button>
+ *     <div class="sheerly-popover-content" id="pop" popover>
+ *       I am the popover
+ *       <button class="sheerly-button" commandfor="pop" command="hide-popover">Hide</button>
+ *     </div>
+ *   </span>
+ *
+ * Position via --sheerly-popover-position:
+ *   block-start | block-end | inline-start | inline-end
+ */
+
+.sheerly-popover {
+  anchor-name: --sheerly-pop;
+  anchor-scope: --sheerly-pop;
+  display: inline-block;
+  width: fit-content;
+}
+
+.sheerly-popover-content {
+  position: fixed;
+  position-anchor: --sheerly-pop;
+  position-area: var(--sheerly-popover-position, block-end);
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  position-visibility: anchors-visible;
+  inset: unset;
+  margin: 6px;
+
+  /* Neutral popover surface */
+  background-color: var(--sheerly-color-popover);
+  color: var(--sheerly-color-popover-foreground);
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  width: max-content;
+  max-width: 288px;
+  padding: 16px;
+  border: 1px solid var(--sheerly-color-border);
+  border-radius: var(--sheerly-radius-md);
+  box-shadow: 0 4px 16px -4px oklch(0 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 4%);
+  overflow: auto;
+
+  /* Popover animation */
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    display 0.15s allow-discrete,
+    overlay 0.15s allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}

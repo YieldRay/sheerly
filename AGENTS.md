@@ -47,6 +47,7 @@ bun run docs:build  # Build the docs site to docs/dist
 | `spinner.css` | `.sheerly-spinner` | `<svg>` | Spin animation. Sizes: sm/default/md/lg. |
 | `avatar.css` | `.sheerly-avatar` | `<div>` | Sizes: sm/default/lg/xl. `.sheerly-avatar-fallback` for initials. `.sheerly-avatar-group` for stacked avatars. |
 | `tooltip.css` | `.sheerly-tooltip` | `<span>` wrapper | Uses `popover="hint"` + `interestfor` + anchor positioning. `.sheerly-tooltip-content` is the floating label. Position via `--sheerly-tooltip-position` custom property. |
+| `popover.css` | `.sheerly-popover` | `<span>` wrapper | Click-triggered floating panel. Trigger/close buttons use invoker commands (`commandfor`/`command="toggle-popover"`/`hide-popover`). `.sheerly-popover-content` is the neutral (card-like) surface — unlike tooltip, no dark label style. `popover` (auto) + anchor positioning. Position via `--sheerly-popover-position`. |
 | `tabs.css` | `.sheerly-tabs` | `<div>` | `.sheerly-tabs-list` (default or `data-variant="line"`), `.sheerly-tabs-trigger` (`aria-selected`/`data-state`), `.sheerly-tabs-content` (`[hidden]`). |
 | `toggle.css` | `.sheerly-toggle` | `<button>` | `aria-pressed` / `data-state="on"`. Variants: default, outline. Sizes: sm/default/lg. |
 
