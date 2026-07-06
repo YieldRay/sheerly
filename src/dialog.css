@@ -1,4 +1,18 @@
-/* Dialog (native <dialog> element) */
+/*
+ * Dialog — native <dialog> element.
+ * Open via invoker command (command="show-modal") or `.showModal()`.
+ *
+ * Usage:
+ *   <dialog id="d" class="sheerly-dialog" closedby="any">
+ *     <button class="sheerly-dialog-close" commandfor="d" command="close" aria-label="Close">…</button>
+ *     <div class="sheerly-dialog-header">
+ *       <h3 class="sheerly-dialog-title">Title</h3>
+ *       <p class="sheerly-dialog-description">Description.</p>
+ *     </div>
+ *     <div class="sheerly-dialog-body">…</div>
+ *     <div class="sheerly-dialog-footer">…</div>
+ *   </dialog>
+ */
 .sheerly-dialog {
   position: fixed;
   top: 50%;
@@ -45,7 +59,6 @@
     }
   }
 
-  /* Backdrop */
   &::backdrop {
     background-color: oklch(0 0 0 / 10%);
     backdrop-filter: blur(1px);
@@ -64,7 +77,6 @@
   }
 }
 
-/* Dialog header */
 .sheerly-dialog-header {
   display: flex;
   flex-direction: column;
@@ -73,7 +85,6 @@
   flex-shrink: 0;
 }
 
-/* Dialog title */
 .sheerly-dialog-title {
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 16px;
@@ -84,7 +95,6 @@
   padding-right: 32px;
 }
 
-/* Dialog description */
 .sheerly-dialog-description {
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
@@ -94,14 +104,13 @@
   margin: 0;
 }
 
-/* Dialog body (scrollable content area) */
+/* Scrollable content area */
 .sheerly-dialog-body {
   padding: 16px;
   overflow-y: auto;
   flex: 1;
 }
 
-/* Dialog footer */
 .sheerly-dialog-footer {
   display: flex;
   justify-content: flex-end;
@@ -121,7 +130,6 @@
   }
 }
 
-/* Dialog close button */
 .sheerly-dialog-close {
   position: absolute;
   top: 8px;

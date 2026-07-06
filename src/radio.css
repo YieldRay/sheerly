@@ -1,3 +1,4 @@
+/* Radio — <input type="radio"> inside a .sheerly-radio-group wrapper */
 .sheerly-radio-group {
   display: grid;
   gap: 12px;

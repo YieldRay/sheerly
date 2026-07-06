@@ -1,3 +1,4 @@
+/* Kbd — <kbd> key hint */
 .sheerly-kbd {
   display: inline-flex;
   align-items: center;
@@ -23,7 +24,7 @@
   }
 }
 
-/* Kbd group (multiple keys together) */
+/* Groups several keys into one combo (e.g. Ctrl+K) */
 .sheerly-kbd-group {
   display: inline-flex;
   align-items: center;

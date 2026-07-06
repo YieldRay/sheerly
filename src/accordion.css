@@ -1,4 +1,4 @@
-/* native <details> with shared name attribute */
+/* Accordion — native <details>; shared name attribute makes items exclusive */
 .sheerly-accordion {
   border-top: 1px solid var(--sheerly-color-border);
 
@@ -55,7 +55,6 @@
     }
   }
 
-  /* Content area */
   & .sheerly-accordion-content {
     font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
     font-size: 14px;

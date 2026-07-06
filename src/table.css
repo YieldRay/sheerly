@@ -1,11 +1,11 @@
-/* Table container (for horizontal scroll) */
+/* Wrapper enabling horizontal scroll on overflow */
 .sheerly-table-container {
   position: relative;
   width: 100%;
   overflow-x: auto;
 }
 
-/* Table */
+/* Table — semantic <table>, styled via element selectors */
 .sheerly-table {
   width: 100%;
   caption-side: bottom;
@@ -16,7 +16,6 @@
   color: var(--sheerly-color-foreground);
 }
 
-/* Caption */
 .sheerly-table caption {
   margin-top: 16px;
   font-size: 14px;
@@ -24,12 +23,10 @@
   color: var(--sheerly-color-muted-foreground);
 }
 
-/* Header */
 .sheerly-table thead tr {
   border-bottom: 1px solid var(--sheerly-color-border);
 }
 
-/* Header cells */
 .sheerly-table th {
   height: 40px;
   padding: 0 8px;
@@ -40,7 +37,6 @@
   color: var(--sheerly-color-foreground);
 }
 
-/* Body rows */
 .sheerly-table tbody tr {
   border-bottom: 1px solid var(--sheerly-color-border);
   transition: background-color 0.1s ease;
@@ -58,14 +54,12 @@
   }
 }
 
-/* Body cells */
 .sheerly-table td {
   padding: 8px;
   vertical-align: middle;
   white-space: nowrap;
 }
 
-/* Footer */
 .sheerly-table tfoot {
   border-top: 1px solid var(--sheerly-color-border);
   background-color: var(--sheerly-color-accent);

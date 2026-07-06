@@ -1,11 +1,11 @@
-/* Tabs container */
+/* Tabs — <div> container; list + triggers + content panels */
 .sheerly-tabs {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-/* Tabs list (trigger bar) */
+/* The trigger bar */
 .sheerly-tabs-list {
   display: inline-flex;
   width: fit-content;
@@ -16,7 +16,6 @@
   background-color: var(--sheerly-color-muted);
   height: 36px;
 
-  /* Line variant */
   &[data-variant="line"] {
     background-color: transparent;
     border-radius: 0;
@@ -28,7 +27,6 @@
   }
 }
 
-/* Tabs trigger (individual tab) */
 .sheerly-tabs-trigger {
   position: relative;
   display: inline-flex;
@@ -102,7 +100,6 @@
   }
 }
 
-/* Tabs content panel */
 .sheerly-tabs-content {
   flex: 1;
   outline: none;

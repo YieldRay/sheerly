@@ -1,10 +1,10 @@
-/* Opt-in to customizable select */
+/* Select — native <select> with the customizable-select API (appearance: base-select) */
 .sheerly-select,
 .sheerly-select::picker(select) {
   appearance: base-select;
 }
 
-/* Select button (trigger) */
+/* .sheerly-select is the trigger button */
 .sheerly-select {
   display: inline-flex;
   width: fit-content;
@@ -48,7 +48,6 @@
     color: var(--sheerly-color-muted-foreground);
   }
 
-  /* Sizes */
   &[data-size="sm"] {
     height: 32px;
   }
@@ -74,19 +73,19 @@
   rotate: 180deg;
 }
 
-/* Selectedcontent (current value display) */
+/* Displays the current value in the trigger */
 .sheerly-select selectedcontent {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-/* Placeholder styling */
+/* An empty-value option acts as the placeholder */
 .sheerly-select option[value=""] {
   color: var(--sheerly-color-muted-foreground);
 }
 
-/* Drop-down picker */
+/* The drop-down panel (::picker) */
 .sheerly-select::picker(select) {
   border: 1px solid var(--sheerly-color-border);
   border-radius: var(--sheerly-radius-xl);
@@ -110,7 +109,7 @@
   }
 }
 
-/* Option items */
+/* Rows inside the drop-down picker */
 .sheerly-select option {
   display: flex;
   align-items: center;
@@ -145,7 +144,6 @@
   margin-left: auto;
 }
 
-/* Optgroup styling */
 .sheerly-select optgroup {
   padding: 4px 0;
 }

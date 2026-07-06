@@ -1,4 +1,4 @@
-/* native <progress> element */
+/* Progress — native <progress> element (WebKit pseudo-elements only) */
 .sheerly-progress {
   width: 100%;
   height: 8px;
@@ -28,16 +28,15 @@
     }
   }
 
-  /* Variant: primary (default - uses gray-1000) */
+  /* Default variant inherits the foreground fill set above */
 
-  /* Variant: blue */
   &[data-variant="blue"] {
     &::-webkit-progress-value {
       background-color: oklch(0.546 0.245 262.88);
     }
   }
 
-  /* Variant: green / success */
+  /* green / success */
   &[data-variant="green"],
   &[data-variant="success"] {
     &::-webkit-progress-value {
@@ -45,7 +44,7 @@
     }
   }
 
-  /* Variant: red / error */
+  /* red / error */
   &[data-variant="red"],
   &[data-variant="error"] {
     &::-webkit-progress-value {
@@ -53,7 +52,7 @@
     }
   }
 
-  /* Variant: amber / warning */
+  /* amber / warning */
   &[data-variant="amber"],
   &[data-variant="warning"] {
     &::-webkit-progress-value {
@@ -61,12 +60,10 @@
     }
   }
 
-  /* Size: sm */
   &[data-size="sm"] {
     height: 4px;
   }
 
-  /* Size: lg */
   &[data-size="lg"] {
     height: 12px;
   }

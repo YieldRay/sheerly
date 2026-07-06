@@ -1,12 +1,13 @@
 /*
  * Sheet — a native <dialog> that slides in from an edge of the screen.
- * Extends the Dialog pattern; open with `.showModal()`.
+ * Extends the Dialog pattern; open via invoker command (command="show-modal")
+ * or `.showModal()`.
  *
  * Side via data-side: right (default) | left | top | bottom.
  *
  * Usage:
- *   <dialog class="sheerly-sheet" data-side="right">
- *     <button class="sheerly-sheet-close" aria-label="Close">…</button>
+ *   <dialog id="s" class="sheerly-sheet" data-side="right" closedby="any">
+ *     <button class="sheerly-sheet-close" commandfor="s" command="close" aria-label="Close">…</button>
  *     <div class="sheerly-sheet-header">
  *       <h3 class="sheerly-sheet-title">Edit profile</h3>
  *       <p class="sheerly-sheet-description">Make changes here.</p>
@@ -49,7 +50,6 @@
     opacity: 1;
   }
 
-  /* Backdrop */
   &::backdrop {
     background-color: oklch(0 0 0 / 10%);
     backdrop-filter: blur(1px);
@@ -133,7 +133,6 @@
   }
 }
 
-/* Sheet header */
 .sheerly-sheet-header {
   display: flex;
   flex-direction: column;
@@ -142,7 +141,6 @@
   flex-shrink: 0;
 }
 
-/* Sheet title */
 .sheerly-sheet-title {
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 16px;
@@ -153,7 +151,6 @@
   padding-right: 32px;
 }
 
-/* Sheet description */
 .sheerly-sheet-description {
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
@@ -163,14 +160,13 @@
   margin: 0;
 }
 
-/* Sheet body (scrollable content area) */
+/* Scrollable content area */
 .sheerly-sheet-body {
   padding: 0 16px;
   overflow-y: auto;
   flex: 1;
 }
 
-/* Sheet footer */
 .sheerly-sheet-footer {
   display: flex;
   flex-direction: column;
@@ -184,7 +180,6 @@
   }
 }
 
-/* Sheet close button */
 .sheerly-sheet-close {
   position: absolute;
   top: 12px;

@@ -1,3 +1,4 @@
+/* Switch — <input type="checkbox" role="switch"> */
 .sheerly-switch {
   display: inline-flex;
   flex-shrink: 0;
@@ -59,7 +60,6 @@
     }
   }
 
-  /* Size: sm */
   &[data-size="sm"] {
     width: 24px;
     height: 14px;

@@ -26,7 +26,6 @@ export interface Control {
   label: string
   type: ControlType
   options?: { label: string; value: string }[]
-  /** Default is a string, or absent (undefined) — never a JS boolean. */
   default?: string
 }
 
@@ -151,7 +150,7 @@ const button: Component = {
     { name: 'data-variant', type: '"primary" | "secondary" | "muted" | "ghost" | "outline" | "destructive" | "link"', default: '"primary"', desc: 'Visual style.' },
     { name: 'data-size', type: '"xs" | "sm" | "default" | "lg"', default: '"default"', desc: 'xs (24px), sm (28px), default (32px), lg (36px).' },
     { name: 'data-rounded', type: '"full"', default: UNSET, desc: 'Pill shape.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the element.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the element.' },
   ],
   render(s) {
     return (
@@ -199,12 +198,12 @@ const input: Component = {
     { name: 'placeholder', type: 'string', default: UNSET, desc: 'Placeholder text.' },
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (28px), default (32px), lg (36px).' },
     { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the destructive error ring.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the field.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the field.' },
   ],
   render(s) {
     return (
       <input
-        className="sheerly-input w-[260px]"
+        className="sheerly-input w-65"
         type={s.type ?? 'text'}
         placeholder={s.placeholder ?? ''}
         data-size={s['data-size']}
@@ -267,9 +266,9 @@ const switchComp: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'checked', type: 'boolean', default: UNSET, desc: 'On/off state.' },
+    { name: 'checked', type: 'boolean', default: NONE, desc: 'On/off state.' },
     { name: 'data-size', type: '"default" | "sm"', default: '"default"', desc: 'Size.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the switch.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the switch.' },
   ],
   render(s) {
     return (
@@ -362,7 +361,7 @@ const progress: Component = {
   render(s) {
     return (
       <progress
-        className="sheerly-progress w-[280px]"
+        className="sheerly-progress w-70"
         data-variant={s['data-variant']}
         data-size={s['data-size']}
         value={Number(s.value ?? '0') || 0}
@@ -428,12 +427,12 @@ const textarea: Component = {
   props: [
     { name: 'placeholder', type: 'string', default: UNSET, desc: 'Placeholder text.' },
     { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the error ring.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the field.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the field.' },
   ],
   render(s) {
     return (
       <textarea
-        className="sheerly-textarea w-[300px]"
+        className="sheerly-textarea w-75"
         placeholder={s.placeholder ?? ''}
         aria-invalid={'aria-invalid' in s ? 'true' : undefined}
         disabled={'disabled' in s}
@@ -517,7 +516,7 @@ const separator: Component = {
       )
     }
     return (
-      <div className="w-[280px]">
+      <div className="w-70">
         <p className="text-sm">Above</p>
         <div className="sheerly-separator my-2" />
         <p className="text-sm">Below</p>
@@ -542,7 +541,7 @@ const slider: Component = {
   render(s) {
     return (
       <input
-        className="sheerly-slider w-[280px]"
+        className="sheerly-slider w-70"
         type="range"
         min={0}
         max={100}
@@ -613,7 +612,7 @@ const tabs: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-tabs w-full max-w-[400px]">
+      <div className="sheerly-tabs w-100">
         <div className="sheerly-tabs-list" data-variant={s['data-variant']} role="tablist">
           <button className="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Account</button>
           <button className="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
@@ -696,7 +695,7 @@ const popover: Component = {
         <div className="sheerly-popover-content" id="$pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
           <div className="flex flex-col gap-1">
             <h4 className="text-sm font-medium leading-none">Dimensions</h4>
-            <p className="text-sm text-[var(--sheerly-color-muted-foreground)]">Set the dimensions for the layer.</p>
+            <p className="text-sm text-(--sheerly-color-muted-foreground)">Set the dimensions for the layer.</p>
           </div>
           <div className="grid gap-2" style={{ marginTop: 12 }}>
             <div className="grid grid-cols-3 items-center gap-4">
@@ -745,7 +744,7 @@ const card: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-card w-[340px]" data-size={s['data-size']}>
+      <div className="sheerly-card w-85" data-size={s['data-size']}>
         <div className="sheerly-card-header">
           <h3 className="sheerly-card-title">{s.title ?? ''}</h3>
           <p className="sheerly-card-description">{s.description ?? ''}</p>
@@ -774,7 +773,7 @@ const accordion: Component = {
   ],
   render(s) {
     return (
-      <div className="w-full max-w-[480px]">
+      <div className="w-full max-w-120">
         <details className="sheerly-accordion" name="faq" open={'open' in s}>
           <summary>What are your shipping options?</summary>
           <div className="sheerly-accordion-content">
@@ -904,7 +903,7 @@ const table: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-table-container max-w-[520px]">
+      <div className="sheerly-table-container max-w-130">
         <table className="sheerly-table">
           <thead>
             <tr>

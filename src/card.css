@@ -1,4 +1,4 @@
-/* Card */
+/* Card — content container */
 .sheerly-card {
   --sheerly-card-spacing: 16px;
 
@@ -24,7 +24,6 @@
     padding-top: 0;
   }
 
-  /* Size: sm */
   &[data-size="sm"] {
     --sheerly-card-spacing: 12px;
   }
@@ -34,7 +33,6 @@
   }
 }
 
-/* Card header */
 .sheerly-card-header {
   display: grid;
   grid-template-rows: auto;
@@ -53,7 +51,6 @@
   }
 }
 
-/* Card title */
 .sheerly-card-title {
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 16px;
@@ -63,7 +60,6 @@
   margin: 0;
 }
 
-/* Card description */
 .sheerly-card-description {
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
@@ -73,7 +69,6 @@
   margin: 0;
 }
 
-/* Card action */
 .sheerly-card-action {
   grid-column: 2;
   grid-row: 1 / -1;
@@ -81,12 +76,10 @@
   justify-self: end;
 }
 
-/* Card content */
 .sheerly-card-content {
   padding-inline: var(--sheerly-card-spacing);
 }
 
-/* Card footer */
 .sheerly-card-footer {
   display: flex;
   align-items: center;

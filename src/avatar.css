@@ -1,3 +1,4 @@
+/* Avatar — circular image with initials fallback */
 .sheerly-avatar {
   position: relative;
   display: flex;
@@ -26,7 +27,6 @@
   }
 }
 
-/* Avatar image */
 .sheerly-avatar img {
   aspect-ratio: 1;
   width: 100%;
@@ -34,7 +34,7 @@
   object-fit: cover;
 }
 
-/* Avatar fallback */
+/* Shown when there's no image; typically holds initials */
 .sheerly-avatar-fallback {
   display: flex;
   width: 100%;
@@ -61,7 +61,7 @@
   font-size: 20px;
 }
 
-/* Avatar group */
+/* Overlapping stack of avatars */
 .sheerly-avatar-group {
   display: flex;
 
