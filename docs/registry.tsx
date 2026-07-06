@@ -69,8 +69,10 @@ export function initialState(c: Component): State {
 // UNSET: the attribute has no default — it's absent (or "") unless set. Shown
 // as "" since HTML has no nil.
 const UNSET = '""'
-// NONE: the prop isn't a value-bearing attribute (a method, class, or inline
-// style), so a default is not applicable. Shown as an em dash.
+// NONE: the prop isn't a value-bearing attribute — a method, class, inline
+// style, or a presence-based boolean attribute (disabled/checked/open) that is
+// simply absent when off. So a string default is not applicable; shown as an
+// em dash.
 const NONE = '\u2014'
 
 // State is a presence map of strings: a key present (incl. "") means the
@@ -101,8 +103,12 @@ const cssVars = (
   return Object.keys(merged).length ? (merged as CSSProperties) : undefined
 }
 
-const IconPlus = () => (
-  <svg data-icon="inline-start" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+const IconPlus = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+)
+
+const IconClose = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
 )
 
 // ---------- components ----------
@@ -161,7 +167,7 @@ const button: Component = {
         data-rounded={s['data-rounded']}
         disabled={'disabled' in s}
       >
-        {'icon' in s ? <IconPlus /> : null}
+        {'icon' in s ? <IconPlus data-icon="inline-start" /> : null}
         {s.label ?? ''}
       </button>
     )
@@ -197,7 +203,7 @@ const input: Component = {
     { name: 'type', type: 'string', default: '"text"', desc: 'Native input type.' },
     { name: 'placeholder', type: 'string', default: UNSET, desc: 'Placeholder text.' },
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (28px), default (32px), lg (36px).' },
-    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the destructive error ring.' },
+    { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'Shows the destructive error ring.' },
     { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the field.' },
   ],
   render(s) {
@@ -360,13 +366,15 @@ const progress: Component = {
   ],
   render(s) {
     return (
-      <progress
-        className="sheerly-progress w-70"
-        data-variant={s['data-variant']}
-        data-size={s['data-size']}
-        value={Number(s.value ?? '0') || 0}
-        max={100}
-      />
+      <div className="w-70">
+        <progress
+          className="sheerly-progress"
+          data-variant={s['data-variant']}
+          data-size={s['data-size']}
+          value={Number(s.value ?? '0') || 0}
+          max={100}
+        />
+      </div>
     )
   },
 }
@@ -404,7 +412,7 @@ const label: Component = {
   ],
   props: [
     { name: 'for', type: 'string', default: UNSET, desc: 'ID of the associated control.' },
-    { name: 'data-disabled', type: '"true"', default: UNSET, desc: 'Muted state.' },
+    { name: 'data-disabled', type: '"true"', default: NONE, desc: 'Muted state.' },
   ],
   render(s) {
     return (
@@ -426,7 +434,7 @@ const textarea: Component = {
   ],
   props: [
     { name: 'placeholder', type: 'string', default: UNSET, desc: 'Placeholder text.' },
-    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the error ring.' },
+    { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'Shows the error ring.' },
     { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the field.' },
   ],
   render(s) {
@@ -453,9 +461,9 @@ const checkbox: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'checked', type: 'boolean', default: UNSET, desc: 'Checked state.' },
-    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the error ring.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the checkbox.' },
+    { name: 'checked', type: 'boolean', default: NONE, desc: 'Checked state.' },
+    { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'Shows the error ring.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the checkbox.' },
   ],
   render(s) {
     return (
@@ -536,7 +544,7 @@ const slider: Component = {
   props: [
     { name: 'value', type: 'number', default: UNSET, desc: 'Current value.' },
     { name: 'min / max', type: 'number', default: '0 / 100', desc: 'Range bounds.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the slider.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the slider.' },
   ],
   render(s) {
     return (
@@ -571,8 +579,8 @@ const select: Component = {
   ],
   props: [
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'Size.' },
-    { name: 'aria-invalid', type: 'boolean', default: UNSET, desc: 'Shows the error ring.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables the select.' },
+    { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'Shows the error ring.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the select.' },
   ],
   render(s) {
     return (
@@ -608,7 +616,7 @@ const tabs: Component = {
   ],
   props: [
     { name: 'data-variant', type: '"default" | "line"', default: '"default"', desc: 'Variant (on the list).' },
-    { name: 'aria-selected', type: 'boolean', default: UNSET, desc: 'Marks the active trigger.' },
+    { name: 'aria-selected', type: '"true" | "false"', default: UNSET, desc: 'Marks the active trigger.' },
   ],
   render(s) {
     return (
@@ -769,7 +777,7 @@ const accordion: Component = {
   controls: [{ key: 'open', label: 'First open', type: 'boolean' }],
   props: [
     { name: 'name', type: 'string', default: UNSET, desc: 'Shared name for exclusive open behaviour.' },
-    { name: 'open', type: 'boolean', default: UNSET, desc: 'Opens the item by default.' },
+    { name: 'open', type: 'boolean', default: NONE, desc: 'Opens the item by default.' },
   ],
   render(s) {
     return (
@@ -810,7 +818,7 @@ const dialog: Component = {
         <button className="sheerly-button" commandfor="$dialog" command="show-modal">{s.title ?? ''}</button>
         <dialog className="sheerly-dialog" id="$dialog" closedby="any">
           <button className="sheerly-dialog-close" commandfor="$dialog" command="close" aria-label="Close">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+            <IconClose />
           </button>
           <div className="sheerly-dialog-header">
             <h3 className="sheerly-dialog-title">{s.title ?? ''}</h3>
@@ -864,7 +872,7 @@ const sheet: Component = {
         <button className="sheerly-button" data-variant="outline" commandfor="$sheet" command="show-modal">Open</button>
         <dialog className="sheerly-sheet" id="$sheet" data-side={s['data-side']} closedby="any">
           <button className="sheerly-sheet-close" commandfor="$sheet" command="close" aria-label="Close">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+            <IconClose />
           </button>
           <div className="sheerly-sheet-header">
             <h3 className="sheerly-sheet-title">Edit profile</h3>
@@ -975,8 +983,8 @@ const radio: Component = {
   controls: [{ key: 'disabled', label: 'Disable last', type: 'boolean' }],
   props: [
     { name: 'name', type: 'string', default: UNSET, desc: 'Shared name groups the radios.' },
-    { name: 'checked', type: 'boolean', default: UNSET, desc: 'Selected option.' },
-    { name: 'disabled', type: 'boolean', default: UNSET, desc: 'Disables an option.' },
+    { name: 'checked', type: 'boolean', default: NONE, desc: 'Selected option.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables an option.' },
   ],
   render(s) {
     return (

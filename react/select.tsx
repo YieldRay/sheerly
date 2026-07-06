@@ -1,0 +1,22 @@
+import type { SelectHTMLAttributes } from 'react'
+import { cn } from './cn'
+
+export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  'data-size'?: 'sm' | 'default' | 'lg'
+}
+
+/**
+ * Uses the customizable-select API. Requires
+ * `<button><selectedcontent></selectedcontent></button>` as the first child,
+ * which this wrapper injects before the consumer's <option>s.
+ */
+export function Select({ className, children, ...props }: SelectProps) {
+  return (
+    <select className={cn('sheerly-select', className)} {...props}>
+      <button>
+        <selectedcontent />
+      </button>
+      {children}
+    </select>
+  )
+}
