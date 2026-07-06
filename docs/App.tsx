@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { parseAsString, parseAsStringLiteral, useQueryState, useQueryStates, type SingleParserBuilder } from 'nuqs'
 import * as registry from './registry.tsx'
-import { type Component, type State } from './registry.tsx'
+import { type Component, type ControlType, type State, type StateProxy } from './registry.tsx'
 import { serialize } from './lib/serialize.ts'
 import { Sidebar } from './components/Sidebar.tsx'
 import { Drawer } from './components/Drawer.tsx'
@@ -65,7 +65,48 @@ export function App() {
     return s
   }, [active, rawState])
 
-  const node = useMemo(() => active.render(state), [active, state])
+  // null removes the key from the URL (attribute absent).
+  const setProp = useCallback(
+    (key: string, value: string | null) => setStateRaw({ [key]: value }),
+    [setStateRaw],
+  )
+
+  // A live Proxy over `state`, indexed by control key. The control *type*
+  // decides coercion so render() can read/write naturally (no `in`/`?? ''`).
+  //   get: boolean → a real `boolean` (present == true), for HTML boolean attrs
+  //        (`disabled={state.disabled}`). select/text → the string value, or
+  //        `undefined` when absent so the attribute is omitted. Any value key a
+  //        controlled input relies on always has a declared default, so it's
+  //        present in `state` and never reads back undefined.
+  //   set: boolean → true keeps present (""), false/null deletes; string sets;
+  //        null deletes.
+  const proxy = useMemo<StateProxy>(() => {
+    const typeOf: Record<string, ControlType> = {}
+    for (const c of active.controls) typeOf[c.key] = c.type
+    return new Proxy({} as StateProxy, {
+      get(_t, key: string) {
+        const present = key in state
+        if (typeOf[key] === 'boolean') return present
+        return present ? state[key] : undefined
+      },
+      has(_t, key: string) {
+        return key in state
+      },
+      set(_t, key: string, value: unknown) {
+        if (typeOf[key] === 'boolean') {
+          setProp(key, value ? '' : null)
+        } else if (typeOf[key] === 'select') {
+          // A select's "" option means "unset" → remove the attribute entirely.
+          setProp(key, value == null || value === '' ? null : String(value))
+        } else {
+          setProp(key, value == null ? null : String(value))
+        }
+        return true
+      },
+    })
+  }, [active, state, setProp])
+
+  const node = useMemo(() => active.render(proxy), [active, proxy])
 
   // After React commits the preview, read the real DOM back as the snippet.
   useLayoutEffect(() => {
@@ -98,10 +139,6 @@ export function App() {
   }
   const go = (delta: number) =>
     select(components[(idx + delta + components.length) % components.length].slug)
-
-  // null removes the key from the URL (attribute absent).
-  const setProp = (key: string, value: string | null) =>
-    setStateRaw({ [key]: value })
 
   const copy = () => {
     navigator.clipboard.writeText(snippet)
