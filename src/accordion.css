@@ -1,18 +1,22 @@
 /* Accordion — native <details>; shared name attribute makes items exclusive */
 .sheerly-accordion {
-  border-top: 1px solid var(--sheerly-color-border);
+  /* Enable animating height to/from the `auto` keyword. */
+  interpolate-size: allow-keywords;
 
-  &:last-of-type {
+  /* Bottom border between items (shadcn: not-last:border-b) */
+  &:not(:last-of-type) {
     border-bottom: 1px solid var(--sheerly-color-border);
   }
 
   /* Remove default marker */
   & summary {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 0;
+    padding: 10px 0;
+    border: 1px solid transparent;
+    border-radius: var(--sheerly-radius-lg);
     font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
     font-size: 14px;
     font-weight: 500;
@@ -21,7 +25,7 @@
     cursor: pointer;
     list-style: none;
     outline: none;
-    transition: color 0.15s ease;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
 
     &::-webkit-details-marker {
       display: none;
@@ -31,7 +35,7 @@
       content: "";
     }
 
-    /* Chevron icon */
+    /* Chevron icon (down when closed, flips to up when open) */
     &::after {
       content: "";
       flex-shrink: 0;
@@ -46,12 +50,12 @@
     }
 
     &:hover {
-      color: var(--sheerly-color-muted-foreground);
+      text-decoration: underline;
     }
 
     &:focus-visible {
+      border-color: var(--sheerly-color-ring);
       box-shadow: var(--sheerly-focus-ring);
-      border-radius: var(--sheerly-radius-sm);
     }
   }
 
@@ -61,7 +65,40 @@
     font-weight: 400;
     line-height: 20px;
     color: var(--sheerly-color-muted-foreground);
-    padding-bottom: 16px;
+    padding-top: 0;
+    padding-bottom: 10px;
+
+    & a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--sheerly-color-foreground);
+      }
+    }
+
+    & p:not(:last-child) {
+      margin-bottom: 16px;
+    }
+  }
+
+  /* Animate the content wrapper open/closed. `interpolate-size` above lets
+     height interpolate to/from `auto`; `allow-discrete` handles the
+     content-visibility flip so the collapse animates too. */
+  &::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      height 0.2s ease,
+      content-visibility 0.2s ease,
+      opacity 0.2s ease;
+    transition-behavior: allow-discrete;
+  }
+
+  &[open]::details-content {
+    height: auto;
+    opacity: 1;
   }
 
   /* Open state — rotate chevron */

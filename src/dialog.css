@@ -27,7 +27,7 @@
   border-radius: var(--sheerly-radius-xl);
   background-color: var(--sheerly-color-popover);
   color: var(--sheerly-color-popover-foreground);
-  box-shadow: inset 0 0 0 1px oklch(from var(--sheerly-color-foreground) l c h / 10%);
+  box-shadow: 0 0 0 1px oklch(from var(--sheerly-color-foreground) l c h / 10%);
   padding: 0;
   margin: 0;
   outline: none;

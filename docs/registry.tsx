@@ -307,6 +307,45 @@ const badge: Component = {
   },
 }
 
+const alert: Component = {
+  slug: 'alert',
+  name: 'Alert',
+  description:
+    'A callout for user attention. The leading icon is embedded in CSS and swaps per variant.',
+  controls: [
+    { key: 'title', label: 'Title', type: 'text', default: 'Heads up!' },
+    {
+      key: 'description',
+      label: 'Description',
+      type: 'text',
+      default: 'You can add components to your app using the CLI.',
+    },
+    {
+      key: 'data-variant', label: 'Variant', type: 'select', default: 'default',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'Info', value: 'info' },
+        { label: 'Success', value: 'success' },
+        { label: 'Warning', value: 'warning' },
+        { label: 'Destructive', value: 'destructive' },
+      ],
+    },
+  ],
+  props: [
+    { name: 'title', type: 'string', default: UNSET, desc: 'Alert title (.sheerly-alert-title).' },
+    { name: 'description', type: 'string', default: UNSET, desc: 'Alert body (.sheerly-alert-description).' },
+    { name: 'data-variant', type: '"default" | "info" | "success" | "warning" | "destructive"', default: '"default"', desc: 'Color variant; also swaps the embedded icon.' },
+  ],
+  render(s) {
+    return (
+      <div className="sheerly-alert" role="alert" data-variant={s['data-variant']}>
+        <div className="sheerly-alert-title">{s.title}</div>
+        <div className="sheerly-alert-description">{s.description}</div>
+      </div>
+    )
+  },
+}
+
 const switchComp: Component = {
   slug: 'switch',
   name: 'Switch',
@@ -876,7 +915,7 @@ const accordion: Component = {
   ],
   render(s) {
     return (
-      <div className="w-full max-w-120">
+      <div className="w-80">
         <details
           className="sheerly-accordion"
           name="faq"
@@ -1124,7 +1163,7 @@ const radio: Component = {
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
-  button, badge, card, checkbox, dialog, accordion, separator, input, label,
+  button, badge, alert, card, checkbox, dialog, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, sheet,
 }

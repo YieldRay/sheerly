@@ -29,7 +29,7 @@ export function Drawer({
         onClick={onClose}
       />
       <aside
-        className="fixed inset-y-0 left-0 flex w-[260px] max-w-[82vw] -translate-x-full flex-col overflow-y-auto border-r border-docs-border bg-docs-bg px-5 py-[18px] transition-transform duration-200 data-[open=true]:translate-x-0"
+        className="fixed inset-y-0 left-0 flex w-65 max-w-[82vw] -translate-x-full flex-col overflow-y-auto border-r border-docs-border bg-docs-bg px-5 py-[18px] transition-transform duration-200 data-[open=true]:translate-x-0"
         data-open={dataOpen}
         role="dialog"
         aria-label="Components"

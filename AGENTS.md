@@ -45,6 +45,7 @@ bun run docs:build  # Build the docs site to docs/dist
 | `card.css` | `.sheerly-card` | `<div>` | Uses `--sheerly-card-spacing` var. Sub: `-header`, `-title`, `-description`, `-action`, `-content`, `-footer`. `data-size="sm"`. `data-direction="column"` on footer. |
 | `table.css` | `.sheerly-table` | `<table>` | `.sheerly-table-container` for overflow scroll. Semantic HTML, no classes on inner elements. `data-state="selected"` on `<tr>`. |
 | `badge.css` | `.sheerly-badge` | `<span>` | Pill-shaped. Variants: default, secondary, destructive, outline, ghost, success, warning, error, blue. |
+| `alert.css` | `.sheerly-alert` | `<div role="alert">` | Callout. Leading icon is **embedded in CSS** (masked `::before`), swaps per variant — no `<svg>` child needed. `data-variant`: default/info/success/warning/destructive. CSS grid (`auto 1fr`). Sub-classes: `-title`, `-description`, `-action` (absolute top-right). |
 | `separator.css` | `.sheerly-separator` | `<div>` | `data-orientation="vertical"` for vertical line. |
 | `skeleton.css` | `.sheerly-skeleton` | `<div>` | Pulse animation. Set width/height/border-radius inline. |
 | `spinner.css` | `.sheerly-spinner` | `<svg>` | Spin animation. Sizes: sm/default/md/lg. |
