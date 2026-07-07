@@ -1,12 +1,47 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ChangeEventHandler, LabelHTMLAttributes, ReactNode } from 'react'
 import { cn } from './cn'
 
-export interface ToggleProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ToggleProps
+  extends Omit<LabelHTMLAttributes<HTMLLabelElement>, 'onChange'> {
   'data-variant'?: 'default' | 'outline'
   'data-size'?: 'sm' | 'default' | 'lg'
-  'data-state'?: 'on' | 'off'
+  /** Controlled pressed state (drives the nested checkbox). */
+  pressed?: boolean
+  /** Uncontrolled initial pressed state. */
+  defaultPressed?: boolean
+  /** Fires with the next pressed state when toggled. */
+  onPressedChange?: (pressed: boolean) => void
+  disabled?: boolean
+  name?: string
+  value?: string
+  children?: ReactNode
 }
 
-export function Toggle({ className, type = 'button', ...props }: ToggleProps) {
-  return <button type={type} className={cn('sheerly-toggle', className)} {...props} />
+export function Toggle({
+  className,
+  pressed,
+  defaultPressed,
+  onPressedChange,
+  disabled,
+  name,
+  value,
+  children,
+  ...props
+}: ToggleProps) {
+  const onChange: ChangeEventHandler<HTMLInputElement> = (e) =>
+    onPressedChange?.(e.target.checked)
+  return (
+    <label className={cn('sheerly-toggle', className)} {...props}>
+      <input
+        type="checkbox"
+        checked={pressed}
+        defaultChecked={defaultPressed}
+        onChange={onChange}
+        disabled={disabled}
+        name={name}
+        value={value}
+      />
+      {children}
+    </label>
+  )
 }

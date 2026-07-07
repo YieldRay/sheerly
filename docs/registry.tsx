@@ -149,6 +149,10 @@ const IconClose = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
 )
 
+const IconItalic = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><line x1="19" x2="10" y1="4" y2="4" /><line x1="14" x2="5" y1="20" y2="20" /><line x1="15" x2="9" y1="4" y2="20" /></svg>
+)
+
 // A reusable `aria-invalid` control. It's a select (true / false / unset), not
 // a boolean toggle, so render() can bind it directly: `aria-invalid={s['aria-invalid']}`.
 const ariaInvalidControl: Control = {
@@ -201,7 +205,6 @@ const button: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'label', type: 'string', default: UNSET, desc: 'Button text. Also accepts child content.' },
     { name: 'data-variant', type: '"primary" | "secondary" | "muted" | "ghost" | "outline" | "destructive" | "link"', default: '"primary"', desc: 'Visual style.' },
     { name: 'data-size', type: '"xs" | "sm" | "default" | "lg"', default: '"default"', desc: 'xs (24px), sm (28px), default (32px), lg (36px).' },
     { name: 'data-rounded', type: '"full"', default: UNSET, desc: 'Pill shape.' },
@@ -295,7 +298,6 @@ const badge: Component = {
     },
   ],
   props: [
-    { name: 'label', type: 'string', default: UNSET, desc: 'Badge text.' },
     { name: 'data-variant', type: '"default" | "secondary" | "destructive" | "outline" | "ghost" | "success" | "warning" | "error" | "blue"', default: '"default"', desc: 'Color variant.' },
   ],
   render(s) {
@@ -332,8 +334,6 @@ const alert: Component = {
     },
   ],
   props: [
-    { name: 'title', type: 'string', default: UNSET, desc: 'Alert title (.sheerly-alert-title).' },
-    { name: 'description', type: 'string', default: UNSET, desc: 'Alert body (.sheerly-alert-description).' },
     { name: 'data-variant', type: '"default" | "info" | "success" | "warning" | "destructive"', default: '"default"', desc: 'Color variant; also swaps the embedded icon.' },
   ],
   render(s) {
@@ -411,8 +411,6 @@ const avatar: Component = {
   ],
   props: [
     { name: 'data-size', type: '"sm" | "default" | "lg" | "xl"', default: '"default"', desc: 'sm (24px), default (32px), lg (40px), xl (56px).' },
-    { name: 'img', type: 'string', default: UNSET, desc: 'Avatar image URL.' },
-    { name: 'fallback', type: 'string', default: UNSET, desc: 'Initials shown when no image.' },
   ],
   render(s) {
     return (
@@ -473,7 +471,7 @@ const progress: Component = {
 const spinner: Component = {
   slug: 'spinner',
   name: 'Spinner',
-  description: 'An animated loading spinner in four sizes.',
+  description: 'An animated loading spinner in four sizes. The glyph is embedded in CSS, so no <svg> child is needed.',
   controls: [
     {
       key: 'data-size', label: 'Size', type: 'select', default: 'default',
@@ -488,7 +486,7 @@ const spinner: Component = {
   props: [{ name: 'data-size', type: '"sm" | "default" | "md" | "lg"', default: '"default"', desc: 'Size.' }],
   render(s) {
     return (
-      <svg className="sheerly-spinner" data-size={s['data-size']} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+      <span className="sheerly-spinner" data-size={s['data-size']} role="status" aria-label="Loading" />
     )
   },
 }
@@ -588,7 +586,7 @@ const kbd: Component = {
   name: 'Kbd',
   description: 'Keyboard key hints, optionally grouped into a combo.',
   controls: [{ key: 'keys', label: 'Keys (comma sep)', type: 'text', default: '\u2318, K' }],
-  props: [{ name: 'kbd', type: 'string', default: UNSET, desc: 'A single key. Wrap in .sheerly-kbd-group for a combo.' }],
+  props: [],
   render(s) {
     const keys = String(s.keys || '').split(',').map((k) => k.trim()).filter(Boolean)
     return (
@@ -687,7 +685,6 @@ const select: Component = {
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
-    { name: 'value', type: '"" | "1" | "2" | "3"', default: UNSET, desc: 'Selected option.' },
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'Size.' },
     { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'Shows the error ring.' },
     { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the select.' },
@@ -784,7 +781,6 @@ const tooltip: Component = {
     },
   ],
   props: [
-    { name: 'text', type: 'string', default: UNSET, desc: 'Tooltip label.' },
     { name: '--sheerly-tooltip-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-start"', desc: 'CSS var: top, bottom, left, right.' },
   ],
   render(s) {
@@ -880,8 +876,6 @@ const card: Component = {
     { key: 'footer', label: 'Footer', type: 'boolean' },
   ],
   props: [
-    { name: 'title', type: 'string', default: UNSET, desc: '.sheerly-card-title inside header.' },
-    { name: 'description', type: 'string', default: UNSET, desc: '.sheerly-card-description inside header.' },
     { name: 'data-size', type: '"default" | "sm"', default: '"default"', desc: 'sm is a tighter card.' },
   ],
   render(s) {
@@ -947,7 +941,6 @@ const dialog: Component = {
     { key: 'destructive', label: 'Destructive', type: 'boolean' },
   ],
   props: [
-    { name: 'title', type: 'string', default: UNSET, desc: '.sheerly-dialog-title inside header.' },
     { name: 'command', type: '"show-modal" | "close"', default: NONE, desc: 'Invoker command on the trigger/close button.' },
     { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the dialog the button controls.' },
   ],
@@ -1045,7 +1038,6 @@ const table: Component = {
   description: 'A semantic data table with an optional scroll container.',
   controls: [{ key: 'footer', label: 'Total row', type: 'boolean' }],
   props: [
-    { name: '.sheerly-table', type: 'Class', default: NONE, desc: 'Applied to table. Inner elements are semantic HTML.' },
     { name: 'data-state', type: '"selected"', default: UNSET, desc: 'On a tr to highlight it.' },
   ],
   render(s) {
@@ -1160,10 +1152,137 @@ const radio: Component = {
   },
 }
 
+const pagination: Component = {
+  slug: 'pagination',
+  name: 'Pagination',
+  description: 'Page navigation with previous / next links and an ellipsis.',
+  controls: [
+    {
+      key: 'page', label: 'Current page', type: 'select', default: '2',
+      options: [
+        { label: '1', value: '1' },
+        { label: '2', value: '2' },
+        { label: '3', value: '3' },
+        { label: '4', value: '4' },
+        { label: '5', value: '5' },
+      ],
+    },
+    { key: 'icons-only', label: 'Icons only', type: 'boolean' },
+  ],
+  props: [
+    { name: 'aria-current', type: '"page"', default: UNSET, desc: 'Marks the active page link.' },
+    { name: 'data-role', type: '"previous" | "next"', default: UNSET, desc: 'Adds the leading/trailing chevron on prev/next links.' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables a link (e.g. at the first/last page).' },
+  ],
+  render(s) {
+    const page = Number(s.page) || 2
+    const total = 5
+    const iconsOnly = s['icons-only']
+    return (
+      <nav className="sheerly-pagination" role="navigation" aria-label="pagination">
+        <ul className="sheerly-pagination-content">
+          <li className="sheerly-pagination-item">
+            <a
+              className="sheerly-pagination-link"
+              data-role="previous"
+              href="#"
+              aria-label="Go to previous page"
+              aria-disabled={page <= 1 ? 'true' : undefined}
+              onClick={(e) => { e.preventDefault(); if (page > 1) s.page = String(page - 1) }}
+            >
+              {iconsOnly ? '' : 'Previous'}
+            </a>
+          </li>
+          {!iconsOnly && Array.from({ length: total }, (_, i) => i + 1).map((n) => (
+            <li className="sheerly-pagination-item" key={n}>
+              <a
+                className="sheerly-pagination-link"
+                href="#"
+                aria-current={n === page ? 'page' : undefined}
+                onClick={(e) => { e.preventDefault(); s.page = String(n) }}
+              >
+                {n}
+              </a>
+            </li>
+          ))}
+          {!iconsOnly && (
+            <li className="sheerly-pagination-item">
+              <span className="sheerly-pagination-ellipsis" aria-hidden="true">&hellip;</span>
+            </li>
+          )}
+          <li className="sheerly-pagination-item">
+            <a
+              className="sheerly-pagination-link"
+              data-role="next"
+              href="#"
+              aria-label="Go to next page"
+              aria-disabled={page >= total ? 'true' : undefined}
+              onClick={(e) => { e.preventDefault(); if (page < total) s.page = String(page + 1) }}
+            >
+              {iconsOnly ? '' : 'Next'}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    )
+  },
+}
+
+const toggle: Component = {
+  slug: 'toggle',
+  name: 'Toggle',
+  description: 'A two-state (on / off) button. State lives in a nested checkbox, so it toggles with no JS — the label reflects :checked via :has(:checked).',
+  controls: [
+    { key: 'label', label: 'Label', type: 'text', default: 'Italic' },
+    {
+      key: 'data-variant', label: 'Variant', type: 'select', default: 'default',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'Outline', value: 'outline' },
+      ],
+    },
+    {
+      key: 'data-size', label: 'Size', type: 'select', default: 'default',
+      options: [
+        { label: 'SM', value: 'sm' },
+        { label: 'Default', value: 'default' },
+        { label: 'LG', value: 'lg' },
+      ],
+    },
+    { key: 'icon', label: 'Leading icon', type: 'boolean' },
+    { key: 'checked', label: 'Pressed', type: 'boolean' },
+    { key: 'disabled', label: 'Disabled', type: 'boolean' },
+  ],
+  props: [
+    { name: 'data-variant', type: '"default" | "outline"', default: '"default"', desc: 'Visual style.' },
+    { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (28px), default (32px), lg (36px).' },
+    { name: 'checked', type: 'boolean', default: NONE, desc: 'Pressed state — on the nested <input type="checkbox">.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the toggle.' },
+  ],
+  render(s) {
+    return (
+      <label
+        className="sheerly-toggle"
+        data-variant={s['data-variant']}
+        data-size={s['data-size']}
+      >
+        <input
+          type="checkbox"
+          checked={s.checked}
+          onChange={(e) => { s.checked = e.target.checked }}
+          disabled={s.disabled}
+        />
+        {s.icon ? <IconItalic data-icon="inline-start" /> : null}
+        {s.label}
+      </label>
+    )
+  },
+}
+
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
   button, badge, alert, card, checkbox, dialog, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
-  tabs, textarea, tooltip, avatar, popover, sheet,
+  tabs, textarea, tooltip, avatar, popover, sheet, pagination, toggle,
 }

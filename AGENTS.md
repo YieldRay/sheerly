@@ -48,12 +48,13 @@ bun run docs:build  # Build the docs site to docs/dist
 | `alert.css` | `.sheerly-alert` | `<div role="alert">` | Callout. Leading icon is **embedded in CSS** (masked `::before`), swaps per variant — no `<svg>` child needed. `data-variant`: default/info/success/warning/destructive. CSS grid (`auto 1fr`). Sub-classes: `-title`, `-description`, `-action` (absolute top-right). |
 | `separator.css` | `.sheerly-separator` | `<div>` | `data-orientation="vertical"` for vertical line. |
 | `skeleton.css` | `.sheerly-skeleton` | `<div>` | Pulse animation. Set width/height/border-radius inline. |
-| `spinner.css` | `.sheerly-spinner` | `<svg>` | Spin animation. Sizes: sm/default/md/lg. |
+| `spinner.css` | `.sheerly-spinner` | `<span>` | Spin animation. Glyph is **embedded in CSS** (masked mask on the element itself) — no `<svg>` child needed (a bare `<span>` works). Sizes: sm/default/md/lg. |
 | `avatar.css` | `.sheerly-avatar` | `<div>` | Sizes: sm/default/lg/xl. `.sheerly-avatar-fallback` for initials. `.sheerly-avatar-group` for stacked avatars. |
 | `tooltip.css` | `.sheerly-tooltip` | `<span>` wrapper | Uses `popover="hint"` + `interestfor` + anchor positioning. `.sheerly-tooltip-content` is the floating label. Position via `--sheerly-tooltip-position` custom property. |
 | `popover.css` | `.sheerly-popover` | `<span>` wrapper | Click-triggered floating panel. Trigger/close buttons use invoker commands (`commandfor`/`command="toggle-popover"`/`hide-popover`). `.sheerly-popover-content` is the neutral (card-like) surface — unlike tooltip, no dark label style. `popover` (auto) + anchor positioning. Position via `--sheerly-popover-position`. |
 | `tabs.css` | `.sheerly-tabs` | `<div>` | `.sheerly-tabs-list` (default or `data-variant="line"`), `.sheerly-tabs-trigger` (`aria-selected`/`data-state`), `.sheerly-tabs-content` (`[hidden]`). |
-| `toggle.css` | `.sheerly-toggle` | `<button>` | `aria-pressed` / `data-state="on"`. Variants: default, outline. Sizes: sm/default/lg. |
+| `toggle.css` | `.sheerly-toggle` | `<label>` + `<input type="checkbox">` | Two-state button. State lives in a nested (visually hidden) checkbox — the label reflects `:checked` via `:has(:checked)`, so it toggles with **no JS**. `aria-pressed="true"` / `data-state="on"` on a plain `<button>` also supported. Variants: default, outline. Sizes: sm/default/lg. |
+| `pagination.css` | `.sheerly-pagination` | `<nav>` | Page navigation. `.sheerly-pagination-content` (`<ul>`), `-item` (`<li>`), `-link` (`<a>`, ghost-button style; `aria-current="page"` = active/outline; `aria-disabled="true"` = disabled), `-ellipsis` (`<span>`). Prev/Next chevrons are **embedded in CSS** (masked `::before`/`::after`) via `data-role="previous"`/`"next"` — no `<svg>` child needed. |
 
 ## React wrappers
 

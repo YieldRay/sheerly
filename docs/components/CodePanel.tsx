@@ -25,7 +25,7 @@ export function CodePanel({
           {copied ? 'Copied' : 'Copy snippet'}
         </button>
       </div>
-      <pre className="max-h-60 overflow-auto px-[18px] py-4">
+      <pre className="max-h-[33vh] overflow-auto px-[18px] py-4">
         <code className="whitespace-pre font-mono text-[13px] leading-5 text-docs-fg" dangerouslySetInnerHTML={{ __html: highlight(snippet) }} />
       </pre>
     </div>

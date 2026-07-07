@@ -1,68 +1,142 @@
-/* Toggle — <button> with aria-pressed / data-state="on" */
+/*
+ * Toggle — a two-state (on / off) button. Mirrors shadcn base-nova.
+ *
+ * State is driven by a nested checkbox, so no JS is needed:
+ *   <label class="sheerly-toggle">
+ *     <input type="checkbox" />
+ *     <svg data-icon="inline-start">…</svg>
+ *     Italic
+ *   </label>
+ *
+ * The checkbox is visually hidden; the label reflects `:checked` via
+ * `:has(:checked)`. A plain <button> with aria-pressed="true" /
+ * data-state="on" is still supported for command-driven / controlled use.
+ */
 .sheerly-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  border-radius: var(--sheerly-radius-sm);
+  gap: 4px;
+  border-radius: var(--sheerly-radius-lg);
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
   background-color: transparent;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-color-foreground);
   border: 1px solid transparent;
   cursor: pointer;
   outline: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
+  user-select: none;
 
-  /* Default size */
-  height: 36px;
-  min-width: 36px;
-  padding: 0 8px;
+  /* Default size (32px) */
+  height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+
+  /* Visually hide the state-bearing checkbox; keep it focusable/accessible. */
+  & > input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   &:hover {
     background-color: var(--sheerly-color-muted);
-    color: var(--sheerly-color-muted-foreground);
+    color: var(--sheerly-color-foreground);
   }
 
+  /* Keyboard focus — on the label (via the nested input) or a plain button. */
+  &:has(> input:focus-visible),
   &:focus-visible {
+    border-color: var(--sheerly-color-ring);
     box-shadow: var(--sheerly-focus-ring);
   }
 
+  /* Disabled — either a disabled checkbox inside or a disabled button. */
+  &:has(> input:disabled),
   &:disabled {
     pointer-events: none;
     opacity: 0.5;
   }
 
+  &[aria-invalid="true"] {
+    border-color: var(--sheerly-color-destructive);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-color-destructive) l c h / 20%);
+  }
+
   /* Active / pressed state */
+  &:has(> input:checked),
   &[aria-pressed="true"],
   &[data-state="on"] {
     background-color: var(--sheerly-color-muted);
-    color: var(--sheerly-color-foreground);
+  }
+
+  /* ========== Variants ========== */
+
+  &[data-variant="default"] {
+    background-color: transparent;
   }
 
   &[data-variant="outline"] {
     border-color: var(--sheerly-color-input);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    background-color: transparent;
 
     &:hover {
       background-color: var(--sheerly-color-muted);
-      color: var(--sheerly-color-foreground);
     }
   }
 
-  &[data-size="sm"] {
+  /* ========== Sizes ========== */
+
+  &[data-size="default"] {
     height: 32px;
     min-width: 32px;
-    padding: 0 6px;
+    padding: 0 10px;
+  }
+
+  &[data-size="sm"] {
+    height: 28px;
+    min-width: 28px;
+    padding: 0 10px;
+    font-size: 12.8px;
+    border-radius: min(var(--sheerly-radius-md), 12px);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
   }
 
   &[data-size="lg"] {
-    height: 40px;
-    min-width: 40px;
+    height: 36px;
+    min-width: 36px;
     padding: 0 10px;
+  }
+
+  /* Icon spacing (matches shadcn has-data-[icon=…] paddings) */
+  &:has([data-icon="inline-start"]) {
+    padding-inline-start: 8px;
+  }
+
+  &:has([data-icon="inline-end"]) {
+    padding-inline-end: 8px;
+  }
+
+  &[data-size="sm"]:has([data-icon="inline-start"]) {
+    padding-inline-start: 6px;
+  }
+
+  &[data-size="sm"]:has([data-icon="inline-end"]) {
+    padding-inline-end: 6px;
   }
 
   & svg {

@@ -1,8 +1,20 @@
-/* Spinner — spinning <svg> loading indicator */
+/*
+ * Spinner — a spinning loading indicator.
+ *
+ * The spinner glyph is embedded in CSS (a masked ::before), so no <svg> child
+ * is required — a bare element works:
+ *
+ *   <span class="sheerly-spinner" role="status" aria-label="Loading"></span>
+ *
+ * It inherits the current text color.
+ */
 .sheerly-spinner {
+  display: inline-block;
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-6.219-8.56'/%3E%3C/svg%3E") center / contain no-repeat;
   animation: sheerly-spin 1s linear infinite;
 
   &[data-size="sm"] {

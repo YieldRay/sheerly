@@ -553,10 +553,10 @@
     <div class="section">
       <h2>Spinner</h2>
       <div class="row">
-        <svg class="sheerly-spinner" data-size="sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-        <svg class="sheerly-spinner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-        <svg class="sheerly-spinner" data-size="md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-        <svg class="sheerly-spinner" data-size="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+        <span class="sheerly-spinner" data-size="sm" role="status" aria-label="Loading"></span>
+        <span class="sheerly-spinner" role="status" aria-label="Loading"></span>
+        <span class="sheerly-spinner" data-size="md" role="status" aria-label="Loading"></span>
+        <span class="sheerly-spinner" data-size="lg" role="status" aria-label="Loading"></span>
       </div>
     </div>
 
@@ -647,22 +647,67 @@
       </div>
     </div>
 
+    <!-- Pagination -->
+    <div class="section">
+      <h2>Pagination</h2>
+      <nav class="sheerly-pagination" role="navigation" aria-label="pagination" style="margin-bottom: 24px;">
+        <ul class="sheerly-pagination-content">
+          <li class="sheerly-pagination-item">
+            <a class="sheerly-pagination-link" data-role="previous" href="#" aria-label="Go to previous page">Previous</a>
+          </li>
+          <li class="sheerly-pagination-item">
+            <a class="sheerly-pagination-link" href="#">1</a>
+          </li>
+          <li class="sheerly-pagination-item">
+            <a class="sheerly-pagination-link" href="#" aria-current="page">2</a>
+          </li>
+          <li class="sheerly-pagination-item">
+            <a class="sheerly-pagination-link" href="#">3</a>
+          </li>
+          <li class="sheerly-pagination-item">
+            <span class="sheerly-pagination-ellipsis" aria-hidden="true">&hellip;</span>
+          </li>
+          <li class="sheerly-pagination-item">
+            <a class="sheerly-pagination-link" data-role="next" href="#" aria-label="Go to next page">Next</a>
+          </li>
+        </ul>
+      </nav>
+
+      <p>Icons only</p>
+      <nav class="sheerly-pagination" role="navigation" aria-label="pagination" style="margin-top: 8px;">
+        <ul class="sheerly-pagination-content">
+          <li class="sheerly-pagination-item">
+            <a class="sheerly-pagination-link" data-role="previous" href="#" aria-label="Go to previous page"></a>
+          </li>
+          <li class="sheerly-pagination-item">
+            <a class="sheerly-pagination-link" data-role="next" href="#" aria-label="Go to next page"></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
     <!-- Toggle -->
     <div class="section">
       <h2>Toggle</h2>
       <div class="row">
-        <button class="sheerly-toggle" aria-pressed="false">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="2" y2="2"/></svg>
-        </button>
-        <button class="sheerly-toggle" aria-pressed="true" data-state="on">
+        <label class="sheerly-toggle" aria-label="Toggle bold">
+          <input type="checkbox" />
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
-        </button>
-        <button class="sheerly-toggle" data-variant="outline" aria-pressed="false">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h12"/></svg>
-        </button>
-        <button class="sheerly-toggle" data-variant="outline" aria-pressed="true" data-state="on">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h12"/></svg>
-        </button>
+        </label>
+        <label class="sheerly-toggle" aria-label="Toggle italic">
+          <input type="checkbox" checked />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg>
+        </label>
+        <label class="sheerly-toggle" data-variant="outline">
+          <input type="checkbox" />
+          <svg data-icon="inline-start" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
+          Bold
+        </label>
+        <label class="sheerly-toggle" data-variant="outline">
+          <input type="checkbox" checked />
+          <svg data-icon="inline-start" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg>
+          Italic
+        </label>
       </div>
     </div>
 
