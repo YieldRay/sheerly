@@ -6,17 +6,17 @@
   border: none;
   border-radius: var(--sheerly-radius-full);
   overflow: hidden;
-  background-color: var(--sheerly-color-border);
+  background-color: var(--sheerly-border);
 
   /* WebKit track (background) */
   &::-webkit-progress-bar {
-    background-color: var(--sheerly-color-border);
+    background-color: var(--sheerly-border);
     border-radius: var(--sheerly-radius-full);
   }
 
   /* WebKit fill (indicator) */
   &::-webkit-progress-value {
-    background-color: var(--sheerly-color-foreground);
+    background-color: var(--sheerly-foreground);
     border-radius: var(--sheerly-radius-full);
     transition: width 0.3s ease;
   }
@@ -24,7 +24,7 @@
   /* Indeterminate state */
   &:indeterminate {
     &::-webkit-progress-bar {
-      background-color: var(--sheerly-color-border);
+      background-color: var(--sheerly-border);
     }
   }
 
@@ -48,7 +48,7 @@
   &[data-variant="red"],
   &[data-variant="error"] {
     &::-webkit-progress-value {
-      background-color: var(--sheerly-color-destructive);
+      background-color: var(--sheerly-destructive);
     }
   }
 
@@ -71,9 +71,9 @@
 
 /* Dark mode */
 .dark .sheerly-progress {
-  background-color: var(--sheerly-color-border);
+  background-color: var(--sheerly-border);
 
   &::-webkit-progress-bar {
-    background-color: var(--sheerly-color-border);
+    background-color: var(--sheerly-border);
   }
 }

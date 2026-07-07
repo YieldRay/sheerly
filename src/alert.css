@@ -22,9 +22,9 @@
   border: 1px solid transparent;
   border-radius: var(--sheerly-radius-lg);
   padding: 8px 10px;
-  background-color: var(--sheerly-color-card);
-  color: var(--sheerly-color-card-foreground);
-  box-shadow: 0 0 0 1px oklch(from var(--sheerly-color-foreground) l c h / 10%);
+  background-color: var(--sheerly-card);
+  color: var(--sheerly-card-foreground);
+  box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 20px;
@@ -49,14 +49,14 @@
   }
 
   &[data-variant="destructive"] {
-    color: var(--sheerly-color-destructive);
+    color: var(--sheerly-destructive);
 
     &::before {
       mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E");
     }
 
     .sheerly-alert-description {
-      color: oklch(from var(--sheerly-color-destructive) l c h / 90%);
+      color: oklch(from var(--sheerly-destructive) l c h / 90%);
     }
   }
 
@@ -92,13 +92,13 @@
     text-underline-offset: 3px;
 
     &:hover {
-      color: var(--sheerly-color-foreground);
+      color: var(--sheerly-foreground);
     }
   }
 }
 
 .sheerly-alert-description {
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
   font-size: 14px;
   line-height: 20px;
   text-wrap: balance;
@@ -108,7 +108,7 @@
     text-underline-offset: 3px;
 
     &:hover {
-      color: var(--sheerly-color-foreground);
+      color: var(--sheerly-foreground);
     }
   }
 

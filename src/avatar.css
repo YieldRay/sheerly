@@ -42,11 +42,11 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--sheerly-radius-full);
-  background-color: var(--sheerly-color-muted);
+  background-color: var(--sheerly-muted);
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
 }
 
 .sheerly-avatar[data-size="sm"] .sheerly-avatar-fallback {
@@ -66,7 +66,7 @@
   display: flex;
 
   & .sheerly-avatar {
-    box-shadow: 0 0 0 2px var(--sheerly-color-background);
+    box-shadow: 0 0 0 2px var(--sheerly-background);
   }
 
   & .sheerly-avatar + .sheerly-avatar {

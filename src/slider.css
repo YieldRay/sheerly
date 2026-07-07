@@ -4,7 +4,7 @@
   appearance: none;
   width: 100%;
   height: 4px;
-  background-color: var(--sheerly-color-border);
+  background-color: var(--sheerly-border);
   border-radius: var(--sheerly-radius-full);
   outline: none;
   cursor: pointer;
@@ -14,7 +14,7 @@
     -webkit-appearance: none;
     appearance: none;
     height: 4px;
-    background-color: var(--sheerly-color-border);
+    background-color: var(--sheerly-border);
     border-radius: var(--sheerly-radius-full);
   }
 
@@ -24,7 +24,7 @@
     width: 16px;
     height: 16px;
     background-color: #ffffff;
-    border: 2px solid var(--sheerly-color-foreground);
+    border: 2px solid var(--sheerly-foreground);
     border-radius: 50%;
     cursor: grab;
     margin-top: -6px;
@@ -49,20 +49,20 @@
 
   &:disabled::-webkit-slider-thumb {
     cursor: not-allowed;
-    border-color: var(--sheerly-color-input);
+    border-color: var(--sheerly-input);
   }
 }
 
 /* Dark mode */
 .dark .sheerly-slider {
-  background-color: var(--sheerly-color-border);
+  background-color: var(--sheerly-border);
 
   &::-webkit-slider-runnable-track {
-    background-color: var(--sheerly-color-border);
+    background-color: var(--sheerly-border);
   }
 
   &::-webkit-slider-thumb {
-    background-color: var(--sheerly-color-foreground);
-    border-color: var(--sheerly-color-foreground);
+    background-color: var(--sheerly-foreground);
+    border-color: var(--sheerly-foreground);
   }
 }

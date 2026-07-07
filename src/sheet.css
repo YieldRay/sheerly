@@ -23,9 +23,9 @@
   flex-direction: column;
   gap: 16px;
   border: none;
-  background-color: var(--sheerly-color-background);
-  color: var(--sheerly-color-foreground);
-  box-shadow: 0 0 0 1px oklch(from var(--sheerly-color-foreground) l c h / 10%);
+  background-color: var(--sheerly-background);
+  color: var(--sheerly-foreground);
+  box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
   padding: 0;
   margin: 0;
   outline: none;
@@ -146,7 +146,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 1;
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
   margin: 0;
   padding-right: 32px;
 }
@@ -156,7 +156,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
   margin: 0;
 }
 
@@ -193,19 +193,19 @@
   border: none;
   border-radius: var(--sheerly-radius-md);
   background-color: transparent;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
   outline: none;
   z-index: 1;
 
   &:hover {
-    background-color: var(--sheerly-color-muted);
-    color: var(--sheerly-color-foreground);
+    background-color: var(--sheerly-muted);
+    color: var(--sheerly-foreground);
   }
 
   &:focus-visible {
-    border-color: var(--sheerly-color-ring);
+    border-color: var(--sheerly-ring);
     box-shadow: var(--sheerly-focus-ring);
   }
 

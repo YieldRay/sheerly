@@ -833,7 +833,7 @@ const popover: Component = {
         <div className="sheerly-popover-content" id="$pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
           <div className="flex flex-col gap-1">
             <h4 className="text-sm font-medium leading-none">Dimensions</h4>
-            <p className="text-sm text-(--sheerly-color-muted-foreground)">Set the dimensions for the layer.</p>
+            <p className="text-sm text-(--sheerly-muted-foreground)">Set the dimensions for the layer.</p>
           </div>
           <div className="grid gap-2" style={{ marginTop: 12 }}>
             <div className="grid grid-cols-3 items-center gap-4">

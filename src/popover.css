@@ -35,15 +35,15 @@
   margin: 6px;
 
   /* Neutral popover surface */
-  background-color: var(--sheerly-color-popover);
-  color: var(--sheerly-color-popover-foreground);
+  background-color: var(--sheerly-popover);
+  color: var(--sheerly-popover-foreground);
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 20px;
   width: max-content;
   max-width: 288px;
   padding: 16px;
-  border: 1px solid var(--sheerly-color-border);
+  border: 1px solid var(--sheerly-border);
   border-radius: var(--sheerly-radius-md);
   box-shadow: 0 4px 16px -4px oklch(0 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 4%);
   overflow: auto;

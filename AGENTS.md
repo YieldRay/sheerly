@@ -4,7 +4,7 @@
 
 Sheerly is a CSS-only component library. No Tailwind. No shadcn runtime. Pure CSS custom properties (`--sheerly-*` tokens) with component classes (`.sheerly-*`).
 
-An **optional** `react/` entry point ships thin, **hookless** typed JSX wrappers (`<Button>`, `<Dialog>`, etc.) for consumers who want types — it's not required and the core stays CSS-only. See "React wrappers" below.
+An **optional** React entry point (`src/index.ts`) ships thin, **hookless** typed JSX wrappers (`<Button>`, `<Dialog>`, etc.) colocated with their stylesheets in `src/` for consumers who want types — it's not required and the core stays CSS-only. See "React wrappers" below.
 
 ## Commands
 
@@ -58,13 +58,13 @@ bun run docs:build  # Build the docs site to docs/dist
 
 ## React wrappers
 
-Optional, opt-in typed JSX wrappers live in `react/` (top-level, not `src/`). They are **hookless** — each is just `({ className, ...props }) => <el className={cn('sheerly-x', className)} {...props} />`. The core library stays CSS-only; consumers still import the stylesheet separately (`import 'sheerly/index.css'`).
+Optional, opt-in typed JSX wrappers are **colocated in `src/`** next to their stylesheet (`src/button.tsx` sits beside `src/button.css`). They are **hookless** — each is just `({ className, ...props }) => <el className={cn('sheerly-x', className)} {...props} />`. The core library stays CSS-only; consumers still import the stylesheet separately (`import 'sheerly/index.css'`).
 
-- **One file per component** mirroring `src/{component}.css`; `react/index.ts` is the barrel (`export *`).
-- **`react/cn.ts`** — a dependency-free `cn(...)` join helper so a consumer's `className` **extends** (not replaces) the base class.
-- **`react/types.d.ts`** — mirrors `docs/vite.d.ts`: augments React types for cutting-edge HTML (`interestfor`, `popover="hint"`, `command`/`commandfor` on buttons, `closedby` on dialog, `<selectedcontent>`).
+- **One `.tsx` per component** colocated with its `src/{component}.css`; `src/index.ts` is the barrel (`export *`) — the React entry point (distinct from `src/index.css`, the CSS barrel).
+- **`src/cn.ts`** — a dependency-free `cn(...)` join helper so a consumer's `className` **extends** (not replaces) the base class.
+- **`src/types.d.ts`** — mirrors `docs/vite.d.ts`: augments React types for cutting-edge HTML (`interestfor`, `popover="hint"`, `command`/`commandfor` on buttons, `closedby` on dialog, `<selectedcontent>`).
 - **Strong typing:** each wrapper extends the correct `*HTMLAttributes<T>` and declares literal unions for `data-*` (e.g. `Button`'s `'data-variant'`, `'data-size'`). `aria-*` are already typed by React. Composite components export sub-parts (`Card`/`CardHeader`/…, `Dialog`/`DialogClose`/…, `Tabs`/`TabsTrigger`/…). `Select` injects the required `<button><selectedcontent/></button>` trigger before its children.
-- `tsconfig.app.json` includes `react` so `bun run build` (`tsc -b`) type-checks the wrappers.
+- `tsconfig.app.json` includes `src` so `bun run build` (`tsc -b`) type-checks the wrappers.
 
 ## Design system
 
@@ -80,7 +80,6 @@ Tokens follow **shadcn Nova** (`base-nova` style) with oklch colors:
 ## Conventions
 
 - **No Tailwind.** All styling is vanilla CSS with nested selectors.
-- **Token naming:** `--sheerly-color-{name}`, `--sheerly-radius-{size}`, `--sheerly-shadow-{level}`, `--sheerly-space-{step}`, `--sheerly-focus-ring`.
 - **Component class:** `.sheerly-{component}` (e.g. `.sheerly-button`, `.sheerly-dialog`).
 - **Variants via data attributes:** `data-variant="..."`, `data-size="..."`.
 - **Defaults:** Components render their default variant/size without any `data-*` attribute (button defaults to primary/sm).

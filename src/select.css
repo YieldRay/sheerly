@@ -11,7 +11,7 @@
   align-items: center;
   gap: 8px;
   border-radius: var(--sheerly-radius-lg);
-  border: 1px solid var(--sheerly-color-input);
+  border: 1px solid var(--sheerly-input);
   background-color: transparent;
   padding: 0 12px;
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
@@ -19,7 +19,7 @@
   font-weight: 400;
   line-height: 20px;
   white-space: nowrap;
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
   
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   outline: none;
@@ -29,7 +29,7 @@
   height: 32px;
 
   &:focus-visible {
-    border-color: var(--sheerly-color-ring);
+    border-color: var(--sheerly-ring);
     box-shadow: var(--sheerly-focus-ring);
   }
 
@@ -39,13 +39,13 @@
   }
 
   &[aria-invalid="true"] {
-    border-color: var(--sheerly-color-destructive);
-    box-shadow: 0 0 0 3px oklch(from var(--sheerly-color-destructive) l c h / 20%);
+    border-color: var(--sheerly-destructive);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
   }
 
   &:invalid,
   &[data-placeholder] {
-    color: var(--sheerly-color-muted-foreground);
+    color: var(--sheerly-muted-foreground);
   }
 
   &[data-size="sm"] {
@@ -62,7 +62,7 @@
 .sheerly-select::picker-icon {
   width: 16px;
   height: 16px;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
   content: "";
   background-color: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -82,15 +82,15 @@
 
 /* An empty-value option acts as the placeholder */
 .sheerly-select option[value=""] {
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
 }
 
 /* The drop-down panel (::picker) */
 .sheerly-select::picker(select) {
-  border: 1px solid var(--sheerly-color-border);
+  border: 1px solid var(--sheerly-border);
   border-radius: var(--sheerly-radius-xl);
-  background-color: var(--sheerly-color-popover);
-  color: var(--sheerly-color-popover-foreground);
+  background-color: var(--sheerly-popover);
+  color: var(--sheerly-popover-foreground);
   box-shadow: 0 4px 16px -4px oklch(0 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 4%);
   padding: 4px;
   max-height: 256px;
@@ -124,7 +124,7 @@
 
   &:hover,
   &:focus {
-    background-color: var(--sheerly-color-accent);
+    background-color: var(--sheerly-accent);
   }
 
   &:checked {
@@ -132,14 +132,14 @@
   }
 
   &:disabled {
-    color: var(--sheerly-color-muted-foreground);
+    color: var(--sheerly-muted-foreground);
     pointer-events: none;
   }
 }
 
 /* Checkmark on selected option */
 .sheerly-select option::checkmark {
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
   order: 1;
   margin-left: auto;
 }
@@ -153,12 +153,12 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
 }
 
 /* Separator between groups */
 .sheerly-select optgroup + optgroup {
-  border-top: 1px solid var(--sheerly-color-border);
+  border-top: 1px solid var(--sheerly-border);
   margin-top: 4px;
   padding-top: 4px;
 }

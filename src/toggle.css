@@ -24,7 +24,7 @@
   line-height: 20px;
   white-space: nowrap;
   background-color: transparent;
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
   border: 1px solid transparent;
   cursor: pointer;
   outline: none;
@@ -50,14 +50,14 @@
   }
 
   &:hover {
-    background-color: var(--sheerly-color-muted);
-    color: var(--sheerly-color-foreground);
+    background-color: var(--sheerly-muted);
+    color: var(--sheerly-foreground);
   }
 
   /* Keyboard focus — on the label (via the nested input) or a plain button. */
   &:has(> input:focus-visible),
   &:focus-visible {
-    border-color: var(--sheerly-color-ring);
+    border-color: var(--sheerly-ring);
     box-shadow: var(--sheerly-focus-ring);
   }
 
@@ -69,15 +69,15 @@
   }
 
   &[aria-invalid="true"] {
-    border-color: var(--sheerly-color-destructive);
-    box-shadow: 0 0 0 3px oklch(from var(--sheerly-color-destructive) l c h / 20%);
+    border-color: var(--sheerly-destructive);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
   }
 
   /* Active / pressed state */
   &:has(> input:checked),
   &[aria-pressed="true"],
   &[data-state="on"] {
-    background-color: var(--sheerly-color-muted);
+    background-color: var(--sheerly-muted);
   }
 
   /* ========== Variants ========== */
@@ -87,11 +87,11 @@
   }
 
   &[data-variant="outline"] {
-    border-color: var(--sheerly-color-input);
+    border-color: var(--sheerly-input);
     background-color: transparent;
 
     &:hover {
-      background-color: var(--sheerly-color-muted);
+      background-color: var(--sheerly-muted);
     }
   }
 

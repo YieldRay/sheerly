@@ -17,8 +17,8 @@
       }
       body {
         font-family: "Geist Sans", "Geist", system-ui, -apple-system, sans-serif;
-        background-color: var(--sheerly-color-background);
-        color: var(--sheerly-color-foreground);
+        background-color: var(--sheerly-background);
+        color: var(--sheerly-foreground);
         padding: 40px;
         line-height: 1.5;
       }
@@ -39,13 +39,13 @@
         letter-spacing: -0.4px;
         margin-bottom: 16px;
         padding-bottom: 8px;
-        border-bottom: 1px solid var(--sheerly-color-border);
+        border-bottom: 1px solid var(--sheerly-border);
       }
       .section p {
         font-size: 13px;
         font-weight: 400;
         line-height: 16px;
-        color: var(--sheerly-color-gray-900);
+        color: var(--sheerly-gray-900);
         margin-bottom: 8px;
       }
       .row {
@@ -376,7 +376,7 @@
               <div style="display: grid; gap: 8px;">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                   <label class="sheerly-label" for="card-password">Password</label>
-                  <a href="#" style="font-size: 14px; color: var(--sheerly-color-gray-900); text-underline-offset: 4px;">Forgot your password?</a>
+                  <a href="#" style="font-size: 14px; color: var(--sheerly-gray-900); text-underline-offset: 4px;">Forgot your password?</a>
                 </div>
                 <input class="sheerly-input" id="card-password" type="password" />
               </div>
@@ -592,7 +592,7 @@
           <div class="sheerly-popover-content" id="pop-dim" popover style="width: 320px; max-width: none;">
             <div style="display: flex; flex-direction: column; gap: 4px;">
               <h4 style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1;">Dimensions</h4>
-              <p style="margin: 0; font-size: 14px; color: var(--sheerly-color-muted-foreground);">Set the dimensions for the layer.</p>
+              <p style="margin: 0; font-size: 14px; color: var(--sheerly-muted-foreground);">Set the dimensions for the layer.</p>
             </div>
             <div style="display: grid; gap: 8px; margin-top: 12px;">
               <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
@@ -629,7 +629,7 @@
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false" disabled>Disabled</button>
           </div>
           <div class="sheerly-tabs-content">
-            <p style="font-size: 14px; color: var(--sheerly-color-gray-900); padding: 8px 0;">Make changes to your account here.</p>
+            <p style="font-size: 14px; color: var(--sheerly-gray-900); padding: 8px 0;">Make changes to your account here.</p>
           </div>
         </div>
 
@@ -641,7 +641,7 @@
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Reports</button>
           </div>
           <div class="sheerly-tabs-content">
-            <p style="font-size: 14px; color: var(--sheerly-color-gray-900); padding: 8px 0;">Overview content goes here.</p>
+            <p style="font-size: 14px; color: var(--sheerly-gray-900); padding: 8px 0;">Overview content goes here.</p>
           </div>
         </div>
       </div>
@@ -890,11 +890,11 @@
           <p class="sheerly-dialog-description">Please read and accept the terms below.</p>
         </div>
         <div class="sheerly-dialog-body">
-          <p style="margin-bottom: 16px; color: var(--sheerly-color-gray-900); font-size: 14px; line-height: 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          <p style="margin-bottom: 16px; color: var(--sheerly-color-gray-900); font-size: 14px; line-height: 20px;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-          <p style="margin-bottom: 16px; color: var(--sheerly-color-gray-900); font-size: 14px; line-height: 20px;">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-          <p style="margin-bottom: 16px; color: var(--sheerly-color-gray-900); font-size: 14px; line-height: 20px;">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
-          <p style="color: var(--sheerly-color-gray-900); font-size: 14px; line-height: 20px;">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+          <p style="margin-bottom: 16px; color: var(--sheerly-gray-900); font-size: 14px; line-height: 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p style="margin-bottom: 16px; color: var(--sheerly-gray-900); font-size: 14px; line-height: 20px;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p style="margin-bottom: 16px; color: var(--sheerly-gray-900); font-size: 14px; line-height: 20px;">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+          <p style="margin-bottom: 16px; color: var(--sheerly-gray-900); font-size: 14px; line-height: 20px;">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
+          <p style="color: var(--sheerly-gray-900); font-size: 14px; line-height: 20px;">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
         </div>
         <div class="sheerly-dialog-footer">
           <button class="sheerly-button" data-variant="secondary" onclick="this.closest('dialog').close()">Decline</button>

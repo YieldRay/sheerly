@@ -1,7 +1,7 @@
 /* Skeleton — pulsing loading placeholder */
 .sheerly-skeleton {
   border-radius: var(--sheerly-radius-sm);
-  background-color: var(--sheerly-color-muted);
+  background-color: var(--sheerly-muted);
   animation: sheerly-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 

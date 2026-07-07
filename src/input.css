@@ -3,14 +3,14 @@
   width: 100%;
   min-width: 0;
   border-radius: var(--sheerly-radius-lg);
-  border: 1px solid var(--sheerly-color-input);
+  border: 1px solid var(--sheerly-input);
   background-color: transparent;
   padding: 0 10px;
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   outline: none;
 
@@ -18,11 +18,11 @@
   height: 32px;
 
   &::placeholder {
-    color: var(--sheerly-color-muted-foreground);
+    color: var(--sheerly-muted-foreground);
   }
 
   &:focus-visible {
-    border-color: var(--sheerly-color-ring);
+    border-color: var(--sheerly-ring);
     box-shadow: var(--sheerly-focus-ring);
   }
 
@@ -30,12 +30,12 @@
     pointer-events: none;
     cursor: not-allowed;
     opacity: 0.5;
-    background-color: oklch(from var(--sheerly-color-input) l c h / 50%);
+    background-color: oklch(from var(--sheerly-input) l c h / 50%);
   }
 
   &[aria-invalid="true"] {
-    border-color: var(--sheerly-color-destructive);
-    box-shadow: 0 0 0 3px oklch(from var(--sheerly-color-destructive) l c h / 20%);
+    border-color: var(--sheerly-destructive);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
   }
 
   &::file-selector-button {
@@ -45,7 +45,7 @@
     background-color: transparent;
     font-size: 14px;
     font-weight: 500;
-    color: var(--sheerly-color-foreground);
+    color: var(--sheerly-foreground);
     margin-right: 8px;
   }
 

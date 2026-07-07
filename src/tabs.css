@@ -13,7 +13,7 @@
   justify-content: center;
   border-radius: 8px;
   padding: 3px;
-  background-color: var(--sheerly-color-muted);
+  background-color: var(--sheerly-muted);
   height: 36px;
 
   &[data-variant="line"] {
@@ -21,7 +21,7 @@
     border-radius: 0;
     gap: 4px;
     padding: 0;
-    border-bottom: 1px solid var(--sheerly-color-border);
+    border-bottom: 1px solid var(--sheerly-border);
     height: auto;
     padding-bottom: 0;
   }
@@ -42,14 +42,14 @@
   font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
   background-color: transparent;
   cursor: pointer;
   outline: none;
   transition: color 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    color: var(--sheerly-color-foreground);
+    color: var(--sheerly-foreground);
   }
 
   &:focus-visible {
@@ -64,8 +64,8 @@
   /* Active state */
   &[aria-selected="true"],
   &[data-state="active"] {
-    background-color: var(--sheerly-color-background);
-    color: var(--sheerly-color-foreground);
+    background-color: var(--sheerly-background);
+    color: var(--sheerly-foreground);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
 
@@ -87,7 +87,7 @@
         left: 0;
         right: 0;
         height: 2px;
-        background-color: var(--sheerly-color-foreground);
+        background-color: var(--sheerly-foreground);
       }
     }
   }

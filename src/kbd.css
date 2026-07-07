@@ -9,12 +9,12 @@
   width: fit-content;
   padding: 0 4px;
   border-radius: 4px;
-  background-color: var(--sheerly-color-muted);
+  background-color: var(--sheerly-muted);
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
   user-select: none;
   pointer-events: none;
 

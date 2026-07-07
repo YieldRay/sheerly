@@ -18,8 +18,8 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 
   /* Default variant */
-  background-color: var(--sheerly-color-foreground);
-  color: var(--sheerly-color-background);
+  background-color: var(--sheerly-foreground);
+  color: var(--sheerly-background);
 
   & svg {
     pointer-events: none;
@@ -29,24 +29,24 @@
   }
 
   &[data-variant="secondary"] {
-    background-color: var(--sheerly-color-muted);
-    color: var(--sheerly-color-muted-foreground);
+    background-color: var(--sheerly-muted);
+    color: var(--sheerly-muted-foreground);
   }
 
   &[data-variant="destructive"] {
-    background-color: var(--sheerly-color-destructive);
+    background-color: var(--sheerly-destructive);
     color: #ffffff;
   }
 
   &[data-variant="outline"] {
-    border-color: var(--sheerly-color-border);
+    border-color: var(--sheerly-border);
     background-color: transparent;
-    color: var(--sheerly-color-foreground);
+    color: var(--sheerly-foreground);
   }
 
   &[data-variant="ghost"] {
     background-color: transparent;
-    color: var(--sheerly-color-foreground);
+    color: var(--sheerly-foreground);
   }
 
   &[data-variant="success"] {

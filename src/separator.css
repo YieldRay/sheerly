@@ -1,7 +1,7 @@
 /* Separator — thin dividing line */
 .sheerly-separator {
   flex-shrink: 0;
-  background-color: var(--sheerly-color-border);
+  background-color: var(--sheerly-border);
 
   /* Horizontal (default) */
   height: 1px;

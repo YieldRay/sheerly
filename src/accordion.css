@@ -5,7 +5,7 @@
 
   /* Bottom border between items (shadcn: not-last:border-b) */
   &:not(:last-of-type) {
-    border-bottom: 1px solid var(--sheerly-color-border);
+    border-bottom: 1px solid var(--sheerly-border);
   }
 
   /* Remove default marker */
@@ -21,7 +21,7 @@
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
-    color: var(--sheerly-color-foreground);
+    color: var(--sheerly-foreground);
     cursor: pointer;
     list-style: none;
     outline: none;
@@ -41,7 +41,7 @@
       flex-shrink: 0;
       width: 16px;
       height: 16px;
-      background-color: var(--sheerly-color-muted-foreground);
+      background-color: var(--sheerly-muted-foreground);
       mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       mask-size: contain;
       mask-repeat: no-repeat;
@@ -54,7 +54,7 @@
     }
 
     &:focus-visible {
-      border-color: var(--sheerly-color-ring);
+      border-color: var(--sheerly-ring);
       box-shadow: var(--sheerly-focus-ring);
     }
   }
@@ -64,7 +64,7 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 20px;
-    color: var(--sheerly-color-muted-foreground);
+    color: var(--sheerly-muted-foreground);
     padding-top: 0;
     padding-bottom: 10px;
 
@@ -73,7 +73,7 @@
       text-underline-offset: 3px;
 
       &:hover {
-        color: var(--sheerly-color-foreground);
+        color: var(--sheerly-foreground);
       }
     }
 

@@ -7,11 +7,11 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
   user-select: none;
 
   &[data-disabled="true"] {
-    color: var(--sheerly-color-muted-foreground);
+    color: var(--sheerly-muted-foreground);
     pointer-events: none;
   }
 }

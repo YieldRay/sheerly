@@ -19,13 +19,13 @@
   user-select: none;
 
   /* Default = primary variant, default size (32px) */
-  background-color: var(--sheerly-color-primary);
-  color: var(--sheerly-color-primary-foreground);
+  background-color: var(--sheerly-primary);
+  color: var(--sheerly-primary-foreground);
   padding: 0 10px;
   height: 32px;
 
   &:hover {
-    background-color: oklch(from var(--sheerly-color-primary) l c h / 80%);
+    background-color: oklch(from var(--sheerly-primary) l c h / 80%);
   }
 
   &:active:not([aria-haspopup]) {
@@ -33,7 +33,7 @@
   }
 
   &:focus-visible {
-    border-color: var(--sheerly-color-ring);
+    border-color: var(--sheerly-ring);
     box-shadow: var(--sheerly-focus-ring);
   }
 
@@ -67,72 +67,72 @@
 
   &[data-variant="default"],
   &[data-variant="primary"] {
-    background-color: var(--sheerly-color-primary);
-    color: var(--sheerly-color-primary-foreground);
+    background-color: var(--sheerly-primary);
+    color: var(--sheerly-primary-foreground);
 
     &:hover {
-      background-color: oklch(from var(--sheerly-color-primary) l c h / 80%);
+      background-color: oklch(from var(--sheerly-primary) l c h / 80%);
     }
   }
 
   &[data-variant="secondary"] {
-    background-color: var(--sheerly-color-secondary);
-    color: var(--sheerly-color-secondary-foreground);
+    background-color: var(--sheerly-secondary);
+    color: var(--sheerly-secondary-foreground);
 
     &:hover {
-      background-color: color-mix(in oklch, var(--sheerly-color-secondary), var(--sheerly-color-foreground) 5%);
+      background-color: color-mix(in oklch, var(--sheerly-secondary), var(--sheerly-foreground) 5%);
     }
   }
 
   &[data-variant="tertiary"],
   &[data-variant="ghost"] {
     background-color: transparent;
-    color: var(--sheerly-color-foreground);
+    color: var(--sheerly-foreground);
 
     &:hover {
-      background-color: var(--sheerly-color-muted);
-      color: var(--sheerly-color-foreground);
+      background-color: var(--sheerly-muted);
+      color: var(--sheerly-foreground);
     }
   }
 
   &[data-variant="muted"] {
-    background-color: var(--sheerly-color-muted);
-    color: var(--sheerly-color-muted-foreground);
+    background-color: var(--sheerly-muted);
+    color: var(--sheerly-muted-foreground);
 
     &:hover {
-      background-color: color-mix(in oklch, var(--sheerly-color-muted), var(--sheerly-color-foreground) 5%);
+      background-color: color-mix(in oklch, var(--sheerly-muted), var(--sheerly-foreground) 5%);
     }
   }
 
   &[data-variant="destructive"],
   &[data-variant="error"] {
-    background-color: oklch(from var(--sheerly-color-destructive) l c h / 10%);
-    color: var(--sheerly-color-destructive);
+    background-color: oklch(from var(--sheerly-destructive) l c h / 10%);
+    color: var(--sheerly-destructive);
 
     &:hover {
-      background-color: oklch(from var(--sheerly-color-destructive) l c h / 20%);
+      background-color: oklch(from var(--sheerly-destructive) l c h / 20%);
     }
 
     &:focus-visible {
-      border-color: oklch(from var(--sheerly-color-destructive) l c h / 40%);
-      box-shadow: 0 0 0 3px oklch(from var(--sheerly-color-destructive) l c h / 20%);
+      border-color: oklch(from var(--sheerly-destructive) l c h / 40%);
+      box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
     }
   }
 
   &[data-variant="outline"] {
-    background-color: var(--sheerly-color-background);
-    color: var(--sheerly-color-foreground);
-    border-color: var(--sheerly-color-border);
+    background-color: var(--sheerly-background);
+    color: var(--sheerly-foreground);
+    border-color: var(--sheerly-border);
 
     &:hover {
-      background-color: var(--sheerly-color-muted);
-      color: var(--sheerly-color-foreground);
+      background-color: var(--sheerly-muted);
+      color: var(--sheerly-foreground);
     }
   }
 
   &[data-variant="link"] {
     background-color: transparent;
-    color: var(--sheerly-color-primary);
+    color: var(--sheerly-primary);
     padding: 0;
     height: auto;
     border: none;

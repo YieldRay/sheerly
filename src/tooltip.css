@@ -27,8 +27,8 @@
   margin: 6px;
 
   /* Visual style */
-  background-color: var(--sheerly-color-foreground);
-  color: var(--sheerly-color-background);
+  background-color: var(--sheerly-foreground);
+  color: var(--sheerly-background);
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 400;

@@ -13,18 +13,18 @@
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 20px;
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
 }
 
 .sheerly-table caption {
   margin-top: 16px;
   font-size: 14px;
   line-height: 20px;
-  color: var(--sheerly-color-muted-foreground);
+  color: var(--sheerly-muted-foreground);
 }
 
 .sheerly-table thead tr {
-  border-bottom: 1px solid var(--sheerly-color-border);
+  border-bottom: 1px solid var(--sheerly-border);
 }
 
 .sheerly-table th {
@@ -34,11 +34,11 @@
   vertical-align: middle;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--sheerly-color-foreground);
+  color: var(--sheerly-foreground);
 }
 
 .sheerly-table tbody tr {
-  border-bottom: 1px solid var(--sheerly-color-border);
+  border-bottom: 1px solid var(--sheerly-border);
   transition: background-color 0.1s ease;
 
   &:last-child {
@@ -46,11 +46,11 @@
   }
 
   &:hover {
-    background-color: var(--sheerly-color-accent);
+    background-color: var(--sheerly-accent);
   }
 
   &[data-state="selected"] {
-    background-color: var(--sheerly-color-muted);
+    background-color: var(--sheerly-muted);
   }
 }
 
@@ -61,8 +61,8 @@
 }
 
 .sheerly-table tfoot {
-  border-top: 1px solid var(--sheerly-color-border);
-  background-color: var(--sheerly-color-accent);
+  border-top: 1px solid var(--sheerly-border);
+  background-color: var(--sheerly-accent);
   font-weight: 500;
 
   & tr:last-child {

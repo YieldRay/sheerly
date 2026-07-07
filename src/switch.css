@@ -14,13 +14,13 @@
   /* Default size */
   width: 32px;
   height: 18px;
-  background-color: var(--sheerly-color-input);
+  background-color: var(--sheerly-input);
 
   &::before {
     content: "";
     display: block;
     border-radius: var(--sheerly-radius-full);
-    background-color: var(--sheerly-color-background);
+    background-color: var(--sheerly-background);
     transition: transform 0.15s ease;
     pointer-events: none;
     position: absolute;
@@ -34,16 +34,16 @@
   }
 
   &:hover {
-    background-color: var(--sheerly-color-ring);
+    background-color: var(--sheerly-ring);
   }
 
   &:checked,
   &[data-state="checked"] {
-    background-color: var(--sheerly-color-foreground);
+    background-color: var(--sheerly-foreground);
 
     &::before {
       transform: translateX(14px) translateY(-50%);
-      background-color: var(--sheerly-color-background);
+      background-color: var(--sheerly-background);
     }
   }
 
@@ -52,11 +52,11 @@
   }
 
   &:disabled {
-    background-color: var(--sheerly-color-muted);
+    background-color: var(--sheerly-muted);
     cursor: not-allowed;
 
     &::before {
-      background-color: var(--sheerly-color-input);
+      background-color: var(--sheerly-input);
     }
   }
 
