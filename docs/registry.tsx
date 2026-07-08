@@ -848,6 +848,50 @@ const popover: Component = {
   },
 }
 
+const hoverCard: Component = {
+  slug: 'hover-card',
+  name: 'Hover Card',
+  description: 'For sighted users to preview content available behind a link — hover-triggered (popover="hint" + interestfor) with a neutral card surface.',
+  controls: [
+    {
+      key: '--sheerly-hover-card-position', label: 'Position', type: 'select', default: 'block-end',
+      options: [
+        { label: 'Top', value: 'block-start' },
+        { label: 'Bottom', value: 'block-end' },
+        { label: 'Left', value: 'inline-start' },
+        { label: 'Right', value: 'inline-end' },
+      ],
+    },
+    { key: '--sheerly-hover-card-delay', label: 'Delay', type: 'text', default: '0.2s' },
+  ],
+  props: [
+    { name: 'interestfor', type: 'string', default: NONE, desc: 'id of the popover=hint content the trigger reveals on hover/focus.' },
+    { name: 'popover', type: '"hint"', default: NONE, desc: 'Native popover attribute on .sheerly-hover-card-content.' },
+    { name: '--sheerly-hover-card-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-end"', desc: 'CSS var: top, bottom, left, right.' },
+    { name: '--sheerly-hover-card-delay', type: '<time> [<time>]', default: '"0.2s"', desc: 'Trigger interest-delay (open [close]) before the card shows/hides.' },
+  ],
+  render(s) {
+    const style = cssVars(s, ['--sheerly-hover-card-position', '--sheerly-hover-card-delay'], { '--sheerly-hover-card-position': 'block-end', '--sheerly-hover-card-delay': '0.2s' })
+    return (
+      <span className="sheerly-hover-card" style={style}>
+        <button className="sheerly-button" data-variant="link" interestfor="$hc">@nextjs</button>
+        <div className="sheerly-hover-card-content" id="$hc" popover="hint" style={{ width: 320, maxWidth: 'none' }}>
+          <div className="flex gap-4">
+            <div className="sheerly-avatar">
+              <span className="sheerly-avatar-fallback">VC</span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <h4 className="text-sm font-semibold leading-none">@nextjs</h4>
+              <p className="text-sm">The React Framework – created and maintained by @vercel.</p>
+              <span className="text-xs text-(--sheerly-muted-foreground)">Joined December 2021</span>
+            </div>
+          </div>
+        </div>
+      </span>
+    )
+  },
+}
+
 const dropdownMenu: Component = {
   slug: 'dropdown-menu',
   name: 'Dropdown Menu',
@@ -1431,5 +1475,5 @@ const toggle: Component = {
 export {
   button, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
-  tabs, textarea, tooltip, avatar, popover, sheet, pagination, breadcrumb, toggle,
+  tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
 }
