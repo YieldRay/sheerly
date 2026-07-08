@@ -1,14 +1,22 @@
+/// <reference types="vite/client" />
+
 import 'react'
 
-// Sheerly targets cutting-edge HTML that React's types don't cover yet.
-// These augmentations mirror the ones the docs use (docs/vite.d.ts) so the
-// wrappers type-check against real browser features.
+// Sheerly leans on cutting-edge HTML that React's types don't cover yet:
+//   - <selectedcontent> (customizable <select> API)
+//   - interestfor (invoker for tooltips/popovers)
+//   - popover="hint" (React types allow the popover attr but not "hint")
+//   - command/commandfor (Invoker Commands API) on buttons
+//   - <dialog closedby> (light-dismiss)
+//   - focusgroup (arrow-key roving focus)
+// This single declaration file is shared by both the library wrappers (src/)
+// and the docs explorer (docs/) — both are compiled by tsconfig.app.json.
 declare module 'react' {
   interface HTMLAttributes<T> {
-    // Invoker attribute for tooltips (interestfor="id").
     interestfor?: string
-    // React types allow the popover attr but not the "hint" value.
     popover?: '' | 'auto' | 'manual' | 'hint'
+    // Focusgroup API (arrow-key roving focus) — not yet in React's types.
+    focusgroup?: string
   }
   // Invoker Commands API (command/commandfor) used by dialog, sheet, popover.
   interface ButtonHTMLAttributes<T> {

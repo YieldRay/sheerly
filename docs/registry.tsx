@@ -1321,20 +1321,38 @@ const toggle: Component = {
   ],
   render(s) {
     return (
-      <label
-        className="sheerly-toggle"
-        data-variant={s['data-variant']}
-        data-size={s['data-size']}
-      >
-        <input
-          type="checkbox"
-          checked={s.checked}
-          onChange={(e) => { s.checked = e.target.checked }}
-          disabled={s.disabled}
-        />
-        {s.icon && <ItalicIcon data-icon="inline-start" />}
-        {s.label}
-      </label>
+      <div focusgroup="toolbar wrap" aria-label="Text formatting" className="flex gap-2">
+        <label
+          className="sheerly-toggle"
+          data-variant={s['data-variant']}
+          data-size={s['data-size']}
+        >
+          <input
+            type="checkbox"
+            checked={s.checked}
+            onChange={(e) => { s.checked = e.target.checked }}
+            disabled={s.disabled}
+          />
+          {s.icon && <ItalicIcon data-icon="inline-start" />}
+          {s.label}
+        </label>
+        <label
+          className="sheerly-toggle"
+          data-variant={s['data-variant']}
+          data-size={s['data-size']}
+        >
+          <input type="checkbox" />
+          Bold
+        </label>
+        <label
+          className="sheerly-toggle"
+          data-variant={s['data-variant']}
+          data-size={s['data-size']}
+        >
+          <input type="checkbox" />
+          Underline
+        </label>
+      </div>
     )
   },
 }
