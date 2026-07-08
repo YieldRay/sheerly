@@ -848,6 +848,39 @@ const popover: Component = {
   },
 }
 
+const carousel: Component = {
+  slug: 'carousel',
+  name: 'Carousel',
+  description: 'A pure-CSS carousel (no JS) built on scroll-snap + ::scroll-button() + ::scroll-marker, per the MDN CSS Carousels guide. One slide per page; prev/next buttons and dot markers are browser-generated.',
+  controls: [
+    { key: 'slides', label: 'Slides', type: 'text', default: '5' },
+  ],
+  props: [
+    { name: 'data-name', type: 'string', default: NONE, desc: 'On each item — accessible name for its generated scroll marker.' },
+    { name: 'style="width"', type: '<length> | <percentage>', default: '100%', desc: 'Slide width (.sheerly-carousel-item defaults to 100% = one per page; 50% = two, etc.).' },
+  ],
+  render(s) {
+    const n = Math.max(1, Math.min(12, Number.parseInt(s.slides ?? '5', 10) || 5))
+    const items = Array.from({ length: n }, (_, i) => i + 1)
+    // .sheerly-carousel-item defaults to width:100% (one per page); the author
+    // still sizes the height/aspect-ratio.
+    const itemStyle: React.CSSProperties = {
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      aspectRatio: '1', border: '1px solid var(--sheerly-border)',
+      borderRadius: 'var(--sheerly-radius-xl)', fontSize: '2.25rem', fontWeight: 600,
+    }
+    return (
+      <div style={{ padding: '0 3rem' }}>
+        <ul className="sheerly-carousel" style={{ maxWidth: '20rem' } as React.CSSProperties}>
+          {items.map((i) => (
+            <li key={i} className="sheerly-carousel-item" data-name={`Slide ${i}`} style={itemStyle}>{i}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  },
+}
+
 const hoverCard: Component = {
   slug: 'hover-card',
   name: 'Hover Card',
@@ -1476,4 +1509,5 @@ export {
   button, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
+  carousel,
 }
