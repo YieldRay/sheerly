@@ -14,6 +14,7 @@ const input = globSync("**/*.html", { cwd: __dirname, exclude: ["node_modules/**
 
 // https://vite.dev/config/
 export default defineConfig({
+  root: "./",
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
