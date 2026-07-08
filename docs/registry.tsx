@@ -1503,11 +1503,71 @@ const toggle: Component = {
   },
 }
 
+const typography: Component = {
+  slug: 'typography',
+  name: 'Typography',
+  description: 'A prose wrapper. Unlike shadcn (per-element utility classes), Sheerly styles every child element (h1–h4, p, a, blockquote, ul/ol, li, code, table, …) via one .sheerly-typography class.',
+  controls: [
+    { key: 'title', label: 'Title', type: 'text', default: 'The Joke Tax' },
+    { key: 'lead', label: 'Lead text', type: 'text', default: 'Once upon a time, in a far-off land, there was a very lazy king.' },
+  ],
+  props: [
+    { name: 'data-variant', type: '"lead" | "large" | "muted"', default: UNSET, desc: 'Optional text emphasis on a child element (lead / large / muted).' },
+  ],
+  render(s) {
+    return (
+      <div className="sheerly-typography">
+        <h1>{s.title}</h1>
+        <p data-variant="lead">{s.lead}</p>
+        <h2>The King's Plan</h2>
+        <p>
+          The king thought long and hard, and finally came up with{' '}
+          <a href="#">a brilliant plan</a>: he would tax the jokes in the kingdom.
+        </p>
+        <blockquote>
+          "After all," he said, "everyone enjoys a good joke, so it's only fair
+          that they should pay for the privilege."
+        </blockquote>
+        <h3>The Joke Tax</h3>
+        <p>The king's subjects were not amused. They grumbled and complained:</p>
+        <ul>
+          <li>1st level of puns: 5 gold coins</li>
+          <li>2nd level of jokes: 10 gold coins</li>
+          <li>3rd level of one-liners: 20 gold coins</li>
+        </ul>
+        <p>
+          People stopped telling jokes. Try some <code>@sheerly/typography</code>{' '}
+          instead.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>King's Treasury</th>
+              <th>People's happiness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Empty</td>
+              <td>Overflowing</td>
+            </tr>
+            <tr>
+              <td>Full</td>
+              <td>Ecstatic</td>
+            </tr>
+          </tbody>
+        </table>
+        <p data-variant="muted">The moral: never underestimate a good laugh.</p>
+      </div>
+    )
+  },
+}
+
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
   button, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
-  carousel,
+  carousel, typography,
 }

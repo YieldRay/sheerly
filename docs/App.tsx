@@ -177,7 +177,7 @@ export function App() {
           onToggleDark={setDark}
         />
 
-        <div className="flex flex-1 items-center justify-center overflow-auto p-10 max-[900px]:min-h-[320px] max-[900px]:px-5 max-[900px]:py-8">
+        <div className="flex flex-1 items-center justify-center overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8">
           {/* Live preview: React renders the component's JSX here directly. */}
           <div className="flex items-center justify-center" ref={stageRef}>{node}</div>
         </div>
