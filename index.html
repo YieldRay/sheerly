@@ -31,17 +31,6 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      main {
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 24px;
-        gap: 20px;
-      }
-
       h1 {
         font-size: clamp(3rem, 10vw, 5rem);
         font-weight: 600;
@@ -55,21 +44,98 @@
         text-wrap: balance;
       }
 
-      .actions {
+      header {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        gap: 20px;
+      }
+
+      nav {
         display: flex;
         gap: 12px;
         margin-top: 8px;
+      }
+
+      section {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px;
+        width: 100%;
+        max-width: 64rem;
+        margin-inline: auto;
+      }
+
+      section h2 {
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      section p {
+        margin-top: 8px;
+      }
+
+      ul {
+        list-style: none;
+        margin-top: 32px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px 16px;
+        width: 100%;
+        text-align: left;
+      }
+
+      ul a {
+        color: var(--sheerly-foreground);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      ul a:hover {
+        color: var(--sheerly-muted-foreground);
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>Sheerly</h1>
-      <p>A minimal, CSS-only component library.</p>
-      <div class="actions">
-        <a href="./docs/index.html" class="sheerly-button">Documentation</a>
-        <a href="./show-case.html" class="sheerly-button" data-variant="outline">Demo</a>
-      </div>
+      <header>
+        <h1>Sheerly</h1>
+        <p>A minimal, CSS-only component library.</p>
+        <nav>
+          <a href="./docs/index.html" class="sheerly-button">Documentation</a>
+          <a href="./show-case.html" class="sheerly-button" data-variant="outline">Demo</a>
+        </nav>
+      </header>
+      <section aria-labelledby="components-heading">
+        <h2 id="components-heading">Components</h2>
+        <p>
+          Here you can find all the components available in the library. <br />
+          We are working on adding more components.
+        </p>
+        <ul id="components-list"></ul>
+      </section>
     </main>
   </body>
+  <script type="module">
+    import * as registry from "./docs/registry.tsx";
+    const components = Object.values(registry).filter(
+      (v) => typeof v === "object" && v !== null && "slug" in v && "name" in v && "render" in v,
+    );
+    const componentsList = document.getElementById("components-list");
+    components.forEach((component) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `./docs/index.html?@=${component.slug}`;
+      a.textContent = component.name;
+      li.appendChild(a);
+      componentsList.appendChild(li);
+    });
+  </script>
 </html>

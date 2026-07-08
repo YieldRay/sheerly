@@ -18,7 +18,7 @@ import { PropsPanel } from './components/PropsPanel.tsx'
 // Adding an `export const` in registry.tsx auto-surfaces it here.
 const components: Component[] = Object.values(registry).filter(
   (v): v is Component =>
-    typeof v === 'object' && v !== null && 'slug' in v && 'render' in v,
+    typeof v === 'object' && v !== null && 'slug' in v && 'name' in v && 'render' in v,
 )
 
 const SLUGS = components.map((c) => c.slug)
@@ -30,7 +30,7 @@ export function App() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
 
-  // Active component synced to ?c=<slug>.
+  // Active component synced to ?@=<slug>.
   const [activeSlug, setActiveSlug] = useQueryState(
     '@',
     parseAsStringLiteral(SLUGS).withDefault(SLUGS[0]),
