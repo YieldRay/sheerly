@@ -617,6 +617,70 @@
       </div>
     </div>
 
+    <!-- Dropdown Menu -->
+    <div class="section">
+      <h2>Dropdown Menu</h2>
+      <div class="row">
+        <!-- Basic -->
+        <span class="sheerly-dropdown-menu">
+          <button class="sheerly-button" data-variant="outline" commandfor="dm-basic" command="toggle-popover" aria-haspopup="menu">Open</button>
+          <div class="sheerly-dropdown-menu-content" id="dm-basic" popover role="menu">
+            <div class="sheerly-dropdown-menu-group" role="group">
+              <div class="sheerly-dropdown-menu-label">My Account</div>
+              <button class="sheerly-dropdown-menu-item" role="menuitem">Profile</button>
+              <button class="sheerly-dropdown-menu-item" role="menuitem">Billing</button>
+              <button class="sheerly-dropdown-menu-item" role="menuitem">Settings</button>
+            </div>
+            <div class="sheerly-dropdown-menu-separator" role="separator"></div>
+            <button class="sheerly-dropdown-menu-item" role="menuitem">GitHub</button>
+            <button class="sheerly-dropdown-menu-item" role="menuitem">Support</button>
+            <button class="sheerly-dropdown-menu-item" role="menuitem" disabled>API</button>
+          </div>
+        </span>
+
+        <!-- Shortcuts + destructive -->
+        <span class="sheerly-dropdown-menu">
+          <button class="sheerly-button" data-variant="outline" commandfor="dm-shortcuts" command="toggle-popover" aria-haspopup="menu">Account</button>
+          <div class="sheerly-dropdown-menu-content" id="dm-shortcuts" popover role="menu">
+            <button class="sheerly-dropdown-menu-item" role="menuitem">
+              Profile
+              <span class="sheerly-dropdown-menu-shortcut">⇧⌘P</span>
+            </button>
+            <button class="sheerly-dropdown-menu-item" role="menuitem">
+              Settings
+              <span class="sheerly-dropdown-menu-shortcut">⌘S</span>
+            </button>
+            <div class="sheerly-dropdown-menu-separator" role="separator"></div>
+            <button class="sheerly-dropdown-menu-item" role="menuitem" data-variant="destructive">
+              Log out
+              <span class="sheerly-dropdown-menu-shortcut">⇧⌘Q</span>
+            </button>
+          </div>
+        </span>
+
+        <!-- Submenu -->
+        <span class="sheerly-dropdown-menu">
+          <button class="sheerly-button" data-variant="outline" commandfor="dm-sub" command="toggle-popover" aria-haspopup="menu">With submenu</button>
+          <div class="sheerly-dropdown-menu-content" id="dm-sub" popover role="menu">
+            <button class="sheerly-dropdown-menu-item" role="menuitem">Team</button>
+            <div class="sheerly-dropdown-menu-sub">
+              <button class="sheerly-dropdown-menu-sub-trigger" role="menuitem" popovertarget="dm-sub-invite" popovertargetaction="toggle" aria-haspopup="menu">Invite users</button>
+              <div class="sheerly-dropdown-menu-content" id="dm-sub-invite" popover role="menu">
+                <button class="sheerly-dropdown-menu-item" role="menuitem">Email</button>
+                <button class="sheerly-dropdown-menu-item" role="menuitem">Message</button>
+                <div class="sheerly-dropdown-menu-separator" role="separator"></div>
+                <button class="sheerly-dropdown-menu-item" role="menuitem">More...</button>
+              </div>
+            </div>
+            <button class="sheerly-dropdown-menu-item" role="menuitem">
+              New Team
+              <span class="sheerly-dropdown-menu-shortcut">⌘+T</span>
+            </button>
+          </div>
+        </span>
+      </div>
+    </div>
+
     <!-- Tabs -->
     <div class="section">
       <h2>Tabs</h2>

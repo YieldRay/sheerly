@@ -208,7 +208,7 @@ const button: Component = {
         data-rounded={s['data-rounded']}
         disabled={s.disabled}
       >
-        {s.icon ? <PlusIcon data-icon="inline-start" /> : null}
+        {s.icon && <PlusIcon data-icon="inline-start" />}
         {s.label}
       </button>
     )
@@ -848,6 +848,81 @@ const popover: Component = {
   },
 }
 
+const dropdownMenu: Component = {
+  slug: 'dropdown-menu',
+  name: 'Dropdown Menu',
+  description:
+    'A click-triggered menu built on the native popover API (command/commandfor) + anchor positioning. Submenus are nested popovers opened by their own sub-trigger invoker.',
+  controls: [
+    {
+      key: '--sheerly-dropdown-menu-position', label: 'Position', type: 'select', default: 'block-end',
+      options: [
+        { label: 'Top', value: 'block-start' },
+        { label: 'Bottom', value: 'block-end' },
+        { label: 'Left', value: 'inline-start' },
+        { label: 'Right', value: 'inline-end' },
+      ],
+    },
+    { key: 'submenu', label: 'Submenu', type: 'boolean' },
+    { key: 'destructive', label: 'Destructive item', type: 'boolean' },
+    { key: 'disabled', label: 'Disable an item', type: 'boolean' },
+  ],
+  props: [
+    { name: 'command', type: '"toggle-popover" | "show-popover" | "hide-popover"', default: NONE, desc: 'Invoker command on the trigger / sub-trigger button.' },
+    { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the menu (or submenu) the button controls.' },
+    { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-dropdown-menu-content.' },
+    { name: 'data-variant', type: '"destructive"', default: UNSET, desc: 'Destructive styling on a .sheerly-dropdown-menu-item.' },
+    { name: 'popovertarget', type: 'string', default: NONE, desc: 'On a .sheerly-dropdown-menu-sub-trigger: id of the submenu it opens (use with popovertargetaction="toggle").' },
+    { name: '--sheerly-dropdown-menu-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-end"', desc: 'CSS var: top, bottom, left, right.' },
+  ],
+  render(s) {
+    const style = cssVars(s, ['--sheerly-dropdown-menu-position'], { '--sheerly-dropdown-menu-position': 'block-end' })
+    return (
+      <span className="sheerly-dropdown-menu" style={style}>
+        <button className="sheerly-button" data-variant="outline" commandfor="$menu" command="toggle-popover" aria-haspopup="menu">Open</button>
+        <div className="sheerly-dropdown-menu-content" id="$menu" popover="" role="menu">
+          <div className="sheerly-dropdown-menu-group" role="group">
+            <div className="sheerly-dropdown-menu-label">My Account</div>
+            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">
+              Profile
+              <span className="sheerly-dropdown-menu-shortcut">⇧⌘P</span>
+            </button>
+            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">
+              Billing
+              <span className="sheerly-dropdown-menu-shortcut">⌘B</span>
+            </button>
+            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover" disabled={s.disabled}>
+              Settings
+              <span className="sheerly-dropdown-menu-shortcut">⌘S</span>
+            </button>
+          </div>
+          <div className="sheerly-dropdown-menu-separator" role="separator" />
+          <div className="sheerly-dropdown-menu-group" role="group">
+            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Team</button>
+            {s.submenu && (
+              <div className="sheerly-dropdown-menu-sub">
+                <button className="sheerly-dropdown-menu-sub-trigger" role="menuitem" popoverTarget="$submenu" popoverTargetAction="toggle" aria-haspopup="menu">Invite users</button>
+                <div className="sheerly-dropdown-menu-content" id="$submenu" popover="" role="menu">
+                  <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Email</button>
+                  <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Message</button>
+                  <div className="sheerly-dropdown-menu-separator" role="separator" />
+                  <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">More...</button>
+                </div>
+              </div>
+            )}
+          </div>
+          {s.destructive && (
+            <>
+              <div className="sheerly-dropdown-menu-separator" role="separator" />
+              <button className="sheerly-dropdown-menu-item" role="menuitem" data-variant="destructive" commandfor="$menu" command="hide-popover">Log out</button>
+            </>
+          )}
+        </div>
+      </span>
+    )
+  },
+}
+
 const card: Component = {
   slug: 'card',
   name: 'Card',
@@ -877,11 +952,11 @@ const card: Component = {
         <div className="sheerly-card-content">
           <p className="text-sm">Manage how you receive updates.</p>
         </div>
-          {s.footer ? (
+        {s.footer && (
           <div className="sheerly-card-footer">
             <button className="sheerly-button">Save</button>
           </div>
-        ) : null}
+        )}
       </div>
     )
   },
@@ -1048,14 +1123,14 @@ const table: Component = {
               <td className="text-right">$150.00</td>
             </tr>
           </tbody>
-          {s.footer ? (
+          {s.footer && (
             <tfoot>
               <tr>
                 <td colSpan={2}>Total</td>
                 <td className="text-right font-medium">$400.00</td>
               </tr>
             </tfoot>
-          ) : null}
+          )}
         </table>
       </div>
     )
@@ -1257,7 +1332,7 @@ const toggle: Component = {
           onChange={(e) => { s.checked = e.target.checked }}
           disabled={s.disabled}
         />
-        {s.icon ? <ItalicIcon data-icon="inline-start" /> : null}
+        {s.icon && <ItalicIcon data-icon="inline-start" />}
         {s.label}
       </label>
     )
@@ -1267,7 +1342,7 @@ const toggle: Component = {
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
-  button, badge, alert, card, checkbox, dialog, accordion, separator, input, label,
+  button, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, sheet, pagination, toggle,
 }
