@@ -4,7 +4,7 @@
  *
  * Usage:
  *   <dialog id="d" class="sheerly-dialog" closedby="any">
- *     <button class="sheerly-dialog-close" commandfor="d" command="close" aria-label="Close">…</button>
+ *     <button class="sheerly-dialog-close" commandfor="d" command="close" aria-label="Close"></button>
  *     <div class="sheerly-dialog-header">
  *       <h3 class="sheerly-dialog-title">Title</h3>
  *       <p class="sheerly-dialog-description">Description.</p>
@@ -162,5 +162,14 @@
   & svg {
     width: 16px;
     height: 16px;
+  }
+
+  /* Default close (X) icon when no child is provided */
+  &:empty::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 }

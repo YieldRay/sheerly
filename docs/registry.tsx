@@ -31,6 +31,7 @@
 // case it is a CSS custom property applied via inline style.
 
 import type { CSSProperties, ReactNode } from 'react'
+import { PlusIcon, ItalicIcon } from './components/icons'
 
 export type ControlType = 'select' | 'boolean' | 'text'
 
@@ -141,28 +142,16 @@ const cssVars = (
   return Object.keys(merged).length ? (merged as CSSProperties) : undefined
 }
 
-const IconPlus = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M5 12h14" /><path d="M12 5v14" /></svg>
-)
-
-const IconClose = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-)
-
-const IconItalic = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><line x1="19" x2="10" y1="4" y2="4" /><line x1="14" x2="5" y1="20" y2="20" /><line x1="15" x2="9" y1="4" y2="20" /></svg>
-)
-
 // A reusable `aria-invalid` control. It's a select (true / false / unset), not
 // a boolean toggle, so render() can bind it directly: `aria-invalid={s['aria-invalid']}`.
-const ariaInvalidControl: Control = {
+const ariaInvalidControl = {
   key: 'aria-invalid', label: 'Invalid', type: 'select',
   options: [
     { label: 'Unset', value: '' },
     { label: 'True', value: 'true' },
     { label: 'False', value: 'false' },
   ],
-}
+} satisfies Control
 
 // ---------- components ----------
 
@@ -219,7 +208,7 @@ const button: Component = {
         data-rounded={s['data-rounded']}
         disabled={s.disabled}
       >
-        {s.icon ? <IconPlus data-icon="inline-start" /> : null}
+        {s.icon ? <PlusIcon data-icon="inline-start" /> : null}
         {s.label}
       </button>
     )
@@ -949,9 +938,7 @@ const dialog: Component = {
       <>
         <button className="sheerly-button" commandfor="$dialog" command="show-modal">{s.title}</button>
         <dialog className="sheerly-dialog" id="$dialog" closedby="any">
-          <button className="sheerly-dialog-close" commandfor="$dialog" command="close" aria-label="Close">
-            <IconClose />
-          </button>
+          <button className="sheerly-dialog-close" commandfor="$dialog" command="close" aria-label="Close" />
           <div className="sheerly-dialog-header">
             <h3 className="sheerly-dialog-title">{s.title}</h3>
             <p className="sheerly-dialog-description">Make changes here. Click save when you're done.</p>
@@ -1003,9 +990,7 @@ const sheet: Component = {
       <>
         <button className="sheerly-button" data-variant="outline" commandfor="$sheet" command="show-modal">Open</button>
         <dialog className="sheerly-sheet" id="$sheet" data-side={s['data-side']} closedby="any">
-          <button className="sheerly-sheet-close" commandfor="$sheet" command="close" aria-label="Close">
-            <IconClose />
-          </button>
+          <button className="sheerly-sheet-close" commandfor="$sheet" command="close" aria-label="Close" />
           <div className="sheerly-sheet-header">
             <h3 className="sheerly-sheet-title">Edit profile</h3>
             <p className="sheerly-sheet-description">Make changes to your profile here. Click save when you're done.</p>
@@ -1272,7 +1257,7 @@ const toggle: Component = {
           onChange={(e) => { s.checked = e.target.checked }}
           disabled={s.disabled}
         />
-        {s.icon ? <IconItalic data-icon="inline-start" /> : null}
+        {s.icon ? <ItalicIcon data-icon="inline-start" /> : null}
         {s.label}
       </label>
     )

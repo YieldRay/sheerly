@@ -32,7 +32,7 @@ export function App() {
 
   // Active component synced to ?c=<slug>.
   const [activeSlug, setActiveSlug] = useQueryState(
-    'c',
+    '@',
     parseAsStringLiteral(SLUGS).withDefault(SLUGS[0]),
   )
 
