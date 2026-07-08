@@ -1,0 +1,166 @@
+/*
+ * Breadcrumb — the path to the current resource as a hierarchy of links. <nav>
+ *
+ * Structure:
+ *   <nav class="sheerly-breadcrumb" aria-label="breadcrumb">
+ *     <ol class="sheerly-breadcrumb-list">
+ *       <li class="sheerly-breadcrumb-item">
+ *         <a class="sheerly-breadcrumb-link" href="#">Home</a>
+ *       </li>
+ *       <li class="sheerly-breadcrumb-separator" role="presentation" aria-hidden="true"></li>
+ *       <li class="sheerly-breadcrumb-item">
+ *         <a class="sheerly-breadcrumb-link" href="#">Components</a>
+ *       </li>
+ *       <li class="sheerly-breadcrumb-separator" role="presentation" aria-hidden="true"></li>
+ *       <li class="sheerly-breadcrumb-item">
+ *         <span class="sheerly-breadcrumb-page" role="link" aria-disabled="true" aria-current="page">Breadcrumb</span>
+ *       </li>
+ *     </ol>
+ *   </nav>
+ *
+ * The separator chevron is embedded in CSS (masked ::after) when the element is
+ * :empty — pass custom children (e.g. a dot) to override it. The ellipsis glyph
+ * is likewise embedded (masked ::before) when :empty — no <svg> child needed.
+ */
+.sheerly-breadcrumb {
+  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+}
+
+.sheerly-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sheerly-muted-foreground);
+  font-size: 14px;
+  line-height: 20px;
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .sheerly-breadcrumb-list {
+    gap: 10px;
+  }
+}
+
+.sheerly-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Link — muted, hover reveals the foreground color. */
+.sheerly-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--sheerly-radius-sm);
+  outline: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--sheerly-foreground);
+  }
+
+  &:focus-visible {
+    color: var(--sheerly-foreground);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Current page — non-interactive, foreground color. */
+.sheerly-breadcrumb-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--sheerly-foreground);
+  font-weight: 400;
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Separator — embedded chevron glyph when :empty; children override it. */
+.sheerly-breadcrumb-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sheerly-muted-foreground);
+
+  & svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:empty::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+
+/* Ellipsis — collapsed-items indicator; embedded glyph when :empty. Styled
+ * like a ghost button so an interactive trigger (button / dropdown) reveals a
+ * hover / focus surface, matching shadcn's ghost-button ellipsis. */
+.sheerly-breadcrumb-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sheerly-radius-lg);
+  background-color: transparent;
+  color: var(--sheerly-foreground);
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  & svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:empty::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3Ccircle cx='19' cy='12' r='1'/%3E%3Ccircle cx='5' cy='12' r='1'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* Interactive (a <button> trigger or a dropdown trigger): ghost-button hover. */
+  &:is(button, [role="button"], a) {
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--sheerly-accent);
+      color: var(--sheerly-accent-foreground);
+    }
+
+    &:focus-visible {
+      background-color: var(--sheerly-accent);
+      color: var(--sheerly-accent-foreground);
+      box-shadow: var(--sheerly-focus-ring);
+    }
+  }
+}

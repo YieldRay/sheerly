@@ -1288,6 +1288,75 @@ const pagination: Component = {
   },
 }
 
+const breadcrumb: Component = {
+  slug: 'breadcrumb',
+  name: 'Breadcrumb',
+  description: 'Displays the path to the current resource using a hierarchy of links.',
+  controls: [
+    {
+      key: 'separator', label: 'Separator', type: 'select', default: 'chevron',
+      options: [
+        { label: 'Chevron', value: 'chevron' },
+        { label: 'Slash', value: 'slash' },
+        { label: 'Dot', value: 'dot' },
+      ],
+    },
+    { key: 'ellipsis', label: 'Collapsed (ellipsis)', type: 'boolean' },
+  ],
+  props: [
+    { name: 'aria-current', type: '"page"', default: UNSET, desc: 'Marks the current page on .sheerly-breadcrumb-page.' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Makes the current page non-interactive.' },
+    { name: 'children', type: 'ReactNode', default: NONE, desc: 'Custom separator glyph; when empty a chevron is embedded via CSS.' },
+  ],
+  render(s) {
+    const sep = s.separator || 'chevron'
+    const glyph = sep === 'slash' ? '/' : sep === 'dot' ? '\u00B7' : ''
+    const separator = (
+      <li className="sheerly-breadcrumb-separator" role="presentation" aria-hidden="true">
+        {glyph}
+      </li>
+    )
+    return (
+      <nav className="sheerly-breadcrumb" aria-label="breadcrumb">
+        <ol className="sheerly-breadcrumb-list">
+          <li className="sheerly-breadcrumb-item">
+            <a className="sheerly-breadcrumb-link" href="#" onClick={(e) => e.preventDefault()}>Home</a>
+          </li>
+          {separator}
+          {s.ellipsis && (
+            <>
+              <li className="sheerly-breadcrumb-item">
+                <span className="sheerly-dropdown-menu">
+                  <button
+                    className="sheerly-breadcrumb-ellipsis"
+                    commandfor="$crumb-menu"
+                    command="toggle-popover"
+                    aria-haspopup="menu"
+                    aria-label="Toggle menu"
+                  />
+                  <div className="sheerly-dropdown-menu-content" id="$crumb-menu" popover="" role="menu">
+                    <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">Documentation</button>
+                    <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">Themes</button>
+                    <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">GitHub</button>
+                  </div>
+                </span>
+              </li>
+              {separator}
+            </>
+          )}
+          <li className="sheerly-breadcrumb-item">
+            <a className="sheerly-breadcrumb-link" href="#" onClick={(e) => e.preventDefault()}>Components</a>
+          </li>
+          {separator}
+          <li className="sheerly-breadcrumb-item">
+            <span className="sheerly-breadcrumb-page" role="link" aria-disabled="true" aria-current="page">Breadcrumb</span>
+          </li>
+        </ol>
+      </nav>
+    )
+  },
+}
+
 const toggle: Component = {
   slug: 'toggle',
   name: 'Toggle',
@@ -1362,5 +1431,5 @@ const toggle: Component = {
 export {
   button, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
-  tabs, textarea, tooltip, avatar, popover, sheet, pagination, toggle,
+  tabs, textarea, tooltip, avatar, popover, sheet, pagination, breadcrumb, toggle,
 }
