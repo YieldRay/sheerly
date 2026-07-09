@@ -25,7 +25,7 @@ export default defineConfig({
     }),
   ],
   build: {
-    outDir: "dist",
+    outDir: "lib",
     emptyOutDir: true,
     cssMinify: true,
     // lib mode defaults cssCodeSplit off; turn it on so each CSS entry is
@@ -39,7 +39,6 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
-      // Don't bundle peer deps into the library output.
       external: ["react", "react-dom", "react/jsx-runtime"],
       output: {
         assetFileNames: "[name][extname]",

@@ -177,9 +177,9 @@ export function App() {
           onToggleDark={setDark}
         />
 
-        <div className="flex flex-1 items-center justify-center overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8">
+        <div className="flex-1 overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8">
           {/* Live preview: React renders the component's JSX here directly. */}
-          <div className="flex items-center justify-center" ref={stageRef}>{node}</div>
+          <div className="min-h-full flex items-center justify-center"  ref={stageRef}>{node}</div>
         </div>
 
         <CodePanel filename={`${active.slug}.html`} snippet={snippet} copied={copied} onCopy={copy} />

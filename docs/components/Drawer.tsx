@@ -35,7 +35,7 @@ export function Drawer({
         aria-label="Components"
       >
         <div className="mb-5 flex items-center justify-between">
-          <div className="text-docs-fg"><Logo /></div>
+          <a href="./" className="text-docs-fg"><Logo /></a>
           <IconButton onClick={onClose} label="Close navigation"><CloseIcon /></IconButton>
         </div>
         <NavList components={components} activeSlug={activeSlug} onSelect={onSelect} />
