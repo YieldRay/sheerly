@@ -27,6 +27,7 @@ export function App() {
   const [dark, setDark] = useState(false)
   const [copied, setCopied] = useState(false)
   const [snippet, setSnippet] = useState('')
+  const [sheerlyOnly, setSheerlyOnly] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -110,8 +111,8 @@ export function App() {
 
   // After React commits the preview, read the real DOM back as the snippet.
   useLayoutEffect(() => {
-    if (stageRef.current) setSnippet(serialize(stageRef.current))
-  }, [node])
+    if (stageRef.current) setSnippet(serialize(stageRef.current, sheerlyOnly))
+  }, [node, sheerlyOnly])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -182,7 +183,14 @@ export function App() {
           <div className="min-h-full flex items-center justify-center"  ref={stageRef}>{node}</div>
         </div>
 
-        <CodePanel filename={`${active.slug}.html`} snippet={snippet} copied={copied} onCopy={copy} />
+        <CodePanel
+          filename={`${active.slug}.html`}
+          snippet={snippet}
+          copied={copied}
+          onCopy={copy}
+          sheerlyOnly={sheerlyOnly}
+          onToggleSheerlyOnly={setSheerlyOnly}
+        />
       </main>
 
       <PropsPanel active={active} state={state} onSetProp={setProp} />

@@ -4,7 +4,7 @@
 const VOID_TAGS = new Set(['input', 'img', 'br', 'hr', 'source', 'track', 'wbr', 'col', 'area', 'base', 'embed', 'link', 'meta', 'param'])
 
 /** Pretty-print a live DOM node into indented, HTML-source-like markup. */
-function formatNode(node: Node, indent = 0): string {
+function formatNode(node: Node, indent = 0, sheerlyOnly = false): string {
   const pad = '  '.repeat(indent)
   if (node.nodeType === Node.TEXT_NODE) {
     const text = node.textContent?.trim() ?? ''
@@ -17,6 +17,14 @@ function formatNode(node: Node, indent = 0): string {
   const parts = Array.from(el.attributes)
     // Drop the readonly attr we add purely to silence React controlled-input warnings.
     .filter((a) => a.name !== 'readonly')
+    // When requested, keep only sheerly-* class names, dropping utility classes.
+    .map((a) => {
+      if (!sheerlyOnly || a.name !== 'class') return a
+      const kept = a.value.split(/\s+/).filter((c) => c.startsWith('sheerly-')).join(' ')
+      return { name: a.name, value: kept }
+    })
+    // A class attribute left empty by filtering is omitted entirely.
+    .filter((a) => !(sheerlyOnly && a.name === 'class' && a.value === ''))
     .map((a) => (a.value === '' ? a.name : `${a.name}="${a.value}"`))
 
   // Some states live as DOM *properties*, not attributes (React sets them that
@@ -35,7 +43,7 @@ function formatNode(node: Node, indent = 0): string {
   if (VOID_TAGS.has(tag)) return pad + open.replace(/>$/, ' />')
 
   const children = Array.from(el.childNodes)
-    .map((c) => formatNode(c, indent + 1))
+    .map((c) => formatNode(c, indent + 1, sheerlyOnly))
     .filter(Boolean)
 
   if (children.length === 0) return `${pad}${open}</${tag}>`
@@ -47,9 +55,9 @@ function formatNode(node: Node, indent = 0): string {
   return `${pad}${open}\n${children.join('\n')}\n${pad}</${tag}>`
 }
 
-export function serialize(container: HTMLElement): string {
+export function serialize(container: HTMLElement, sheerlyOnly = false): string {
   return Array.from(container.childNodes)
-    .map((n) => formatNode(n, 0))
+    .map((n) => formatNode(n, 0, sheerlyOnly))
     .filter(Boolean)
     .join('\n')
 }
