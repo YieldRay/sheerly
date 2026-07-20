@@ -4,6 +4,7 @@
   min-width: 0;
   border-radius: var(--sheerly-radius-lg);
   border: 1px solid var(--sheerly-input);
+  box-sizing: border-box;
   background-color: transparent;
   padding: 0 10px;
   font-family: "Geist Sans", system-ui, -apple-system, sans-serif;

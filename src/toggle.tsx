@@ -1,5 +1,5 @@
 import type { ChangeEventHandler, LabelHTMLAttributes, ReactNode } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 export interface ToggleProps
   extends Omit<LabelHTMLAttributes<HTMLLabelElement>, 'onChange'> {
@@ -17,6 +17,13 @@ export interface ToggleProps
   children?: ReactNode
 }
 
+/**
+ * A two-state toggle button. Works uncontrolled (no JS) or controlled via
+ * `pressed` / `onPressedChange`.
+ *
+ * @example
+ * <Toggle defaultPressed data-variant="outline">Bold</Toggle>
+ */
 export function Toggle({
   className,
   pressed,

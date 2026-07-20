@@ -1,12 +1,33 @@
-import type { HTMLAttributes } from 'react'
-import { cn } from './cn'
+import type { ElementType, HTMLAttributes } from 'react'
+import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  'data-size'?: 'default' | 'sm'
-}
+export type CardProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  { 'data-size'?: 'default' | 'sm' }
+>
 
-export function Card({ className, ...props }: CardProps) {
-  return <div className={cn('sheerly-card', className)} {...props} />
+/**
+ * A surface container. Compose with the sub-parts below.
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `div`).
+ *
+ * @example
+ * <Card as="article">
+ *   <CardHeader>
+ *     <CardTitle>Notifications</CardTitle>
+ *     <CardDescription>You have 3 unread.</CardDescription>
+ *   </CardHeader>
+ *   <CardContent>…</CardContent>
+ * </Card>
+ */
+export function Card<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: CardProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-card', className)} {...props} />
 }
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {

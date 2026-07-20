@@ -1,10 +1,32 @@
-import type { ButtonHTMLAttributes, HTMLAttributes } from 'react'
-import { cn } from './cn'
+import type { ButtonHTMLAttributes, ElementType, HTMLAttributes } from 'react'
+import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export type TabsProps = HTMLAttributes<HTMLDivElement>
+export type TabsProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function Tabs({ className, ...props }: TabsProps) {
-  return <div className={cn('sheerly-tabs', className)} {...props} />
+/**
+ * A tabbed interface. Compose a <TabsList> of <TabsTrigger>s with matching
+ * <TabsContent> panels (hide inactive panels with `hidden`).
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `div`).
+ *
+ * @example
+ * <Tabs>
+ *   <TabsList>
+ *     <TabsTrigger aria-selected>Account</TabsTrigger>
+ *     <TabsTrigger>Password</TabsTrigger>
+ *   </TabsList>
+ *   <TabsContent>…</TabsContent>
+ *   <TabsContent hidden>…</TabsContent>
+ * </Tabs>
+ */
+export function Tabs<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: TabsProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-tabs', className)} {...props} />
 }
 
 export interface TabsListProps extends HTMLAttributes<HTMLDivElement> {

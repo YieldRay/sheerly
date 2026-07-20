@@ -1,9 +1,17 @@
 import type { HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 export type PopoverProps = HTMLAttributes<HTMLSpanElement>
 
-/** Wrapper carrying the anchor. Nest the trigger button + content inside. */
+/**
+ * Wrapper carrying the anchor. Nest the trigger button + content inside.
+ *
+ * @example
+ * <Popover>
+ *   <Button commandfor="p" command="toggle-popover">Open</Button>
+ *   <PopoverContent id="p" popover>Place content here.</PopoverContent>
+ * </Popover>
+ */
 export function Popover({ className, ...props }: PopoverProps) {
   return <span className={cn('sheerly-popover', className)} {...props} />
 }

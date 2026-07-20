@@ -1,7 +1,18 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
-/** Wrapper carrying the anchor. Nest the trigger button + content inside. */
+/**
+ * Wrapper carrying the anchor. Nest the trigger button + content inside.
+ *
+ * @example
+ * <DropdownMenu>
+ *   <Button commandfor="m" command="toggle-popover">Open</Button>
+ *   <DropdownMenuContent id="m" popover role="menu">
+ *     <DropdownMenuItem>Profile</DropdownMenuItem>
+ *     <DropdownMenuItem data-variant="destructive">Sign out</DropdownMenuItem>
+ *   </DropdownMenuContent>
+ * </DropdownMenu>
+ */
 export function DropdownMenu({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
   return <span className={cn('sheerly-dropdown-menu', className)} {...props} />
 }

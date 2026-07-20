@@ -1,6 +1,18 @@
 import type { AnchorHTMLAttributes, HTMLAttributes, OlHTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
+/**
+ * A path hierarchy of links.
+ *
+ * @example
+ * <Breadcrumb>
+ *   <BreadcrumbList>
+ *     <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+ *     <BreadcrumbSeparator />
+ *     <BreadcrumbItem><BreadcrumbPage>Docs</BreadcrumbPage></BreadcrumbItem>
+ *   </BreadcrumbList>
+ * </Breadcrumb>
+ */
 export function Breadcrumb({ className, ...props }: HTMLAttributes<HTMLElement>) {
   return (
     <nav

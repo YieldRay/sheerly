@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, DialogHTMLAttributes, HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 export interface SheetProps extends DialogHTMLAttributes<HTMLDialogElement> {
   'data-side'?: 'right' | 'left' | 'top' | 'bottom'
@@ -9,6 +9,13 @@ export interface SheetProps extends DialogHTMLAttributes<HTMLDialogElement> {
  * Native <dialog> that slides in from an edge. Open via invoker command
  * (`command="show-modal"`) or `.showModal()`. Add `closedby="any"` for
  * light-dismiss.
+ *
+ * @example
+ * <button commandfor="s" command="show-modal">Open</button>
+ * <Sheet id="s" data-side="right" closedby="any">
+ *   <SheetHeader><SheetTitle>Filters</SheetTitle></SheetHeader>
+ *   <SheetBody>…</SheetBody>
+ * </Sheet>
  */
 export function Sheet({ className, ...props }: SheetProps) {
   return <dialog className={cn('sheerly-sheet', className)} {...props} />

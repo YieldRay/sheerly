@@ -1,9 +1,16 @@
 import type { ButtonHTMLAttributes, DialogHTMLAttributes, HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 /**
  * Native <dialog>. Open via invoker command (`command="show-modal"`) or
  * `.showModal()`. Add `closedby="any"` for light-dismiss.
+ *
+ * @example
+ * <button commandfor="d" command="show-modal">Open</button>
+ * <Dialog id="d" closedby="any">
+ *   <DialogHeader><DialogTitle>Confirm</DialogTitle></DialogHeader>
+ *   <DialogFooter><DialogClose command="close" commandfor="d">Cancel</DialogClose></DialogFooter>
+ * </Dialog>
  */
 export function Dialog({ className, ...props }: DialogHTMLAttributes<HTMLDialogElement>) {
   return <dialog className={cn('sheerly-dialog', className)} {...props} />

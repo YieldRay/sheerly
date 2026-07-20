@@ -1,9 +1,17 @@
 import type { HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 export type TooltipProps = HTMLAttributes<HTMLSpanElement>
 
-/** Wrapper carrying the anchor. Nest the trigger + content inside. */
+/**
+ * Wrapper carrying the anchor. Nest the trigger + content inside.
+ *
+ * @example
+ * <Tooltip>
+ *   <Button interestfor="tt">Hover me</Button>
+ *   <TooltipContent id="tt" popover="hint">More info</TooltipContent>
+ * </Tooltip>
+ */
 export function Tooltip({ className, ...props }: TooltipProps) {
   return <span className={cn('sheerly-tooltip', className)} {...props} />
 }

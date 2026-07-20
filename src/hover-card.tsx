@@ -1,9 +1,17 @@
 import type { HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 export type HoverCardProps = HTMLAttributes<HTMLSpanElement>
 
-/** Wrapper carrying the anchor. Nest the trigger + content inside. */
+/**
+ * Wrapper carrying the anchor. Nest the trigger + content inside.
+ *
+ * @example
+ * <HoverCard>
+ *   <a href="/user/ada" interestfor="hc">@ada</a>
+ *   <HoverCardContent id="hc" popover="hint">Ada Lovelace — 1815</HoverCardContent>
+ * </HoverCard>
+ */
 export function HoverCard({ className, ...props }: HoverCardProps) {
   return <span className={cn('sheerly-hover-card', className)} {...props} />
 }

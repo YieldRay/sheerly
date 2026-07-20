@@ -2,7 +2,6 @@
 // The core library is CSS-only; import this entry only if you want typed JSX.
 // You still need to import the stylesheet: `import 'sheerly/index.css'`.
 
-export * from './cn'
 export * from './accordion'
 export * from './alert'
 export * from './avatar'

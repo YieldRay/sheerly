@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   'data-variant'?:
@@ -25,6 +25,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   'data-rounded'?: 'full'
 }
 
+/**
+ * A button. Defaults to the primary variant; set `data-variant` / `data-size`
+ * to change it.
+ *
+ * @example
+ * <Button data-variant="secondary">Save</Button>
+ */
 export function Button({ className, ...props }: ButtonProps) {
   return <button className={cn('sheerly-button', className)} {...props} />
 }

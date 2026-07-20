@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
 export type CarouselProps = HTMLAttributes<HTMLDivElement>
 
@@ -14,6 +14,12 @@ export type CarouselProps = HTMLAttributes<HTMLDivElement>
  * component sets no gap on purpose (a fixed basis + gap breaks first/last
  * snapping, so the prev/next buttons wouldn't disable and end dots wouldn't
  * highlight).
+ *
+ * @example
+ * <Carousel>
+ *   <CarouselItem data-name="Slide 1">…</CarouselItem>
+ *   <CarouselItem data-name="Slide 2">…</CarouselItem>
+ * </Carousel>
  */
 export function Carousel({ className, ...props }: CarouselProps) {
   return <div className={cn('sheerly-carousel', className)} {...props} />

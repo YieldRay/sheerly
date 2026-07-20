@@ -1,6 +1,18 @@
 import type { AnchorHTMLAttributes, HTMLAttributes } from 'react'
-import { cn } from './cn'
+import { cn } from './utils/cn'
 
+/**
+ * Page navigation. Mark the current page's link with `isActive`.
+ *
+ * @example
+ * <Pagination>
+ *   <PaginationContent>
+ *     <PaginationItem><PaginationPrevious href="#" /></PaginationItem>
+ *     <PaginationItem><PaginationLink href="#" isActive>1</PaginationLink></PaginationItem>
+ *     <PaginationItem><PaginationNext href="#" /></PaginationItem>
+ *   </PaginationContent>
+ * </Pagination>
+ */
 export function Pagination({ className, ...props }: HTMLAttributes<HTMLElement>) {
   return (
     <nav
