@@ -28,7 +28,7 @@ export function ControlField({ control, value, present, onChange }: {
         )}
         {control.type === 'text' && (
           <input
-            className="h-[30px] w-[150px] rounded-lg border border-docs-border bg-docs-bg px-2.5 text-right text-sm text-docs-fg outline-none focus:border-docs-muted"
+            className="h-[30px] w-[150px] rounded-lg border border-docs-border bg-docs-bg px-2.5 text-sm text-docs-fg outline-none focus:border-docs-muted"
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}

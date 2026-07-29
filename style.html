@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sheerly — design tokens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Geist Sans", "Geist", system-ui, -apple-system, sans-serif;
+        background-color: var(--sheerly-background);
+        color: var(--sheerly-foreground);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      code,
+      .mono {
+        font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .page {
+        max-width: 72rem;
+        margin-inline: auto;
+        padding: 40px 24px 80px;
+      }
+
+      header.hero {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      header.hero h1 {
+        font-size: 2.25rem;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+
+      header.hero p {
+        margin-top: 8px;
+        max-width: 40rem;
+        color: var(--sheerly-muted-foreground);
+        text-wrap: balance;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--sheerly-muted-foreground);
+      }
+
+      section {
+        margin-top: 48px;
+      }
+
+      section > h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      section > p.section-desc {
+        margin-top: 4px;
+        margin-bottom: 20px;
+        color: var(--sheerly-muted-foreground);
+        font-size: 14px;
+      }
+
+      /* Color swatch grid */
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 16px;
+      }
+
+      .swatch {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .swatch .chip {
+        height: 72px;
+        border-radius: var(--sheerly-radius-lg);
+        box-shadow: inset 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 12%);
+      }
+
+      /* Paired chip: shows a fg token on top of its surface */
+      .swatch .chip.paired {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .swatch .meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .swatch .name {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .swatch .var {
+        font-size: 11.5px;
+        color: var(--sheerly-muted-foreground);
+        word-break: break-all;
+      }
+
+      .swatch .val {
+        font-size: 11px;
+        color: var(--sheerly-muted-foreground);
+      }
+
+      /* Radius row */
+      .radius-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+      }
+
+      .radius-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
+        border-radius: var(--sheerly-radius-lg);
+        box-shadow: inset 0 0 0 1px var(--sheerly-border);
+        text-align: center;
+      }
+
+      .radius-item .box {
+        width: 100%;
+        height: 56px;
+        background-color: var(--sheerly-muted);
+        box-shadow: inset 0 0 0 1px var(--sheerly-border);
+      }
+
+      /* Generic token list (radius meta, misc) */
+      .token-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        text-align: center;
+      }
+
+      .token-meta .var {
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .token-meta .val {
+        font-size: 11px;
+        color: var(--sheerly-muted-foreground);
+      }
+
+      /* Misc tokens (focus ring, radius-full) */
+      .misc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+      }
+
+      .misc-item {
+        padding: 20px;
+        border-radius: var(--sheerly-radius-lg);
+        box-shadow: inset 0 0 0 1px var(--sheerly-border);
+      }
+
+      .misc-item .demo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 56px;
+        margin-bottom: 14px;
+      }
+
+      .focus-demo {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--sheerly-radius-lg);
+        background-color: var(--sheerly-background);
+        box-shadow: var(--sheerly-focus-ring);
+      }
+
+      .pill-demo {
+        width: 72px;
+        height: 32px;
+        border-radius: var(--sheerly-radius-full);
+        background-color: var(--sheerly-primary);
+      }
+
+      .footer-note {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--sheerly-border);
+        font-size: 13px;
+        color: var(--sheerly-muted-foreground);
+      }
+
+      .footer-note code {
+        color: var(--sheerly-foreground);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <h1>Design Tokens</h1>
+          <p>
+            Every <code>--sheerly-*</code> CSS custom property shipped by the library. Reference these
+            variables in your own CSS to stay on-theme. Toggle dark mode to preview both palettes; all
+            color tokens are resolved live from the stylesheet.
+          </p>
+        </div>
+        <label class="toolbar">
+          <input type="checkbox" class="sheerly-switch" role="switch" id="dark-toggle" />
+          <span>Dark mode</span>
+        </label>
+      </header>
+
+      <section>
+        <h2>Semantic colors</h2>
+        <p class="section-desc">Foreground/background pairs and semantic surfaces.</p>
+        <div class="swatch-grid" id="colors-semantic"></div>
+      </section>
+
+      <section>
+        <h2>Sidebar colors</h2>
+        <p class="section-desc">Dedicated palette for sidebar / navigation surfaces.</p>
+        <div class="swatch-grid" id="colors-sidebar"></div>
+      </section>
+
+      <section>
+        <h2>Radii</h2>
+        <p class="section-desc">
+          Derived from <code>--sheerly-radius</code> (0.625rem base). Buttons/inputs use
+          <code>lg</code>, cards/dialogs use <code>xl</code>.
+        </p>
+        <div class="radius-grid" id="radii"></div>
+      </section>
+
+      <section>
+        <h2>Utility</h2>
+        <p class="section-desc">Pill radius and the standard focus ring.</p>
+        <div class="misc-grid">
+          <div class="misc-item">
+            <div class="demo"><div class="focus-demo"></div></div>
+            <div class="token-meta" style="text-align: left">
+              <span class="var mono">--sheerly-focus-ring</span>
+              <span class="val" id="focus-ring-val"></span>
+            </div>
+          </div>
+          <div class="misc-item">
+            <div class="demo"><div class="pill-demo"></div></div>
+            <div class="token-meta" style="text-align: left">
+              <span class="var mono">--sheerly-radius-full</span>
+              <span class="val" id="radius-full-val"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        Usage: <code>color: var(--sheerly-foreground);</code> — apply the <code>.dark</code> class on any
+        ancestor to switch to the dark palette. See the
+        <a href="./docs/index.html" class="sheerly-button" data-variant="link" style="padding: 0"
+          >component docs</a
+        >
+        for how these tokens compose into components.
+      </p>
+    </div>
+
+    <script type="module">
+      // Token definitions — the single list of --sheerly-* tokens the library ships.
+      // `fg` pairs a foreground token onto a surface chip so contrast is visible.
+      const semantic = [
+        { name: "Background", bg: "--sheerly-background", fg: "--sheerly-foreground" },
+        { name: "Foreground", bg: "--sheerly-foreground", fg: "--sheerly-background" },
+        { name: "Card", bg: "--sheerly-card", fg: "--sheerly-card-foreground" },
+        { name: "Popover", bg: "--sheerly-popover", fg: "--sheerly-popover-foreground" },
+        { name: "Primary", bg: "--sheerly-primary", fg: "--sheerly-primary-foreground" },
+        { name: "Secondary", bg: "--sheerly-secondary", fg: "--sheerly-secondary-foreground" },
+        { name: "Muted", bg: "--sheerly-muted", fg: "--sheerly-muted-foreground" },
+        { name: "Accent", bg: "--sheerly-accent", fg: "--sheerly-accent-foreground" },
+        { name: "Destructive", bg: "--sheerly-destructive" },
+        { name: "Border", bg: "--sheerly-border" },
+        { name: "Input", bg: "--sheerly-input" },
+        { name: "Ring", bg: "--sheerly-ring" },
+      ];
+
+      const sidebar = [
+        { name: "Sidebar", bg: "--sheerly-sidebar", fg: "--sheerly-sidebar-foreground" },
+        {
+          name: "Sidebar Primary",
+          bg: "--sheerly-sidebar-primary",
+          fg: "--sheerly-sidebar-primary-foreground",
+        },
+        {
+          name: "Sidebar Accent",
+          bg: "--sheerly-sidebar-accent",
+          fg: "--sheerly-sidebar-accent-foreground",
+        },
+        { name: "Sidebar Border", bg: "--sheerly-sidebar-border" },
+        { name: "Sidebar Ring", bg: "--sheerly-sidebar-ring" },
+      ];
+
+      const radii = [
+        { name: "sm", var: "--sheerly-radius-sm" },
+        { name: "md", var: "--sheerly-radius-md" },
+        { name: "lg (base)", var: "--sheerly-radius-lg" },
+        { name: "xl", var: "--sheerly-radius-xl" },
+        { name: "2xl", var: "--sheerly-radius-2xl" },
+      ];
+
+      const root = document.documentElement;
+      // Read a resolved custom-property value from a probe element so we show the
+      // actual computed color/length (respecting the active .dark theme).
+      const resolve = (token) => getComputedStyle(root).getPropertyValue(token).trim();
+
+      function renderColors(list, mountId) {
+        const mount = document.getElementById(mountId);
+        mount.replaceChildren(
+          ...list.map((t) => {
+            const el = document.createElement("div");
+            el.className = "swatch";
+            const paired = t.fg
+              ? `<div class="chip paired" style="background:var(${t.bg});color:var(${t.fg})">Aa</div>`
+              : `<div class="chip" style="background:var(${t.bg})"></div>`;
+            el.innerHTML = `
+              ${paired}
+              <div class="meta">
+                <span class="name">${t.name}</span>
+                <span class="var mono">${t.bg}</span>
+                <span class="val" data-token="${t.bg}"></span>
+              </div>`;
+            return el;
+          }),
+        );
+      }
+
+      function renderRadii() {
+        const mount = document.getElementById("radii");
+        mount.replaceChildren(
+          ...radii.map((r) => {
+            const el = document.createElement("div");
+            el.className = "radius-item";
+            el.innerHTML = `
+              <div class="box" style="border-radius:var(${r.var})"></div>
+              <div class="token-meta">
+                <span class="var mono">${r.name}</span>
+                <span class="val" data-token="${r.var}"></span>
+              </div>`;
+            return el;
+          }),
+        );
+      }
+
+      // Fill in every [data-token] with its live resolved value; re-run on theme change.
+      function refreshValues() {
+        document.querySelectorAll("[data-token]").forEach((n) => {
+          n.textContent = resolve(n.dataset.token) || "—";
+        });
+        const fr = document.getElementById("focus-ring-val");
+        if (fr) fr.textContent = resolve("--sheerly-focus-ring") || "—";
+        const rf = document.getElementById("radius-full-val");
+        if (rf) rf.textContent = resolve("--sheerly-radius-full") || "—";
+      }
+
+      renderColors(semantic, "colors-semantic");
+      renderColors(sidebar, "colors-sidebar");
+      renderRadii();
+      refreshValues();
+
+      const toggle = document.getElementById("dark-toggle");
+      toggle.addEventListener("change", () => {
+        root.classList.toggle("dark", toggle.checked);
+        refreshValues();
+      });
+    </script>
+  </body>
+</html>

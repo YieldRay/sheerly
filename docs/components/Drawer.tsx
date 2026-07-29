@@ -22,7 +22,7 @@ export function Drawer({
 }) {
   const dataOpen = open ? 'true' : 'false'
   return (
-    <div className="hidden data-[open=true]:max-[900px]:block" data-open={dataOpen}>
+    <div className="relative z-50 hidden data-[open=true]:max-[900px]:block" data-open={dataOpen}>
       <div
         className="fixed inset-0 bg-black/40 opacity-0 transition-opacity duration-200 data-[open=true]:opacity-100"
         data-open={dataOpen}

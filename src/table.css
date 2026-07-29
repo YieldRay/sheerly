@@ -1,6 +1,5 @@
 /* Wrapper enabling horizontal scroll on overflow */
 .sheerly-table-container {
-  position: relative;
   width: 100%;
   overflow-x: auto;
 }

@@ -1,6 +1,5 @@
 /* Avatar — circular image with initials fallback */
 .sheerly-avatar {
-  position: relative;
   display: flex;
   flex-shrink: 0;
   overflow: hidden;

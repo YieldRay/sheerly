@@ -1244,6 +1244,61 @@ const skeleton: Component = {
   },
 }
 
+const scrollbar: Component = {
+  slug: 'scrollbar',
+  name: 'Scrollbar',
+  description: 'A scroll container with a thin, theme-tinted scrollbar (matching the select picker).',
+  controls: [
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'vertical',
+      options: [
+        { label: 'Vertical', value: 'vertical' },
+        { label: 'Horizontal', value: 'horizontal' },
+      ],
+    },
+  ],
+  props: [
+    { name: 'data-orientation', type: '"vertical" | "horizontal"', default: '"vertical"', desc: 'Applies the matching overflow (vertical/horizontal) so the class is enough.' },
+    { name: 'style', type: 'Inline', default: NONE, desc: 'Set max-height / max-width (and overflow if not using data-orientation) inline.' },
+  ],
+  render(s) {
+    const horizontal = s['data-orientation'] === 'horizontal'
+    if (horizontal) {
+      return (
+        <div
+          className="sheerly-scrollbar w-70 rounded-lg border border-[var(--sheerly-border)] p-3"
+          data-orientation="horizontal"
+        >
+          <div className="flex gap-3">
+            {Array.from({ length: 12 }, (_, i) => (
+              <div
+                key={i}
+                className="flex h-16 w-24 shrink-0 items-center justify-center rounded-md bg-[var(--sheerly-muted)] text-sm"
+              >
+                Item {i + 1}
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div
+        className="sheerly-scrollbar w-70 max-h-40 rounded-lg border border-[var(--sheerly-border)] p-3"
+        data-orientation="vertical"
+      >
+        <div className="flex flex-col gap-2 text-sm">
+          {Array.from({ length: 16 }, (_, i) => (
+            <div key={i} className="rounded-md bg-[var(--sheerly-muted)] px-3 py-2">
+              Row {i + 1}
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  },
+}
+
 const radio: Component = {
   slug: 'radio',
   name: 'Radio',
@@ -1567,7 +1622,7 @@ const typography: Component = {
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
   button, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
-  kbd, progress, radio, select, skeleton, slider, spinner, switchComp, table,
+  kbd, progress, radio, scrollbar, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
   carousel, typography,
 }
