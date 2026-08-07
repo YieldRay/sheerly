@@ -148,7 +148,7 @@ export function App() {
   }
 
   return (
-    <div className="grid h-screen grid-cols-[220px_1fr_360px] overflow-hidden font-sans text-docs-fg max-[900px]:h-auto max-[900px]:min-h-screen max-[900px]:grid-cols-1 max-[900px]:overflow-visible">
+    <div className="grid h-screen grid-cols-[220px_1fr_480px] overflow-hidden font-sans text-docs-fg max-[900px]:h-auto max-[900px]:min-h-screen max-[900px]:grid-cols-1 max-[900px]:overflow-visible">
       <Sidebar
         components={components}
         activeSlug={activeSlug}

@@ -19,7 +19,7 @@ export function Sidebar({
 }) {
   return (
     <aside className="flex flex-col overflow-y-auto border-r border-docs-border px-5 py-[22px] max-[900px]:hidden">
-      <a href="./" className="mb-7 text-docs-fg"><Logo /></a>
+      <a href="../" className="mb-7 text-docs-fg"><Logo /></a>
       <NavList components={components} activeSlug={activeSlug} onSelect={onSelect} />
       <div className="mt-6 flex flex-col gap-3.5">
         <div className="flex items-center gap-2.5 text-[13px] text-docs-muted">

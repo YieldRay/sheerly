@@ -21,18 +21,18 @@ export function CodePanel({
 }) {
   return (
     <div className="mx-7 mb-7 shrink-0 overflow-hidden rounded-xl border border-docs-border bg-docs-panel max-[900px]:mx-5 max-[900px]:mb-5">
-      <div className="flex items-center justify-between border-b border-docs-border px-4 py-3">
+      <div className="flex items-center justify-between border-b border-docs-border px-4 py-3 gap-4 max-[900px]:px-3 max-[900px]:py-2">
         <span className="font-mono text-[13px] text-docs-fg">{filename}</span>
         <div className="flex items-center gap-4">
-          <label className="flex cursor-pointer items-center gap-2 font-sans text-[13px] text-docs-muted">
-            sheerly-* only
+          <label className="flex cursor-pointer items-center gap-1 font-sans text-[12px] text-docs-muted leading-2.5">
             <Toggle on={sheerlyOnly} onChange={onToggleSheerlyOnly} />
+            sheerly-* only
           </label>
           <button
-            className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent font-sans text-[13px] text-docs-muted transition-colors duration-100 hover:text-docs-fg"
+            className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent font-sans text-[12px] text-docs-muted transition-colors duration-100 hover:text-docs-fg leading-2.5"
             onClick={onCopy}
           >
-            <CopyIcon />
+            <CopyIcon className="shrink-0" />
             {copied ? 'Copied' : 'Copy snippet'}
           </button>
         </div>
