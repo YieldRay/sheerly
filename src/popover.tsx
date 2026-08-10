@@ -1,7 +1,8 @@
-import type { HTMLAttributes } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export type PopoverProps = HTMLAttributes<HTMLSpanElement>
+export type PopoverProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
 /**
  * Wrapper carrying the anchor. Nest the trigger button + content inside.
@@ -12,13 +13,23 @@ export type PopoverProps = HTMLAttributes<HTMLSpanElement>
  *   <PopoverContent id="p" popover>Place content here.</PopoverContent>
  * </Popover>
  */
-export function Popover({ className, ...props }: PopoverProps) {
-  return <span className={cn('sheerly-popover', className)} {...props} />
+export function Popover<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: PopoverProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-popover', className)} {...props} />
 }
 
-export type PopoverContentProps = HTMLAttributes<HTMLDivElement>
+export type PopoverContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
 /** The floating panel. Give it `popover` and an `id` matched by the trigger's `commandfor`. */
-export function PopoverContent({ className, ...props }: PopoverContentProps) {
-  return <div className={cn('sheerly-popover-content', className)} {...props} />
+export function PopoverContent<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: PopoverContentProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-popover-content', className)} {...props} />
 }

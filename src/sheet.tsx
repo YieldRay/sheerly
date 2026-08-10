@@ -1,5 +1,6 @@
-import type { ButtonHTMLAttributes, DialogHTMLAttributes, HTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, DialogHTMLAttributes, ElementType } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
 export interface SheetProps extends DialogHTMLAttributes<HTMLDialogElement> {
   'data-side'?: 'right' | 'left' | 'top' | 'bottom'
@@ -21,27 +22,59 @@ export function Sheet({ className, ...props }: SheetProps) {
   return <dialog className={cn('sheerly-sheet', className)} {...props} />
 }
 
-export function SheetHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-sheet-header', className)} {...props} />
-}
+export type SheetHeaderProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function SheetTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('sheerly-sheet-title', className)} {...props} />
-}
-
-export function SheetDescription({
+export function SheetHeader<T extends ElementType = 'div'>({
+  as,
   className,
   ...props
-}: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('sheerly-sheet-description', className)} {...props} />
+}: SheetHeaderProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-sheet-header', className)} {...props} />
 }
 
-export function SheetBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-sheet-body', className)} {...props} />
+export type SheetTitleProps<T extends ElementType = 'h3'> = PolymorphicProps<T>
+
+export function SheetTitle<T extends ElementType = 'h3'>({
+  as,
+  className,
+  ...props
+}: SheetTitleProps<T>) {
+  const Tag = as ?? 'h3'
+  return <Tag className={cn('sheerly-sheet-title', className)} {...props} />
 }
 
-export function SheetFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-sheet-footer', className)} {...props} />
+export type SheetDescriptionProps<T extends ElementType = 'p'> = PolymorphicProps<T>
+
+export function SheetDescription<T extends ElementType = 'p'>({
+  as,
+  className,
+  ...props
+}: SheetDescriptionProps<T>) {
+  const Tag = as ?? 'p'
+  return <Tag className={cn('sheerly-sheet-description', className)} {...props} />
+}
+
+export type SheetBodyProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function SheetBody<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: SheetBodyProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-sheet-body', className)} {...props} />
+}
+
+export type SheetFooterProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function SheetFooter<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: SheetFooterProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-sheet-footer', className)} {...props} />
 }
 
 export function SheetClose({

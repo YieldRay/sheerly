@@ -1,10 +1,16 @@
-import type { HTMLAttributes, TableHTMLAttributes } from 'react'
+import type { ElementType, TableHTMLAttributes } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export type TableContainerProps = HTMLAttributes<HTMLDivElement>
+export type TableContainerProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function TableContainer({ className, ...props }: TableContainerProps) {
-  return <div className={cn('sheerly-table-container', className)} {...props} />
+export function TableContainer<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: TableContainerProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-table-container', className)} {...props} />
 }
 
 export type TableProps = TableHTMLAttributes<HTMLTableElement>

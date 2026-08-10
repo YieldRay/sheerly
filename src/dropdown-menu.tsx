@@ -1,5 +1,6 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ElementType } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
 /**
  * Wrapper carrying the anchor. Nest the trigger button + content inside.
@@ -13,8 +14,15 @@ import { cn } from './utils/cn'
  *   </DropdownMenuContent>
  * </DropdownMenu>
  */
-export function DropdownMenu({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn('sheerly-dropdown-menu', className)} {...props} />
+export type DropdownMenuProps<T extends ElementType = 'span'> = PolymorphicProps<T>
+
+export function DropdownMenu<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-dropdown-menu', className)} {...props} />
 }
 
 /**
@@ -22,24 +30,42 @@ export function DropdownMenu({ className, ...props }: HTMLAttributes<HTMLSpanEle
  * `commandfor`, and `role="menu"`. When nested inside a <DropdownMenuSub> it is
  * automatically styled as a submenu panel (no extra attribute needed).
  */
-export type DropdownMenuContentProps = HTMLAttributes<HTMLDivElement>
+export type DropdownMenuContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function DropdownMenuContent({ className, ...props }: DropdownMenuContentProps) {
-  return <div className={cn('sheerly-dropdown-menu-content', className)} {...props} />
+export function DropdownMenuContent<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuContentProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-dropdown-menu-content', className)} {...props} />
 }
 
 /** A semantic wrapper for a set of related items/labels. */
-export function DropdownMenuGroup({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-dropdown-menu-group', className)} {...props} />
+export type DropdownMenuGroupProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function DropdownMenuGroup<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuGroupProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-dropdown-menu-group', className)} {...props} />
 }
 
 /** A non-interactive section heading. */
-export interface DropdownMenuLabelProps extends HTMLAttributes<HTMLDivElement> {
-  'data-inset'?: boolean
-}
+export type DropdownMenuLabelProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  { 'data-inset'?: boolean }
+>
 
-export function DropdownMenuLabel({ className, ...props }: DropdownMenuLabelProps) {
-  return <div className={cn('sheerly-dropdown-menu-label', className)} {...props} />
+export function DropdownMenuLabel<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuLabelProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-dropdown-menu-label', className)} {...props} />
 }
 
 /** An interactive menu row. Renders a <button> by default. */
@@ -63,18 +89,45 @@ export function DropdownMenuLinkItem({ className, ...props }: DropdownMenuLinkIt
 }
 
 /** A trailing keyboard-shortcut hint inside an item. */
-export function DropdownMenuShortcut({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn('sheerly-dropdown-menu-shortcut', className)} {...props} />
+export type DropdownMenuShortcutProps<T extends ElementType = 'span'> = PolymorphicProps<T>
+
+export function DropdownMenuShortcut<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuShortcutProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-dropdown-menu-shortcut', className)} {...props} />
 }
 
 /** A horizontal divider between item groups. */
-export function DropdownMenuSeparator({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div role="separator" className={cn('sheerly-dropdown-menu-separator', className)} {...props} />
+export type DropdownMenuSeparatorProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function DropdownMenuSeparator<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuSeparatorProps<T>) {
+  const Tag = as ?? 'div'
+  return (
+    <Tag
+      role="separator"
+      className={cn('sheerly-dropdown-menu-separator', className)}
+      {...props}
+    />
+  )
 }
 
 /** Submenu wrapper (display: contents). Nest a sub-trigger + a sub-content. */
-export function DropdownMenuSub({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-dropdown-menu-sub', className)} {...props} />
+export type DropdownMenuSubProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function DropdownMenuSub<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuSubProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-dropdown-menu-sub', className)} {...props} />
 }
 
 /**
@@ -94,6 +147,11 @@ export function DropdownMenuSubTrigger({ className, type = 'button', ...props }:
  * The submenu panel. It's a DropdownMenuContent nested inside a DropdownMenuSub;
  * the child-combinator CSS picks it up as a submenu — no extra attribute needed.
  */
-export function DropdownMenuSubContent({ className, ...props }: DropdownMenuContentProps) {
-  return <div className={cn('sheerly-dropdown-menu-content', className)} {...props} />
+export function DropdownMenuSubContent<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuContentProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-dropdown-menu-content', className)} {...props} />
 }

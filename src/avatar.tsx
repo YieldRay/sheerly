@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes, ImgHTMLAttributes } from 'react'
+import type { ElementType, ImgHTMLAttributes } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
@@ -36,14 +36,24 @@ export function AvatarImage(props: AvatarImageProps) {
   return <img {...props} />
 }
 
-export type AvatarFallbackProps = HTMLAttributes<HTMLSpanElement>
+export type AvatarFallbackProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
-export function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
-  return <span className={cn('sheerly-avatar-fallback', className)} {...props} />
+export function AvatarFallback<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: AvatarFallbackProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-avatar-fallback', className)} {...props} />
 }
 
-export type AvatarGroupProps = HTMLAttributes<HTMLDivElement>
+export type AvatarGroupProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function AvatarGroup({ className, ...props }: AvatarGroupProps) {
-  return <div className={cn('sheerly-avatar-group', className)} {...props} />
+export function AvatarGroup<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: AvatarGroupProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-avatar-group', className)} {...props} />
 }

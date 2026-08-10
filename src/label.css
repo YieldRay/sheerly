@@ -9,6 +9,7 @@
   line-height: 20px;
   color: var(--sheerly-foreground);
   user-select: none;
+  cursor: pointer;
 
   &[data-disabled="true"] {
     color: var(--sheerly-muted-foreground);

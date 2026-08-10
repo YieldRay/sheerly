@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
@@ -30,33 +30,71 @@ export function Card<T extends ElementType = 'div'>({
   return <Tag className={cn('sheerly-card', className)} {...props} />
 }
 
-export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-card-header', className)} {...props} />
-}
+export type CardHeaderProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('sheerly-card-title', className)} {...props} />
-}
-
-export function CardDescription({
+export function CardHeader<T extends ElementType = 'div'>({
+  as,
   className,
   ...props
-}: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('sheerly-card-description', className)} {...props} />
+}: CardHeaderProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-card-header', className)} {...props} />
 }
 
-export function CardAction({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-card-action', className)} {...props} />
+export type CardTitleProps<T extends ElementType = 'h3'> = PolymorphicProps<T>
+
+export function CardTitle<T extends ElementType = 'h3'>({
+  as,
+  className,
+  ...props
+}: CardTitleProps<T>) {
+  const Tag = as ?? 'h3'
+  return <Tag className={cn('sheerly-card-title', className)} {...props} />
 }
 
-export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-card-content', className)} {...props} />
+export type CardDescriptionProps<T extends ElementType = 'p'> = PolymorphicProps<T>
+
+export function CardDescription<T extends ElementType = 'p'>({
+  as,
+  className,
+  ...props
+}: CardDescriptionProps<T>) {
+  const Tag = as ?? 'p'
+  return <Tag className={cn('sheerly-card-description', className)} {...props} />
 }
 
-export interface CardFooterProps extends HTMLAttributes<HTMLDivElement> {
-  'data-direction'?: 'column'
+export type CardActionProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function CardAction<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: CardActionProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-card-action', className)} {...props} />
 }
 
-export function CardFooter({ className, ...props }: CardFooterProps) {
-  return <div className={cn('sheerly-card-footer', className)} {...props} />
+export type CardContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function CardContent<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: CardContentProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-card-content', className)} {...props} />
+}
+
+export type CardFooterProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  { 'data-direction'?: 'column' }
+>
+
+export function CardFooter<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: CardFooterProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-card-footer', className)} {...props} />
 }

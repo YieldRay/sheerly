@@ -1,10 +1,16 @@
-import type { HTMLAttributes, InputHTMLAttributes } from 'react'
+import type { ElementType, InputHTMLAttributes } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export type RadioGroupProps = HTMLAttributes<HTMLDivElement>
+export type RadioGroupProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function RadioGroup({ className, ...props }: RadioGroupProps) {
-  return <div className={cn('sheerly-radio-group', className)} {...props} />
+export function RadioGroup<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: RadioGroupProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-radio-group', className)} {...props} />
 }
 
 export type RadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>

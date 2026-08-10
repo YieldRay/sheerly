@@ -1,7 +1,8 @@
-import type { HTMLAttributes } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export type HoverCardProps = HTMLAttributes<HTMLSpanElement>
+export type HoverCardProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
 /**
  * Wrapper carrying the anchor. Nest the trigger + content inside.
@@ -12,13 +13,23 @@ export type HoverCardProps = HTMLAttributes<HTMLSpanElement>
  *   <HoverCardContent id="hc" popover="hint">Ada Lovelace — 1815</HoverCardContent>
  * </HoverCard>
  */
-export function HoverCard({ className, ...props }: HoverCardProps) {
-  return <span className={cn('sheerly-hover-card', className)} {...props} />
+export function HoverCard<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: HoverCardProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-hover-card', className)} {...props} />
 }
 
-export type HoverCardContentProps = HTMLAttributes<HTMLDivElement>
+export type HoverCardContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
 /** The floating card. Give it `popover="hint"` and an `id` matched by the trigger's `interestfor`. */
-export function HoverCardContent({ className, ...props }: HoverCardContentProps) {
-  return <div className={cn('sheerly-hover-card-content', className)} {...props} />
+export function HoverCardContent<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: HoverCardContentProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-hover-card-content', className)} {...props} />
 }

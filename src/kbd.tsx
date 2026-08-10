@@ -1,5 +1,6 @@
-import type { HTMLAttributes } from 'react'
+import type { ElementType, HTMLAttributes } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
 export type KbdProps = HTMLAttributes<HTMLElement>
 
@@ -13,8 +14,13 @@ export function Kbd({ className, ...props }: KbdProps) {
   return <kbd className={cn('sheerly-kbd', className)} {...props} />
 }
 
-export type KbdGroupProps = HTMLAttributes<HTMLElement>
+export type KbdGroupProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
-export function KbdGroup({ className, ...props }: KbdGroupProps) {
-  return <span className={cn('sheerly-kbd-group', className)} {...props} />
+export function KbdGroup<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: KbdGroupProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-kbd-group', className)} {...props} />
 }

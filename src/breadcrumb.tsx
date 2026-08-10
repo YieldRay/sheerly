@@ -1,5 +1,6 @@
-import type { AnchorHTMLAttributes, HTMLAttributes, OlHTMLAttributes } from 'react'
+import type { AnchorHTMLAttributes, ElementType, HTMLAttributes, OlHTMLAttributes } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
 /**
  * A path hierarchy of links.
@@ -35,9 +36,16 @@ export function BreadcrumbLink({ className, ...props }: AnchorHTMLAttributes<HTM
   return <a className={cn('sheerly-breadcrumb-link', className)} {...props} />
 }
 
-export function BreadcrumbPage({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
+export type BreadcrumbPageProps<T extends ElementType = 'span'> = PolymorphicProps<T>
+
+export function BreadcrumbPage<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: BreadcrumbPageProps<T>) {
+  const Tag = as ?? 'span'
   return (
-    <span
+    <Tag
       role="link"
       aria-disabled="true"
       aria-current="page"
@@ -64,13 +72,17 @@ export function BreadcrumbSeparator({
   )
 }
 
-export function BreadcrumbEllipsis({
+export type BreadcrumbEllipsisProps<T extends ElementType = 'span'> = PolymorphicProps<T>
+
+export function BreadcrumbEllipsis<T extends ElementType = 'span'>({
+  as,
   className,
   children,
   ...props
-}: HTMLAttributes<HTMLSpanElement>) {
+}: BreadcrumbEllipsisProps<T>) {
+  const Tag = as ?? 'span'
   return (
-    <span
+    <Tag
       role="presentation"
       aria-hidden="true"
       aria-label="More"
@@ -78,6 +90,6 @@ export function BreadcrumbEllipsis({
       {...props}
     >
       {children}
-    </span>
+    </Tag>
   )
 }

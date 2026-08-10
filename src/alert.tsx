@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
@@ -29,17 +29,35 @@ export function Alert<T extends ElementType = 'div'>({
   )
 }
 
-export function AlertTitle({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-alert-title', className)} {...props} />
-}
+export type AlertTitleProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-export function AlertDescription({
+export function AlertTitle<T extends ElementType = 'div'>({
+  as,
   className,
   ...props
-}: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-alert-description', className)} {...props} />
+}: AlertTitleProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-alert-title', className)} {...props} />
 }
 
-export function AlertAction({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('sheerly-alert-action', className)} {...props} />
+export type AlertDescriptionProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function AlertDescription<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: AlertDescriptionProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-alert-description', className)} {...props} />
+}
+
+export type AlertActionProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+export function AlertAction<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: AlertActionProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-alert-action', className)} {...props} />
 }

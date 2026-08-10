@@ -1,7 +1,8 @@
-import type { HTMLAttributes } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export type CarouselProps = HTMLAttributes<HTMLDivElement>
+export type CarouselProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
 /**
  * Pure-CSS carousel. The element itself is the scroll container — put
@@ -21,16 +22,26 @@ export type CarouselProps = HTMLAttributes<HTMLDivElement>
  *   <CarouselItem data-name="Slide 2">…</CarouselItem>
  * </Carousel>
  */
-export function Carousel({ className, ...props }: CarouselProps) {
-  return <div className={cn('sheerly-carousel', className)} {...props} />
+export function Carousel<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: CarouselProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-carousel', className)} {...props} />
 }
 
-export interface CarouselItemProps extends HTMLAttributes<HTMLDivElement> {
-  /** Accessible name for this slide's generated scroll marker (WCAG). */
-  'data-name'?: string
-}
+export type CarouselItemProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  { /** Accessible name for this slide's generated scroll marker (WCAG). */ 'data-name'?: string }
+>
 
 /** A slide. Defaults to `width: 100%` (one per page); override via `style`/`className`. */
-export function CarouselItem({ className, ...props }: CarouselItemProps) {
-  return <div className={cn('sheerly-carousel-item', className)} {...props} />
+export function CarouselItem<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: CarouselItemProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-carousel-item', className)} {...props} />
 }

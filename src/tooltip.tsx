@@ -1,7 +1,8 @@
-import type { HTMLAttributes } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
-export type TooltipProps = HTMLAttributes<HTMLSpanElement>
+export type TooltipProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
 /**
  * Wrapper carrying the anchor. Nest the trigger + content inside.
@@ -12,13 +13,23 @@ export type TooltipProps = HTMLAttributes<HTMLSpanElement>
  *   <TooltipContent id="tt" popover="hint">More info</TooltipContent>
  * </Tooltip>
  */
-export function Tooltip({ className, ...props }: TooltipProps) {
-  return <span className={cn('sheerly-tooltip', className)} {...props} />
+export function Tooltip<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: TooltipProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-tooltip', className)} {...props} />
 }
 
-export type TooltipContentProps = HTMLAttributes<HTMLSpanElement>
+export type TooltipContentProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
 /** The floating label. Give it `popover="hint"` and an `id` matched by the trigger's `interestfor`. */
-export function TooltipContent({ className, ...props }: TooltipContentProps) {
-  return <span className={cn('sheerly-tooltip-content', className)} {...props} />
+export function TooltipContent<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: TooltipContentProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-tooltip-content', className)} {...props} />
 }

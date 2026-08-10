@@ -1,5 +1,6 @@
-import type { AnchorHTMLAttributes, HTMLAttributes } from 'react'
+import type { AnchorHTMLAttributes, ElementType, HTMLAttributes } from 'react'
 import { cn } from './utils/cn'
+import type { PolymorphicProps } from './utils/polymorphic'
 
 /**
  * Page navigation. Mark the current page's link with `isActive`.
@@ -91,17 +92,17 @@ export function PaginationNext({
   )
 }
 
-export function PaginationEllipsis({
+export type PaginationEllipsisProps<T extends ElementType = 'span'> = PolymorphicProps<T>
+
+export function PaginationEllipsis<T extends ElementType = 'span'>({
+  as,
   className,
   ...props
-}: HTMLAttributes<HTMLSpanElement>) {
+}: PaginationEllipsisProps<T>) {
+  const Tag = as ?? 'span'
   return (
-    <span
-      aria-hidden
-      className={cn('sheerly-pagination-ellipsis', className)}
-      {...props}
-    >
+    <Tag aria-hidden className={cn('sheerly-pagination-ellipsis', className)} {...props}>
       &hellip;
-    </span>
+    </Tag>
   )
 }
