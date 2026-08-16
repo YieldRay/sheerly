@@ -1,9 +1,13 @@
-import type { AnchorHTMLAttributes, ElementType, HTMLAttributes } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
+export type PaginationProps<T extends ElementType = 'nav'> = PolymorphicProps<T>
+
 /**
  * Page navigation. Mark the current page's link with `isActive`.
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `nav`).
  *
  * @example
  * <Pagination>
@@ -14,9 +18,14 @@ import type { PolymorphicProps } from './utils/polymorphic'
  *   </PaginationContent>
  * </Pagination>
  */
-export function Pagination({ className, ...props }: HTMLAttributes<HTMLElement>) {
+export function Pagination<T extends ElementType = 'nav'>({
+  as,
+  className,
+  ...props
+}: PaginationProps<T>) {
+  const Tag = as ?? 'nav'
   return (
-    <nav
+    <Tag
       role="navigation"
       aria-label="pagination"
       className={cn('sheerly-pagination', className)}
@@ -25,30 +34,56 @@ export function Pagination({ className, ...props }: HTMLAttributes<HTMLElement>)
   )
 }
 
-export function PaginationContent({
+export type PaginationContentProps<T extends ElementType = 'ul'> = PolymorphicProps<T>
+
+/**
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `ul`).
+ */
+export function PaginationContent<T extends ElementType = 'ul'>({
+  as,
   className,
   ...props
-}: HTMLAttributes<HTMLUListElement>) {
-  return <ul className={cn('sheerly-pagination-content', className)} {...props} />
+}: PaginationContentProps<T>) {
+  const Tag = as ?? 'ul'
+  return <Tag className={cn('sheerly-pagination-content', className)} {...props} />
 }
 
-export function PaginationItem({ className, ...props }: HTMLAttributes<HTMLLIElement>) {
-  return <li className={cn('sheerly-pagination-item', className)} {...props} />
+export type PaginationItemProps<T extends ElementType = 'li'> = PolymorphicProps<T>
+
+/**
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `li`).
+ */
+export function PaginationItem<T extends ElementType = 'li'>({
+  as,
+  className,
+  ...props
+}: PaginationItemProps<T>) {
+  const Tag = as ?? 'li'
+  return <Tag className={cn('sheerly-pagination-item', className)} {...props} />
 }
 
-export interface PaginationLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  /** Marks the current page (renders like the outline button). */
-  isActive?: boolean
-  'data-role'?: 'previous' | 'next'
-}
+export type PaginationLinkProps<T extends ElementType = 'a'> = PolymorphicProps<
+  T,
+  {
+    /** Marks the current page (renders like the outline button). */
+    isActive?: boolean
+    'data-role'?: 'previous' | 'next'
+  }
+>
 
-export function PaginationLink({
+/**
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `a`, e.g.
+ * `as={Link}` for a router link).
+ */
+export function PaginationLink<T extends ElementType = 'a'>({
+  as,
   className,
   isActive,
   ...props
-}: PaginationLinkProps) {
+}: PaginationLinkProps<T>) {
+  const Tag = as ?? 'a'
   return (
-    <a
+    <Tag
       aria-current={isActive ? 'page' : undefined}
       className={cn('sheerly-pagination-link', className)}
       {...props}
@@ -56,44 +91,68 @@ export function PaginationLink({
   )
 }
 
-export function PaginationPrevious({
+export type PaginationPreviousProps<T extends ElementType = 'a'> = PaginationLinkProps<T> & {
+  /** Visible label. Children override it. */
+  text?: string
+}
+
+/**
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `a`).
+ */
+export function PaginationPrevious<T extends ElementType = 'a'>({
+  as,
   className,
+  isActive,
   text = 'Previous',
   children,
   ...props
-}: PaginationLinkProps & { text?: string }) {
+}: PaginationPreviousProps<T>) {
+  const Tag = as ?? 'a'
   return (
-    <PaginationLink
+    <Tag
       aria-label="Go to previous page"
+      aria-current={isActive ? 'page' : undefined}
       data-role="previous"
-      className={className}
+      className={cn('sheerly-pagination-link', className)}
       {...props}
     >
       {children ?? text}
-    </PaginationLink>
+    </Tag>
   )
 }
 
-export function PaginationNext({
+export type PaginationNextProps<T extends ElementType = 'a'> = PaginationPreviousProps<T>
+
+/**
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `a`).
+ */
+export function PaginationNext<T extends ElementType = 'a'>({
+  as,
   className,
+  isActive,
   text = 'Next',
   children,
   ...props
-}: PaginationLinkProps & { text?: string }) {
+}: PaginationNextProps<T>) {
+  const Tag = as ?? 'a'
   return (
-    <PaginationLink
+    <Tag
       aria-label="Go to next page"
+      aria-current={isActive ? 'page' : undefined}
       data-role="next"
-      className={className}
+      className={cn('sheerly-pagination-link', className)}
       {...props}
     >
       {children ?? text}
-    </PaginationLink>
+    </Tag>
   )
 }
 
 export type PaginationEllipsisProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
+/**
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `span`).
+ */
 export function PaginationEllipsis<T extends ElementType = 'span'>({
   as,
   className,

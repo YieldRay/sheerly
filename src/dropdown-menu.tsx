@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ElementType } from 'react'
+import type { ButtonHTMLAttributes, ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
@@ -78,14 +78,27 @@ export function DropdownMenuItem({ className, type = 'button', ...props }: Dropd
   return <button type={type} className={cn('sheerly-dropdown-menu-item', className)} {...props} />
 }
 
-/** An interactive menu row rendered as a link (<a>). */
-export interface DropdownMenuLinkItemProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  'data-variant'?: 'destructive'
-  'data-inset'?: boolean
-}
+/**
+ * An interactive menu row rendered as a link.
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `a`, e.g.
+ * `as={Link}` for a router link).
+ */
+export type DropdownMenuLinkItemProps<T extends ElementType = 'a'> = PolymorphicProps<
+  T,
+  {
+    'data-variant'?: 'destructive'
+    'data-inset'?: boolean
+  }
+>
 
-export function DropdownMenuLinkItem({ className, ...props }: DropdownMenuLinkItemProps) {
-  return <a className={cn('sheerly-dropdown-menu-item', className)} {...props} />
+export function DropdownMenuLinkItem<T extends ElementType = 'a'>({
+  as,
+  className,
+  ...props
+}: DropdownMenuLinkItemProps<T>) {
+  const Tag = as ?? 'a'
+  return <Tag className={cn('sheerly-dropdown-menu-item', className)} {...props} />
 }
 
 /** A trailing keyboard-shortcut hint inside an item. */
