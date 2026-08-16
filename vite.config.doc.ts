@@ -4,9 +4,9 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-const input = globSync("**/*.html", { cwd: __dirname, exclude: ["node_modules/**", "dist/**"] }).reduce(
+const input = globSync("**/*.html", { cwd: import.meta.dirname, exclude: ["node_modules/**", "dist/**"] }).reduce(
   (acc, file) => {
-    acc[file.replace(/\.html$/, "")] = resolve(__dirname, file);
+    acc[file.replace(/\.html$/, "")] = resolve(import.meta.dirname, file);
     return acc;
   },
   {} as Record<string, string>,

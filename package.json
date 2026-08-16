@@ -3,9 +3,10 @@
   "version": "0.0.2",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "build:lib": "tsc -b && vite build --config vite.lib.config.ts",
+    "dev": "vite --config vite.config.doc.ts",
+    "build": "node --run build:lib && node --run build:doc",
+    "build:lib": "tsc -b && vite build --config vite.config.lib.ts",
+    "build:doc": "tsc -b && vite build --config vite.config.doc.ts",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -21,7 +22,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",
-    "nuqs": "^2.9.5",
+    "nuqs": "^2.9.6",
     "oxlint": "^1.78.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

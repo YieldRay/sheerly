@@ -6,9 +6,9 @@ import dts from "unplugin-dts/vite";
 
 // One lib entry per CSS file in src/ (root.css, index.css barrel, and every
 // component stylesheet) so each emits its own file to ./dist.
-const cssEntries = globSync("*.css", { cwd: resolve(__dirname, "src") }).reduce(
+const cssEntries = globSync("*.css", { cwd: resolve(import.meta.dirname, "src") }).reduce(
   (acc, file) => {
-    acc[file] = resolve(__dirname, "src", file);
+    acc[file] = resolve(import.meta.dirname, "src", file);
     return acc;
   },
   {} as Record<string, string>,

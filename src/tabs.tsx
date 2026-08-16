@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ElementType } from 'react'
+import type { ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
@@ -46,14 +46,21 @@ export function TabsList<T extends ElementType = 'div'>({
   return <Tag role="tablist" className={cn('sheerly-tabs-list', className)} {...props} />
 }
 
-export interface TabsTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  'data-state'?: 'active'
-}
+export type TabsTriggerProps<T extends ElementType = 'button'> = PolymorphicProps<
+  T,
+  { 'data-state'?: 'active' }
+>
 
-export function TabsTrigger({ className, role = 'tab', ...props }: TabsTriggerProps) {
-  return (
-    <button role={role} className={cn('sheerly-tabs-trigger', className)} {...props} />
-  )
+/**
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `button`).
+ */
+export function TabsTrigger<T extends ElementType = 'button'>({
+  as,
+  className,
+  ...props
+}: TabsTriggerProps<T>) {
+  const Tag = as ?? 'button'
+  return <Tag role="tab" className={cn('sheerly-tabs-trigger', className)} {...props} />
 }
 
 export type TabsContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
