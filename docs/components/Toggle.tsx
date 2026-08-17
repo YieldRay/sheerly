@@ -1,18 +1,36 @@
-/** A small on/off switch. `data-on` drives the track color and thumb slide. */
-export function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+/**
+ * A small on/off switch, built on a real <label> wrapping a hidden checkbox —
+ * keyboard-focusable and clickable anywhere on the switch, matching the
+ * library's own Toggle pattern. `peer-checked` drives the track color and
+ * thumb slide. Pass `id` and pair with a `<label htmlFor={id}>` to make the
+ * adjacent row text toggle it too.
+ */
+export function Toggle({
+  on,
+  onChange,
+  id,
+}: {
+  on: boolean
+  onChange: (v: boolean) => void
+  id?: string
+}) {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={on}
-      className="relative h-5 w-[34px] shrink-0 cursor-pointer rounded-full border-0 bg-docs-border transition-colors duration-150 data-[on=true]:bg-docs-fg"
-      data-on={on ? 'true' : 'false'}
-      onClick={() => onChange(!on)}
-    >
-      <span
-        className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-docs-bg transition-transform duration-150 data-[on=true]:translate-x-[14px]"
-        data-on={on ? 'true' : 'false'}
+    <label className="relative inline-flex h-5 w-[34px] shrink-0 cursor-pointer">
+      <input
+        id={id}
+        type="checkbox"
+        className="peer sr-only"
+        checked={on}
+        onChange={(e) => onChange(e.target.checked)}
       />
-    </button>
+      <span
+        aria-hidden
+        className="absolute inset-0 rounded-full bg-docs-border transition-colors duration-150 peer-checked:bg-docs-fg"
+      />
+      <span
+        aria-hidden
+        className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-docs-bg transition-transform duration-150 peer-checked:translate-x-[14px]"
+      />
+    </label>
   )
 }

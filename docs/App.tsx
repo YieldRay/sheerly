@@ -2,7 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { parseAsString, parseAsStringLiteral, useQueryState, useQueryStates, type SingleParserBuilder } from 'nuqs'
 import * as registry from './registry.tsx'
 import { type Component, type ControlType, type State, type StateProxy } from './registry.tsx'
-import { serialize } from './lib/serialize.ts'
+import { serialize, serializeReact } from './lib/serialize.ts'
+import { reactModel } from './lib/reactModel.tsx'
+import { type SnippetLang } from './components/CodePanel.tsx'
 import { Sidebar } from './components/Sidebar.tsx'
 import { Drawer } from './components/Drawer.tsx'
 import { Topbar } from './components/Topbar.tsx'
@@ -28,6 +30,7 @@ export function App() {
   const [copied, setCopied] = useState(false)
   const [snippet, setSnippet] = useState('')
   const [sheerlyOnly, setSheerlyOnly] = useState(false)
+  const [lang, setLang] = useState<SnippetLang>('html')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -109,10 +112,16 @@ export function App() {
 
   const node = useMemo(() => active.render(proxy), [active, proxy])
 
-  // After React commits the preview, read the real DOM back as the snippet.
+  // After React commits the preview, read the real DOM back as the snippet
+  // (HTML form, or React wrapper-component form derived from the same DOM).
   useLayoutEffect(() => {
-    if (stageRef.current) setSnippet(serialize(stageRef.current, sheerlyOnly))
-  }, [node, sheerlyOnly])
+    if (!stageRef.current) return
+    setSnippet(
+      lang === 'html'
+        ? serialize(stageRef.current, sheerlyOnly)
+        : serializeReact(stageRef.current, sheerlyOnly, reactModel),
+    )
+  }, [node, sheerlyOnly, lang])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -148,13 +157,17 @@ export function App() {
   }
 
   return (
-    <div className="grid h-screen grid-cols-[220px_1fr_480px] overflow-hidden font-sans text-docs-fg max-[900px]:h-auto max-[900px]:min-h-screen max-[900px]:grid-cols-1 max-[900px]:overflow-visible">
+    <div className="grid h-screen grid-cols-[220px_1fr_480px] overflow-hidden font-sans text-docs-fg max-[1100px]:grid-cols-[1fr_480px] max-[900px]:h-auto max-[900px]:min-h-screen max-[900px]:grid-cols-1 max-[900px]:overflow-visible">
       <Sidebar
         components={components}
         activeSlug={activeSlug}
         onSelect={select}
         dark={dark}
         onToggleDark={setDark}
+        lang={lang}
+        onToggleLang={setLang}
+        sheerlyOnly={sheerlyOnly}
+        onToggleSheerlyOnly={setSheerlyOnly}
       />
 
       <Drawer
@@ -176,6 +189,10 @@ export function App() {
           onNext={() => go(1)}
           dark={dark}
           onToggleDark={setDark}
+          lang={lang}
+          onToggleLang={setLang}
+          sheerlyOnly={sheerlyOnly}
+          onToggleSheerlyOnly={setSheerlyOnly}
         />
 
         <div className="flex-1 overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8">
@@ -184,12 +201,10 @@ export function App() {
         </div>
 
         <CodePanel
-          filename={`${active.slug}.html`}
+          filename={`${active.slug}.${lang === 'html' ? 'html' : 'tsx'}`}
           snippet={snippet}
           copied={copied}
           onCopy={copy}
-          sheerlyOnly={sheerlyOnly}
-          onToggleSheerlyOnly={setSheerlyOnly}
         />
       </main>
 

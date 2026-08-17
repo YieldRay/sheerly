@@ -1,8 +1,13 @@
 import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from './icons.tsx'
 import { IconButton } from './IconButton.tsx'
+import { type SnippetLang } from './CodePanel.tsx'
 import { Toggle } from './Toggle.tsx'
 
-/** Center-column top bar: compact hamburger, prev/next arrows, title, dark toggle. */
+/**
+ * Center-column top bar. On wide screens it's a single row (hamburger, arrows,
+ * title) and the three snippet/dark toggles live in the sidebar. On compact the
+ * sidebar is hidden, so the toggles drop onto their own wrap-around row below.
+ */
 export function Topbar({
   title,
   onOpenDrawer,
@@ -10,6 +15,10 @@ export function Topbar({
   onNext,
   dark,
   onToggleDark,
+  lang,
+  onToggleLang,
+  sheerlyOnly,
+  onToggleSheerlyOnly,
 }: {
   title: string
   onOpenDrawer: () => void
@@ -17,11 +26,15 @@ export function Topbar({
   onNext: () => void
   dark: boolean
   onToggleDark: (v: boolean) => void
+  lang: SnippetLang
+  onToggleLang: (v: SnippetLang) => void
+  sheerlyOnly: boolean
+  onToggleSheerlyOnly: (v: boolean) => void
 }) {
   return (
-    <div className="flex h-[60px] shrink-0 items-center gap-4 px-7 py-4 max-[900px]:px-5">
-      {/* Hamburger opens the component nav drawer (compact only). */}
-      <IconButton className="hidden max-[900px]:inline-flex" onClick={onOpenDrawer} label="Open navigation">
+    <div className="flex min-h-[60px] shrink-0 flex-wrap items-center gap-x-4 gap-y-3 px-7 py-4 max-[900px]:px-5">
+      {/* Hamburger opens the component nav drawer (sidebar hidden / medium + compact). */}
+      <IconButton className="hidden max-[1100px]:inline-flex" onClick={onOpenDrawer} label="Open navigation">
         <MenuIcon />
       </IconButton>
       <div className="flex gap-1.5">
@@ -29,10 +42,22 @@ export function Topbar({
         <IconButton onClick={onNext} label="Next"><ChevronRightIcon /></IconButton>
       </div>
       <span className="text-sm font-medium text-docs-muted max-[900px]:hidden">{title}</span>
-      {/* Dark-mode toggle lives in the sidebar on wide screens; surface it in the
-          topbar on compact where the sidebar is hidden. */}
-      <div className="ml-auto hidden max-[900px]:block">
-        <Toggle on={dark} onChange={onToggleDark} />
+
+      {/* Snippet-view + dark toggles: hidden on wide (they're in the sidebar),
+          a full-width wrap row whenever the sidebar is hidden (medium + compact). */}
+      <div className="hidden w-full max-[1100px]:flex max-[1100px]:flex-wrap max-[1100px]:items-center max-[1100px]:justify-between max-[1100px]:gap-x-6 max-[1100px]:gap-y-2 max-[1100px]:border-t max-[1100px]:border-docs-border max-[1100px]:pt-3">
+        <div className="flex items-center gap-2.5 text-[13px] text-docs-muted">
+          <Toggle id="tb-dark" on={dark} onChange={onToggleDark} />
+          <label htmlFor="tb-dark" className="cursor-pointer">Dark mode</label>
+        </div>
+        <div className="flex items-center gap-2.5 text-[13px] text-docs-muted">
+          <Toggle id="tb-react" on={lang === 'react'} onChange={(v) => onToggleLang(v ? 'react' : 'html')} />
+          <label htmlFor="tb-react" className="cursor-pointer">React code</label>
+        </div>
+        <div className="flex items-center gap-2.5 text-[13px] text-docs-muted">
+          <Toggle id="tb-sheerly" on={sheerlyOnly} onChange={onToggleSheerlyOnly} />
+          <label htmlFor="tb-sheerly" className="cursor-pointer">sheerly-* only</label>
+        </div>
       </div>
     </div>
   )

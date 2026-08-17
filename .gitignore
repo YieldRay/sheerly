@@ -15,7 +15,7 @@ dist
 dist-ssr
 *.local
 *.tgz
-lib
+/lib
 
 # Editor directories and files
 .vscode/*
