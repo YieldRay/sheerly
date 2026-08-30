@@ -45,7 +45,7 @@ export function Topbar({
 
       {/* Snippet-view + dark toggles: hidden on wide (they're in the sidebar),
           a full-width wrap row whenever the sidebar is hidden (medium + compact). */}
-      <div className="hidden w-full max-[1100px]:flex max-[1100px]:flex-wrap max-[1100px]:items-center max-[1100px]:justify-between max-[1100px]:gap-x-6 max-[1100px]:gap-y-2 max-[1100px]:border-t max-[1100px]:border-docs-border max-[1100px]:pt-3">
+      <div className="hidden w-full max-[1100px]:flex max-[1100px]:flex-wrap max-[1100px]:items-center max-[1100px]:justify-start max-[1100px]:gap-x-6 max-[1100px]:gap-y-2 max-[1100px]:border-t max-[1100px]:border-docs-border max-[1100px]:pt-3">
         <div className="flex items-center gap-2.5 text-[13px] text-docs-muted">
           <Toggle id="tb-dark" on={dark} onChange={onToggleDark} />
           <label htmlFor="tb-dark" className="cursor-pointer">Dark mode</label>

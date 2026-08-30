@@ -61,6 +61,27 @@
         margin-top: 8px;
       }
 
+      /* Button icons, embedded as masked ::before (no <svg> children) */
+      nav .sheerly-button[data-icon]::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        background-color: currentColor;
+        mask: var(--icon) center / contain no-repeat;
+      }
+
+      nav .sheerly-button[data-icon="docs"] {
+        --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+      }
+
+      nav .sheerly-button[data-icon="demo"] {
+        --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='7' x='3' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='14' rx='1'/%3E%3Crect width='7' height='7' x='3' y='14' rx='1'/%3E%3C/svg%3E");
+      }
+
+      nav .sheerly-button[data-icon="tokens"] {
+        --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13.5' cy='6.5' r='.5'/%3E%3Ccircle cx='17.5' cy='10.5' r='.5'/%3E%3Ccircle cx='8.5' cy='7.5' r='.5'/%3E%3Ccircle cx='6.5' cy='12.5' r='.5'/%3E%3Cpath d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z'/%3E%3C/svg%3E");
+      }
+
       section {
         min-height: 100dvh;
         display: flex;
@@ -110,9 +131,9 @@
         <h1>Sheerly</h1>
         <p>A minimal, CSS-only component library.</p>
         <nav>
-          <a href="./docs/index.html" class="sheerly-button">Documentation</a>
-          <a href="./show-case.html" class="sheerly-button" data-variant="outline">Demo</a>
-          <a href="./style.html" class="sheerly-button" data-variant="outline">Tokens</a>
+          <a href="./docs/index.html" class="sheerly-button" data-size="lg" data-icon="docs">Documentation</a>
+          <a href="./show-case.html" class="sheerly-button" data-variant="outline" data-size="lg" data-icon="demo">Demo</a>
+          <a href="./style.html" class="sheerly-button" data-variant="ghost" data-size="lg" data-icon="tokens">Tokens</a>
         </nav>
       </header>
       <section aria-labelledby="components-heading">
