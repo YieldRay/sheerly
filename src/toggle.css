@@ -18,7 +18,7 @@
   justify-content: center;
   gap: 4px;
   border-radius: var(--sheerly-radius-lg);
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;

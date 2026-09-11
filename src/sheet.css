@@ -142,7 +142,7 @@
 }
 
 .sheerly-sheet-title {
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 16px;
   font-weight: 500;
   line-height: 1;
@@ -152,7 +152,7 @@
 }
 
 .sheerly-sheet-description {
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;

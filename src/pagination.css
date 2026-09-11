@@ -31,7 +31,7 @@
   justify-content: center;
   width: 100%;
   margin-inline: auto;
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
 }
 
 .sheerly-pagination-content {

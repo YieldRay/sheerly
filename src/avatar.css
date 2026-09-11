@@ -42,7 +42,7 @@
   justify-content: center;
   border-radius: var(--sheerly-radius-full);
   background-color: var(--sheerly-muted);
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 500;
   color: var(--sheerly-muted-foreground);

@@ -9,7 +9,7 @@
   width: 100%;
   caption-side: bottom;
   border-collapse: collapse;
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   line-height: 20px;
   color: var(--sheerly-foreground);

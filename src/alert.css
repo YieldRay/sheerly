@@ -25,7 +25,7 @@
   background-color: var(--sheerly-card);
   color: var(--sheerly-card-foreground);
   box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   line-height: 20px;
   text-align: left;

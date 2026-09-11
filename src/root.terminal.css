@@ -1,0 +1,77 @@
+/* Terminal theme — IBM Plex Mono everywhere, square corners, orange accent.
+   Theme override: import AFTER the base library so these tokens win.
+     @import "sheerly/index.css";
+     @import "sheerly/root.terminal.css"; */
+
+/* @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"); */
+
+:root {
+  /* Typography */
+  --sheerly-font-sans: "IBM Plex Mono", ui-monospace, monospace;
+  --sheerly-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Radius (square) — derived radii scale to 0 automatically */
+  --sheerly-radius: 0rem;
+
+  /* Semantic colors (terminal light) */
+  --sheerly-background: oklch(0.9851 0 0);
+  --sheerly-foreground: oklch(0.1448 0 0);
+  --sheerly-card: oklch(0.9702 0 0);
+  --sheerly-card-foreground: oklch(0.1448 0 0);
+  --sheerly-popover: oklch(0.9851 0 0);
+  --sheerly-popover-foreground: oklch(0.1448 0 0);
+  --sheerly-primary: oklch(0.6996 0.202 44.4414);
+  --sheerly-primary-foreground: oklch(0 0 0);
+  --sheerly-secondary: oklch(0.9219 0 0);
+  --sheerly-secondary-foreground: oklch(0.1448 0 0);
+  --sheerly-muted: oklch(0.9401 0 0);
+  --sheerly-muted-foreground: oklch(0.4495 0 0);
+  --sheerly-accent: oklch(0.7512 0.168 52.0772);
+  --sheerly-accent-foreground: oklch(0 0 0);
+  --sheerly-destructive: oklch(0.628 0.2577 29.2339);
+  --sheerly-border: oklch(0.8514 0 0);
+  --sheerly-input: oklch(0.8514 0 0);
+  --sheerly-ring: oklch(0.6996 0.202 44.4414);
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.9851 0 0);
+  --sheerly-sidebar-foreground: oklch(0.1448 0 0);
+  --sheerly-sidebar-primary: oklch(0.2046 0 0);
+  --sheerly-sidebar-primary-foreground: oklch(0.9851 0 0);
+  --sheerly-sidebar-accent: oklch(0.9702 0 0);
+  --sheerly-sidebar-accent-foreground: oklch(0.2046 0 0);
+  --sheerly-sidebar-border: oklch(0.9219 0 0);
+  --sheerly-sidebar-ring: oklch(0.709 0 0);
+}
+
+.dark {
+  /* Semantic colors (terminal dark) */
+  --sheerly-background: oklch(0.1822 0 0);
+  --sheerly-foreground: oklch(0.9612 0 0);
+  --sheerly-card: oklch(0.2178 0 0);
+  --sheerly-card-foreground: oklch(0.9612 0 0);
+  --sheerly-popover: oklch(0.1822 0 0);
+  --sheerly-popover-foreground: oklch(0.9612 0 0);
+  --sheerly-primary: oklch(0.6996 0.202 44.4414);
+  --sheerly-primary-foreground: oklch(0 0 0);
+  --sheerly-secondary: oklch(0.3211 0 0);
+  --sheerly-secondary-foreground: oklch(0.9612 0 0);
+  --sheerly-muted: oklch(0.2686 0 0);
+  --sheerly-muted-foreground: oklch(0.7252 0 0);
+  --sheerly-accent: oklch(0.7512 0.168 52.0772);
+  --sheerly-accent-foreground: oklch(0 0 0);
+  --sheerly-destructive: oklch(0.628 0.2577 29.2339);
+  --sheerly-border: oklch(0.3715 0 0);
+  --sheerly-input: oklch(0.3715 0 0);
+  --sheerly-ring: oklch(0.6996 0.202 44.4414);
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.2046 0 0);
+  --sheerly-sidebar-foreground: oklch(0.9851 0 0);
+  --sheerly-sidebar-primary: oklch(0.4878 0.2432 264.4045);
+  --sheerly-sidebar-primary-foreground: oklch(0.9851 0 0);
+  --sheerly-sidebar-accent: oklch(0.2686 0 0);
+  --sheerly-sidebar-accent-foreground: oklch(0.9851 0 0);
+  --sheerly-sidebar-border: oklch(0.2768 0 0);
+  --sheerly-sidebar-ring: oklch(0.4386 0 0);
+}

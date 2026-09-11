@@ -1,4 +1,10 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"); */
+
 :root {
+  /* Typography */
+  --sheerly-font-sans: "Geist Sans", system-ui, -apple-system, sans-serif;
+  --sheerly-font-mono: "Geist Mono", ui-monospace, monospace;
+
   /* Radius (Nova: 0.625rem base) */
   --sheerly-radius: 0.625rem;
   --sheerly-radius-sm: calc(var(--sheerly-radius) * 0.6);

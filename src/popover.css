@@ -37,7 +37,7 @@
   /* Neutral popover surface */
   background-color: var(--sheerly-popover);
   color: var(--sheerly-popover-foreground);
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   line-height: 20px;
   width: max-content;

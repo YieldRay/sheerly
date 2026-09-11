@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;

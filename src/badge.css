@@ -10,7 +10,7 @@
   border-radius: var(--sheerly-radius-full);
   border: 1px solid transparent;
   padding: 2px 8px;
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;

@@ -23,7 +23,7 @@
  * is likewise embedded (masked ::before) when :empty — no <svg> child needed.
  */
 .sheerly-breadcrumb {
-  font-family: "Geist Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--sheerly-font-sans);
 }
 
 .sheerly-breadcrumb-list {
