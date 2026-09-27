@@ -21,7 +21,7 @@ export default defineConfig({
     react(),
     dts({
       include: ["src"],
-      tsconfigPath: resolve(__dirname, "tsconfig.app.json"),
+      tsconfigPath: resolve(import.meta.dirname, "tsconfig.app.json"),
     }),
   ],
   build: {
@@ -33,7 +33,7 @@ export default defineConfig({
     cssCodeSplit: true,
     lib: {
       entry: {
-        index: resolve(__dirname, "src/index.ts"),
+        index: resolve(import.meta.dirname, "src/index.ts"),
         ...cssEntries,
       },
       formats: ["es"],
