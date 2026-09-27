@@ -17,8 +17,8 @@
   --color-docs-panel: oklch(0.985 0 0);
   --color-docs-hover: oklch(0.97 0 0);
 
-  --font-sans: "Geist", "Geist Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--sheerly-font-sans);
+  --font-mono: var(--sheerly-font-mono);
 }
 
 /* Dark mode: repoint the same theme color vars so every `*-docs-*` utility
