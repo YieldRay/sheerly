@@ -13,7 +13,6 @@
  * Variants (data-variant): default | destructive | success | info | warning
  */
 .sheerly-alert {
-  position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 8px;
@@ -46,6 +45,12 @@
   /* Reserve the icon column only when a title/description follows. */
   & > * {
     grid-column: 2;
+  }
+
+  /* A third track appears only when an action is present, so action-less
+     alerts keep their exact padding. */
+  &:has(> .sheerly-alert-action) {
+    grid-template-columns: auto 1fr auto;
   }
 
   &[data-variant="destructive"] {
@@ -117,10 +122,10 @@
   }
 }
 
-/* Action pinned to the top-right corner. */
+/* Action pinned to the top-right corner as its own grid track, so a long
+   title wraps before it instead of sliding under it. */
 .sheerly-alert-action {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  grid-column: auto;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: start;
 }

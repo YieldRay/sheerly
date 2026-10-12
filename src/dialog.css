@@ -77,6 +77,10 @@
   }
 }
 
+.sheerly-dialog:not(:has(.sheerly-dialog-body)) .sheerly-dialog-header {
+  padding-bottom: 16px;
+}
+
 .sheerly-dialog-header {
   display: flex;
   flex-direction: column;
