@@ -14,7 +14,7 @@
  *     </div>
  *   </span>
  *
- * Position via --sheerly-popover-position:
+ * Position via --sheerly-position-area:
  *   block-start | block-end | inline-start | inline-end
  */
 
@@ -28,7 +28,7 @@
 .sheerly-popover-content {
   position: fixed;
   position-anchor: --sheerly-pop;
-  position-area: var(--sheerly-popover-position, block-end);
+  position-area: var(--sheerly-position-area, block-end);
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;

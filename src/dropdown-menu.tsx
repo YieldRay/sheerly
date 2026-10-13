@@ -1,6 +1,8 @@
 import type { ButtonHTMLAttributes, ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
+import type { PositionArea } from './utils/position-area'
+import { useCSSVar } from './utils/cssvar'
 
 /**
  * Wrapper carrying the anchor. Nest the trigger button + content inside.
@@ -30,15 +32,20 @@ export function DropdownMenu<T extends ElementType = 'span'>({
  * `commandfor`, and `role="menu"`. When nested inside a <DropdownMenuSub> it is
  * automatically styled as a submenu panel (no extra attribute needed).
  */
-export type DropdownMenuContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+export type DropdownMenuContentProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  { '--sheerly-position-area'?: PositionArea }
+>
 
 export function DropdownMenuContent<T extends ElementType = 'div'>({
   as,
   className,
+  '--sheerly-position-area': positionArea,
   ...props
 }: DropdownMenuContentProps<T>) {
   const Tag = as ?? 'div'
-  return <Tag className={cn('sheerly-dropdown-menu-content', className)} {...props} />
+  const { ref } = useCSSVar<HTMLDivElement>('--sheerly-position-area', positionArea)
+  return <Tag className={cn('sheerly-dropdown-menu-content', className)} ref={ref} {...props} />
 }
 
 /** A semantic wrapper for a set of related items/labels. */

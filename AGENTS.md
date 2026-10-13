@@ -13,7 +13,7 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - `src/root.css` — tokens (light `:root`, dark `.dark`), including fonts (`--sheerly-font-sans`/`--sheerly-font-mono`; components never hardcode a font stack).
 - `src/root.{theme}.css` — optional theme overrides (e.g. `root.terminal.css`). Consumers import them **after** `index.css`; they only redefine tokens for `:root`/`.dark`.
 - `src/{component}.css` + `src/{component}.tsx` — colocated pair per component. Barrels: `src/index.css` (CSS), `src/index.ts` (React).
-- `src/utils/` — `cn.ts` (class join), `polymorphic.ts` (`PolymorphicProps`).
+- `src/utils/` — `cn.ts` (class join), `polymorphic.ts` (`PolymorphicProps`), `position-area.ts` (`PositionArea`, the CSS `<position-area>` grammar), `cssvar.ts` (`useCSSVar`, the library's one React hook).
 - `src/types.d.ts` — the one ambient file typing cutting-edge HTML for React (`interestfor`, `popover="hint"`, `command`/`commandfor`, `closedby`, `<selectedcontent>`). Shared with `docs/`.
 - `index.html`, `show-case.html` (static, no React), `style.html` (live token reference); `vite.config` globs `**/*.html`.
 
@@ -22,7 +22,7 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - `.sheerly-{component}`, parts `.sheerly-{component}-{part}`. Variants/sizes via `data-variant`/`data-size`; the default needs **no** attribute.
 - State from **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`); `[data-state]`/`aria-*` accepted as aliases where shadcn uses them.
 - Icons are **embedded in CSS** as a masked `::before`/`::after` — never an `<svg>` child. Conditional glyphs key off `:empty`, so children override them.
-- Floating layers use the **popover API + anchor positioning**, never JS: `popover="hint"` + `interestfor` for hover, `popover` + invoker commands for click. Placement via `--sheerly-{component}-position`.
+- Floating layers use the **popover API + anchor positioning**, never JS: `popover="hint"` + `interestfor` for hover, `popover` + invoker commands for click. Placement via `--sheerly-position-area`, which the four wrappers that read it expose as a prop typed `PositionArea`.
 - Visuals track **shadcn Nova**: oklch semantic tokens, focus = ring border + `0 0 0 3px ring/50%`, no shadows on controls (cards ring instead), destructive is tinted not solid. Token set in `src/root.css`.
 
 ## Components
@@ -44,7 +44,7 @@ Everything else is the class on the matching semantic element, optionally with `
 
 ## React wrappers
 
-Thin and **hookless** — no state, refs or effects. A wrapper adds a class and types, nothing else.
+Thin and **hookless** — no state, refs or effects. A wrapper adds a class and types, nothing else. The one exception is a floating-layer content (`TooltipContent`, `PopoverContent`, `HoverCardContent`, `DropdownMenuContent`): it takes `--sheerly-position-area` typed `PositionArea` and passes it to `useCSSVar`, which writes the inline var and returns the ref the wrapper attaches.
 
 ```tsx
 export type XProps<T extends ElementType = 'div'> = PolymorphicProps<T, { 'data-variant'?: 'line' }>

@@ -7,12 +7,12 @@
  *     <span class="sheerly-tooltip-content" id="my-tip" popover="hint">Tooltip text</span>
  *   </span>
  *
- * Position via --sheerly-tooltip-position: block-start | block-end | inline-start | inline-end
+ * Position via --sheerly-position-area: block-start | block-end | inline-start | inline-end
  */
 
 .sheerly-tooltip {
-  anchor-name: --sheerly-tip;
-  anchor-scope: --sheerly-tip;
+  anchor-name: --sheerly-tooltip;
+  anchor-scope: --sheerly-tooltip;
   display: inline-block;
   width: fit-content;
 
@@ -20,14 +20,14 @@
      on the invoker itself — :interest-source only matches while the popover
      is already open, too late for either transition. */
   & [interestfor] {
-    interest-delay: 0s;
+    interest-delay: var(--sheerly-interest-delay, 0s);
   }
 }
 
 .sheerly-tooltip-content {
   position: fixed;
   position-anchor: --sheerly-tip;
-  position-area: var(--sheerly-tooltip-position, block-start);
+  position-area: var(--sheerly-position-area, block-start);
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;

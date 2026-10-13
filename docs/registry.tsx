@@ -31,6 +31,7 @@
 // case it is a CSS custom property applied via inline style.
 
 import type { CSSProperties, ReactNode } from 'react'
+import type { PositionArea } from '../src/utils/position-area'
 import { PlusIcon, ItalicIcon } from './components/icons'
 
 export type ControlType = 'select' | 'boolean' | 'text'
@@ -114,6 +115,55 @@ const UNSET = '""'
 // simply absent when off. So a string default is not applicable; shown as an
 // em dash.
 const NONE = '\u2014'
+
+// The keyword groups of the <position-area> grammar, mirroring the PositionArea
+// type. Each group is checked against the type, so the control can only offer
+// values the prop accepts.
+const X_AXIS = [
+  'left', 'center', 'right', 'span-left', 'span-right',
+  'x-start', 'x-end', 'span-x-start', 'span-x-end',
+  'self-x-start', 'self-x-end', 'span-self-x-start', 'span-self-x-end',
+  'span-all',
+] as const satisfies readonly PositionArea[]
+const Y_AXIS = [
+  'top', 'center', 'bottom', 'span-top', 'span-bottom',
+  'y-start', 'y-end', 'span-y-start', 'span-y-end',
+  'self-y-start', 'self-y-end', 'span-self-y-start', 'span-self-y-end',
+  'span-all',
+] as const satisfies readonly PositionArea[]
+const BLOCK_AXIS = ['block-start', 'center', 'block-end', 'span-block-start', 'span-block-end', 'span-all'] as const satisfies readonly PositionArea[]
+const INLINE_AXIS = ['inline-start', 'center', 'inline-end', 'span-inline-start', 'span-inline-end', 'span-all'] as const satisfies readonly PositionArea[]
+const SELF_BLOCK_AXIS = ['self-block-start', 'self-block-end', 'span-self-block-start', 'span-self-block-end', 'span-all'] as const satisfies readonly PositionArea[]
+const SELF_INLINE_AXIS = ['self-inline-start', 'self-inline-end', 'span-self-inline-start', 'span-self-inline-end', 'span-all'] as const satisfies readonly PositionArea[]
+const START_END = ['start', 'center', 'end', 'span-start', 'span-end', 'span-all'] as const satisfies readonly PositionArea[]
+const SELF_START_END = ['self-start', 'center', 'self-end', 'span-self-start', 'span-self-end', 'span-all'] as const satisfies readonly PositionArea[]
+
+// The cast covers the combination of two keywords; the groups above are what the
+// type checks, so an unknown keyword fails to compile.
+/** A `||` group: either side, or both, in either order. */
+const eitherOrder = <A extends PositionArea, B extends PositionArea>(
+  a: readonly A[],
+  b: readonly B[],
+): PositionArea[] =>
+  [...a, ...b, ...a.flatMap((x) => b.flatMap((y) => [`${x} ${y}`, `${y} ${x}`]))] as PositionArea[]
+
+/** A `{1,2}` group: one keyword, or two. */
+const oneOrTwo = <A extends PositionArea>(x: readonly A[]): PositionArea[] =>
+  [...x, ...x.flatMap((a) => x.map((b) => `${a} ${b}`))] as PositionArea[]
+
+// Every <position-area> the prop accepts, labelled by value, so the Position
+// control can express any placement the prop can.
+const POSITION_AREA_VALUES: PositionArea[] = [
+  ...new Set([
+    ...eitherOrder(X_AXIS, Y_AXIS),
+    ...eitherOrder(BLOCK_AXIS, INLINE_AXIS),
+    ...eitherOrder(SELF_BLOCK_AXIS, SELF_INLINE_AXIS),
+    ...oneOrTwo(START_END),
+    ...oneOrTwo(SELF_START_END),
+  ]),
+]
+
+const POSITION_AREA_OPTIONS = POSITION_AREA_VALUES.map((value) => ({ label: value, value }))
 
 // render() reads/writes through the StateProxy: `s.propName` yields a string
 // (or undefined when absent) for text/select controls, and a real boolean for
@@ -759,21 +809,13 @@ const tooltip: Component = {
   description: 'A hover/focus tooltip using popover="hint" + anchor positioning.',
   controls: [
     { key: 'text', label: 'Text', type: 'text', default: 'Add to library' },
-    {
-      key: '--sheerly-tooltip-position', label: 'Position', type: 'select', default: 'block-start',
-      options: [
-        { label: 'Top', value: 'block-start' },
-        { label: 'Bottom', value: 'block-end' },
-        { label: 'Left', value: 'inline-start' },
-        { label: 'Right', value: 'inline-end' },
-      ],
-    },
+    { key: '--sheerly-position-area', label: 'Position', type: 'select', default: 'block-start', options: POSITION_AREA_OPTIONS },
   ],
   props: [
-    { name: '--sheerly-tooltip-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-start"', desc: 'CSS var: top, bottom, left, right.' },
+    { name: '--sheerly-position-area', type: '<position-area>', default: '"block-start"', desc: 'CSS var: placement relative to the anchor — block-start, top, span-all, …' },
   ],
   render(s) {
-    const style = cssVars(s, ['--sheerly-tooltip-position'], { '--sheerly-tooltip-position': 'block-start' })
+    const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-start' })
     // Flat (wrapper-free) variant: the trigger declares its own unique
     // anchor-name and the content points at it via position-anchor. No
     // .sheerly-tooltip wrapper / anchor-scope needed since the name is unique.
@@ -798,24 +840,16 @@ const popover: Component = {
   name: 'Popover',
   description: 'Displays rich content in a floating panel, triggered by a button (command/commandfor + anchor positioning).',
   controls: [
-    {
-      key: '--sheerly-popover-position', label: 'Position', type: 'select', default: 'block-end',
-      options: [
-        { label: 'Top', value: 'block-start' },
-        { label: 'Bottom', value: 'block-end' },
-        { label: 'Left', value: 'inline-start' },
-        { label: 'Right', value: 'inline-end' },
-      ],
-    },
+    { key: '--sheerly-position-area', label: 'Position', type: 'select', default: 'block-end', options: POSITION_AREA_OPTIONS },
   ],
   props: [
     { name: 'command', type: '"toggle-popover" | "show-popover" | "hide-popover"', default: NONE, desc: 'Invoker command on the trigger/close button.' },
     { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the popover the button controls.' },
     { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-popover-content.' },
-    { name: '--sheerly-popover-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-end"', desc: 'CSS var: top, bottom, left, right.' },
+    { name: '--sheerly-position-area', type: '<position-area>', default: '"block-end"', desc: 'CSS var: placement relative to the anchor — block-end, top, span-all, …' },
   ],
   render(s) {
-    const style = cssVars(s, ['--sheerly-popover-position'], { '--sheerly-popover-position': 'block-end' })
+    const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-end' })
     return (
       <span className="sheerly-popover" style={style}>
         <button className="sheerly-button" data-variant="outline" commandfor="$pop" command="toggle-popover">Open popover</button>
@@ -886,25 +920,17 @@ const hoverCard: Component = {
   name: 'Hover Card',
   description: 'For sighted users to preview content available behind a link — hover-triggered (popover="hint" + interestfor) with a neutral card surface.',
   controls: [
-    {
-      key: '--sheerly-hover-card-position', label: 'Position', type: 'select', default: 'block-end',
-      options: [
-        { label: 'Top', value: 'block-start' },
-        { label: 'Bottom', value: 'block-end' },
-        { label: 'Left', value: 'inline-start' },
-        { label: 'Right', value: 'inline-end' },
-      ],
-    },
-    { key: '--sheerly-hover-card-delay', label: 'Delay', type: 'text', default: '0.2s' },
+    { key: '--sheerly-position-area', label: 'Position', type: 'select', default: 'block-end', options: POSITION_AREA_OPTIONS },
+    { key: '--sheerly-interest-delay', label: 'Delay', type: 'text', default: '0.2s' },
   ],
   props: [
     { name: 'interestfor', type: 'string', default: NONE, desc: 'id of the popover=hint content the trigger reveals on hover/focus.' },
     { name: 'popover', type: '"hint"', default: NONE, desc: 'Native popover attribute on .sheerly-hover-card-content.' },
-    { name: '--sheerly-hover-card-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-end"', desc: 'CSS var: top, bottom, left, right.' },
-    { name: '--sheerly-hover-card-delay', type: '<time> [<time>]', default: '"0.2s"', desc: 'Trigger interest-delay (open [close]) before the card shows/hides.' },
+    { name: '--sheerly-position-area', type: '<position-area>', default: '"block-end"', desc: 'CSS var: placement relative to the anchor — block-end, top, span-all, …' },
+    { name: '--sheerly-interest-delay', type: '<time> [<time>]', default: '"0.2s"', desc: 'Trigger interest-delay (open [close]) before the card shows/hides.' },
   ],
   render(s) {
-    const style = cssVars(s, ['--sheerly-hover-card-position', '--sheerly-hover-card-delay'], { '--sheerly-hover-card-position': 'block-end', '--sheerly-hover-card-delay': '0.2s' })
+    const style = cssVars(s, ['--sheerly-position-area', '--sheerly-interest-delay'], { '--sheerly-position-area': 'block-end', '--sheerly-interest-delay': '0.2s' })
     return (
       <span className="sheerly-hover-card" style={style}>
         <button className="sheerly-button" data-variant="link" interestfor="$hc">@nextjs</button>
@@ -931,15 +957,7 @@ const dropdownMenu: Component = {
   description:
     'A click-triggered menu built on the native popover API (command/commandfor) + anchor positioning. Submenus are nested popovers opened by their own sub-trigger invoker.',
   controls: [
-    {
-      key: '--sheerly-dropdown-menu-position', label: 'Position', type: 'select', default: 'block-end',
-      options: [
-        { label: 'Top', value: 'block-start' },
-        { label: 'Bottom', value: 'block-end' },
-        { label: 'Left', value: 'inline-start' },
-        { label: 'Right', value: 'inline-end' },
-      ],
-    },
+    { key: '--sheerly-position-area', label: 'Position', type: 'select', default: 'block-end', options: POSITION_AREA_OPTIONS },
     { key: 'submenu', label: 'Submenu', type: 'boolean' },
     { key: 'destructive', label: 'Destructive item', type: 'boolean' },
     { key: 'disabled', label: 'Disable an item', type: 'boolean' },
@@ -950,10 +968,10 @@ const dropdownMenu: Component = {
     { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-dropdown-menu-content.' },
     { name: 'data-variant', type: '"destructive"', default: UNSET, desc: 'Destructive styling on a .sheerly-dropdown-menu-item.' },
     { name: 'popovertarget', type: 'string', default: NONE, desc: 'On a .sheerly-dropdown-menu-sub-trigger: id of the submenu it opens (use with popovertargetaction="toggle").' },
-    { name: '--sheerly-dropdown-menu-position', type: '"block-start" | "block-end" | "inline-start" | "inline-end"', default: '"block-end"', desc: 'CSS var: top, bottom, left, right.' },
+    { name: '--sheerly-position-area', type: '<position-area>', default: '"block-end"', desc: 'CSS var: placement relative to the anchor — block-end, top, span-all, …' },
   ],
   render(s) {
-    const style = cssVars(s, ['--sheerly-dropdown-menu-position'], { '--sheerly-dropdown-menu-position': 'block-end' })
+    const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-end' })
     return (
       <span className="sheerly-dropdown-menu" style={style}>
         <button className="sheerly-button" data-variant="outline" commandfor="$menu" command="toggle-popover" aria-haspopup="menu">Open</button>

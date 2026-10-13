@@ -42,7 +42,7 @@
  *     </div>
  *   </span>
  *
- * Position via --sheerly-dropdown-menu-position:
+ * Position via --sheerly-position-area:
  *   block-start | block-end | inline-start | inline-end
  */
 
@@ -56,7 +56,7 @@
 .sheerly-dropdown-menu-content {
   position: fixed;
   position-anchor: --sheerly-dropdown-menu;
-  position-area: var(--sheerly-dropdown-menu-position, block-end);
+  position-area: var(--sheerly-position-area, block-end);
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;

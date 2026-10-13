@@ -14,13 +14,13 @@
  *     </div>
  *   </span>
  *
- * Position via --sheerly-hover-card-position:
+ * Position via --sheerly-position-area:
  *   block-start | block-end | inline-start | inline-end
  *
- * Open/close delay via --sheerly-hover-card-delay (default 0.2s), applied to
+ * Open/close delay via --sheerly-interest-delay (default 0.2s), applied to
  * the trigger's `interest-delay`. Override per-instance for shadcn-style
  * `delay`/`closeDelay` behaviour, e.g.
- *   style="--sheerly-hover-card-delay: 0.1s 0.3s"
+ *   style="--sheerly-interest-delay: 0.1s 0.3s"
  */
 
 .sheerly-hover-card {
@@ -31,14 +31,14 @@
 
   /* Small hover delay so the card doesn't flash on incidental pointer travel. */
   & [interestfor] {
-    interest-delay: var(--sheerly-hover-card-delay, 0.2s);
+    interest-delay: var(--sheerly-interest-delay, 0.2s);
   }
 }
 
 .sheerly-hover-card-content {
   position: fixed;
   position-anchor: --sheerly-hover-card;
-  position-area: var(--sheerly-hover-card-position, block-end);
+  position-area: var(--sheerly-position-area, block-end);
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;
