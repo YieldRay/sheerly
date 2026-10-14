@@ -40,7 +40,7 @@ Read `src/{component}.css` for variants, sizes and parts. Listed below are the c
 | `typography` | `<div>` wrapper | **Unlike shadcn**, styles every descendant — render plain semantic HTML inside. |
 | `scrollbar` | any overflow container | You set the size + `overflow` yourself, or use `data-orientation` which sets the matching one. |
 
-Everything else is the class on the matching semantic element, optionally with `-{part}` children: `button`, `input`, `textarea`, `label`, `checkbox`, `radio`, `switch`, `slider`, `tabs`, `table`, `card`, `alert`, `badge`, `kbd`, `progress`, `avatar`, `pagination`, `breadcrumb`, `separator`, `skeleton`, `spinner`.
+Everything else is the class on the matching semantic element, optionally with `-{part}` children: `button`, `button-group`, `input`, `textarea`, `label`, `checkbox`, `radio`, `switch`, `slider`, `tabs`, `table`, `card`, `alert`, `badge`, `kbd`, `progress`, `avatar`, `pagination`, `breadcrumb`, `separator`, `skeleton`, `spinner`.
 
 ## React wrappers
 

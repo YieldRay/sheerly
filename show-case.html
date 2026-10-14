@@ -42,7 +42,7 @@
         width: 100%;
         margin: 0 0 24px;
         break-inside: avoid;
-        padding: 20px;
+        padding: 12px;
         border: 1px solid var(--sheerly-border);
         border-radius: var(--sheerly-radius-xl);
         background: var(--sheerly-card);
@@ -177,6 +177,159 @@
         <button class="sheerly-button" disabled>Disabled</button>
         <button class="sheerly-button" data-variant="secondary" disabled>Disabled</button>
         <button class="sheerly-button" data-variant="muted" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <!-- Button Group -->
+    <div class="section">
+      <h2>Button Group</h2>
+
+      <p>Horizontal (default)</p>
+      <div class="sheerly-button-group" role="group" aria-label="Button group" style="margin-top: 8px; margin-bottom: 24px;">
+        <button class="sheerly-button" data-variant="outline">Button</button>
+        <button class="sheerly-button" data-variant="outline">Group</button>
+        <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Add">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </button>
+      </div>
+
+      <p>Sizes</p>
+      <div class="col" style="align-items: flex-start; margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-button-group" role="group" aria-label="Small button group">
+          <button class="sheerly-button" data-variant="outline" data-size="sm">Small</button>
+          <button class="sheerly-button" data-variant="outline" data-size="sm">Button</button>
+          <button class="sheerly-button" data-variant="outline" data-size="sm">Group</button>
+          <button class="sheerly-button" data-variant="outline" data-size="icon-sm" aria-label="Add">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </div>
+        <div class="sheerly-button-group" role="group" aria-label="Default button group">
+          <button class="sheerly-button" data-variant="outline">Default</button>
+          <button class="sheerly-button" data-variant="outline">Button</button>
+          <button class="sheerly-button" data-variant="outline">Group</button>
+          <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Add">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </div>
+        <div class="sheerly-button-group" role="group" aria-label="Large button group">
+          <button class="sheerly-button" data-variant="outline" data-size="lg">Large</button>
+          <button class="sheerly-button" data-variant="outline" data-size="lg">Button</button>
+          <button class="sheerly-button" data-variant="outline" data-size="lg">Group</button>
+          <button class="sheerly-button" data-variant="outline" data-size="icon-lg" aria-label="Add">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p>Vertical</p>
+      <div class="sheerly-button-group" data-orientation="vertical" role="group" aria-label="Media controls" style="margin-top: 8px; margin-bottom: 24px;">
+        <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Increase">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </button>
+        <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Decrease">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <p>Nested</p>
+      <div class="sheerly-button-group" role="group" aria-label="Message actions" style="margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-button-group" role="group" aria-label="Navigation">
+          <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Go back">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          </button>
+        </div>
+        <div class="sheerly-button-group" role="group" aria-label="Actions">
+          <button class="sheerly-button" data-variant="outline">Archive</button>
+          <button class="sheerly-button" data-variant="outline">Report</button>
+        </div>
+        <div class="sheerly-button-group" role="group" aria-label="More actions">
+          <button class="sheerly-button" data-variant="outline">Snooze</button>
+          <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="More options">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p>Separator</p>
+      <div class="sheerly-button-group" role="group" aria-label="Clipboard actions" style="margin-top: 8px; margin-bottom: 24px;">
+        <button class="sheerly-button" data-variant="secondary" data-size="sm">Copy</button>
+        <div class="sheerly-button-group-separator" role="separator"></div>
+        <button class="sheerly-button" data-variant="secondary" data-size="sm">Paste</button>
+      </div>
+
+      <p>Split</p>
+      <div class="sheerly-button-group" role="group" aria-label="Split button" style="margin-top: 8px; margin-bottom: 24px;">
+        <button class="sheerly-button" data-variant="secondary">Button</button>
+        <div class="sheerly-button-group-separator" role="separator"></div>
+        <button class="sheerly-button" data-variant="secondary" data-size="icon" aria-label="Add">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </button>
+      </div>
+
+      <p>With input</p>
+      <div class="sheerly-button-group" role="group" aria-label="Search" style="margin-top: 8px; margin-bottom: 24px;">
+        <input class="sheerly-input" type="search" placeholder="Search..." />
+        <button class="sheerly-button" data-variant="outline" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </div>
+
+      <p>With text</p>
+      <div class="sheerly-button-group" role="group" aria-label="Name field" style="margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-button-group-text">Text</div>
+        <input class="sheerly-input" type="text" placeholder="Type something here..." />
+      </div>
+
+      <p>With select</p>
+      <div class="sheerly-button-group" role="group" aria-label="Send amount" style="margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-button-group" role="group" aria-label="Amount">
+          <select class="sheerly-select" aria-label="Currency" style="font-family: var(--sheerly-font-mono);">
+            <button><selectedcontent></selectedcontent></button>
+            <option value="$" selected>$</option>
+            <option value="€">€</option>
+            <option value="£">£</option>
+          </select>
+          <input class="sheerly-input" type="text" placeholder="10.00" pattern="[0-9]*" />
+        </div>
+        <div class="sheerly-button-group" role="group" aria-label="Send">
+          <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Send">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p>With dropdown menu</p>
+      <div class="sheerly-button-group" role="group" aria-label="Follow actions" style="margin-top: 8px; margin-bottom: 24px;">
+        <button class="sheerly-button" data-variant="outline">Follow</button>
+        <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-start;">
+          <button class="sheerly-button" data-variant="outline" commandfor="bg-dm" command="toggle-popover" aria-haspopup="menu" aria-label="More options">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sheerly-dropdown-menu-content" id="bg-dm" popover role="menu">
+            <button class="sheerly-dropdown-menu-item" role="menuitem">Mute Conversation</button>
+            <button class="sheerly-dropdown-menu-item" role="menuitem">Mark as Read</button>
+            <button class="sheerly-dropdown-menu-item" role="menuitem">Report Conversation</button>
+            <div class="sheerly-dropdown-menu-separator" role="separator"></div>
+            <button class="sheerly-dropdown-menu-item" role="menuitem" data-variant="destructive">Delete Conversation</button>
+          </div>
+        </span>
+      </div>
+
+      <p>With popover</p>
+      <div class="sheerly-button-group" role="group" aria-label="Copilot actions" style="margin-top: 8px;">
+        <button class="sheerly-button" data-variant="outline">Copilot</button>
+        <span class="sheerly-popover" style="--sheerly-position-area: block-end span-inline-start;">
+          <button class="sheerly-button" data-variant="outline" data-size="icon" commandfor="bg-pop" command="toggle-popover" aria-label="Open popover">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sheerly-popover-content" id="bg-pop" popover style="width: 300px; max-width: none;">
+            <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;">
+              <h4 style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1;">Start a new task with Copilot</h4>
+              <p style="margin: 0; font-size: 14px; color: var(--sheerly-muted-foreground);">Describe your task in natural language.</p>
+            </div>
+            <textarea class="sheerly-textarea" placeholder="I need to..." style="resize: none;"></textarea>
+          </div>
+        </span>
       </div>
     </div>
 
@@ -735,7 +888,7 @@
       <h2>Dropdown Menu</h2>
       <div class="row">
         <!-- Basic -->
-        <span class="sheerly-dropdown-menu">
+        <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-basic" command="toggle-popover" aria-haspopup="menu">Open</button>
           <div class="sheerly-dropdown-menu-content" id="dm-basic" popover role="menu">
             <div class="sheerly-dropdown-menu-group" role="group">
@@ -752,7 +905,7 @@
         </span>
 
         <!-- Shortcuts + destructive -->
-        <span class="sheerly-dropdown-menu">
+        <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-shortcuts" command="toggle-popover" aria-haspopup="menu">Account</button>
           <div class="sheerly-dropdown-menu-content" id="dm-shortcuts" popover role="menu">
             <button class="sheerly-dropdown-menu-item" role="menuitem">
@@ -772,7 +925,7 @@
         </span>
 
         <!-- Submenu -->
-        <span class="sheerly-dropdown-menu">
+        <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-sub" command="toggle-popover" aria-haspopup="menu">With submenu</button>
           <div class="sheerly-dropdown-menu-content" id="dm-sub" popover role="menu">
             <button class="sheerly-dropdown-menu-item" role="menuitem">Team</button>
@@ -811,8 +964,32 @@
         </div>
 
         <p>Line variant</p>
-        <div class="sheerly-tabs" style="margin-top: 8px;">
+        <div class="sheerly-tabs" style="margin-top: 8px; margin-bottom: 24px;">
           <div class="sheerly-tabs-list" data-variant="line" role="tablist">
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Overview</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Analytics</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Reports</button>
+          </div>
+          <div class="sheerly-tabs-content">
+            <p style="font-size: 14px; color: var(--sheerly-gray-900); padding: 8px 0;">Overview content goes here.</p>
+          </div>
+        </div>
+
+        <p>Vertical</p>
+        <div class="sheerly-tabs" data-orientation="vertical" style="margin-top: 8px; margin-bottom: 24px;">
+          <div class="sheerly-tabs-list" role="tablist" aria-orientation="vertical">
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Account</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Notifications</button>
+          </div>
+          <div class="sheerly-tabs-content">
+            <p style="font-size: 14px; color: var(--sheerly-gray-900); padding: 8px 0;">Make changes to your account here.</p>
+          </div>
+        </div>
+
+        <p>Vertical line variant</p>
+        <div class="sheerly-tabs" data-orientation="vertical" style="margin-top: 8px;">
+          <div class="sheerly-tabs-list" data-variant="line" role="tablist" aria-orientation="vertical">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Overview</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Analytics</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Reports</button>

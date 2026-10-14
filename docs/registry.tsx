@@ -265,6 +265,50 @@ const button: Component = {
   },
 }
 
+const buttonGroup: Component = {
+  slug: 'button-group',
+  name: 'Button Group',
+  description:
+    'A container that fuses related buttons — or buttons with an input, select or text — into one bar. Nest groups to space sub-groups apart.',
+  controls: [
+    {
+      key: 'data-variant', label: 'Variant', type: 'select', default: 'outline',
+      options: [
+        { label: 'Outline', value: 'outline' },
+        { label: 'Secondary', value: 'secondary' },
+      ],
+    },
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'horizontal',
+      options: [
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Vertical', value: 'vertical' },
+      ],
+    },
+    { key: 'separator', label: 'Separator', type: 'boolean' },
+  ],
+  props: [
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Stacking direction (on the root).' },
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"vertical"', desc: 'Divider direction (on .sheerly-button-group-separator).' },
+    { name: 'role', type: '"group"', default: UNSET, desc: 'On the root; the React wrapper sets it for you.' },
+  ],
+  render(s) {
+    const vertical = s['data-orientation'] === 'vertical'
+    return (
+      <div className="sheerly-button-group" role="group" aria-label="Button group" data-orientation={s['data-orientation']}>
+        <button className="sheerly-button" data-variant={s['data-variant']}>Button</button>
+        {s.separator && (
+          <div className="sheerly-button-group-separator" role="separator" data-orientation={vertical ? 'horizontal' : undefined} />
+        )}
+        <button className="sheerly-button" data-variant={s['data-variant']}>Group</button>
+        <button className="sheerly-button" data-variant={s['data-variant']} data-size="icon" aria-label="Add">
+          <PlusIcon />
+        </button>
+      </div>
+    )
+  },
+}
+
 const input: Component = {
   slug: 'input',
   name: 'Input',
@@ -767,9 +811,17 @@ const tabs: Component = {
         { label: 'Line', value: 'line' },
       ],
     },
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'horizontal',
+      options: [
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Vertical', value: 'vertical' },
+      ],
+    },
   ],
   props: [
     { name: 'data-variant', type: '"default" | "line"', default: '"default"', desc: 'Variant (on the list).' },
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Orientation (on the root); vertical stacks list and panels side by side.' },
     { name: 'aria-selected', type: '"true" | "false"', default: UNSET, desc: 'Marks the active trigger.' },
   ],
   render(s) {
@@ -780,7 +832,7 @@ const tabs: Component = {
     ]
     const body = tabList.find(([id]) => id === active)?.[2]
     return (
-      <div className="sheerly-tabs w-100">
+      <div className="sheerly-tabs w-100" data-orientation={s['data-orientation']}>
         <div className="sheerly-tabs-list" data-variant={s['data-variant']} role="tablist">
           {tabList.map(([id, txt]) => (
             <button
@@ -822,7 +874,7 @@ const tooltip: Component = {
     const flatContentStyle = { ...style, positionAnchor: '--tip-flat' } as React.CSSProperties
     return (
       <div className="flex gap-4">
-        {/* Wrapper variant: shared --sheerly-tip name, scoped by .sheerly-tooltip */}
+        {/* Wrapper variant: shared --sheerly-tooltip name, scoped by .sheerly-tooltip */}
         <span className="sheerly-tooltip" style={style}>
           <button className="sheerly-button" data-variant="secondary" interestfor="tip-1">Hover me</button>
           <span className="sheerly-tooltip-content" id="tip-1" popover="hint">{s.text}</span>
@@ -1639,7 +1691,7 @@ const typography: Component = {
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
-  button, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
+  button, buttonGroup, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, scrollbar, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
   carousel, typography,
