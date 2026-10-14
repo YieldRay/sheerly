@@ -2,11 +2,15 @@ import type { ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
-export type TabsProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+export type TabsProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  { 'data-orientation'?: 'horizontal' | 'vertical' }
+>
 
 /**
  * A tabbed interface. Compose a <TabsList> of <TabsTrigger>s with matching
- * <TabsContent> panels (hide inactive panels with `hidden`).
+ * <TabsContent> panels (hide inactive panels with `hidden`). Pass
+ * `data-orientation="vertical"` to place the list beside the panels.
  *
  * Polymorphic: pass `as` to change the rendered tag (defaults to `div`).
  *

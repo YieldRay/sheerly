@@ -1,29 +1,36 @@
-/* Tabs — <div> container; list + triggers + content panels */
+/* Tabs — <div> container; list + triggers + content panels.
+   data-orientation="vertical" on the root stacks list and panels side by side. */
 .sheerly-tabs {
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  &[data-orientation="vertical"] {
+    flex-direction: row;
+  }
 }
 
 /* The trigger bar */
 .sheerly-tabs-list {
   display: inline-flex;
   width: fit-content;
+  height: 36px;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--sheerly-radius-lg);
   padding: 3px;
   background-color: var(--sheerly-muted);
-  height: 36px;
+  color: var(--sheerly-muted-foreground);
 
   &[data-variant="line"] {
-    background-color: transparent;
     border-radius: 0;
     gap: 4px;
-    padding: 0;
-    border-bottom: 1px solid var(--sheerly-border);
-    height: auto;
-    padding-bottom: 0;
+    background-color: transparent;
+  }
+
+  .sheerly-tabs[data-orientation="vertical"] & {
+    height: fit-content;
+    flex-direction: column;
   }
 }
 
@@ -31,29 +38,26 @@
   position: relative;
   display: inline-flex;
   flex: 1;
+  height: calc(100% - 1px);
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border-radius: 6px;
   border: 1px solid transparent;
+  border-radius: var(--sheerly-radius-md);
   padding: 4px 8px;
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
-  color: var(--sheerly-muted-foreground);
+  color: oklch(from var(--sheerly-foreground) l c h / 60%);
   background-color: transparent;
   cursor: pointer;
   outline: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
     color: var(--sheerly-foreground);
-  }
-
-  &:focus-visible {
-    box-shadow: var(--sheerly-focus-ring);
   }
 
   &:disabled {
@@ -61,19 +65,36 @@
     opacity: 0.5;
   }
 
-  /* Active state */
+  /* Active state (default variant) */
   &[aria-selected="true"],
   &[data-state="active"] {
     background-color: var(--sheerly-background);
     color: var(--sheerly-foreground);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   }
 
-  /* Line variant trigger */
+  /* Line variant: triggers stay transparent, the ::after bar marks the active one */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -5px;
+    height: 2px;
+    background-color: var(--sheerly-foreground);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .sheerly-tabs[data-orientation="vertical"] &::after {
+    inset-inline: auto;
+    inset-block: 0;
+    right: -4px;
+    width: 2px;
+    height: auto;
+  }
+
   .sheerly-tabs-list[data-variant="line"] & {
-    border-radius: 0;
-    padding: 8px 12px;
-    box-shadow: none;
+    background-color: transparent;
 
     &[aria-selected="true"],
     &[data-state="active"] {
@@ -81,15 +102,20 @@
       box-shadow: none;
 
       &::after {
-        content: "";
-        position: absolute;
-        bottom: -1px;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background-color: var(--sheerly-foreground);
+        opacity: 1;
       }
     }
+  }
+
+  /* Vertical: full-width, left-aligned triggers */
+  .sheerly-tabs[data-orientation="vertical"] & {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  &:focus-visible {
+    border-color: var(--sheerly-ring);
+    box-shadow: var(--sheerly-focus-ring);
   }
 
   & svg {
@@ -97,6 +123,26 @@
     flex-shrink: 0;
     width: 16px;
     height: 16px;
+  }
+}
+
+/* Dark mode (Nova: muted trigger text; active = input border + input/30 fill) */
+.dark .sheerly-tabs-trigger {
+  color: var(--sheerly-muted-foreground);
+
+  &[aria-selected="true"],
+  &[data-state="active"] {
+    border-color: var(--sheerly-input);
+    background-color: color-mix(in oklab, var(--sheerly-input) 30%, transparent);
+    color: var(--sheerly-foreground);
+  }
+
+  .sheerly-tabs-list[data-variant="line"] & {
+    &[aria-selected="true"],
+    &[data-state="active"] {
+      border-color: transparent;
+      background-color: transparent;
+    }
   }
 }
 

@@ -1,0 +1,121 @@
+/* Button Group — <div role="group"> fusing related controls into one bar.
+   Children collapse shared borders/radii; nested groups get spacing instead.
+   data-orientation="vertical" stacks children top to bottom. */
+.sheerly-button-group {
+  display: flex;
+  width: fit-content;
+  align-items: stretch;
+
+  /* A group containing nested groups spaces them instead of fusing */
+  &:has(> .sheerly-button-group) {
+    gap: 8px;
+  }
+
+  /* Keep the focused child's ring above its siblings (:focus-within covers
+   * triggers wrapped in a dropdown/popover span) */
+  & > *:focus-visible,
+  & > *:focus-within {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Horizontal (default): fuse side by side */
+  &:not([data-orientation="vertical"]) {
+    & > *:not(:first-child) {
+      border-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    & > *:not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    /* A dropdown/popover wrapper fuses its trigger button as a direct child */
+    & > :is(.sheerly-dropdown-menu, .sheerly-popover):not(:first-child) > .sheerly-button {
+      border-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    & > :is(.sheerly-dropdown-menu, .sheerly-popover):not(:last-child) > .sheerly-button {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  /* Vertical: fuse top to bottom */
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+
+    & > *:not(:first-child) {
+      border-top: 0;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    & > *:not(:last-child) {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    & > :is(.sheerly-dropdown-menu, .sheerly-popover):not(:first-child) > .sheerly-button {
+      border-top: 0;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    & > :is(.sheerly-dropdown-menu, .sheerly-popover):not(:last-child) > .sheerly-button {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  /* Text inputs fill the group's free space */
+  & > .sheerly-input {
+    flex: 1;
+  }
+}
+
+/* Text — a label-like segment fused into the group */
+.sheerly-button-group-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--sheerly-border);
+  border-radius: var(--sheerly-radius-lg);
+  background-color: var(--sheerly-muted);
+  padding-inline: 10px;
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sheerly-foreground);
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Separator — 1px divider between fused buttons. Vertical divider (for
+   horizontal groups) by default; data-orientation="horizontal" for vertical
+   groups. */
+.sheerly-button-group-separator {
+  position: relative;
+  align-self: stretch;
+  flex-shrink: 0;
+  background-color: var(--sheerly-input);
+  width: 1px;
+  margin-inline: 1px;
+
+  &[data-orientation="horizontal"] {
+    width: auto;
+    height: 1px;
+    margin-block: 1px;
+    margin-inline: 0;
+  }
+}
