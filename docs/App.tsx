@@ -27,6 +27,7 @@ const SLUGS = components.map((c) => c.slug)
 
 export function App() {
   const [dark, setDark] = useState(false)
+  const [theme, setTheme] = useState(() => localStorage.getItem('sheerly-theme') ?? 'default')
   const [copied, setCopied] = useState(false)
   const [snippet, setSnippet] = useState('')
   const [sheerlyOnly, setSheerlyOnly] = useState(false)
@@ -127,6 +128,18 @@ export function App() {
     document.documentElement.classList.toggle('dark', dark)
   }, [dark])
 
+  // Theme overrides are conditional stylesheets in index.html; enable the selected one.
+  useEffect(() => {
+    document.querySelectorAll<HTMLLinkElement>('link[data-theme-link]').forEach((link) => {
+      link.disabled = link.dataset.themeLink !== theme
+    })
+    try {
+      localStorage.setItem('sheerly-theme', theme)
+    } catch {
+      /* storage unavailable */
+    }
+  }, [theme])
+
   // When the active component changes, clear the previous component's control
   // keys from the URL so they don't linger (nuqs only manages current keys).
   const prevControls = useRef<string[]>([])
@@ -164,6 +177,8 @@ export function App() {
         onSelect={select}
         dark={dark}
         onToggleDark={setDark}
+        theme={theme}
+        onThemeChange={setTheme}
         lang={lang}
         onToggleLang={setLang}
         sheerlyOnly={sheerlyOnly}
@@ -189,6 +204,8 @@ export function App() {
           onNext={() => go(1)}
           dark={dark}
           onToggleDark={setDark}
+          theme={theme}
+          onThemeChange={setTheme}
           lang={lang}
           onToggleLang={setLang}
           sheerlyOnly={sheerlyOnly}

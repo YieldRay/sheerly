@@ -2,7 +2,7 @@ import type { InputHTMLAttributes } from 'react'
 import { cn } from './utils/cn'
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  'data-size'?: 'xs' | 'sm' | 'default' | 'lg'
+  'data-size'?: 'sm' | 'default' | 'lg'
 }
 
 /**

@@ -28,25 +28,77 @@
     height: 12px;
   }
 
+  /* Icon side padding */
+  &:has(> [data-icon="inline-start"]) {
+    padding-inline-start: 6px;
+  }
+
+  &:has(> [data-icon="inline-end"]) {
+    padding-inline-end: 6px;
+  }
+
+  &:focus-visible {
+    border-color: var(--sheerly-ring);
+    box-shadow: var(--sheerly-focus-ring);
+    outline: none;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--sheerly-destructive);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
+  }
+
+  &:is(a):not([data-variant]):hover {
+    background-color: oklch(from var(--sheerly-foreground) l c h / 80%);
+  }
+
   &[data-variant="secondary"] {
     background-color: var(--sheerly-muted);
     color: var(--sheerly-muted-foreground);
+
+    &:is(a):hover {
+      background-color: oklch(from var(--sheerly-secondary) l c h / 80%);
+    }
   }
 
   &[data-variant="destructive"] {
-    background-color: var(--sheerly-destructive);
-    color: #ffffff;
+    background-color: oklch(from var(--sheerly-destructive) l c h / 10%);
+    color: var(--sheerly-destructive);
+
+    &:is(a):hover {
+      background-color: oklch(from var(--sheerly-destructive) l c h / 20%);
+    }
   }
 
   &[data-variant="outline"] {
     border-color: var(--sheerly-border);
     background-color: transparent;
     color: var(--sheerly-foreground);
+
+    &:is(a):hover {
+      background-color: var(--sheerly-muted);
+      color: var(--sheerly-muted-foreground);
+    }
   }
 
   &[data-variant="ghost"] {
     background-color: transparent;
     color: var(--sheerly-foreground);
+
+    &:hover {
+      background-color: var(--sheerly-muted);
+      color: var(--sheerly-muted-foreground);
+    }
+  }
+
+  &[data-variant="link"] {
+    background-color: transparent;
+    color: var(--sheerly-primary);
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   &[data-variant="success"] {
@@ -67,5 +119,20 @@
   &[data-variant="blue"] {
     background-color: oklch(0.932 0.032 255.59);
     color: oklch(0.488 0.243 264.38);
+  }
+}
+
+/* Dark mode */
+.dark .sheerly-badge {
+  &[data-variant="destructive"] {
+    background-color: oklch(from var(--sheerly-destructive) l c h / 20%);
+  }
+
+  &[data-variant="ghost"]:hover {
+    background-color: oklch(from var(--sheerly-muted) l c h / 50%);
+  }
+
+  &[aria-invalid="true"] {
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 40%);
   }
 }

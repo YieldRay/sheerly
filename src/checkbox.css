@@ -12,6 +12,14 @@
   appearance: none;
   display: grid;
   place-content: center;
+  position: relative;
+
+  /* Enlarged hit area beyond the box */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px -12px;
+  }
 
   &::before {
     content: "";

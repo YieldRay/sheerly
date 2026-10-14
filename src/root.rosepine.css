@@ -1,0 +1,75 @@
+/* Rosé Pine theme — Dawn light, Main dark, pine accent.
+   Theme override: import AFTER the base library so these tokens win.
+     @import "sheerly/index.css";
+     @import "sheerly/root.rosepine.css"; */
+
+/* Palette (hex):
+   light: #faf4ed #575279 #fffaf3 #286983 #f2e9e1 #9893a5 #b4637a #dfdad9 #797593
+   dark: #191724 #e0def4 #1f1d2e #31748f #26233a #6e6a86 #eb6f92 #403d52 #908caa */
+
+:root {
+  /* Radius — derived radii scale automatically */
+  --sheerly-radius: 0.75rem;
+
+  /* Semantic colors */
+  --sheerly-background: oklch(0.9699 0.0113 71.9);  /* #faf4ed */
+  --sheerly-foreground: oklch(0.4597 0.0629 289.56);  /* #575279 */
+  --sheerly-card: oklch(0.987 0.0107 76.6);  /* #fffaf3 */
+  --sheerly-card-foreground: oklch(0.4597 0.0629 289.56);  /* #575279 */
+  --sheerly-popover: oklch(0.987 0.0107 76.6);  /* #fffaf3 */
+  --sheerly-popover-foreground: oklch(0.4597 0.0629 289.56);  /* #575279 */
+  --sheerly-primary: oklch(0.4909 0.077 228);  /* #286983 */
+  --sheerly-primary-foreground: oklch(0.9699 0.0113 71.9);  /* #faf4ed */
+  --sheerly-secondary: oklch(0.9389 0.0145 64.34);  /* #f2e9e1 */
+  --sheerly-secondary-foreground: oklch(0.4597 0.0629 289.56);  /* #575279 */
+  --sheerly-muted: oklch(0.9389 0.0145 64.34);  /* #f2e9e1 */
+  --sheerly-muted-foreground: oklch(0.6734 0.0268 298.37);  /* #9893a5 */
+  --sheerly-accent: oklch(0.9389 0.0145 64.34);  /* #f2e9e1 */
+  --sheerly-accent-foreground: oklch(0.4597 0.0629 289.56);  /* #575279 */
+  --sheerly-destructive: oklch(0.5989 0.1071 2.66);  /* #b4637a */
+  --sheerly-border: oklch(0.892 0.0057 31.06);  /* #dfdad9 */
+  --sheerly-input: oklch(0.892 0.0057 31.06);  /* #dfdad9 */
+  --sheerly-ring: oklch(0.5768 0.0458 291);  /* #797593 */
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.9699 0.0113 71.9);
+  --sheerly-sidebar-foreground: oklch(0.4597 0.0629 289.56);
+  --sheerly-sidebar-primary: oklch(0.4909 0.077 228);
+  --sheerly-sidebar-primary-foreground: oklch(0.9699 0.0113 71.9);
+  --sheerly-sidebar-accent: oklch(0.9389 0.0145 64.34);
+  --sheerly-sidebar-accent-foreground: oklch(0.4597 0.0629 289.56);
+  --sheerly-sidebar-border: oklch(0.892 0.0057 31.06);
+  --sheerly-sidebar-ring: oklch(0.5768 0.0458 291);
+}
+
+.dark {
+  /* Semantic colors */
+  --sheerly-background: oklch(0.2134 0.0255 291.13);  /* #191724 */
+  --sheerly-foreground: oklch(0.9088 0.0299 289.97);  /* #e0def4 */
+  --sheerly-card: oklch(0.2413 0.0322 289.14);  /* #1f1d2e */
+  --sheerly-card-foreground: oklch(0.9088 0.0299 289.97);  /* #e0def4 */
+  --sheerly-popover: oklch(0.2413 0.0322 289.14);  /* #1f1d2e */
+  --sheerly-popover-foreground: oklch(0.9088 0.0299 289.97);  /* #e0def4 */
+  --sheerly-primary: oklch(0.5277 0.0793 227.72);  /* #31748f */
+  --sheerly-primary-foreground: oklch(0.9088 0.0299 289.97);  /* #e0def4 */
+  --sheerly-secondary: oklch(0.2708 0.0423 289.23);  /* #26233a */
+  --sheerly-secondary-foreground: oklch(0.9088 0.0299 289.97);  /* #e0def4 */
+  --sheerly-muted: oklch(0.2708 0.0423 289.23);  /* #26233a */
+  --sheerly-muted-foreground: oklch(0.5383 0.0435 291.41);  /* #6e6a86 */
+  --sheerly-accent: oklch(0.2708 0.0423 289.23);  /* #26233a */
+  --sheerly-accent-foreground: oklch(0.9088 0.0299 289.97);  /* #e0def4 */
+  --sheerly-destructive: oklch(0.6977 0.1565 4.22);  /* #eb6f92 */
+  --sheerly-border: oklch(0.3717 0.0358 291.1);  /* #403d52 */
+  --sheerly-input: oklch(0.3717 0.0358 291.1);  /* #403d52 */
+  --sheerly-ring: oklch(0.6539 0.0444 291.23);  /* #908caa */
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.2134 0.0255 291.13);
+  --sheerly-sidebar-foreground: oklch(0.9088 0.0299 289.97);
+  --sheerly-sidebar-primary: oklch(0.5277 0.0793 227.72);
+  --sheerly-sidebar-primary-foreground: oklch(0.9088 0.0299 289.97);
+  --sheerly-sidebar-accent: oklch(0.2708 0.0423 289.23);
+  --sheerly-sidebar-accent-foreground: oklch(0.9088 0.0299 289.97);
+  --sheerly-sidebar-border: oklch(0.3717 0.0358 291.1);
+  --sheerly-sidebar-ring: oklch(0.6539 0.0444 291.23);
+}

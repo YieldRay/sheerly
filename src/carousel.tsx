@@ -2,13 +2,20 @@ import type { ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
-export type CarouselProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+export type CarouselProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  {
+    'data-orientation'?: 'horizontal' | 'vertical'
+    'data-align'?: 'start' | 'center' | 'end'
+  }
+>
 
 /**
  * Pure-CSS carousel. The element itself is the scroll container — put
  * `<CarouselItem>`s (or any children) directly inside. The browser generates
  * the prev/next buttons and the dot markers via `::scroll-button()` /
- * `::scroll-marker` — no JS.
+ * `::scroll-marker` — no JS. Pass `data-orientation="vertical"` for a
+ * vertical carousel and `data-align` to change the snap alignment.
  *
  * `<CarouselItem>` defaults to `width: 100%` (one slide per page); override
  * with your own `width` (e.g. `50%` for two) plus a height / aspect-ratio. The

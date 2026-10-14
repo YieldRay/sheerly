@@ -26,10 +26,13 @@ export function Tooltip<T extends ElementType = 'span'>({
 
 export type TooltipContentProps<T extends ElementType = 'span'> = PolymorphicProps<
   T,
-  { '--sheerly-position-area'?: PositionArea }
+  {
+    '--sheerly-position-area'?: PositionArea
+    'data-arrow'?: boolean
+  }
 >
 
-/** The floating label. Give it `popover="hint"` and an `id` matched by the trigger's `interestfor`. */
+/** The floating label. Give it `popover="hint"` and an `id` matched by the trigger's `interestfor`. Pass `data-arrow` to show the arrow pointing at the trigger. */
 export function TooltipContent<T extends ElementType = 'span'>({
   as,
   className,

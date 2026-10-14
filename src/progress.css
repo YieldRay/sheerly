@@ -77,3 +77,30 @@
     background-color: var(--sheerly-border);
   }
 }
+
+/* Group — lays out a label and/or value text with the track */
+.sheerly-progress-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  & > .sheerly-progress {
+    flex: 1 1 100%;
+  }
+}
+
+.sheerly-progress-label {
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.sheerly-progress-value {
+  margin-inline-start: auto;
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheerly-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}

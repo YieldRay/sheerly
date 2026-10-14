@@ -51,6 +51,25 @@
     cursor: not-allowed;
     border-color: var(--sheerly-input);
   }
+
+  /* Vertical orientation (min at the bottom); set your own height */
+  &[data-orientation="vertical"] {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 4px;
+    height: 100%;
+    margin: 0 8px;
+
+    &::-webkit-slider-runnable-track {
+      width: 4px;
+      height: 100%;
+    }
+
+    &::-webkit-slider-thumb {
+      margin-top: 0;
+      margin-left: -6px;
+    }
+  }
 }
 
 /* Dark mode */

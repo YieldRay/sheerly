@@ -17,6 +17,14 @@
   appearance: none;
   display: grid;
   place-content: center;
+  position: relative;
+
+  /* Enlarged hit area beyond the circle */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px -12px;
+  }
 
   &::before {
     content: "";
@@ -57,5 +65,28 @@
   &[aria-invalid="true"] {
     border-color: var(--sheerly-destructive);
     box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
+
+    /* Checked + invalid keeps the normal checked border */
+    &:checked,
+    &[data-state="checked"] {
+      border-color: var(--sheerly-foreground);
+    }
+  }
+}
+
+/* Dark mode */
+.dark .sheerly-radio {
+  &:not(:checked):not([data-state="checked"]) {
+    background-color: color-mix(in oklab, var(--sheerly-input) 30%, transparent);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: oklch(from var(--sheerly-destructive) l c h / 50%);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 40%);
+
+    &:checked,
+    &[data-state="checked"] {
+      border-color: var(--sheerly-foreground);
+    }
   }
 }

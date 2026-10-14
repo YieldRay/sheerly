@@ -15,4 +15,16 @@
     color: var(--sheerly-muted-foreground);
     pointer-events: none;
   }
+
+  /* Muted when a preceding sibling control is disabled */
+  :disabled ~ & {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Muted when an ancestor group is disabled */
+  [data-disabled="true"] & {
+    pointer-events: none;
+    opacity: 0.5;
+  }
 }

@@ -25,8 +25,8 @@
  */
 
 .sheerly-carousel {
-  anchor-name: --sheerly-carousel;
-  anchor-scope: --sheerly-carousel;
+  anchor-name: --sheerly-anchor-carousel;
+  anchor-scope: --sheerly-anchor-carousel;
 
   overflow: auto hidden;
   scrollbar-width: none;
@@ -70,11 +70,20 @@
     width: 100%;
   }
 
+  /* Snap alignment option (default: center) */
+  &[data-align="start"] > * {
+    scroll-snap-align: start;
+  }
+
+  &[data-align="end"] > * {
+    scroll-snap-align: end;
+  }
+
   /* ----- Prev / Next scroll buttons ----- */
   &::scroll-button(*) {
     all: unset;
     position: fixed;
-    position-anchor: --sheerly-carousel;
+    position-anchor: --sheerly-anchor-carousel;
 
     box-sizing: border-box;
     width: 2rem;
@@ -135,7 +144,7 @@
 
   &::scroll-marker-group {
     position: absolute;
-    position-anchor: --sheerly-carousel;
+    position-anchor: --sheerly-anchor-carousel;
     position-area: bottom center;
     transform: translateY(-0.75rem);
 
@@ -179,5 +188,54 @@
 
   & > *::scroll-marker:target-current {
     background-color: var(--sheerly-primary);
+  }
+
+  /* ----- Vertical orientation ----- */
+  &[data-orientation="vertical"] {
+    overflow: hidden auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y mandatory;
+    scroll-marker-group: before;
+    flex-direction: column;
+
+    /* Same chevrons, rotated to point up/down and pinned above/below */
+    &::scroll-button(left),
+    &::scroll-button(right) {
+      content: none;
+    }
+
+    &::scroll-button(up) {
+      content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.84182 3.13514C9.04327 3.32401 9.05348 3.64042 8.86462 3.84188L5.43521 7.49991L8.86462 11.1579C9.05348 11.3594 9.04327 11.6758 8.84182 11.8647C8.64036 12.0535 8.32394 12.0433 8.13508 11.8419L4.38508 7.84188C4.20477 7.64955 4.20477 7.35027 4.38508 7.15794L8.13508 3.15794C8.32394 2.95648 8.64036 2.94628 8.84182 3.13514Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Previous slide";
+      left: anchor(center);
+      top: calc(anchor(top) - 2.5rem);
+      right: auto;
+      rotate: 90deg;
+    }
+
+    &::scroll-button(down) {
+      content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.1584 3.13508C6.35985 2.94621 6.67627 2.95642 6.86514 3.15788L10.6151 7.15788C10.7954 7.3502 10.7954 7.64949 10.6151 7.84182L6.86514 11.8418C6.67627 12.0433 6.35985 12.0535 6.1584 11.8646C5.95694 11.6757 5.94673 11.3593 6.1356 11.1579L9.565 7.49985L6.1356 3.84182C5.94673 3.64036 5.95694 3.32394 6.1584 3.13508Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Next slide";
+      left: anchor(center);
+      top: calc(anchor(bottom) + 0.5rem);
+      right: auto;
+      rotate: 90deg;
+    }
+
+    /* Marker pill moves to the right edge, flowing vertically — centered on
+       the frame edge, mirroring the horizontal pill's straddle */
+    &::scroll-marker-group {
+      position-area: none;
+      top: anchor(center);
+      right: anchor(right);
+      transform: none;
+      translate: 50% -50%;
+      grid-auto-flow: row;
+      max-inline-size: none;
+      max-block-size: 80%;
+      overflow-x: visible;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-padding-block: 50%;
+      scroll-padding-inline: 0;
+    }
   }
 }

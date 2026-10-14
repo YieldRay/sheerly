@@ -53,6 +53,27 @@
     grid-template-columns: auto 1fr auto;
   }
 
+  /* Icon-less alert */
+  &[data-icon="none"] {
+    grid-template-columns: 1fr;
+
+    &::before {
+      content: none;
+    }
+
+    & > * {
+      grid-column: 1;
+    }
+
+    &:has(> .sheerly-alert-action) {
+      grid-template-columns: 1fr auto;
+    }
+
+    & > .sheerly-alert-action {
+      grid-column: 2;
+    }
+  }
+
   &[data-variant="destructive"] {
     color: var(--sheerly-destructive);
 

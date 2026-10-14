@@ -106,6 +106,15 @@
   line-height: 20px;
   color: var(--sheerly-muted-foreground);
   margin: 0;
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--sheerly-foreground);
+    }
+  }
 }
 
 /* Scrollable content area */
@@ -131,6 +140,11 @@
     & > * {
       width: 100%;
     }
+  }
+
+  /* Stack buttons (reversed) on narrow screens */
+  @media (width < 640px) {
+    flex-direction: column-reverse;
   }
 }
 

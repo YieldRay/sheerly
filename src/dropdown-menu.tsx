@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ElementType } from 'react'
+import type { ButtonHTMLAttributes, ElementType, LabelHTMLAttributes } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 import type { PositionArea } from './utils/position-area'
@@ -106,6 +106,49 @@ export function DropdownMenuLinkItem<T extends ElementType = 'a'>({
 }: DropdownMenuLinkItemProps<T>) {
   const Tag = as ?? 'a'
   return <Tag className={cn('sheerly-dropdown-menu-item', className)} {...props} />
+}
+
+/**
+ * A checkable menu row that toggles without closing the menu. Renders a
+ * <label> (required — it wraps a visually hidden <input type="checkbox"> you
+ * pass as a child); the right-side check indicator reflects :checked.
+ *
+ * @example
+ * <DropdownMenuCheckboxItem role="menuitemcheckbox">
+ *   <input type="checkbox" defaultChecked /> Mark as Read
+ * </DropdownMenuCheckboxItem>
+ */
+export interface DropdownMenuCheckboxItemProps extends LabelHTMLAttributes<HTMLLabelElement> {}
+
+export function DropdownMenuCheckboxItem({ className, ...props }: DropdownMenuCheckboxItemProps) {
+  return (
+    <label
+      role="menuitemcheckbox"
+      className={cn('sheerly-dropdown-menu-checkbox-item', className)}
+      {...props}
+    />
+  )
+}
+
+/**
+ * An exclusive-choice menu row. Renders a <label> wrapping a visually hidden
+ * <input type="radio">; give all radios in the set the same `name`.
+ *
+ * @example
+ * <DropdownMenuRadioItem role="menuitemradio">
+ *   <input type="radio" name="label" value="work" /> Work
+ * </DropdownMenuRadioItem>
+ */
+export interface DropdownMenuRadioItemProps extends LabelHTMLAttributes<HTMLLabelElement> {}
+
+export function DropdownMenuRadioItem({ className, ...props }: DropdownMenuRadioItemProps) {
+  return (
+    <label
+      role="menuitemradio"
+      className={cn('sheerly-dropdown-menu-radio-item', className)}
+      {...props}
+    />
+  )
 }
 
 /** A trailing keyboard-shortcut hint inside an item. */

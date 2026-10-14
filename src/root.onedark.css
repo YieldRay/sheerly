@@ -1,0 +1,75 @@
+/* One Dark theme — Atom One Light / One Dark, blue accent.
+   Theme override: import AFTER the base library so these tokens win.
+     @import "sheerly/index.css";
+     @import "sheerly/root.onedark.css"; */
+
+/* Palette (hex):
+   light: #fafafa #383a42 #4078f2 #eaeaeb #a0a1a7 #e45649 #dbdbdc
+   dark: #282c34 #abb2bf #31353f #61afef #828997 #e06c75 #393f4a */
+
+:root {
+  /* Radius — derived radii scale automatically */
+  --sheerly-radius: 0.375rem;
+
+  /* Semantic colors */
+  --sheerly-background: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-foreground: oklch(0.3496 0.0141 274.5);  /* #383a42 */
+  --sheerly-card: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-card-foreground: oklch(0.3496 0.0141 274.5);  /* #383a42 */
+  --sheerly-popover: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-popover-foreground: oklch(0.3496 0.0141 274.5);  /* #383a42 */
+  --sheerly-primary: oklch(0.6017 0.193 263.25);  /* #4078f2 */
+  --sheerly-primary-foreground: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-secondary: oklch(0.9373 0.0013 286.37);  /* #eaeaeb */
+  --sheerly-secondary-foreground: oklch(0.3496 0.0141 274.5);  /* #383a42 */
+  --sheerly-muted: oklch(0.9373 0.0013 286.37);  /* #eaeaeb */
+  --sheerly-muted-foreground: oklch(0.71 0.0087 278.58);  /* #a0a1a7 */
+  --sheerly-accent: oklch(0.9373 0.0013 286.37);  /* #eaeaeb */
+  --sheerly-accent-foreground: oklch(0.3496 0.0141 274.5);  /* #383a42 */
+  --sheerly-destructive: oklch(0.6391 0.1792 28.34);  /* #e45649 */
+  --sheerly-border: oklch(0.8917 0.0014 286.37);  /* #dbdbdc */
+  --sheerly-input: oklch(0.8917 0.0014 286.37);  /* #dbdbdc */
+  --sheerly-ring: oklch(0.71 0.0087 278.58);  /* #a0a1a7 */
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.9851 0 89.88);
+  --sheerly-sidebar-foreground: oklch(0.3496 0.0141 274.5);
+  --sheerly-sidebar-primary: oklch(0.6017 0.193 263.25);
+  --sheerly-sidebar-primary-foreground: oklch(0.9851 0 89.88);
+  --sheerly-sidebar-accent: oklch(0.9373 0.0013 286.37);
+  --sheerly-sidebar-accent-foreground: oklch(0.3496 0.0141 274.5);
+  --sheerly-sidebar-border: oklch(0.8917 0.0014 286.37);
+  --sheerly-sidebar-ring: oklch(0.71 0.0087 278.58);
+}
+
+.dark {
+  /* Semantic colors */
+  --sheerly-background: oklch(0.2925 0.0157 264.3);  /* #282c34 */
+  --sheerly-foreground: oklch(0.7621 0.0202 262.99);  /* #abb2bf */
+  --sheerly-card: oklch(0.3292 0.0185 268.12);  /* #31353f */
+  --sheerly-card-foreground: oklch(0.7621 0.0202 262.99);  /* #abb2bf */
+  --sheerly-popover: oklch(0.3292 0.0185 268.12);  /* #31353f */
+  --sheerly-popover-foreground: oklch(0.7621 0.0202 262.99);  /* #abb2bf */
+  --sheerly-primary: oklch(0.7304 0.1213 245.3);  /* #61afef */
+  --sheerly-primary-foreground: oklch(0.2925 0.0157 264.3);  /* #282c34 */
+  --sheerly-secondary: oklch(0.3292 0.0185 268.12);  /* #31353f */
+  --sheerly-secondary-foreground: oklch(0.7621 0.0202 262.99);  /* #abb2bf */
+  --sheerly-muted: oklch(0.3292 0.0185 268.12);  /* #31353f */
+  --sheerly-muted-foreground: oklch(0.629 0.0226 264.4);  /* #828997 */
+  --sheerly-accent: oklch(0.3292 0.0185 268.12);  /* #31353f */
+  --sheerly-accent-foreground: oklch(0.7621 0.0202 262.99);  /* #abb2bf */
+  --sheerly-destructive: oklch(0.6709 0.1448 17);  /* #e06c75 */
+  --sheerly-border: oklch(0.3665 0.0206 262.61);  /* #393f4a */
+  --sheerly-input: oklch(0.3665 0.0206 262.61);  /* #393f4a */
+  --sheerly-ring: oklch(0.629 0.0226 264.4);  /* #828997 */
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.2925 0.0157 264.3);
+  --sheerly-sidebar-foreground: oklch(0.7621 0.0202 262.99);
+  --sheerly-sidebar-primary: oklch(0.7304 0.1213 245.3);
+  --sheerly-sidebar-primary-foreground: oklch(0.2925 0.0157 264.3);
+  --sheerly-sidebar-accent: oklch(0.3292 0.0185 268.12);
+  --sheerly-sidebar-accent-foreground: oklch(0.7621 0.0202 262.99);
+  --sheerly-sidebar-border: oklch(0.3665 0.0206 262.61);
+  --sheerly-sidebar-ring: oklch(0.629 0.0226 264.4);
+}

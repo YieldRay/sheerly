@@ -17,6 +17,8 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   build: {
+    // External CSS files, not inlined data: URLs — show-case.html and docs toggle theme stylesheets via `disabled`.
+    assetsInlineLimit: (filePath) => (filePath.endsWith(".css") ? false : undefined),
     rollupOptions: {
       input,
     },

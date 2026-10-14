@@ -1,6 +1,6 @@
 {
   "name": "sheerly",
-  "version": "0.0.5",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.doc.ts",
@@ -23,7 +23,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "nuqs": "^2.10.2",
-    "oxlint": "^1.87.0",
+    "oxlint": "^1.88.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "tailwindcss": "^4.3.3",

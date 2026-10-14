@@ -57,3 +57,37 @@ export function AvatarGroup<T extends ElementType = 'div'>({
   const Tag = as ?? 'div'
   return <Tag className={cn('sheerly-avatar-group', className)} {...props} />
 }
+
+export type AvatarBadgeProps<T extends ElementType = 'span'> = PolymorphicProps<T>
+
+/**
+ * A status badge pinned to the avatar's bottom-right corner. Nest inside
+ * <Avatar>; pass an icon as children (hidden at `data-size="sm"`).
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `span`).
+ */
+export function AvatarBadge<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: AvatarBadgeProps<T>) {
+  const Tag = as ?? 'span'
+  return <Tag className={cn('sheerly-avatar-badge', className)} {...props} />
+}
+
+export type AvatarGroupCountProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+/**
+ * A "+N" count bubble trailing an <AvatarGroup>; sizes itself off the group's
+ * avatars.
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `div`).
+ */
+export function AvatarGroupCount<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: AvatarGroupCountProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-avatar-group-count', className)} {...props} />
+}

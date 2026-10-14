@@ -248,6 +248,8 @@ const button: Component = {
     { name: 'data-size', type: '"xs" | "sm" | "default" | "lg"', default: '"default"', desc: 'xs (24px), sm (28px), default (32px), lg (36px).' },
     { name: 'data-rounded', type: '"full"', default: UNSET, desc: 'Pill shape.' },
     { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the element.' },
+    { name: 'aria-expanded', type: '"true"', default: UNSET, desc: 'Pressed look on outline/secondary/ghost while its popup is open.' },
+    { name: 'aria-invalid', type: '"true"', default: UNSET, desc: 'Destructive border + ring.' },
   ],
   render(s) {
     return (
@@ -373,19 +375,24 @@ const badge: Component = {
         { label: 'Destructive', value: 'destructive' },
         { label: 'Outline', value: 'outline' },
         { label: 'Ghost', value: 'ghost' },
+        { label: 'Link', value: 'link' },
         { label: 'Success', value: 'success' },
         { label: 'Warning', value: 'warning' },
         { label: 'Error', value: 'error' },
         { label: 'Blue', value: 'blue' },
       ],
     },
+    { key: 'icon', label: 'Leading icon', type: 'boolean' },
   ],
   props: [
-    { name: 'data-variant', type: '"default" | "secondary" | "destructive" | "outline" | "ghost" | "success" | "warning" | "error" | "blue"', default: '"default"', desc: 'Color variant.' },
+    { name: 'data-variant', type: '"default" | "secondary" | "destructive" | "outline" | "ghost" | "link" | "success" | "warning" | "error" | "blue"', default: '"default"', desc: 'Color variant. Hover states apply when rendered as a link.' },
+    { name: 'data-icon', type: '"inline-start" | "inline-end"', default: UNSET, desc: 'On an svg child: tightens the padding on that side.' },
+    { name: 'aria-invalid', type: '"true"', default: UNSET, desc: 'Destructive border + ring.' },
   ],
   render(s) {
     return (
       <span className="sheerly-badge" data-variant={s['data-variant']}>
+        {s.icon && <PlusIcon data-icon="inline-start" />}
         {s.label}
       </span>
     )
@@ -491,9 +498,12 @@ const avatar: Component = {
       ],
     },
     { key: 'initials', label: 'Initials', type: 'text', default: 'CN' },
+    { key: 'badge', label: 'Badge', type: 'boolean' },
   ],
   props: [
     { name: 'data-size', type: '"sm" | "default" | "lg" | "xl"', default: '"default"', desc: 'sm (24px), default (32px), lg (40px), xl (56px).' },
+    { name: 'sheerly-avatar-badge', type: '"Class"', default: NONE, desc: 'Status badge pinned bottom-right of the avatar.' },
+    { name: 'sheerly-avatar-group-count', type: '"Class"', default: NONE, desc: '“+N” bubble trailing a .sheerly-avatar-group; sizes off the group.' },
   ],
   render(s) {
     return (
@@ -501,6 +511,7 @@ const avatar: Component = {
         {s.kind === 'fallback'
           ? <span className="sheerly-avatar-fallback">{s.initials}</span>
           : <img src="https://github.com/shadcn.png" alt="avatar" />}
+        {s.badge && <span className="sheerly-avatar-badge" />}
       </div>
     )
   },
@@ -530,22 +541,31 @@ const progress: Component = {
         { label: 'LG', value: 'lg' },
       ],
     },
+    { key: 'label', label: 'Label', type: 'text', default: '' },
   ],
   props: [
     { name: 'value', type: 'number', default: UNSET, desc: 'Current value (0-max).' },
     { name: 'data-variant', type: '"default" | "blue" | "success" | "error" | "warning"', default: '"default"', desc: 'Color variant.' },
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (4px), default (8px), lg (12px).' },
+    { name: 'sheerly-progress-group', type: '"Class"', default: NONE, desc: 'Wrapper laying out a label/value row above the track.' },
+    { name: 'sheerly-progress-label / sheerly-progress-value', type: '"Class"', default: NONE, desc: 'Text parts inside the group; the value is author-written text.' },
   ],
   render(s) {
+    const bar = (
+      <progress
+        className="sheerly-progress"
+        data-variant={s['data-variant']}
+        data-size={s['data-size']}
+        value={Number(s.value) || 0}
+        max={100}
+      />
+    )
+    if (!s.label) return <div className="w-70">{bar}</div>
     return (
-      <div className="w-70">
-        <progress
-          className="sheerly-progress"
-          data-variant={s['data-variant']}
-          data-size={s['data-size']}
-          value={Number(s.value) || 0}
-          max={100}
-        />
+      <div className="sheerly-progress-group w-70">
+        <span className="sheerly-progress-label">{s.label}</span>
+        <span className="sheerly-progress-value">{Number(s.value) || 0}%</span>
+        {bar}
       </div>
     )
   },
@@ -720,23 +740,33 @@ const slider: Component = {
   description: 'A native range input styled as a slider.',
   controls: [
     { key: 'value', label: 'Value', type: 'text', default: '50' },
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'horizontal',
+      options: [
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Vertical', value: 'vertical' },
+      ],
+    },
     { key: 'disabled', label: 'Disabled', type: 'boolean' },
   ],
   props: [
     { name: 'value', type: 'number', default: UNSET, desc: 'Current value.' },
     { name: 'min / max', type: 'number', default: '0 / 100', desc: 'Range bounds.' },
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Vertical puts min at the bottom; set your own height.' },
     { name: 'disabled', type: 'boolean', default: NONE, desc: 'Disables the slider.' },
   ],
   render(s) {
+    const vertical = s['data-orientation'] === 'vertical'
     return (
       <input
-        className="sheerly-slider w-70"
+        className={vertical ? 'sheerly-slider h-40' : 'sheerly-slider w-70'}
         type="range"
         min={0}
         max={100}
         value={Number(s.value) || 0}
         onChange={(e) => { s.value = e.target.value }}
         disabled={s.disabled}
+        data-orientation={s['data-orientation']}
       />
     )
   },
@@ -823,6 +853,8 @@ const tabs: Component = {
     { name: 'data-variant', type: '"default" | "line"', default: '"default"', desc: 'Variant (on the list).' },
     { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Orientation (on the root); vertical stacks list and panels side by side.' },
     { name: 'aria-selected', type: '"true" | "false"', default: UNSET, desc: 'Marks the active trigger.' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables a trigger (alias of disabled).' },
+    { name: 'data-icon', type: '"inline-start" | "inline-end"', default: UNSET, desc: 'On an svg child: tightens trigger padding on that side.' },
   ],
   render(s) {
     const active = s.active || 'account'
@@ -862,22 +894,28 @@ const tooltip: Component = {
   controls: [
     { key: 'text', label: 'Text', type: 'text', default: 'Add to library' },
     { key: '--sheerly-position-area', label: 'Position', type: 'select', default: 'block-start', options: POSITION_AREA_OPTIONS },
+    { key: 'kbd', label: 'Kbd inside', type: 'boolean' },
   ],
   props: [
     { name: '--sheerly-position-area', type: '<position-area>', default: '"block-start"', desc: 'CSS var: placement relative to the anchor — block-start, top, span-all, …' },
+    { name: 'data-arrow', type: 'boolean', default: NONE, desc: 'On the content: shows the arrow pointing at the trigger.' },
   ],
   render(s) {
     const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-start' })
     // Flat (wrapper-free) variant: the trigger declares its own unique
     // anchor-name and the content points at it via position-anchor. No
     // .sheerly-tooltip wrapper / anchor-scope needed since the name is unique.
+    // No arrow here: the opt-in arrow anchors through the wrapper's name.
     const flatContentStyle = { ...style, positionAnchor: '--tip-flat' } as React.CSSProperties
     return (
       <div className="flex gap-4">
-        {/* Wrapper variant: shared --sheerly-tooltip name, scoped by .sheerly-tooltip */}
+        {/* Wrapper variant: shared --sheerly-anchor-tooltip name, scoped by .sheerly-tooltip */}
         <span className="sheerly-tooltip" style={style}>
           <button className="sheerly-button" data-variant="secondary" interestfor="tip-1">Hover me</button>
-          <span className="sheerly-tooltip-content" id="tip-1" popover="hint">{s.text}</span>
+          <span className="sheerly-tooltip-content" id="tip-1" popover="hint" data-arrow>
+            {s.text}
+            {s.kbd && <> <kbd className="sheerly-kbd">⌘K</kbd></>}
+          </span>
         </span>
         {/* Flat variant: unique anchor-name, no wrapper */}
         <button className="sheerly-button" data-variant="secondary" interestfor="tip-2" style={{ anchorName: '--tip-flat' } as React.CSSProperties}>Hover me too</button>
@@ -906,9 +944,9 @@ const popover: Component = {
       <span className="sheerly-popover" style={style}>
         <button className="sheerly-button" data-variant="outline" commandfor="$pop" command="toggle-popover">Open popover</button>
         <div className="sheerly-popover-content" id="$pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
-          <div className="flex flex-col gap-1">
-            <h4 className="text-sm font-medium leading-none">Dimensions</h4>
-            <p className="text-sm text-(--sheerly-muted-foreground)">Set the dimensions for the layer.</p>
+          <div className="sheerly-popover-header">
+            <h4 className="sheerly-popover-title">Dimensions</h4>
+            <p className="sheerly-popover-description">Set the dimensions for the layer.</p>
           </div>
           <div className="grid gap-2" style={{ marginTop: 12 }}>
             <div className="grid grid-cols-3 items-center gap-4">
@@ -940,14 +978,32 @@ const carousel: Component = {
   description: 'A pure-CSS carousel (no JS) built on scroll-snap + ::scroll-button() + ::scroll-marker, per the MDN CSS Carousels guide. One slide per page; prev/next buttons and dot markers are browser-generated.',
   controls: [
     { key: 'slides', label: 'Slides', type: 'text', default: '5' },
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'horizontal',
+      options: [
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Vertical', value: 'vertical' },
+      ],
+    },
+    {
+      key: 'data-align', label: 'Align', type: 'select', default: 'center',
+      options: [
+        { label: 'Start', value: 'start' },
+        { label: 'Center', value: 'center' },
+        { label: 'End', value: 'end' },
+      ],
+    },
   ],
   props: [
     { name: 'data-name', type: 'string', default: NONE, desc: 'On each item — accessible name for its generated scroll marker.' },
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Scroll axis; vertical moves buttons above/below and markers to the side.' },
+    { name: 'data-align', type: '"start" | "center" | "end"', default: '"center"', desc: 'Snap alignment of the slides.' },
     { name: 'style="width"', type: '<length> | <percentage>', default: '100%', desc: 'Slide width (.sheerly-carousel-item defaults to 100% = one per page; 50% = two, etc.).' },
   ],
   render(s) {
     const n = Math.max(1, Math.min(12, Number.parseInt(s.slides ?? '5', 10) || 5))
     const items = Array.from({ length: n }, (_, i) => i + 1)
+    const vertical = s['data-orientation'] === 'vertical'
     // .sheerly-carousel-item defaults to width:100% (one per page); the author
     // still sizes the height/aspect-ratio.
     const itemStyle: React.CSSProperties = {
@@ -956,8 +1012,13 @@ const carousel: Component = {
       borderRadius: 'var(--sheerly-radius-xl)', fontSize: '2.25rem', fontWeight: 600,
     }
     return (
-      <div style={{ padding: '0 3rem' }}>
-        <ul className="sheerly-carousel" style={{ maxWidth: '20rem' } as React.CSSProperties}>
+      <div style={vertical ? { padding: '3rem 0' } : { padding: '0 3rem' }}>
+        <ul
+          className="sheerly-carousel"
+          data-orientation={s['data-orientation']}
+          data-align={s['data-align']}
+          style={{ width: '20rem', ...(vertical ? { height: '20rem' } : {}) } as React.CSSProperties}
+        >
           {items.map((i) => (
             <li key={i} className="sheerly-carousel-item" data-name={`Slide ${i}`} style={itemStyle}>{i}</li>
           ))}
@@ -1011,6 +1072,7 @@ const dropdownMenu: Component = {
   controls: [
     { key: '--sheerly-position-area', label: 'Position', type: 'select', default: 'block-end', options: POSITION_AREA_OPTIONS },
     { key: 'submenu', label: 'Submenu', type: 'boolean' },
+    { key: 'checkable', label: 'Checkbox + radio items', type: 'boolean' },
     { key: 'destructive', label: 'Destructive item', type: 'boolean' },
     { key: 'disabled', label: 'Disable an item', type: 'boolean' },
   ],
@@ -1019,6 +1081,8 @@ const dropdownMenu: Component = {
     { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the menu (or submenu) the button controls.' },
     { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-dropdown-menu-content.' },
     { name: 'data-variant', type: '"destructive"', default: UNSET, desc: 'Destructive styling on a .sheerly-dropdown-menu-item.' },
+    { name: 'sheerly-dropdown-menu-checkbox-item', type: '"Class"', default: NONE, desc: 'On a <label> wrapping a hidden checkbox: checkable row that keeps the menu open.' },
+    { name: 'sheerly-dropdown-menu-radio-item', type: '"Class"', default: NONE, desc: 'On a <label> wrapping a hidden radio; shared name = exclusive.' },
     { name: 'popovertarget', type: 'string', default: NONE, desc: 'On a .sheerly-dropdown-menu-sub-trigger: id of the submenu it opens (use with popovertargetaction="toggle").' },
     { name: '--sheerly-position-area', type: '<position-area>', default: '"block-end"', desc: 'CSS var: placement relative to the anchor — block-end, top, span-all, …' },
   ],
@@ -1058,6 +1122,30 @@ const dropdownMenu: Component = {
               </div>
             )}
           </div>
+          {s.checkable && (
+            <>
+              <div className="sheerly-dropdown-menu-separator" role="separator" />
+              <label className="sheerly-dropdown-menu-checkbox-item" role="menuitemcheckbox">
+                <input type="checkbox" defaultChecked /> Mark as Read
+              </label>
+              <label className="sheerly-dropdown-menu-checkbox-item" role="menuitemcheckbox">
+                <input type="checkbox" /> Mute Conversation
+              </label>
+              <div className="sheerly-dropdown-menu-separator" role="separator" />
+              <div className="sheerly-dropdown-menu-group" role="group" aria-label="Label as">
+                <div className="sheerly-dropdown-menu-label">Label as…</div>
+                <label className="sheerly-dropdown-menu-radio-item" role="menuitemradio">
+                  <input type="radio" name="$label" defaultChecked /> Personal
+                </label>
+                <label className="sheerly-dropdown-menu-radio-item" role="menuitemradio">
+                  <input type="radio" name="$label" /> Work
+                </label>
+                <label className="sheerly-dropdown-menu-radio-item" role="menuitemradio">
+                  <input type="radio" name="$label" /> Other
+                </label>
+              </div>
+            </>
+          )}
           {s.destructive && (
             <>
               <div className="sheerly-dropdown-menu-separator" role="separator" />
@@ -1085,14 +1173,16 @@ const card: Component = {
       ],
     },
     { key: 'footer', label: 'Footer', type: 'boolean' },
+    { key: 'borderedHeader', label: 'Bordered header', type: 'boolean' },
   ],
   props: [
-    { name: 'data-size', type: '"default" | "sm"', default: '"default"', desc: 'sm is a tighter card.' },
+    { name: 'data-size', type: '"default" | "sm"', default: '"default"', desc: 'sm is a tighter card (spacing + title font shrink).' },
+    { name: 'data-border', type: 'boolean', default: NONE, desc: 'On .sheerly-card-header: bottom divider + matching padding.' },
   ],
   render(s) {
     return (
       <div className="sheerly-card w-85" data-size={s['data-size']}>
-        <div className="sheerly-card-header">
+        <div className="sheerly-card-header" data-border={s.borderedHeader || undefined}>
           <h3 className="sheerly-card-title">{s.title}</h3>
           <p className="sheerly-card-description">{s.description}</p>
         </div>
@@ -1113,14 +1203,20 @@ const accordion: Component = {
   slug: 'accordion',
   name: 'Accordion',
   description: 'A stack of native details items with exclusive-open behaviour.',
-  controls: [{ key: 'open', label: 'First open', type: 'boolean' }],
+  controls: [
+    { key: 'open', label: 'First open', type: 'boolean' },
+    { key: 'bordered', label: 'Bordered', type: 'boolean' },
+    { key: 'disabled', label: 'Disable an item', type: 'boolean' },
+  ],
   props: [
     { name: 'name', type: 'string', default: UNSET, desc: 'Shared name for exclusive open behaviour.' },
     { name: 'open', type: 'boolean', default: NONE, desc: 'Opens the item by default.' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables an item (on the summary).' },
+    { name: 'sheerly-accordion-group', type: '"Class"', default: NONE, desc: 'Wrapper class: draws the bordered box around sibling items.' },
   ],
   render(s) {
     return (
-      <div className="w-80">
+      <div className={s.bordered ? 'sheerly-accordion-group w-80' : 'w-80'}>
         <details
           className="sheerly-accordion"
           name="faq"
@@ -1133,7 +1229,7 @@ const accordion: Component = {
           </div>
         </details>
         <details className="sheerly-accordion" name="faq">
-          <summary>What is your return policy?</summary>
+          <summary aria-disabled={s.disabled ? 'true' : undefined}>What is your return policy?</summary>
           <div className="sheerly-accordion-content">
             <p>We accept returns within 30 days of purchase.</p>
           </div>

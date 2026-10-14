@@ -27,3 +27,26 @@ export function AccordionContent<T extends ElementType = 'div'>({
   const Tag = as ?? 'div'
   return <Tag className={cn('sheerly-accordion-content', className)} {...props} />
 }
+
+export type AccordionGroupProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
+/**
+ * Wraps sibling <Accordion> items in a bordered box: rounded border
+ * container, items keep their dividers and get horizontal padding.
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `div`).
+ *
+ * @example
+ * <AccordionGroup>
+ *   <Accordion name="faq">…</Accordion>
+ *   <Accordion name="faq">…</Accordion>
+ * </AccordionGroup>
+ */
+export function AccordionGroup<T extends ElementType = 'div'>({
+  as,
+  className,
+  ...props
+}: AccordionGroupProps<T>) {
+  const Tag = as ?? 'div'
+  return <Tag className={cn('sheerly-accordion-group', className)} {...props} />
+}

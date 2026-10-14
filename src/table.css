@@ -51,6 +51,17 @@
   &[data-state="selected"] {
     background-color: var(--sheerly-muted);
   }
+
+  /* Row holding an expanded control (expandable rows) */
+  &:has([aria-expanded="true"]) {
+    background-color: oklch(from var(--sheerly-muted) l c h / 50%);
+  }
+}
+
+/* Cells holding a checkbox hug it without inline-end padding */
+.sheerly-table th:has([role="checkbox"]),
+.sheerly-table td:has([role="checkbox"]) {
+  padding-inline-end: 0;
 }
 
 .sheerly-table td {

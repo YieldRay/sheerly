@@ -1,5 +1,6 @@
 import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from './icons.tsx'
 import { IconButton } from './IconButton.tsx'
+import { Select } from '../../src/index'
 import { type SnippetLang } from './CodePanel.tsx'
 import { Toggle } from './Toggle.tsx'
 
@@ -15,6 +16,8 @@ export function Topbar({
   onNext,
   dark,
   onToggleDark,
+  theme,
+  onThemeChange,
   lang,
   onToggleLang,
   sheerlyOnly,
@@ -26,6 +29,8 @@ export function Topbar({
   onNext: () => void
   dark: boolean
   onToggleDark: (v: boolean) => void
+  theme: string
+  onThemeChange: (v: string) => void
   lang: SnippetLang
   onToggleLang: (v: SnippetLang) => void
   sheerlyOnly: boolean
@@ -57,6 +62,26 @@ export function Topbar({
         <div className="flex items-center gap-2.5 text-[13px] text-docs-muted">
           <Toggle id="tb-sheerly" on={sheerlyOnly} onChange={onToggleSheerlyOnly} />
           <label htmlFor="tb-sheerly" className="cursor-pointer">sheerly-* only</label>
+        </div>
+        <div className="flex items-center gap-2.5 text-[13px] text-docs-muted">
+          <Select id="tb-theme" value={theme} onChange={(e) => onThemeChange(e.target.value)} aria-label="Theme">
+            <option value="default">Default</option>
+            <option value="terminal">Terminal</option>
+            <option value="solarized">Solarized</option>
+            <option value="catppuccin">Catppuccin</option>
+            <option value="rosepine">Rosé Pine</option>
+            <option value="gruvbox">Gruvbox</option>
+            <option value="everforest">Everforest</option>
+            <option value="kanagawa">Kanagawa</option>
+            <option value="tokyonight">Tokyo Night</option>
+            <option value="onedark">One Dark</option>
+            <option value="github">GitHub</option>
+            <option value="ayu">Ayu</option>
+            <option value="nightowl">Night Owl</option>
+            <option value="dracula">Dracula</option>
+            <option value="nord">Nord</option>
+          </Select>
+          <label htmlFor="tb-theme" className="cursor-pointer">Theme</label>
         </div>
       </div>
     </div>

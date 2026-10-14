@@ -57,6 +57,12 @@
       border-color: var(--sheerly-ring);
       box-shadow: var(--sheerly-focus-ring);
     }
+
+    /* Disabled item */
+    &[aria-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
   }
 
   & .sheerly-accordion-content {
@@ -104,5 +110,16 @@
   /* Open state — rotate chevron */
   &[open] > summary::after {
     rotate: 180deg;
+  }
+}
+
+/* Group — wraps sibling items in a bordered box: rounded border on the
+   container, items keep their dividers and get horizontal padding. */
+.sheerly-accordion-group {
+  border: 1px solid var(--sheerly-border);
+  border-radius: var(--sheerly-radius-lg);
+
+  & > .sheerly-accordion {
+    padding-inline: 16px;
   }
 }

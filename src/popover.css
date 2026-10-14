@@ -19,20 +19,20 @@
  */
 
 .sheerly-popover {
-  anchor-name: --sheerly-pop;
-  anchor-scope: --sheerly-pop;
+  anchor-name: --sheerly-anchor-popover;
+  anchor-scope: --sheerly-anchor-popover;
   display: inline-block;
   width: fit-content;
 }
 
 .sheerly-popover-content {
   position: fixed;
-  position-anchor: --sheerly-pop;
+  position-anchor: --sheerly-anchor-popover;
   position-area: var(--sheerly-position-area, block-end);
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;
-  margin: 6px;
+  margin: var(--sheerly-side-offset, 6px);
 
   /* Neutral popover surface */
   background-color: var(--sheerly-popover);
@@ -50,16 +50,36 @@
 
   /* Popover animation */
   opacity: 0;
+  scale: 0.95;
   transition:
     opacity 0.15s ease,
+    scale 0.15s ease,
     display 0.15s allow-discrete,
     overlay 0.15s allow-discrete;
 
   &:popover-open {
     opacity: 1;
+    scale: 1;
 
     @starting-style {
       opacity: 0;
+      scale: 0.95;
     }
   }
+}
+
+/* Named parts for structured content */
+.sheerly-popover-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sheerly-popover-title {
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.sheerly-popover-description {
+  color: var(--sheerly-muted-foreground);
 }

@@ -38,6 +38,17 @@
     box-shadow: var(--sheerly-focus-ring);
   }
 
+  /* Pressed look while a popup it controls is open */
+  &:is([data-variant="outline"], [data-variant="secondary"], [data-variant="tertiary"], [data-variant="ghost"])[aria-expanded="true"] {
+    background-color: var(--sheerly-muted);
+    color: var(--sheerly-foreground);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--sheerly-destructive);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
+  }
+
   &:disabled {
     pointer-events: none;
     opacity: 0.5;
@@ -212,4 +223,9 @@
     height: 36px;
     padding: 0;
   }
+}
+
+/* Dark mode */
+.dark .sheerly-button[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 40%);
 }

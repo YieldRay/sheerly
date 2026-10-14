@@ -60,9 +60,19 @@
     color: var(--sheerly-foreground);
   }
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled="true"] {
     pointer-events: none;
     opacity: 0.5;
+  }
+
+  /* Icon side padding */
+  &:has(> [data-icon="inline-start"]) {
+    padding-inline-start: 4px;
+  }
+
+  &:has(> [data-icon="inline-end"]) {
+    padding-inline-end: 4px;
   }
 
   /* Active state (default variant) */

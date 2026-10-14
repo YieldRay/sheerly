@@ -33,8 +33,19 @@
     height: 14px;
   }
 
+  /* Enlarged hit area beyond the track */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px -12px;
+  }
+
   &:hover {
     background-color: var(--sheerly-ring);
+  }
+
+  &[aria-invalid="true"] {
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
   }
 
   &:checked,
@@ -75,5 +86,18 @@
         transform: translateX(10px) translateY(-50%);
       }
     }
+  }
+}
+
+/* Dark mode: light thumb on the unchecked track, dark thumb on the light
+   checked track */
+.dark .sheerly-switch {
+  &:not(:checked):not([data-state="checked"])::before {
+    background-color: var(--sheerly-foreground);
+  }
+
+  &:checked::before,
+  &[data-state="checked"]::before {
+    background-color: var(--sheerly-primary-foreground);
   }
 }

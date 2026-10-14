@@ -8,12 +8,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="./main.tsx"></script>
+    <link rel="stylesheet" href="../src/root.terminal.css" data-theme-link="terminal" disabled />
+    <link rel="stylesheet" href="../src/root.solarized.css" data-theme-link="solarized" disabled />
+    <link rel="stylesheet" href="../src/root.catppuccin.css" data-theme-link="catppuccin" disabled />
+    <link rel="stylesheet" href="../src/root.rosepine.css" data-theme-link="rosepine" disabled />
+    <link rel="stylesheet" href="../src/root.gruvbox.css" data-theme-link="gruvbox" disabled />
+    <link rel="stylesheet" href="../src/root.everforest.css" data-theme-link="everforest" disabled />
+    <link rel="stylesheet" href="../src/root.kanagawa.css" data-theme-link="kanagawa" disabled />
+    <link rel="stylesheet" href="../src/root.tokyonight.css" data-theme-link="tokyonight" disabled />
+    <link rel="stylesheet" href="../src/root.onedark.css" data-theme-link="onedark" disabled />
+    <link rel="stylesheet" href="../src/root.github.css" data-theme-link="github" disabled />
+    <link rel="stylesheet" href="../src/root.ayu.css" data-theme-link="ayu" disabled />
+    <link rel="stylesheet" href="../src/root.nightowl.css" data-theme-link="nightowl" disabled />
+    <link rel="stylesheet" href="../src/root.dracula.css" data-theme-link="dracula" disabled />
+    <link rel="stylesheet" href="../src/root.nord.css" data-theme-link="nord" disabled />
+    <script>
+      // Apply the persisted theme before first paint.
+      try {
+        var t = localStorage.getItem('sheerly-theme');
+        if (t) document.querySelectorAll('link[data-theme-link]').forEach(function (l) { l.disabled = l.dataset.themeLink !== t; });
+      } catch (e) { /* storage unavailable */ }
+    </script>
   </body>
 </html>

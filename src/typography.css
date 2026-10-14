@@ -142,6 +142,14 @@
     border: 1px solid var(--sheerly-border);
     padding: 8px 16px;
     text-align: start;
+
+    &[align="center"] {
+      text-align: center;
+    }
+
+    &[align="right"] {
+      text-align: right;
+    }
   }
 
   & th {

@@ -11,6 +11,7 @@ export type BadgeProps<T extends ElementType = 'span'> = PolymorphicProps<
       | 'destructive'
       | 'outline'
       | 'ghost'
+      | 'link'
       | 'success'
       | 'warning'
       | 'error'

@@ -4,10 +4,6 @@ Sheerly is a **CSS-only** component library: tokens (`--sheerly-*`) plus compone
 
 Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style`, `appearance: base-select`, nesting, `field-sizing`, anchor positioning, `::scroll-marker`, `interestfor`, invoker commands).
 
-## Commands
-
-`bun run dev` · `build:doc` · `build:lib` · `lint`. Exact scripts in `package.json`.
-
 ## Layout
 
 - `src/root.css` — tokens (light `:root`, dark `.dark`), including fonts (`--sheerly-font-sans`/`--sheerly-font-mono`; components never hardcode a font stack).
@@ -19,28 +15,16 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 
 ## CSS conventions
 
+- Each `src/{component}.css` opens with a usage header — the source of truth for that component's markup contract (required children, attributes, parts). Keep it current.
 - `.sheerly-{component}`, parts `.sheerly-{component}-{part}`. Variants/sizes via `data-variant`/`data-size`; the default needs **no** attribute.
 - State from **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`); `[data-state]`/`aria-*` accepted as aliases where shadcn uses them.
 - Icons are **embedded in CSS** as a masked `::before`/`::after` — never an `<svg>` child. Conditional glyphs key off `:empty`, so children override them.
-- Floating layers use the **popover API + anchor positioning**, never JS: `popover="hint"` + `interestfor` for hover, `popover` + invoker commands for click. Placement via `--sheerly-position-area`, which the four wrappers that read it expose as a prop typed `PositionArea`.
-- Visuals track **shadcn Nova**: oklch semantic tokens, focus = ring border + `0 0 0 3px ring/50%`, no shadows on controls (cards ring instead), destructive is tinted not solid. Token set in `src/root.css`.
-
-## Components
-
-Read `src/{component}.css` for variants, sizes and parts. Listed below are the components that **need more than the class on one element** — a required child, a specific attribute, or an external trigger — so styling them correctly isn't guessable:
-
-| Component | Native element | Extra contract |
-|---|---|---|
-| `select` | `<select>` | `appearance: base-select`; **requires `<button><selectedcontent></selectedcontent></button>` as first child**. Styles `::picker(select)`, `::picker-icon`, `::checkmark`. |
-| `dialog`, `sheet` | `<dialog>` | Opened by invoker command (`commandfor` + `command="show-modal"`); `closedby="any"` light-dismisses. `sheet` adds `data-side`. |
-| `dropdown-menu`, `popover`, `tooltip`, `hover-card` | `<span>` wrapper | Floating-layer convention above. |
-| `accordion` | `<details>` | Shared `name` = exclusive open. |
-| `toggle` | `<label>` + hidden checkbox | Reflects state via `:has(:checked)`. |
-| `carousel` | scroll container | Pure CSS scroll-snap; `::scroll-button()` + `::scroll-marker-group`. |
-| `typography` | `<div>` wrapper | **Unlike shadcn**, styles every descendant — render plain semantic HTML inside. |
-| `scrollbar` | any overflow container | You set the size + `overflow` yourself, or use `data-orientation` which sets the matching one. |
-
-Everything else is the class on the matching semantic element, optionally with `-{part}` children: `button`, `button-group`, `input`, `textarea`, `label`, `checkbox`, `radio`, `switch`, `slider`, `tabs`, `table`, `card`, `alert`, `badge`, `kbd`, `progress`, `avatar`, `pagination`, `breadcrumb`, `separator`, `skeleton`, `spinner`.
+- Floating layers use the **popover API + anchor positioning**, never JS: `popover="hint"` + `interestfor` for hover, `popover` + invoker commands for click. The wrapper declares `anchor-name` + `anchor-scope` as **`--sheerly-anchor-{component}`**; a unique inline `anchor-name` needs no wrapper (flat tooltip demo in the registry).
+- Placement via `--sheerly-position-area`, which the four wrappers that read it expose as a prop typed `PositionArea`; the trigger↔content gap is the shared `--sheerly-side-offset` var.
+- State aliases accepted alongside native selectors: `aria-invalid` = destructive border + ring, `aria-expanded` = pressed look on buttons, `aria-disabled` = disabled. `data-icon="inline-start" | "inline-end"` on an `<svg>` child tightens the padding on that side.
+- The tooltip arrow is **opt-in**: `data-arrow` on the content shows a rotated square anchored to the trigger (never on an anchored element with a `scale`, see gotchas).
+- Visuals track **shadcn Nova**: oklch semantic tokens, focus = ring border + `0 0 0 3px ring/50%`, no shadows on controls (cards ring instead), destructive is tinted not solid. Token set in `src/root.css`. Where dark mode needs more than the token swap (active fills, switch thumbs, tinted variants), the override lives in a `.dark &` block at the end of the component's CSS.
+- Comments stay short and factual — explain non-obvious constraints only. No shadcn references, no cross-file pointers.
 
 ## React wrappers
 
@@ -56,7 +40,7 @@ export function X<T extends ElementType = 'div'>({ as, className, ...props }: XP
 ```
 
 - **Polymorphic by default**, defaulting to the **semantic** tag for the role (`nav`, `ol`, `li`, `a`, `h3`, `p`, …) — not `div` for everything. The generic default and the `as ??` fallback must name the same tag.
-- **Exception — if the component's name names a tag, it *is* that element**: keep it non-polymorphic with `*HTMLAttributes<…>`, since `as` would contradict the name. Covers `Input`, `Textarea`, `Select`, `Label`, `Table`, `Kbd`, `Progress`, `Slider`, `Dialog`, the aliases (`Checkbox`/`Radio`/`Switch`/`Toggle` → `<input>`, `Accordion` → `<details>`, `Sheet` → `<dialog>`, `AvatarImage` → `<img>`), and invoker buttons needing a real `<button>` (`DialogClose`, `SheetClose`, `DropdownMenuItem`, `DropdownMenuSubTrigger`). **`Button` is the deliberate exception** — `as="a"` is too useful. Anything component-named (`Card`, `Tabs`, `Breadcrumb…`) that *isn't* polymorphic is a bug.
+- **Exception — if the component's name names a tag, it *is* that element**: keep it non-polymorphic with `*HTMLAttributes<…>`, since `as` would contradict the name. Covers `Input`, `Textarea`, `Select`, `Label`, `Table`, `Kbd`, `Progress`, `Slider`, `Dialog`, the aliases (`Checkbox`/`Radio`/`Switch`/`Toggle` → `<input>`, `Accordion` → `<details>`, `Sheet` → `<dialog>`, `AvatarImage` → `<img>`), invoker buttons needing a real `<button>` (`DialogClose`, `SheetClose`, `DropdownMenuItem`, `DropdownMenuSubTrigger`), and checkable menu rows needing a real `<label>` to wrap a hidden input (`DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`). **`Button` is the deliberate exception** — `as="a"` is too useful. Anything component-named (`Card`, `Tabs`, `Breadcrumb…`) that *isn't* polymorphic is a bug.
 - Element-specific attributes are **not** a reason to skip `as`: `ComponentPropsWithoutRef<'table'>` equals `TableHTMLAttributes`, so `cellPadding`/`htmlFor` still typecheck at the default `T`. Decide by the name test.
 - Put component-specific `data-*` in `Extra` as literal unions; React already types `aria-*`. Composite components export their parts (`Card`/`CardHeader`/…).
 - Consumers import the CSS themselves (`import 'sheerly/index.css'`); `tsconfig.app.json` covers `src`, so the build type-checks wrappers.
@@ -73,10 +57,12 @@ Each cost a debugging session.
 - **Don't delegate between two polymorphic components** — `<PaginationLink {...props}>` inside a generic `PaginationPrevious<T>` won't typecheck. Render `<Tag>` directly and repeat the class.
 - **Dropdown submenus** need `popovertarget`/`popovertargetaction`, **not** `command`/`commandfor` (invoker commands light-dismiss the parent), and must be DOM-nested inside the parent `-content`.
 - **Carousel** sets no `flex-basis`/`gap` on slides: a fixed basis plus gap makes the first/last snap positions unreachable, silently breaking `::scroll-button():disabled` and `::scroll-marker:target-current`.
+- **`scale` on an anchored element breaks fixed-position pseudos** — any non-`none` `scale` makes the element the containing block for `position: fixed` descendants, so their anchor positioning resolves against the element instead of the anchor. The tooltip entrance is opacity-only for this reason; zoom entrances on popover/hover-card/dropdown are fine (no anchored pseudos there).
+- **`position-area: none` is the only keyword that clears an inherited area** — `normal` and `auto` are rejected and the base value wins.
+- **A definite `width` defeats `max-width: 100%` in shrink-to-fit parents** — a fixed width inflates the flex wrapper's automatic minimum; use `width: min(20rem, 100%)` so percentage resolution keeps the parent shrinkable.
 
 ## Adding a component
 
-1. `src/{component}.css`, `@import`ed from `src/index.css`.
+1. `src/{component}.css` (usage header first), `@import`ed from `src/index.css`.
 2. `src/{component}.tsx` per the pattern above; export from `src/index.ts`.
 3. `export const` in `docs/registry.tsx`; section in `show-case.html`.
-4. A row above only if it needs more than the class on one element.

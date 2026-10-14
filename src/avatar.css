@@ -1,10 +1,21 @@
 /* Avatar — circular image with initials fallback */
 .sheerly-avatar {
+  position: relative;
   display: flex;
   flex-shrink: 0;
-  overflow: hidden;
   border-radius: var(--sheerly-radius-full);
   user-select: none;
+
+  /* Edge-definition ring over photos */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--sheerly-radius-full);
+    border: 1px solid var(--sheerly-border);
+    mix-blend-mode: darken;
+    pointer-events: none;
+  }
 
   /* Default size (32px) */
   width: 32px;
@@ -30,6 +41,7 @@
   aspect-ratio: 1;
   width: 100%;
   height: 100%;
+  border-radius: var(--sheerly-radius-full);
   object-fit: cover;
 }
 
@@ -68,7 +80,104 @@
     box-shadow: 0 0 0 2px var(--sheerly-background);
   }
 
-  & .sheerly-avatar + .sheerly-avatar {
+  & > * + * {
     margin-left: -8px;
   }
+}
+
+/* Status badge pinned to the avatar's bottom-right corner */
+.sheerly-avatar-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--sheerly-radius-full);
+  background-color: var(--sheerly-primary);
+  color: var(--sheerly-primary-foreground);
+  box-shadow: 0 0 0 2px var(--sheerly-background);
+  user-select: none;
+
+  & > svg {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+.sheerly-avatar[data-size="sm"] .sheerly-avatar-badge {
+  width: 8px;
+  height: 8px;
+
+  & > svg {
+    display: none;
+  }
+}
+
+.sheerly-avatar[data-size="lg"] .sheerly-avatar-badge {
+  width: 12px;
+  height: 12px;
+}
+
+.sheerly-avatar[data-size="xl"] .sheerly-avatar-badge {
+  width: 14px;
+  height: 14px;
+}
+
+/* "+N" count bubble trailing an avatar group */
+.sheerly-avatar-group-count {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sheerly-radius-full);
+  background-color: var(--sheerly-muted);
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  color: var(--sheerly-muted-foreground);
+  box-shadow: 0 0 0 2px var(--sheerly-background);
+
+  & > svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.sheerly-avatar-group:has(> .sheerly-avatar[data-size="sm"]) .sheerly-avatar-group-count {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+
+  & > svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.sheerly-avatar-group:has(> .sheerly-avatar[data-size="lg"]) .sheerly-avatar-group-count {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+
+  & > svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.sheerly-avatar-group:has(> .sheerly-avatar[data-size="xl"]) .sheerly-avatar-group-count {
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+
+/* Dark-mode ring blend */
+.dark .sheerly-avatar::after {
+  mix-blend-mode: lighten;
 }

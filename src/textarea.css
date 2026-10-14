@@ -8,7 +8,7 @@
   background-color: transparent;
   padding: 6px 10px;
   font-family: var(--sheerly-font-sans);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 20px;
   color: var(--sheerly-foreground);
@@ -16,6 +16,11 @@
   outline: none;
   resize: vertical;
   field-sizing: content;
+
+  /* 14px from the md breakpoint up; 16px below (prevents mobile focus-zoom) */
+  @media (width >= 768px) {
+    font-size: 14px;
+  }
 
   &::placeholder {
     color: var(--sheerly-muted-foreground);
@@ -29,10 +34,25 @@
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
+    background-color: oklch(from var(--sheerly-input) l c h / 50%);
   }
 
   &[aria-invalid="true"] {
     border-color: var(--sheerly-destructive);
     box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
+  }
+}
+
+/* Dark mode */
+.dark .sheerly-textarea {
+  background-color: color-mix(in oklab, var(--sheerly-input) 30%, transparent);
+
+  &:disabled {
+    background-color: color-mix(in oklab, var(--sheerly-input) 80%, transparent);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: oklch(from var(--sheerly-destructive) l c h / 50%);
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 40%);
   }
 }
