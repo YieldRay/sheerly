@@ -1,0 +1,118 @@
+/*
+ * Empty — an empty-state block: media, title, description, and actions.
+ *
+ * Structure:
+ *   .sheerly-empty
+ *   ├── .sheerly-empty-header
+ *   │   ├── .sheerly-empty-media   (data-variant="icon" for a 32px muted tile)
+ *   │   ├── .sheerly-empty-title
+ *   │   └── .sheerly-empty-description
+ *   └── .sheerly-empty-content     (actions / extra content)
+ *
+ * The root has a dashed border with width 0 — data-variant="outline" shows it.
+ *
+ * Usage:
+ *   <div class="sheerly-empty" data-variant="outline">
+ *     <div class="sheerly-empty-header">
+ *       <div class="sheerly-empty-media" data-variant="icon">…svg…</div>
+ *       <h3 class="sheerly-empty-title">No projects yet</h3>
+ *       <p class="sheerly-empty-description">Get started by creating one.</p>
+ *     </div>
+ *     <div class="sheerly-empty-content">
+ *       <button class="sheerly-button">Create Project</button>
+ *     </div>
+ *   </div>
+ */
+
+.sheerly-empty {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--sheerly-spacing) * 4);
+  padding: calc(var(--sheerly-spacing) * 6);
+  border: 0 dashed var(--sheerly-border);
+  border-radius: var(--sheerly-radius-xl);
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  text-wrap: balance;
+
+  &[data-variant="outline"] {
+    border-width: 1px;
+  }
+}
+
+.sheerly-empty-header {
+  display: flex;
+  max-width: calc(var(--sheerly-spacing) * 96);
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+}
+
+.sheerly-empty-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: calc(var(--sheerly-spacing) * 2);
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  &[data-variant="icon"] {
+    width: calc(var(--sheerly-spacing) * 8);
+    height: calc(var(--sheerly-spacing) * 8);
+    border-radius: var(--sheerly-radius-lg);
+    background-color: var(--sheerly-muted);
+    color: var(--sheerly-foreground);
+
+    & svg {
+      width: calc(var(--sheerly-spacing) * 4);
+      height: calc(var(--sheerly-spacing) * 4);
+    }
+  }
+}
+
+.sheerly-empty-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: var(--sheerly-tracking-tight);
+  color: var(--sheerly-foreground);
+}
+
+.sheerly-empty-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.625;
+  color: var(--sheerly-muted-foreground);
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--sheerly-primary);
+    }
+  }
+}
+
+.sheerly-empty-content {
+  display: flex;
+  width: 100%;
+  max-width: calc(var(--sheerly-spacing) * 96);
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2.5);
+  font-size: 14px;
+  text-wrap: balance;
+}

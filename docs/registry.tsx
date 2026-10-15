@@ -1363,6 +1363,56 @@ const accordion: Component = {
   },
 }
 
+const empty: Component = {
+  slug: 'empty',
+  name: 'Empty',
+  description: 'An empty state with media, title, description, and actions.',
+  controls: [
+    { key: 'title', label: 'Title', type: 'text', default: 'No Projects Yet' },
+    {
+      key: 'description',
+      label: 'Description',
+      type: 'text',
+      default: "You haven't created any projects yet. Get started by creating your first project.",
+    },
+    {
+      key: 'data-variant', label: 'Variant', type: 'select', default: 'default',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'Outline', value: 'outline' },
+      ],
+    },
+    {
+      key: 'media', label: 'Media', type: 'select', default: 'icon',
+      options: [
+        { label: 'Icon', value: 'icon' },
+        { label: 'None', value: 'none' },
+      ],
+    },
+  ],
+  props: [
+    { name: 'data-variant', type: '"outline"', default: UNSET, desc: 'On .sheerly-empty: shows the 1px dashed border.' },
+    { name: 'data-variant="icon"', type: '"icon"', default: UNSET, desc: 'On .sheerly-empty-media: renders a 32px muted icon tile.' },
+  ],
+  render(s) {
+    return (
+      <div className="sheerly-empty" data-variant={s['data-variant']}>
+        <div className="sheerly-empty-header">
+          {s.media === 'icon' && (
+            <div className="sheerly-empty-media" data-variant="icon"><InboxIcon /></div>
+          )}
+          <h3 className="sheerly-empty-title">{s.title}</h3>
+          <p className="sheerly-empty-description">{s.description}</p>
+        </div>
+        <div className="sheerly-empty-content">
+          <button className="sheerly-button" type="button">Create Project</button>
+          <button className="sheerly-button" type="button" data-variant="outline">Import Project</button>
+        </div>
+      </div>
+    )
+  },
+}
+
 const dialog: Component = {
   slug: 'dialog',
   name: 'Dialog',
@@ -1911,7 +1961,7 @@ const typography: Component = {
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
-  button, buttonGroup, badge, alert, card, item, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
+  button, buttonGroup, badge, alert, card, item, empty, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, scrollbar, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
   carousel, typography,
