@@ -898,21 +898,19 @@ const tooltip: Component = {
   ],
   props: [
     { name: '--sheerly-position-area', type: '<position-area>', default: '"block-start"', desc: 'CSS var: placement relative to the anchor — block-start, top, span-all, …' },
-    { name: 'data-arrow', type: 'boolean', default: NONE, desc: 'On the content: shows the arrow pointing at the trigger.' },
   ],
   render(s) {
     const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-start' })
     // Flat (wrapper-free) variant: the trigger declares its own unique
     // anchor-name and the content points at it via position-anchor. No
     // .sheerly-tooltip wrapper / anchor-scope needed since the name is unique.
-    // No arrow here: the opt-in arrow anchors through the wrapper's name.
     const flatContentStyle = { ...style, positionAnchor: '--tip-flat' } as React.CSSProperties
     return (
       <div className="flex gap-4">
         {/* Wrapper variant: shared --sheerly-anchor-tooltip name, scoped by .sheerly-tooltip */}
         <span className="sheerly-tooltip" style={style}>
           <button className="sheerly-button" data-variant="secondary" interestfor="tip-1">Hover me</button>
-          <span className="sheerly-tooltip-content" id="tip-1" popover="hint" data-arrow>
+          <span className="sheerly-tooltip-content" id="tip-1" popover="hint">
             {s.text}
             {s.kbd && <> <kbd className="sheerly-kbd">⌘K</kbd></>}
           </span>

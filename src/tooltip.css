@@ -8,7 +8,6 @@
  *   </span>
  *
  * Position via --sheerly-position-area: block-start | block-end | inline-start | inline-end
- * Opt-in arrow: data-arrow on the content. Needs the wrapper's anchor name.
  */
 
 .sheerly-tooltip {
@@ -34,10 +33,6 @@
   inset: unset;
   margin: var(--sheerly-side-offset, calc(var(--sheerly-spacing) * 1.5));
 
-  /* Self-scoped name so the arrow can read this box's resolved position. */
-  anchor-name: --sheerly-anchor-tooltip-content;
-  anchor-scope: --sheerly-anchor-tooltip-content;
-
   /* Visual style */
   background-color: var(--sheerly-foreground);
   color: var(--sheerly-background);
@@ -55,9 +50,6 @@
   overflow: visible;
   pointer-events: none;
 
-  /* Popover animation. No scale here: any non-none scale on the content would
-     make it the containing block for the fixed-position arrow and break its
-     anchor positioning. */
   opacity: 0;
   transition:
     opacity 0.15s ease,
@@ -70,23 +62,6 @@
     @starting-style {
       opacity: 0;
     }
-  }
-
-  /* Arrow pointing at the trigger (opt-in via data-arrow). Centered on the
-     midpoint between the trigger and content boxes: position-try fallbacks
-     resolve per element, so an arrow with its own position-area can stay
-     behind when the content flips. Two anchor() reads track either side. */
-  &[data-arrow]::before {
-    content: "";
-    position: fixed;
-    left: calc((anchor(--sheerly-anchor-tooltip center) + anchor(--sheerly-anchor-tooltip-content center)) / 2);
-    top: calc((anchor(--sheerly-anchor-tooltip center) + anchor(--sheerly-anchor-tooltip-content center)) / 2);
-    translate: -50% -50%;
-    width: calc(var(--sheerly-spacing) * 2.5);
-    height: calc(var(--sheerly-spacing) * 2.5);
-    rotate: 45deg;
-    border-radius: 2px;
-    background-color: var(--sheerly-foreground);
   }
 
   /* Kbd inside a tooltip inverts onto the dark surface */

@@ -23,7 +23,6 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - Floating layers use the **popover API + anchor positioning**, never JS: `popover="hint"` + `interestfor` for hover, `popover` + invoker commands for click. The wrapper declares `anchor-name` + `anchor-scope` as **`--sheerly-anchor-{component}`**; a unique inline `anchor-name` needs no wrapper (flat tooltip demo in the registry).
 - Placement via `--sheerly-position-area`, which the four wrappers that read it expose as a prop typed `PositionArea`; the trigger↔content gap is the shared `--sheerly-side-offset` var.
 - State aliases accepted alongside native selectors: `aria-invalid` = destructive border + ring, `aria-expanded` = pressed look on buttons, `aria-disabled` = disabled. `data-icon="inline-start" | "inline-end"` on an `<svg>` child tightens the padding on that side.
-- The tooltip arrow is **opt-in**: `data-arrow` on the content shows a rotated square placed midway between the trigger and content boxes (two `anchor()` reads), so it follows position-try flips; it needs the wrapper's anchor name.
 - Visuals track **shadcn Nova**: oklch semantic tokens, focus = ring border + `0 0 0 3px ring/50%`, no shadows on controls (cards ring instead), destructive is tinted not solid. Token set in `src/root.css`. Where dark mode needs more than the token swap (active fills, switch thumbs, tinted variants), the override lives in a `.dark &` block at the end of the component's CSS.
 - Comments stay short and factual — explain non-obvious constraints only. No shadcn references, no cross-file pointers.
 
@@ -58,9 +57,8 @@ Each cost a debugging session.
 - **Don't delegate between two polymorphic components** — `<PaginationLink {...props}>` inside a generic `PaginationPrevious<T>` won't typecheck. Render `<Tag>` directly and repeat the class.
 - **Dropdown submenus** need `popovertarget`/`popovertargetaction`, **not** `command`/`commandfor` (invoker commands light-dismiss the parent), and must be DOM-nested inside the parent `-content`.
 - **Carousel** sets no `flex-basis`/`gap` on slides: a fixed basis plus gap makes the first/last snap positions unreachable, silently breaking `::scroll-button():disabled` and `::scroll-marker:target-current`.
-- **`scale` on an anchored element breaks fixed-position pseudos** — any non-`none` `scale` makes the element the containing block for `position: fixed` descendants, so their anchor positioning resolves against the element instead of the anchor. The tooltip entrance is opacity-only for this reason; zoom entrances on popover/hover-card/dropdown are fine (no anchored pseudos there).
+- **`scale` on an anchored element breaks fixed-position pseudos** — any non-`none` `scale` makes the element the containing block for `position: fixed` descendants, so their anchor positioning resolves against the element instead of the anchor.
 - **`position-area: none` is the only keyword that clears an inherited area** — `normal` and `auto` are rejected and the base value wins.
-- **`position-try-fallbacks` resolve per element** — a small anchored pseudo (the tooltip arrow) still fits where the content has already flipped, so it ends up on the opposite side of the trigger. Place such decorations geometrically between the two boxes (midpoint of two `anchor()` reads), never with their own `position-area`.
 - **A definite `width` defeats `max-width: 100%` in shrink-to-fit parents** — a fixed width inflates the flex wrapper's automatic minimum; use `width: min(20rem, 100%)` so percentage resolution keeps the parent shrinkable.
 
 ## Adding a component
