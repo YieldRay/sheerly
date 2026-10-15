@@ -39,7 +39,7 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: var(--sheerly-spacing);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -54,11 +54,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--sheerly-spacing);
   flex-shrink: 0;
-  min-width: 32px;
-  height: 32px;
-  padding: 0 10px;
+  min-width: calc(var(--sheerly-spacing) * 8);
+  height: calc(var(--sheerly-spacing) * 8);
+  padding: 0 calc(var(--sheerly-spacing) * 2.5);
   border: 1px solid transparent;
   border-radius: var(--sheerly-radius-lg);
   background-color: transparent;
@@ -107,22 +107,22 @@
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 
   /* Previous / Next — embedded chevron glyph + gap for the text label. */
   &[data-role="previous"],
   &[data-role="next"] {
-    gap: 4px;
-    padding: 0 10px;
+    gap: var(--sheerly-spacing);
+    padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   &[data-role="previous"]::before,
   &[data-role="next"]::after {
     content: "";
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
     flex-shrink: 0;
     background-color: currentColor;
   }
@@ -137,16 +137,16 @@
 
   /* Sizes */
   &[data-size="sm"] {
-    min-width: 28px;
-    height: 28px;
-    padding: 0 8px;
+    min-width: calc(var(--sheerly-spacing) * 7);
+    height: calc(var(--sheerly-spacing) * 7);
+    padding: 0 calc(var(--sheerly-spacing) * 2);
     font-size: 13px;
   }
 
   &[data-size="lg"] {
-    min-width: 36px;
-    height: 36px;
-    padding: 0 12px;
+    min-width: calc(var(--sheerly-spacing) * 9);
+    height: calc(var(--sheerly-spacing) * 9);
+    padding: 0 calc(var(--sheerly-spacing) * 3);
   }
 }
 
@@ -154,7 +154,7 @@
 @media (width < 640px) {
   .sheerly-pagination-link[data-role="previous"],
   .sheerly-pagination-link[data-role="next"] {
-    width: 32px;
+    width: calc(var(--sheerly-spacing) * 8);
     gap: 0;
     padding: 0;
     font-size: 0;
@@ -166,8 +166,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: calc(var(--sheerly-spacing) * 8);
+  height: calc(var(--sheerly-spacing) * 8);
   color: var(--sheerly-muted-foreground);
   font-size: 14px;
   line-height: 1;

@@ -215,6 +215,83 @@
         background-color: var(--sheerly-primary);
       }
 
+      /* Type / spacing / shadow samples */
+      .type-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+      }
+
+      .type-item {
+        padding: 20px;
+        border-radius: var(--sheerly-radius-lg);
+        box-shadow: inset 0 0 0 1px var(--sheerly-border);
+      }
+
+      .type-item .sample {
+        margin-bottom: 14px;
+        font-size: 20px;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .track-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 8px;
+        border-bottom: 1px solid var(--sheerly-border);
+      }
+
+      .track-row:last-child {
+        border-bottom: none;
+      }
+
+      .track-row .val {
+        font-size: 11px;
+        color: var(--sheerly-muted-foreground);
+      }
+
+      .spacing-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .spacing-bars .bar {
+        height: 12px;
+        border-radius: var(--sheerly-radius-sm);
+        background-color: var(--sheerly-primary);
+      }
+
+      .shadow-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+      }
+
+      .shadow-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
+        border-radius: var(--sheerly-radius-lg);
+        box-shadow: inset 0 0 0 1px var(--sheerly-border);
+        text-align: center;
+      }
+
+      .shadow-item .box {
+        width: 100%;
+        height: 56px;
+        border-radius: var(--sheerly-radius-md);
+        background-color: var(--sheerly-card);
+      }
+
       .footer-note {
         margin-top: 56px;
         padding-top: 24px;
@@ -239,10 +316,33 @@
             color tokens are resolved live from the stylesheet.
           </p>
         </div>
-        <label class="toolbar">
-          <input type="checkbox" class="sheerly-switch" role="switch" id="dark-toggle" />
-          <span>Dark mode</span>
-        </label>
+        <div style="display: flex; align-items: center; gap: 16px">
+          <label class="toolbar" for="theme-select">
+            <span>Theme</span>
+            <select class="sheerly-select" id="theme-select" data-size="sm" style="width: 10rem">
+              <button><selectedcontent></selectedcontent></button>
+              <option value="default" selected>Default</option>
+              <option value="terminal">Terminal</option>
+              <option value="solarized">Solarized</option>
+              <option value="catppuccin">Catppuccin</option>
+              <option value="rosepine">Rosé Pine</option>
+              <option value="gruvbox">Gruvbox</option>
+              <option value="everforest">Everforest</option>
+              <option value="kanagawa">Kanagawa</option>
+              <option value="tokyonight">Tokyo Night</option>
+              <option value="onedark">One Dark</option>
+              <option value="github">GitHub</option>
+              <option value="ayu">Ayu</option>
+              <option value="nightowl">Night Owl</option>
+              <option value="dracula">Dracula</option>
+              <option value="nord">Nord</option>
+            </select>
+          </label>
+          <label class="toolbar">
+            <input type="checkbox" class="sheerly-switch" role="switch" id="dark-toggle" />
+            <span>Dark mode</span>
+          </label>
+        </div>
       </header>
 
       <section>
@@ -258,12 +358,131 @@
       </section>
 
       <section>
+        <h2>Chart colors</h2>
+        <p class="section-desc">Categorical palette for consumer charts; no library component uses these.</p>
+        <div class="swatch-grid" id="colors-chart"></div>
+      </section>
+
+      <section>
+        <h2>Typography</h2>
+        <p class="section-desc">
+          Font stacks and the letter-spacing scale. Themes set
+          <code>--sheerly-letter-spacing</code>; <code>--sheerly-tracking-normal</code> aliases it and
+          the rest of the scale derives from there.
+        </p>
+        <div class="type-grid">
+          <div class="type-item">
+            <div class="sample" style="font-family: var(--sheerly-font-sans)">AaBbGgYy 123</div>
+            <div class="token-meta" style="text-align: left">
+              <span class="var mono">--sheerly-font-sans</span>
+              <span class="val" data-token="--sheerly-font-sans"></span>
+            </div>
+          </div>
+          <div class="type-item">
+            <div class="sample" style="font-family: var(--sheerly-font-serif)">AaBbGgYy 123</div>
+            <div class="token-meta" style="text-align: left">
+              <span class="var mono">--sheerly-font-serif</span>
+              <span class="val" data-token="--sheerly-font-serif"></span>
+            </div>
+          </div>
+          <div class="type-item">
+            <div class="sample" style="font-family: var(--sheerly-font-mono)">AaBbGgYy 123</div>
+            <div class="token-meta" style="text-align: left">
+              <span class="var mono">--sheerly-font-mono</span>
+              <span class="val" data-token="--sheerly-font-mono"></span>
+            </div>
+          </div>
+        </div>
+        <div class="type-item" style="margin-top: 16px">
+          <div class="track-row">
+            <span style="letter-spacing: var(--sheerly-tracking-tighter)">Tracking tighter</span>
+            <span class="val mono" data-token="--sheerly-tracking-tighter"></span>
+          </div>
+          <div class="track-row">
+            <span style="letter-spacing: var(--sheerly-tracking-tight)">Tracking tight</span>
+            <span class="val mono" data-token="--sheerly-tracking-tight"></span>
+          </div>
+          <div class="track-row">
+            <span style="letter-spacing: var(--sheerly-tracking-normal)">Tracking normal</span>
+            <span class="val mono" data-token="--sheerly-tracking-normal"></span>
+          </div>
+          <div class="track-row">
+            <span style="letter-spacing: var(--sheerly-tracking-wide)">Tracking wide</span>
+            <span class="val mono" data-token="--sheerly-tracking-wide"></span>
+          </div>
+          <div class="track-row">
+            <span style="letter-spacing: var(--sheerly-tracking-wider)">Tracking wider</span>
+            <span class="val mono" data-token="--sheerly-tracking-wider"></span>
+          </div>
+          <div class="track-row">
+            <span style="letter-spacing: var(--sheerly-tracking-widest)">Tracking widest</span>
+            <span class="val mono" data-token="--sheerly-tracking-widest"></span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Spacing</h2>
+        <p class="section-desc">
+          Base unit for component geometry — paddings, gaps, and control heights are
+          <code>calc(var(--sheerly-spacing) * N)</code>, so one token rescales the whole library.
+        </p>
+        <div class="type-grid">
+          <div class="type-item">
+            <div class="spacing-bars">
+              <div class="bar" style="width: var(--sheerly-spacing)"></div>
+              <div class="bar" style="width: calc(var(--sheerly-spacing) * 2)"></div>
+              <div class="bar" style="width: calc(var(--sheerly-spacing) * 4)"></div>
+              <div class="bar" style="width: calc(var(--sheerly-spacing) * 8)"></div>
+            </div>
+            <div class="token-meta" style="text-align: left">
+              <span class="var mono">--sheerly-spacing</span>
+              <span class="val" data-token="--sheerly-spacing"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <h2>Radii</h2>
         <p class="section-desc">
           Derived from <code>--sheerly-radius</code> (0.625rem base). Buttons/inputs use
           <code>lg</code>, cards/dialogs use <code>xl</code>.
         </p>
         <div class="radius-grid" id="radii"></div>
+      </section>
+
+      <section>
+        <h2>Shadows</h2>
+        <p class="section-desc">
+          Elevation scale derived from six parameters — a theme tunes the params (or overrides any
+          single stop) and every shadow follows.
+        </p>
+        <div class="shadow-grid" id="shadows"></div>
+        <div class="type-item" style="margin-top: 16px">
+          <div class="track-row">
+            <span class="mono">--sheerly-shadow-color</span>
+            <span class="val mono" data-token="--sheerly-shadow-color"></span>
+          </div>
+          <div class="track-row">
+            <span class="mono">--sheerly-shadow-opacity</span>
+            <span class="val mono" data-token="--sheerly-shadow-opacity"></span>
+          </div>
+          <div class="track-row">
+            <span class="mono">--sheerly-shadow-offset-x / offset-y</span>
+            <span class="val mono">
+              <span data-token="--sheerly-shadow-offset-x"></span> /
+              <span data-token="--sheerly-shadow-offset-y"></span>
+            </span>
+          </div>
+          <div class="track-row">
+            <span class="mono">--sheerly-shadow-blur / spread</span>
+            <span class="val mono">
+              <span data-token="--sheerly-shadow-blur"></span> /
+              <span data-token="--sheerly-shadow-spread"></span>
+            </span>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -297,6 +516,31 @@
       </p>
     </div>
 
+    <link rel="stylesheet" href="/src/root.terminal.css" data-theme-link="terminal" disabled />
+    <link rel="stylesheet" href="/src/root.solarized.css" data-theme-link="solarized" disabled />
+    <link rel="stylesheet" href="/src/root.catppuccin.css" data-theme-link="catppuccin" disabled />
+    <link rel="stylesheet" href="/src/root.rosepine.css" data-theme-link="rosepine" disabled />
+    <link rel="stylesheet" href="/src/root.gruvbox.css" data-theme-link="gruvbox" disabled />
+    <link rel="stylesheet" href="/src/root.everforest.css" data-theme-link="everforest" disabled />
+    <link rel="stylesheet" href="/src/root.kanagawa.css" data-theme-link="kanagawa" disabled />
+    <link rel="stylesheet" href="/src/root.tokyonight.css" data-theme-link="tokyonight" disabled />
+    <link rel="stylesheet" href="/src/root.onedark.css" data-theme-link="onedark" disabled />
+    <link rel="stylesheet" href="/src/root.github.css" data-theme-link="github" disabled />
+    <link rel="stylesheet" href="/src/root.ayu.css" data-theme-link="ayu" disabled />
+    <link rel="stylesheet" href="/src/root.nightowl.css" data-theme-link="nightowl" disabled />
+    <link rel="stylesheet" href="/src/root.dracula.css" data-theme-link="dracula" disabled />
+    <link rel="stylesheet" href="/src/root.nord.css" data-theme-link="nord" disabled />
+    <script>
+      // Restore the persisted theme before first paint.
+      try {
+        var storedTheme = localStorage.getItem('sheerly-theme');
+        if (storedTheme) {
+          document.querySelectorAll('link[data-theme-link]').forEach(function (link) {
+            link.disabled = link.dataset.themeLink !== storedTheme;
+          });
+        }
+      } catch (e) { /* storage unavailable */ }
+    </script>
     <script type="module">
       // Token definitions — the single list of --sheerly-* tokens the library ships.
       // `fg` pairs a foreground token onto a surface chip so contrast is visible.
@@ -337,7 +581,32 @@
         { name: "lg (base)", var: "--sheerly-radius-lg" },
         { name: "xl", var: "--sheerly-radius-xl" },
         { name: "2xl", var: "--sheerly-radius-2xl" },
+        { name: "3xl", var: "--sheerly-radius-3xl" },
+        { name: "4xl", var: "--sheerly-radius-4xl" },
       ];
+
+      const charts = [1, 2, 3, 4, 5].map((i) => ({ name: `Chart ${i}`, bg: `--sheerly-chart-${i}` }));
+
+      const shadows = ["2xs", "xs", "sm", "", "md", "lg", "xl", "2xl"].map((s) => ({
+        name: s || "(default)",
+        var: `--sheerly-shadow${s ? `-${s}` : ""}`,
+      }));
+
+      function renderShadows() {
+        const mount = document.getElementById("shadows");
+        mount.replaceChildren(
+          ...shadows.map((s) => {
+            const el = document.createElement("div");
+            el.className = "shadow-item";
+            el.innerHTML = `
+              <div class="box" style="box-shadow:var(${s.var})"></div>
+              <div class="token-meta">
+                <span class="var mono">${s.name}</span>
+              </div>`;
+            return el;
+          }),
+        );
+      }
 
       const root = document.documentElement;
       // Read a resolved custom-property value from a probe element so we show the
@@ -395,12 +664,24 @@
 
       renderColors(semantic, "colors-semantic");
       renderColors(sidebar, "colors-sidebar");
+      renderColors(charts, "colors-chart");
       renderRadii();
+      renderShadows();
       refreshValues();
 
       const toggle = document.getElementById("dark-toggle");
       toggle.addEventListener("change", () => {
         root.classList.toggle("dark", toggle.checked);
+        refreshValues();
+      });
+
+      const themeSelect = document.getElementById("theme-select");
+      themeSelect.value = localStorage.getItem("sheerly-theme") ?? "default";
+      themeSelect.addEventListener("change", () => {
+        document.querySelectorAll("link[data-theme-link]").forEach((link) => {
+          link.disabled = link.dataset.themeLink !== themeSelect.value;
+        });
+        localStorage.setItem("sheerly-theme", themeSelect.value);
         refreshValues();
       });
     </script>

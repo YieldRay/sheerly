@@ -16,7 +16,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--sheerly-spacing);
   border-radius: var(--sheerly-radius-lg);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
@@ -32,9 +32,9 @@
   user-select: none;
 
   /* Default size (32px) */
-  height: 32px;
-  min-width: 32px;
-  padding: 0 10px;
+  height: calc(var(--sheerly-spacing) * 8);
+  min-width: calc(var(--sheerly-spacing) * 8);
+  padding: 0 calc(var(--sheerly-spacing) * 2.5);
 
   /* Visually hide the state-bearing checkbox; keep it focusable/accessible. */
   & > input[type="checkbox"] {
@@ -98,51 +98,51 @@
   /* ========== Sizes ========== */
 
   &[data-size="default"] {
-    height: 32px;
-    min-width: 32px;
-    padding: 0 10px;
+    height: calc(var(--sheerly-spacing) * 8);
+    min-width: calc(var(--sheerly-spacing) * 8);
+    padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   &[data-size="sm"] {
-    height: 28px;
-    min-width: 28px;
-    padding: 0 10px;
+    height: calc(var(--sheerly-spacing) * 7);
+    min-width: calc(var(--sheerly-spacing) * 7);
+    padding: 0 calc(var(--sheerly-spacing) * 2.5);
     font-size: 12.8px;
     border-radius: min(var(--sheerly-radius-md), 12px);
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: calc(var(--sheerly-spacing) * 3.5);
+      height: calc(var(--sheerly-spacing) * 3.5);
     }
   }
 
   &[data-size="lg"] {
-    height: 36px;
-    min-width: 36px;
-    padding: 0 10px;
+    height: calc(var(--sheerly-spacing) * 9);
+    min-width: calc(var(--sheerly-spacing) * 9);
+    padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   /* Icon spacing (matches shadcn has-data-[icon=…] paddings) */
   &:has([data-icon="inline-start"]) {
-    padding-inline-start: 8px;
+    padding-inline-start: calc(var(--sheerly-spacing) * 2);
   }
 
   &:has([data-icon="inline-end"]) {
-    padding-inline-end: 8px;
+    padding-inline-end: calc(var(--sheerly-spacing) * 2);
   }
 
   &[data-size="sm"]:has([data-icon="inline-start"]) {
-    padding-inline-start: 6px;
+    padding-inline-start: calc(var(--sheerly-spacing) * 1.5);
   }
 
   &[data-size="sm"]:has([data-icon="inline-end"]) {
-    padding-inline-end: 6px;
+    padding-inline-end: calc(var(--sheerly-spacing) * 1.5);
   }
 
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 }

@@ -20,8 +20,8 @@
 
   /* WebKit/Blink styled scrollbar. */
   &::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: calc(var(--sheerly-spacing) * 2);
+    height: calc(var(--sheerly-spacing) * 2);
   }
 
   &::-webkit-scrollbar-track {

@@ -16,7 +16,7 @@
 }
 
 .sheerly-table caption {
-  margin-top: 16px;
+  margin-top: calc(var(--sheerly-spacing) * 4);
   font-size: 14px;
   line-height: 20px;
   color: var(--sheerly-muted-foreground);
@@ -27,8 +27,8 @@
 }
 
 .sheerly-table th {
-  height: 40px;
-  padding: 0 8px;
+  height: calc(var(--sheerly-spacing) * 10);
+  padding: 0 calc(var(--sheerly-spacing) * 2);
   text-align: left;
   vertical-align: middle;
   font-weight: 500;
@@ -65,7 +65,7 @@
 }
 
 .sheerly-table td {
-  padding: 8px;
+  padding: calc(var(--sheerly-spacing) * 2);
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -82,6 +82,6 @@
 
 .sheerly-table tfoot td,
 .sheerly-table tfoot th {
-  padding: 8px;
+  padding: calc(var(--sheerly-spacing) * 2);
   vertical-align: middle;
 }

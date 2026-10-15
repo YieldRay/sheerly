@@ -3,7 +3,7 @@
 .sheerly-tabs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(var(--sheerly-spacing) * 2);
 
   &[data-orientation="vertical"] {
     flex-direction: row;
@@ -14,7 +14,7 @@
 .sheerly-tabs-list {
   display: inline-flex;
   width: fit-content;
-  height: 36px;
+  height: calc(var(--sheerly-spacing) * 9);
   align-items: center;
   justify-content: center;
   border-radius: var(--sheerly-radius-lg);
@@ -24,7 +24,7 @@
 
   &[data-variant="line"] {
     border-radius: 0;
-    gap: 4px;
+    gap: var(--sheerly-spacing);
     background-color: transparent;
   }
 
@@ -41,10 +41,10 @@
   height: calc(100% - 1px);
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: calc(var(--sheerly-spacing) * 1.5);
   border: 1px solid transparent;
   border-radius: var(--sheerly-radius-md);
-  padding: 4px 8px;
+  padding: var(--sheerly-spacing) calc(var(--sheerly-spacing) * 2);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 500;
@@ -68,11 +68,11 @@
 
   /* Icon side padding */
   &:has(> [data-icon="inline-start"]) {
-    padding-inline-start: 4px;
+    padding-inline-start: var(--sheerly-spacing);
   }
 
   &:has(> [data-icon="inline-end"]) {
-    padding-inline-end: 4px;
+    padding-inline-end: var(--sheerly-spacing);
   }
 
   /* Active state (default variant) */
@@ -80,7 +80,7 @@
   &[data-state="active"] {
     background-color: var(--sheerly-background);
     color: var(--sheerly-foreground);
-    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    box-shadow: var(--sheerly-shadow-sm);
   }
 
   /* Line variant: triggers stay transparent, the ::after bar marks the active one */
@@ -89,7 +89,7 @@
     position: absolute;
     inset-inline: 0;
     bottom: -5px;
-    height: 2px;
+    height: calc(var(--sheerly-spacing) * 0.5);
     background-color: var(--sheerly-foreground);
     opacity: 0;
     transition: opacity 0.15s ease;
@@ -98,8 +98,8 @@
   .sheerly-tabs[data-orientation="vertical"] &::after {
     inset-inline: auto;
     inset-block: 0;
-    right: -4px;
-    width: 2px;
+    right: calc(var(--sheerly-spacing) * -1);
+    width: calc(var(--sheerly-spacing) * 0.5);
     height: auto;
   }
 
@@ -131,8 +131,8 @@
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 }
 

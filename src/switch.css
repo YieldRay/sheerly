@@ -12,8 +12,8 @@
   position: relative;
 
   /* Default size */
-  width: 32px;
-  height: 18px;
+  width: calc(var(--sheerly-spacing) * 8);
+  height: calc(var(--sheerly-spacing) * 4.5);
   background-color: var(--sheerly-input);
 
   &::before {
@@ -24,20 +24,20 @@
     transition: transform 0.15s ease;
     pointer-events: none;
     position: absolute;
-    left: 2px;
+    left: calc(var(--sheerly-spacing) * 0.5);
     top: 50%;
     transform: translateY(-50%);
 
     /* Default size thumb */
-    width: 14px;
-    height: 14px;
+    width: calc(var(--sheerly-spacing) * 3.5);
+    height: calc(var(--sheerly-spacing) * 3.5);
   }
 
   /* Enlarged hit area beyond the track */
   &::after {
     content: "";
     position: absolute;
-    inset: -8px -12px;
+    inset: calc(var(--sheerly-spacing) * -2) calc(var(--sheerly-spacing) * -3);
   }
 
   &:hover {
@@ -72,12 +72,12 @@
   }
 
   &[data-size="sm"] {
-    width: 24px;
-    height: 14px;
+    width: calc(var(--sheerly-spacing) * 6);
+    height: calc(var(--sheerly-spacing) * 3.5);
 
     &::before {
-      width: 10px;
-      height: 10px;
+      width: calc(var(--sheerly-spacing) * 2.5);
+      height: calc(var(--sheerly-spacing) * 2.5);
     }
 
     &:checked,

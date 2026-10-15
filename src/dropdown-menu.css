@@ -60,23 +60,22 @@
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;
-  margin: var(--sheerly-side-offset, 4px) 0;
+  margin: var(--sheerly-side-offset, var(--sheerly-spacing)) 0;
 
   /* Popover surface (shadcn: min-w-32 rounded-lg bg-popover p-1 shadow-md ring-1).
      Layout is `flex` only while open; the UA keeps it `display: none` when
      closed, so a closed (esp. sub-)menu can't float over and block clicks. */
   flex-direction: column;
-  min-width: 128px;
+  min-width: calc(var(--sheerly-spacing) * 32);
   max-height: var(--sheerly-dropdown-menu-max-height, auto);
-  padding: 4px;
+  padding: var(--sheerly-spacing);
   border: none;
   border-radius: var(--sheerly-radius-lg);
   background-color: var(--sheerly-popover);
   color: var(--sheerly-popover-foreground);
   box-shadow:
     inset 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
-    0 4px 16px -4px oklch(0 0 0 / 8%),
-    0 1px 2px oklch(0 0 0 / 4%);
+    var(--sheerly-shadow-md);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
   line-height: 20px;
@@ -112,14 +111,14 @@
 
 /* Label — non-interactive section heading (shadcn: px-1.5 py-1 text-xs font-medium text-muted). */
 .sheerly-dropdown-menu-label {
-  padding: 4px 6px;
+  padding: var(--sheerly-spacing) calc(var(--sheerly-spacing) * 1.5);
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
   color: var(--sheerly-muted-foreground);
 
   &[data-inset] {
-    padding-left: 28px;
+    padding-left: calc(var(--sheerly-spacing) * 7);
   }
 }
 
@@ -128,9 +127,9 @@
 .sheerly-dropdown-menu-sub-trigger {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(var(--sheerly-spacing) * 1.5);
   width: 100%;
-  padding: 4px 6px;
+  padding: var(--sheerly-spacing) calc(var(--sheerly-spacing) * 1.5);
   border: none;
   border-radius: var(--sheerly-radius-md);
   background-color: transparent;
@@ -158,14 +157,14 @@
   }
 
   &[data-inset] {
-    padding-left: 28px;
+    padding-left: calc(var(--sheerly-spacing) * 7);
   }
 
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 }
 
@@ -194,10 +193,10 @@
 /* Shortcut — trailing keyboard hint (shadcn: ml-auto text-xs tracking-widest text-muted). */
 .sheerly-dropdown-menu-shortcut {
   margin-inline-start: auto;
-  padding-inline-start: 12px;
+  padding-inline-start: calc(var(--sheerly-spacing) * 3);
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--sheerly-tracking-widest);
   color: var(--sheerly-muted-foreground);
 }
 
@@ -215,9 +214,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(var(--sheerly-spacing) * 1.5);
   width: 100%;
-  padding: 4px 32px 4px 6px;
+  padding: var(--sheerly-spacing) calc(var(--sheerly-spacing) * 8) var(--sheerly-spacing) calc(var(--sheerly-spacing) * 1.5);
   border-radius: var(--sheerly-radius-md);
   color: inherit;
   font-size: 14px;
@@ -248,9 +247,9 @@
   &::after {
     content: "";
     position: absolute;
-    right: 8px;
-    width: 16px;
-    height: 16px;
+    right: calc(var(--sheerly-spacing) * 2);
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
     background-color: currentColor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
     opacity: 0;
@@ -264,15 +263,15 @@
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 }
 
 /* Separator (shadcn: -mx-1 my-1 h-px bg-border). */
 .sheerly-dropdown-menu-separator {
   height: 1px;
-  margin: 4px -4px;
+  margin: var(--sheerly-spacing) calc(var(--sheerly-spacing) * -1);
   background-color: var(--sheerly-border);
 }
 
@@ -288,8 +287,8 @@
   &::after {
     content: "";
     margin-inline-start: auto;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
     flex-shrink: 0;
     background-color: currentColor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -312,10 +311,9 @@
   position-anchor: --sheerly-anchor-dropdown-menu-sub;
   position-area: inline-end span-block-end;
   position-try-fallbacks: flip-inline;
-  margin: 0 var(--sheerly-side-offset, 4px);
-  min-width: 96px;
+  margin: 0 var(--sheerly-side-offset, var(--sheerly-spacing));
+  min-width: calc(var(--sheerly-spacing) * 24);
   box-shadow:
     inset 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
-    0 8px 24px -6px oklch(0 0 0 / 12%),
-    0 2px 4px oklch(0 0 0 / 6%);
+    var(--sheerly-shadow-lg);
 }

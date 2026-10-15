@@ -6,8 +6,9 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 
 ## Layout
 
-- `src/root.css` — tokens (light `:root`, dark `.dark`), including fonts (`--sheerly-font-sans`/`--sheerly-font-mono`; components never hardcode a font stack).
-- `src/root.{theme}.css` — optional theme overrides (e.g. `root.terminal.css`). Consumers import them **after** `index.css`; they only redefine tokens for `:root`/`.dark`.
+- `src/root.css` — tokens (light `:root`, dark `.dark`) plus a base layer (`:root` font/tracking, `body` colors). Token names mirror shadcn's theme variables with a `--sheerly-` prefix: semantic/sidebar/chart colors, `font-sans/-serif/-mono`, `letter-spacing` + `tracking-*` scale, `spacing`, `radius` + derived scale, `shadow-*` params + scale.
+- Component geometry (paddings, gaps, control heights) is `calc(var(--sheerly-spacing) * N)`; components never hardcode a font stack. Floating layers consume `--sheerly-shadow-md`, small lifts `--sheerly-shadow-sm`/`-xs`.
+- `src/root.{theme}.css` — optional theme overrides. Consumers import them **after** `index.css`; they redefine tokens for `:root`/`.dark` across every aspect: fonts, letter-spacing, spacing, radius, shadow params, charts, colors.
 - `src/{component}.css` + `src/{component}.tsx` — colocated pair per component. Barrels: `src/index.css` (CSS), `src/index.ts` (React).
 - `src/utils/` — `cn.ts` (class join), `polymorphic.ts` (`PolymorphicProps`), `position-area.ts` (`PositionArea`, the CSS `<position-area>` grammar), `cssvar.ts` (`useCSSVar`, the library's one React hook).
 - `src/types.d.ts` — the one ambient file typing cutting-edge HTML for React (`interestfor`, `popover="hint"`, `command`/`commandfor`, `closedby`, `<selectedcontent>`). Shared with `docs/`.

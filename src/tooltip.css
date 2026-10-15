@@ -31,7 +31,7 @@
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;
-  margin: var(--sheerly-side-offset, 6px);
+  margin: var(--sheerly-side-offset, calc(var(--sheerly-spacing) * 1.5));
 
   /* Visual style */
   background-color: var(--sheerly-foreground);
@@ -43,8 +43,8 @@
   text-align: center;
   white-space: normal;
   text-wrap: pretty;
-  max-width: 320px;
-  padding: 6px 12px;
+  max-width: calc(var(--sheerly-spacing) * 80);
+  padding: calc(var(--sheerly-spacing) * 1.5) calc(var(--sheerly-spacing) * 3);
   border-radius: var(--sheerly-radius-md);
   border: none;
   overflow: visible;
@@ -81,9 +81,9 @@
     inset: unset;
     /* Anchor-side alignment keeps the margin box flush to the trigger; offset
        minus half the size puts the square's center on the content's edge. */
-    margin: calc(var(--sheerly-side-offset, 6px) - 4px);
-    width: 10px;
-    height: 10px;
+    margin: calc(var(--sheerly-side-offset, calc(var(--sheerly-spacing) * 1.5)) - 4px);
+    width: calc(var(--sheerly-spacing) * 2.5);
+    height: calc(var(--sheerly-spacing) * 2.5);
     rotate: 45deg;
     border-radius: 2px;
     background-color: var(--sheerly-foreground);
@@ -91,7 +91,7 @@
 
   /* Kbd inside a tooltip inverts onto the dark surface */
   &:has(.sheerly-kbd) {
-    padding-inline-end: 6px;
+    padding-inline-end: calc(var(--sheerly-spacing) * 1.5);
   }
 
   & .sheerly-kbd {

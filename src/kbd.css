@@ -3,11 +3,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  height: 20px;
-  min-width: 20px;
+  gap: var(--sheerly-spacing);
+  height: calc(var(--sheerly-spacing) * 5);
+  min-width: calc(var(--sheerly-spacing) * 5);
   width: fit-content;
-  padding: 0 4px;
+  padding: 0 var(--sheerly-spacing);
   border-radius: 4px;
   background-color: var(--sheerly-muted);
   font-family: var(--sheerly-font-sans);
@@ -19,8 +19,8 @@
   pointer-events: none;
 
   & svg {
-    width: 12px;
-    height: 12px;
+    width: calc(var(--sheerly-spacing) * 3);
+    height: calc(var(--sheerly-spacing) * 3);
   }
 }
 
@@ -28,5 +28,5 @@
 .sheerly-kbd-group {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--sheerly-spacing);
 }

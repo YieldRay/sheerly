@@ -32,7 +32,7 @@
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   position-visibility: anchors-visible;
   inset: unset;
-  margin: var(--sheerly-side-offset, 6px);
+  margin: var(--sheerly-side-offset, calc(var(--sheerly-spacing) * 1.5));
 
   /* Neutral popover surface */
   background-color: var(--sheerly-popover);
@@ -41,11 +41,11 @@
   font-size: 14px;
   line-height: 20px;
   width: max-content;
-  max-width: 288px;
-  padding: 16px;
+  max-width: calc(var(--sheerly-spacing) * 72);
+  padding: calc(var(--sheerly-spacing) * 4);
   border: 1px solid var(--sheerly-border);
   border-radius: var(--sheerly-radius-md);
-  box-shadow: 0 4px 16px -4px oklch(0 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 4%);
+  box-shadow: var(--sheerly-shadow-md);
   overflow: auto;
 
   /* Popover animation */
@@ -72,7 +72,7 @@
 .sheerly-popover-header {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: calc(var(--sheerly-spacing) * 0.5);
 }
 
 .sheerly-popover-title {

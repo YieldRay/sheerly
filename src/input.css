@@ -6,7 +6,7 @@
   border: 1px solid var(--sheerly-input);
   box-sizing: border-box;
   background-color: transparent;
-  padding: 0 10px;
+  padding: 0 calc(var(--sheerly-spacing) * 2.5);
   font-family: var(--sheerly-font-sans);
   font-size: 16px;
   font-weight: 400;
@@ -21,7 +21,7 @@
   }
 
   /* Default size (32px) */
-  height: 32px;
+  height: calc(var(--sheerly-spacing) * 8);
 
   &::placeholder {
     color: var(--sheerly-muted-foreground);
@@ -48,7 +48,7 @@
     display: inline-flex;
     align-items: center;
     height: 100%;
-    margin-right: 8px;
+    margin-right: calc(var(--sheerly-spacing) * 2);
     border: none;
     border-right: solid 1px var(--sheerly-input);
     background-color: var(--sheerly-secondary);
@@ -70,13 +70,13 @@
 
   /* SM (28px) */
   &[data-size="sm"] {
-    height: 28px;
+    height: calc(var(--sheerly-spacing) * 7);
     font-size: 13px;
   }
 
   /* LG (36px) */
   &[data-size="lg"] {
-    height: 36px;
+    height: calc(var(--sheerly-spacing) * 9);
   }
 }
 

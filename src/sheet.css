@@ -21,7 +21,7 @@
   position: fixed;
   z-index: 50;
   flex-direction: column;
-  gap: 16px;
+  gap: calc(var(--sheerly-spacing) * 4);
   border: none;
   background-color: var(--sheerly-background);
   color: var(--sheerly-foreground);
@@ -73,7 +73,7 @@
   inset: 0 0 0 auto;
   height: 100dvh;
   width: 100%;
-  max-width: 384px;
+  max-width: calc(var(--sheerly-spacing) * 96);
   translate: 100% 0;
 
   &[open] {
@@ -88,7 +88,7 @@
     inset: 0 auto 0 0;
     height: 100dvh;
     width: 100%;
-    max-width: 384px;
+    max-width: calc(var(--sheerly-spacing) * 96);
     translate: -100% 0;
 
     &[open] {
@@ -136,8 +136,8 @@
 .sheerly-sheet-header {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 16px;
+  gap: var(--sheerly-spacing);
+  padding: calc(var(--sheerly-spacing) * 4);
   flex-shrink: 0;
 }
 
@@ -148,7 +148,7 @@
   line-height: 1;
   color: var(--sheerly-foreground);
   margin: 0;
-  padding-right: 32px;
+  padding-right: calc(var(--sheerly-spacing) * 8);
 }
 
 .sheerly-sheet-description {
@@ -162,7 +162,7 @@
 
 /* Scrollable content area */
 .sheerly-sheet-body {
-  padding: 0 16px;
+  padding: 0 calc(var(--sheerly-spacing) * 4);
   overflow-y: auto;
   flex: 1;
 }
@@ -170,8 +170,8 @@
 .sheerly-sheet-footer {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: calc(var(--sheerly-spacing) * 2);
+  padding: calc(var(--sheerly-spacing) * 4);
   flex-shrink: 0;
   margin-top: auto;
 
@@ -182,13 +182,13 @@
 
 .sheerly-sheet-close {
   position: absolute;
-  top: 12px;
-  right: 16px;
+  top: calc(var(--sheerly-spacing) * 3);
+  right: calc(var(--sheerly-spacing) * 4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: calc(var(--sheerly-spacing) * 7);
+  height: calc(var(--sheerly-spacing) * 7);
   padding: 0;
   border: none;
   border-radius: var(--sheerly-radius-md);
@@ -210,15 +210,15 @@
   }
 
   & svg {
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 
   /* Default close (X) icon when no child is provided */
   &:empty::before {
     content: "";
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
     background-color: currentColor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
   }

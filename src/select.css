@@ -10,12 +10,12 @@
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--sheerly-spacing) * 2);
   border-radius: var(--sheerly-radius-lg);
   border: 1px solid var(--sheerly-input);
   box-sizing: border-box;
   background-color: transparent;
-  padding: 0 12px;
+  padding: 0 calc(var(--sheerly-spacing) * 3);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 400;
@@ -28,7 +28,7 @@
   cursor: pointer;
 
   /* Default size (32px) */
-  height: 32px;
+  height: calc(var(--sheerly-spacing) * 8);
 
   &:focus-visible {
     border-color: var(--sheerly-ring);
@@ -51,19 +51,19 @@
   }
 
   &[data-size="sm"] {
-    height: 28px;
+    height: calc(var(--sheerly-spacing) * 7);
   }
 
   &[data-size="lg"] {
-    height: 40px;
+    height: calc(var(--sheerly-spacing) * 10);
     font-size: 16px;
   }
 }
 
 /* Picker icon (thin chevron, replacing the default triangle glyph) */
 .sheerly-select::picker-icon {
-  width: 16px;
-  height: 16px;
+  width: calc(var(--sheerly-spacing) * 4);
+  height: calc(var(--sheerly-spacing) * 4);
   color: var(--sheerly-muted-foreground);
   content: "";
   background-color: currentColor;
@@ -79,7 +79,7 @@
 .sheerly-select selectedcontent {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--sheerly-spacing) * 2);
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -97,9 +97,9 @@
   border-radius: var(--sheerly-radius-xl);
   background-color: var(--sheerly-popover);
   color: var(--sheerly-popover-foreground);
-  box-shadow: 0 4px 16px -4px oklch(0 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 4%);
-  padding: 4px;
-  max-height: 256px;
+  box-shadow: var(--sheerly-shadow-md);
+  padding: var(--sheerly-spacing);
+  max-height: calc(var(--sheerly-spacing) * 64);
   overflow-y: auto;
   opacity: 0;
   transition: all 0.2s allow-discrete;
@@ -109,7 +109,7 @@
   scrollbar-color: oklch(from var(--sheerly-foreground) l c h / 20%) transparent;
 
   &::-webkit-scrollbar {
-    width: 8px;
+    width: calc(var(--sheerly-spacing) * 2);
   }
 
   &::-webkit-scrollbar-track {
@@ -142,9 +142,9 @@
 .sheerly-select option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--sheerly-spacing) * 2);
   border-radius: var(--sheerly-radius-md);
-  padding: 6px 8px;
+  padding: calc(var(--sheerly-spacing) * 1.5) calc(var(--sheerly-spacing) * 2);
   font-size: 14px;
   line-height: 20px;
   cursor: default;
@@ -178,7 +178,7 @@
 /* Divider row between options */
 .sheerly-select hr {
   height: 1px;
-  margin: 4px -4px;
+  margin: var(--sheerly-spacing) calc(var(--sheerly-spacing) * -1);
   border: none;
   background-color: var(--sheerly-border);
 }
@@ -196,11 +196,11 @@
 }
 
 .sheerly-select optgroup {
-  padding: 4px 0;
+  padding: var(--sheerly-spacing) 0;
 }
 
 .sheerly-select optgroup legend {
-  padding: 4px 8px;
+  padding: var(--sheerly-spacing) calc(var(--sheerly-spacing) * 2);
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
@@ -210,6 +210,6 @@
 /* Separator between groups */
 .sheerly-select optgroup + optgroup {
   border-top: 1px solid var(--sheerly-border);
-  margin-top: 4px;
-  padding-top: 4px;
+  margin-top: var(--sheerly-spacing);
+  padding-top: var(--sheerly-spacing);
 }

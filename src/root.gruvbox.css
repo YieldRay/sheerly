@@ -7,9 +7,36 @@
    light: #fbf1c7 #3c3836 #d65d0e #ebdbb2 #7c6f64 #cc241d #d5c4a1 #928374
    dark: #282828 #ebdbb2 #3c3836 #fe8019 #a89984 #fb4934 #504945 */
 
+/* @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap"); */
+
 :root {
   /* Radius — derived radii scale automatically */
   --sheerly-radius: 0.125rem;
+
+  /* Typography */
+  --sheerly-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --sheerly-font-serif: "IBM Plex Serif", ui-serif, Georgia, serif;
+  --sheerly-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Letter-spacing */
+  --sheerly-letter-spacing: 0em;
+
+  /* Spacing */
+  --sheerly-spacing: 0.25rem;
+
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0.3441 0.0066 48.52);
+  --sheerly-shadow-opacity: 0.15;
+  --sheerly-shadow-offset-x: 3px;
+  --sheerly-shadow-offset-y: 3px;
+  --sheerly-shadow-blur: 0px;
+  --sheerly-shadow-spread: 0px;
+
+  /* Hard shadows keep the full offset at small stops */
+  --sheerly-shadow-2xs: 3px 3px 0 0 oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 0.75));
+  --sheerly-shadow-xs: 3px 3px 0 0 oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+  --sheerly-shadow-sm: 3px 3px 0 0 oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+  --sheerly-shadow-md: 3px 3px 0 0 oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
 
   /* Semantic colors */
   --sheerly-background: oklch(0.9555 0.0555 96.15);  /* #fbf1c7 */
@@ -31,6 +58,13 @@
   --sheerly-input: oklch(0.8255 0.0507 85.12);  /* #d5c4a1 */
   --sheerly-ring: oklch(0.6192 0.0286 67.26);  /* #928374 */
 
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.6217 0.200 45.8);
+  --sheerly-chart-2: oklch(0.6217 0.200 117.8);
+  --sheerly-chart-3: oklch(0.6217 0.200 189.8);
+  --sheerly-chart-4: oklch(0.6217 0.200 261.8);
+  --sheerly-chart-5: oklch(0.6217 0.200 333.8);
+
   /* Sidebar */
   --sheerly-sidebar: oklch(0.9555 0.0555 96.15);
   --sheerly-sidebar-foreground: oklch(0.3441 0.0066 48.52);
@@ -43,6 +77,10 @@
 }
 
 .dark {
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0 0 0);
+  --sheerly-shadow-opacity: 0.4;
+
   /* Semantic colors */
   --sheerly-background: oklch(0.2768 0 89.88);  /* #282828 */
   --sheerly-foreground: oklch(0.8941 0.0566 89.24);  /* #ebdbb2 */
@@ -62,6 +100,13 @@
   --sheerly-border: oklch(0.411 0.0115 51.87);  /* #504945 */
   --sheerly-input: oklch(0.411 0.0115 51.87);  /* #504945 */
   --sheerly-ring: oklch(0.6903 0.0346 76.31);  /* #a89984 */
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.7311 0.200 51.7);
+  --sheerly-chart-2: oklch(0.7311 0.200 123.7);
+  --sheerly-chart-3: oklch(0.7311 0.200 195.7);
+  --sheerly-chart-4: oklch(0.7311 0.200 267.7);
+  --sheerly-chart-5: oklch(0.7311 0.200 339.7);
 
   /* Sidebar */
   --sheerly-sidebar: oklch(0.2768 0 89.88);

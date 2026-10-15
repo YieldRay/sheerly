@@ -1,9 +1,26 @@
 /* @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"); */
 
+/**
+ * Ported from shadcn css variables and [tailwind](https://tailwindcss.com/docs/theme)
+ * this file only contains variables, all prefixed with --sheerly to avoid conflict with shadcn
+ */
 :root {
   /* Typography */
   --sheerly-font-sans: "Geist", "Geist Sans", system-ui, -apple-system, sans-serif;
+  --sheerly-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --sheerly-font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Letter-spacing ported from [tailwind](https://tailwindcss.com/docs/letter-spacing) */
+  --sheerly-letter-spacing: 0em;
+  --sheerly-tracking-normal: var(--sheerly-letter-spacing);
+  --sheerly-tracking-tighter: calc(var(--sheerly-tracking-normal) - 0.05em);
+  --sheerly-tracking-tight: calc(var(--sheerly-tracking-normal) - 0.025em);
+  --sheerly-tracking-wide: calc(var(--sheerly-tracking-normal) + 0.025em);
+  --sheerly-tracking-wider: calc(var(--sheerly-tracking-normal) + 0.05em);
+  --sheerly-tracking-widest: calc(var(--sheerly-tracking-normal) + 0.1em);
+
+  /* Spacing */
+  --sheerly-spacing: 0.25rem;
 
   /* Radius (Nova: 0.625rem base) */
   --sheerly-radius: 0.625rem;
@@ -12,6 +29,28 @@
   --sheerly-radius-lg: var(--sheerly-radius);
   --sheerly-radius-xl: calc(var(--sheerly-radius) * 1.4);
   --sheerly-radius-2xl: calc(var(--sheerly-radius) * 1.8);
+  --sheerly-radius-3xl: calc(var(--sheerly-radius) * 2.2);
+  --sheerly-radius-4xl: calc(var(--sheerly-radius) * 2.6);
+
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0 0 0);
+  --sheerly-shadow-opacity: 0.08;
+  --sheerly-shadow-offset-x: 0px;
+  --sheerly-shadow-offset-y: 4px;
+  --sheerly-shadow-blur: 16px;
+  --sheerly-shadow-spread: -4px;
+  --sheerly-shadow-2xs: var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.1875) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 0.75));
+  --sheerly-shadow-xs: var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.125) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 0.75));
+  --sheerly-shadow-sm:
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.1875) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 1.25)),
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.125) -1px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 1.25));
+  --sheerly-shadow: var(--sheerly-shadow-sm);
+  --sheerly-shadow-md:
+    var(--sheerly-shadow-offset-x) var(--sheerly-shadow-offset-y) var(--sheerly-shadow-blur) var(--sheerly-shadow-spread) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity)),
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.125) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) / 2));
+  --sheerly-shadow-lg: calc(var(--sheerly-shadow-offset-x) * 1.5) calc(var(--sheerly-shadow-offset-y) * 2) calc(var(--sheerly-shadow-blur) * 1.5) calc(var(--sheerly-shadow-spread) * 2) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+  --sheerly-shadow-xl: calc(var(--sheerly-shadow-offset-x) * 2) calc(var(--sheerly-shadow-offset-y) * 3) calc(var(--sheerly-shadow-blur) * 2) calc(var(--sheerly-shadow-spread) * 3) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+  --sheerly-shadow-2xl: calc(var(--sheerly-shadow-offset-x) * 2.5) calc(var(--sheerly-shadow-offset-y) * 5) calc(var(--sheerly-shadow-blur) * 3) calc(var(--sheerly-shadow-spread) * 4) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
 
   /* Semantic colors (Nova light) */
   --sheerly-background: oklch(1 0 0);
@@ -32,6 +71,13 @@
   --sheerly-border: oklch(0.922 0 0);
   --sheerly-input: oklch(0.922 0 0);
   --sheerly-ring: oklch(0.708 0 0);
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.646 0.222 41.116);
+  --sheerly-chart-2: oklch(0.6 0.118 184.704);
+  --sheerly-chart-3: oklch(0.398 0.07 227.392);
+  --sheerly-chart-4: oklch(0.828 0.189 84.429);
+  --sheerly-chart-5: oklch(0.769 0.188 70.08);
 
   /* Sidebar */
   --sheerly-sidebar: oklch(0.985 0 0);
@@ -64,6 +110,13 @@
   --sheerly-border: oklch(1 0 0 / 10%);
   --sheerly-input: oklch(1 0 0 / 15%);
   --sheerly-ring: oklch(0.556 0 0);
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.488 0.243 264.376);
+  --sheerly-chart-2: oklch(0.696 0.17 162.48);
+  --sheerly-chart-3: oklch(0.769 0.188 70.08);
+  --sheerly-chart-4: oklch(0.627 0.265 303.9);
+  --sheerly-chart-5: oklch(0.645 0.246 16.439);
 
   /* Sidebar */
   --sheerly-sidebar: oklch(0.205 0 0);

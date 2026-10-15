@@ -7,9 +7,30 @@
    light: #fcfcfc #5c6773 #fa8d3e #f3f4f5 #828c99 #f07171 #e7e8e9
    dark: #0f1419 #bfbdb6 #14191f #f29718 #273747 #5c6773 #f26d78 */
 
+/* @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400&display=swap"); */
+
 :root {
   /* Radius — derived radii scale automatically */
   --sheerly-radius: 0.25rem;
+
+  /* Typography */
+  --sheerly-font-sans: "DM Sans", system-ui, sans-serif;
+  --sheerly-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --sheerly-font-mono: "DM Mono", ui-monospace, monospace;
+
+  /* Letter-spacing */
+  --sheerly-letter-spacing: 0em;
+
+  /* Spacing */
+  --sheerly-spacing: 0.25rem;
+
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0.5087 0.0234 250.58);
+  --sheerly-shadow-opacity: 0.1;
+  --sheerly-shadow-offset-x: 0px;
+  --sheerly-shadow-offset-y: 4px;
+  --sheerly-shadow-blur: 12px;
+  --sheerly-shadow-spread: -3px;
 
   /* Semantic colors */
   --sheerly-background: oklch(0.9911 0 89.88);  /* #fcfcfc */
@@ -31,6 +52,13 @@
   --sheerly-input: oklch(0.9305 0.0017 247.84);  /* #e7e8e9 */
   --sheerly-ring: oklch(0.6362 0.0227 254.97);  /* #828c99 */
 
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.7483 0.200 53.0);
+  --sheerly-chart-2: oklch(0.7483 0.200 125.0);
+  --sheerly-chart-3: oklch(0.7483 0.200 197.0);
+  --sheerly-chart-4: oklch(0.7483 0.200 269.0);
+  --sheerly-chart-5: oklch(0.7483 0.200 341.0);
+
   /* Sidebar */
   --sheerly-sidebar: oklch(0.9911 0 89.88);
   --sheerly-sidebar-foreground: oklch(0.5087 0.0234 250.58);
@@ -43,6 +71,10 @@
 }
 
 .dark {
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0 0 0);
+  --sheerly-shadow-opacity: 0.4;
+
   /* Semantic colors */
   --sheerly-background: oklch(0.1884 0.0128 248.51);  /* #0f1419 */
   --sheerly-foreground: oklch(0.798 0.01 93.6);  /* #bfbdb6 */
@@ -62,6 +94,13 @@
   --sheerly-border: oklch(0.33 0.0354 248.95);  /* #273747 */
   --sheerly-input: oklch(0.33 0.0354 248.95);  /* #273747 */
   --sheerly-ring: oklch(0.5087 0.0234 250.58);  /* #5c6773 */
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.753 0.200 66.6);
+  --sheerly-chart-2: oklch(0.753 0.200 138.6);
+  --sheerly-chart-3: oklch(0.753 0.200 210.6);
+  --sheerly-chart-4: oklch(0.753 0.200 282.6);
+  --sheerly-chart-5: oklch(0.753 0.200 354.6);
 
   /* Sidebar */
   --sheerly-sidebar: oklch(0.1884 0.0128 248.51);

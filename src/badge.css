@@ -5,11 +5,11 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--sheerly-spacing);
   overflow: hidden;
   border-radius: var(--sheerly-radius-full);
   border: 1px solid transparent;
-  padding: 2px 8px;
+  padding: calc(var(--sheerly-spacing) * 0.5) calc(var(--sheerly-spacing) * 2);
   font-family: var(--sheerly-font-sans);
   font-size: 12px;
   font-weight: 500;
@@ -24,17 +24,17 @@
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 12px;
-    height: 12px;
+    width: calc(var(--sheerly-spacing) * 3);
+    height: calc(var(--sheerly-spacing) * 3);
   }
 
   /* Icon side padding */
   &:has(> [data-icon="inline-start"]) {
-    padding-inline-start: 6px;
+    padding-inline-start: calc(var(--sheerly-spacing) * 1.5);
   }
 
   &:has(> [data-icon="inline-end"]) {
-    padding-inline-end: 6px;
+    padding-inline-end: calc(var(--sheerly-spacing) * 1.5);
   }
 
   &:focus-visible {

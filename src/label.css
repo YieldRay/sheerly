@@ -2,7 +2,7 @@
 .sheerly-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--sheerly-spacing) * 2);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 400;

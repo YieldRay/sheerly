@@ -2,11 +2,11 @@
 .sheerly-textarea {
   display: block;
   width: 100%;
-  min-height: 64px;
+  min-height: calc(var(--sheerly-spacing) * 16);
   border-radius: var(--sheerly-radius-lg);
   border: 1px solid var(--sheerly-input);
   background-color: transparent;
-  padding: 6px 10px;
+  padding: calc(var(--sheerly-spacing) * 1.5) calc(var(--sheerly-spacing) * 2.5);
   font-family: var(--sheerly-font-sans);
   font-size: 16px;
   font-weight: 400;

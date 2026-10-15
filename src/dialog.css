@@ -21,7 +21,7 @@
   z-index: 50;
   flex-direction: column;
   width: calc(100% - 32px);
-  max-width: 384px;
+  max-width: calc(var(--sheerly-spacing) * 96);
   max-height: calc(100dvh - 64px);
   border: none;
   border-radius: var(--sheerly-radius-xl);
@@ -78,14 +78,14 @@
 }
 
 .sheerly-dialog:not(:has(.sheerly-dialog-body)) .sheerly-dialog-header {
-  padding-bottom: 16px;
+  padding-bottom: calc(var(--sheerly-spacing) * 4);
 }
 
 .sheerly-dialog-header {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 16px 16px 0;
+  gap: var(--sheerly-spacing);
+  padding: calc(var(--sheerly-spacing) * 4) calc(var(--sheerly-spacing) * 4) 0;
   flex-shrink: 0;
 }
 
@@ -96,7 +96,7 @@
   line-height: 1;
   color: var(--sheerly-popover-foreground);
   margin: 0;
-  padding-right: 32px;
+  padding-right: calc(var(--sheerly-spacing) * 8);
 }
 
 .sheerly-dialog-description {
@@ -119,7 +119,7 @@
 
 /* Scrollable content area */
 .sheerly-dialog-body {
-  padding: 16px;
+  padding: calc(var(--sheerly-spacing) * 4);
   overflow-y: auto;
   flex: 1;
 }
@@ -127,8 +127,8 @@
 .sheerly-dialog-footer {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 16px;
+  gap: calc(var(--sheerly-spacing) * 2);
+  padding: calc(var(--sheerly-spacing) * 4);
   flex-shrink: 0;
   border-top: 1px solid var(--sheerly-border);
   border-radius: 0 0 var(--sheerly-radius-xl) var(--sheerly-radius-xl);
@@ -150,13 +150,13 @@
 
 .sheerly-dialog-close {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: calc(var(--sheerly-spacing) * 2);
+  right: calc(var(--sheerly-spacing) * 2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: calc(var(--sheerly-spacing) * 7);
+  height: calc(var(--sheerly-spacing) * 7);
   padding: 0;
   border: none;
   border-radius: var(--sheerly-radius-md);
@@ -178,15 +178,15 @@
   }
 
   & svg {
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 
   /* Default close (X) icon when no child is provided */
   &:empty::before {
     content: "";
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
     background-color: currentColor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
   }

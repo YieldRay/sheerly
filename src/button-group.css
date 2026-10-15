@@ -8,7 +8,7 @@
 
   /* A group containing nested groups spaces them instead of fusing */
   &:has(> .sheerly-button-group) {
-    gap: 8px;
+    gap: calc(var(--sheerly-spacing) * 2);
   }
 
   /* Keep the focused child's ring above its siblings (:focus-within covers
@@ -82,11 +82,11 @@
 .sheerly-button-group-text {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--sheerly-spacing) * 2);
   border: 1px solid var(--sheerly-border);
   border-radius: var(--sheerly-radius-lg);
   background-color: var(--sheerly-muted);
-  padding-inline: 10px;
+  padding-inline: calc(var(--sheerly-spacing) * 2.5);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 500;
@@ -96,8 +96,8 @@
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 }
 

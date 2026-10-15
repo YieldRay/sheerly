@@ -7,9 +7,30 @@
    light: #eff1f5 #4c4f69 #8839ef #ccd0da #6c6f85 #d20f39
    dark: #1e1e2e #cdd6f4 #181825 #cba6f7 #11111b #313244 #a6adc8 #f38ba8 */
 
+/* @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"); */
+
 :root {
   /* Radius — derived radii scale automatically */
   --sheerly-radius: 0.875rem;
+
+  /* Typography */
+  --sheerly-font-sans: "Lexend", system-ui, sans-serif;
+  --sheerly-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --sheerly-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Letter-spacing */
+  --sheerly-letter-spacing: 0em;
+
+  /* Spacing */
+  --sheerly-spacing: 0.25rem;
+
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0.4355 0.043 279.33);
+  --sheerly-shadow-opacity: 0.1;
+  --sheerly-shadow-offset-x: 0px;
+  --sheerly-shadow-offset-y: 6px;
+  --sheerly-shadow-blur: 20px;
+  --sheerly-shadow-spread: -6px;
 
   /* Semantic colors */
   --sheerly-background: oklch(0.9578 0.0058 264.53);  /* #eff1f5 */
@@ -31,6 +52,13 @@
   --sheerly-input: oklch(0.8575 0.0145 268.48);  /* #ccd0da */
   --sheerly-ring: oklch(0.5547 0.2503 297.02);  /* #8839ef */
 
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.5547 0.200 297.0);
+  --sheerly-chart-2: oklch(0.5547 0.200 9.0);
+  --sheerly-chart-3: oklch(0.5547 0.200 81.0);
+  --sheerly-chart-4: oklch(0.5547 0.200 153.0);
+  --sheerly-chart-5: oklch(0.5547 0.200 225.0);
+
   /* Sidebar */
   --sheerly-sidebar: oklch(0.9578 0.0058 264.53);
   --sheerly-sidebar-foreground: oklch(0.4355 0.043 279.33);
@@ -43,6 +71,10 @@
 }
 
 .dark {
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0 0 0);
+  --sheerly-shadow-opacity: 0.4;
+
   /* Semantic colors */
   --sheerly-background: oklch(0.2429 0.0304 283.91);  /* #1e1e2e */
   --sheerly-foreground: oklch(0.8787 0.0426 272.28);  /* #cdd6f4 */
@@ -62,6 +94,13 @@
   --sheerly-border: oklch(0.324 0.0319 281.98);  /* #313244 */
   --sheerly-input: oklch(0.324 0.0319 281.98);  /* #313244 */
   --sheerly-ring: oklch(0.7871 0.1187 304.77);  /* #cba6f7 */
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.7871 0.178 304.8);
+  --sheerly-chart-2: oklch(0.7871 0.178 16.8);
+  --sheerly-chart-3: oklch(0.7871 0.178 88.8);
+  --sheerly-chart-4: oklch(0.7871 0.178 160.8);
+  --sheerly-chart-5: oklch(0.7871 0.178 232.8);
 
   /* Sidebar */
   --sheerly-sidebar: oklch(0.2429 0.0304 283.91);

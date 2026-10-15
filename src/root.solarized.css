@@ -8,9 +8,30 @@
    base0  #839496 · base1  #93a1a1 · base2  #eee8d5 · base3  #fdf6e3
    blue   #268bd2 · red    #dc322f */
 
+/* @import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&family=PT+Mono:wght@400&display=swap"); */
+
 :root {
   /* Radius (restrained editor classic) — derived radii scale automatically */
   --sheerly-radius: 0.25rem;
+
+  /* Typography */
+  --sheerly-font-sans: "PT Sans", system-ui, sans-serif;
+  --sheerly-font-serif: "PT Serif", ui-serif, Georgia, serif;
+  --sheerly-font-mono: "PT Mono", ui-monospace, monospace;
+
+  /* Letter-spacing */
+  --sheerly-letter-spacing: 0em;
+
+  /* Spacing */
+  --sheerly-spacing: 0.25rem;
+
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0.5682 0.0285 221.9);
+  --sheerly-shadow-opacity: 0.12;
+  --sheerly-shadow-offset-x: 0px;
+  --sheerly-shadow-offset-y: 2px;
+  --sheerly-shadow-blur: 4px;
+  --sheerly-shadow-spread: -1px;
 
   /* Semantic colors (Solarized Light) */
   --sheerly-background: oklch(0.9735 0.0261 90.1);      /* base3 */
@@ -32,6 +53,13 @@
   --sheerly-input: oklch(0.9306 0.026 92.4);
   --sheerly-ring: oklch(0.523 0.0283 219.14);           /* base01 */
 
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.6149 0.200 244.9);
+  --sheerly-chart-2: oklch(0.6149 0.200 316.9);
+  --sheerly-chart-3: oklch(0.6149 0.200 28.9);
+  --sheerly-chart-4: oklch(0.6149 0.200 100.9);
+  --sheerly-chart-5: oklch(0.6149 0.200 172.9);
+
   /* Sidebar */
   --sheerly-sidebar: oklch(0.9735 0.0261 90.1);
   --sheerly-sidebar-foreground: oklch(0.5682 0.0285 221.9);
@@ -44,6 +72,10 @@
 }
 
 .dark {
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0 0 0);
+  --sheerly-shadow-opacity: 0.4;
+
   /* Semantic colors (Solarized Dark) */
   --sheerly-background: oklch(0.2673 0.0486 219.82);    /* base03 */
   --sheerly-foreground: oklch(0.6537 0.0197 205.26);    /* base0 */
@@ -63,6 +95,13 @@
   --sheerly-border: oklch(0.3092 0.0518 219.65);
   --sheerly-input: oklch(0.3092 0.0518 219.65);
   --sheerly-ring: oklch(0.6979 0.0159 196.79);          /* base1 */
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.6149 0.200 244.9);
+  --sheerly-chart-2: oklch(0.6149 0.200 316.9);
+  --sheerly-chart-3: oklch(0.6149 0.200 28.9);
+  --sheerly-chart-4: oklch(0.6149 0.200 100.9);
+  --sheerly-chart-5: oklch(0.6149 0.200 172.9);
 
   /* Sidebar */
   --sheerly-sidebar: oklch(0.2673 0.0486 219.82);

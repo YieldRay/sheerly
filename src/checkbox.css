@@ -1,7 +1,7 @@
 /* Checkbox — <input type="checkbox">; supports :checked and [data-state="checked"] */
 .sheerly-checkbox {
-  width: 16px;
-  height: 16px;
+  width: calc(var(--sheerly-spacing) * 4);
+  height: calc(var(--sheerly-spacing) * 4);
   flex-shrink: 0;
   border-radius: 4px;
   border: 1px solid var(--sheerly-input);
@@ -18,13 +18,13 @@
   &::after {
     content: "";
     position: absolute;
-    inset: -8px -12px;
+    inset: calc(var(--sheerly-spacing) * -2) calc(var(--sheerly-spacing) * -3);
   }
 
   &::before {
     content: "";
-    width: 10px;
-    height: 10px;
+    width: calc(var(--sheerly-spacing) * 2.5);
+    height: calc(var(--sheerly-spacing) * 2.5);
     transform: scale(0);
     transition: transform 0.1s ease;
     background-color: var(--sheerly-background);

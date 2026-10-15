@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: calc(var(--sheerly-spacing) * 1.5);
   flex-shrink: 0;
   white-space: nowrap;
   border-radius: var(--sheerly-radius-lg);
@@ -22,8 +22,8 @@
   /* Default = primary variant, default size (32px) */
   background-color: var(--sheerly-primary);
   color: var(--sheerly-primary-foreground);
-  padding: 0 10px;
-  height: 32px;
+  padding: 0 calc(var(--sheerly-spacing) * 2.5);
+  height: calc(var(--sheerly-spacing) * 8);
 
   &:hover {
     background-color: oklch(from var(--sheerly-primary) l c h / 80%);
@@ -57,17 +57,17 @@
   & svg {
     pointer-events: none;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
   }
 
   /* Icon positioning */
   & [data-icon="inline-start"] {
-    margin-inline-start: -2px;
+    margin-inline-start: calc(var(--sheerly-spacing) * -0.5);
   }
 
   & [data-icon="inline-end"] {
-    margin-inline-end: -2px;
+    margin-inline-end: calc(var(--sheerly-spacing) * -0.5);
   }
 
   /* Rounded (pill shape) */
@@ -159,68 +159,68 @@
 
   /* XS (24px) */
   &[data-size="xs"] {
-    height: 24px;
-    padding: 0 8px;
-    gap: 4px;
+    height: calc(var(--sheerly-spacing) * 6);
+    padding: 0 calc(var(--sheerly-spacing) * 2);
+    gap: var(--sheerly-spacing);
     font-size: 12px;
     border-radius: var(--sheerly-radius-md);
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: calc(var(--sheerly-spacing) * 3.5);
+      height: calc(var(--sheerly-spacing) * 3.5);
     }
   }
 
   /* SM (28px) */
   &[data-size="sm"] {
-    height: 28px;
-    padding: 0 10px;
-    gap: 4px;
+    height: calc(var(--sheerly-spacing) * 7);
+    padding: 0 calc(var(--sheerly-spacing) * 2.5);
+    gap: var(--sheerly-spacing);
     font-size: 13px;
     border-radius: var(--sheerly-radius-md);
   }
 
   /* Default (32px) */
   &[data-size="default"] {
-    height: 32px;
-    padding: 0 10px;
+    height: calc(var(--sheerly-spacing) * 8);
+    padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   /* LG (36px) */
   &[data-size="lg"] {
-    height: 36px;
-    padding: 0 10px;
+    height: calc(var(--sheerly-spacing) * 9);
+    padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   /* Icon sizes */
   &[data-size="icon"] {
-    width: 32px;
-    height: 32px;
+    width: calc(var(--sheerly-spacing) * 8);
+    height: calc(var(--sheerly-spacing) * 8);
     padding: 0;
   }
 
   &[data-size="icon-xs"] {
-    width: 24px;
-    height: 24px;
+    width: calc(var(--sheerly-spacing) * 6);
+    height: calc(var(--sheerly-spacing) * 6);
     padding: 0;
     border-radius: var(--sheerly-radius-md);
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: calc(var(--sheerly-spacing) * 3.5);
+      height: calc(var(--sheerly-spacing) * 3.5);
     }
   }
 
   &[data-size="icon-sm"] {
-    width: 28px;
-    height: 28px;
+    width: calc(var(--sheerly-spacing) * 7);
+    height: calc(var(--sheerly-spacing) * 7);
     padding: 0;
     border-radius: var(--sheerly-radius-md);
   }
 
   &[data-size="icon-lg"] {
-    width: 36px;
-    height: 36px;
+    width: calc(var(--sheerly-spacing) * 9);
+    height: calc(var(--sheerly-spacing) * 9);
     padding: 0;
   }
 }
