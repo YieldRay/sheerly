@@ -93,11 +93,13 @@
 
 /* The drop-down panel (::picker) */
 .sheerly-select::picker(select) {
-  border: 1px solid var(--sheerly-border);
-  border-radius: var(--sheerly-radius-xl);
+  border: none;
+  border-radius: var(--sheerly-radius-lg);
   background-color: var(--sheerly-popover);
   color: var(--sheerly-popover-foreground);
-  box-shadow: var(--sheerly-shadow-md);
+  box-shadow:
+    0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
+    var(--sheerly-shadow-md);
   padding: var(--sheerly-spacing);
   max-height: calc(var(--sheerly-spacing) * 64);
   overflow-y: auto;

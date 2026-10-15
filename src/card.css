@@ -11,7 +11,7 @@
   color: var(--sheerly-card-foreground);
   font-size: 14px;
   line-height: 20px;
-  box-shadow: inset 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
+  box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
   padding-block: var(--sheerly-card-spacing);
 
   /* Remove bottom padding when footer is present */

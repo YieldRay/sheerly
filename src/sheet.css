@@ -24,8 +24,9 @@
   gap: calc(var(--sheerly-spacing) * 4);
   border: none;
   background-color: var(--sheerly-background);
+  background-clip: padding-box;
   color: var(--sheerly-foreground);
-  box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
+  box-shadow: var(--sheerly-shadow-lg);
   padding: 0;
   margin: 0;
   outline: none;
@@ -74,6 +75,7 @@
   height: 100dvh;
   width: 100%;
   max-width: calc(var(--sheerly-spacing) * 96);
+  border-left: 1px solid var(--sheerly-border);
   translate: 100% 0;
 
   &[open] {
@@ -89,6 +91,7 @@
     height: 100dvh;
     width: 100%;
     max-width: calc(var(--sheerly-spacing) * 96);
+    border-right: 1px solid var(--sheerly-border);
     translate: -100% 0;
 
     &[open] {
@@ -105,6 +108,7 @@
     width: 100%;
     max-width: none;
     height: auto;
+    border-bottom: 1px solid var(--sheerly-border);
     translate: 0 -100%;
 
     &[open] {
@@ -121,6 +125,7 @@
     width: 100%;
     max-width: none;
     height: auto;
+    border-top: 1px solid var(--sheerly-border);
     translate: 0 100%;
 
     &[open] {

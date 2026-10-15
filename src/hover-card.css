@@ -53,9 +53,11 @@
   width: max-content;
   max-width: calc(var(--sheerly-spacing) * 72);
   padding: calc(var(--sheerly-spacing) * 4);
-  border: 1px solid var(--sheerly-border);
-  border-radius: var(--sheerly-radius-md);
-  box-shadow: var(--sheerly-shadow-md);
+  border: none;
+  border-radius: var(--sheerly-radius-lg);
+  box-shadow:
+    0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
+    var(--sheerly-shadow-md);
   overflow: auto;
 
   /* Popover animation — quick fade + zoom */

@@ -32,25 +32,32 @@
   --sheerly-radius-3xl: calc(var(--sheerly-radius) * 2.2);
   --sheerly-radius-4xl: calc(var(--sheerly-radius) * 2.6);
 
-  /* Elevation */
+  /* Elevation — themes tune the params; the stop ratios reproduce Tailwind's
+     default shadow scale at the default params (md = 0 4px 6px -1px /10% …).
+     Spread is clamped to the Tailwind stop's magnitude so large theme spreads
+     don't hollow out the smaller layers. */
   --sheerly-shadow-color: oklch(0 0 0);
-  --sheerly-shadow-opacity: 0.08;
+  --sheerly-shadow-opacity: 0.1;
   --sheerly-shadow-offset-x: 0px;
   --sheerly-shadow-offset-y: 4px;
-  --sheerly-shadow-blur: 16px;
-  --sheerly-shadow-spread: -4px;
-  --sheerly-shadow-2xs: var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.1875) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 0.75));
-  --sheerly-shadow-xs: var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.125) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 0.75));
+  --sheerly-shadow-blur: 6px;
+  --sheerly-shadow-spread: -1px;
+  --sheerly-shadow-2xs: var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) 0px 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 0.5));
+  --sheerly-shadow-xs: var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) / 3) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 0.5));
   --sheerly-shadow-sm:
-    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.1875) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 1.25)),
-    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.125) -1px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 1.25));
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.5) 0px oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity)),
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) / 3) max(var(--sheerly-shadow-spread), -1px) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
   --sheerly-shadow: var(--sheerly-shadow-sm);
   --sheerly-shadow-md:
     var(--sheerly-shadow-offset-x) var(--sheerly-shadow-offset-y) var(--sheerly-shadow-blur) var(--sheerly-shadow-spread) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity)),
-    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.25) calc(var(--sheerly-shadow-blur) * 0.125) 0px oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) / 2));
-  --sheerly-shadow-lg: calc(var(--sheerly-shadow-offset-x) * 1.5) calc(var(--sheerly-shadow-offset-y) * 2) calc(var(--sheerly-shadow-blur) * 1.5) calc(var(--sheerly-shadow-spread) * 2) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
-  --sheerly-shadow-xl: calc(var(--sheerly-shadow-offset-x) * 2) calc(var(--sheerly-shadow-offset-y) * 3) calc(var(--sheerly-shadow-blur) * 2) calc(var(--sheerly-shadow-spread) * 3) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
-  --sheerly-shadow-2xl: calc(var(--sheerly-shadow-offset-x) * 2.5) calc(var(--sheerly-shadow-offset-y) * 5) calc(var(--sheerly-shadow-blur) * 3) calc(var(--sheerly-shadow-spread) * 4) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 0.5) calc(var(--sheerly-shadow-blur) * 2 / 3) max(calc(var(--sheerly-shadow-spread) * 2), -2px) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+  --sheerly-shadow-lg:
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 2.5) calc(var(--sheerly-shadow-blur) * 2.5) max(calc(var(--sheerly-shadow-spread) * 3), -3px) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity)),
+    var(--sheerly-shadow-offset-x) var(--sheerly-shadow-offset-y) var(--sheerly-shadow-blur) max(calc(var(--sheerly-shadow-spread) * 4), -4px) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+  --sheerly-shadow-xl:
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 5) calc(var(--sheerly-shadow-blur) * 25 / 6) max(calc(var(--sheerly-shadow-spread) * 5), -5px) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity)),
+    var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 2) calc(var(--sheerly-shadow-blur) * 5 / 3) max(calc(var(--sheerly-shadow-spread) * 6), -6px) oklch(from var(--sheerly-shadow-color) l c h / var(--sheerly-shadow-opacity));
+  --sheerly-shadow-2xl: var(--sheerly-shadow-offset-x) calc(var(--sheerly-shadow-offset-y) * 6.25) calc(var(--sheerly-shadow-blur) * 25 / 3) max(calc(var(--sheerly-shadow-spread) * 12), -12px) oklch(from var(--sheerly-shadow-color) l c h / calc(var(--sheerly-shadow-opacity) * 2.5));
 
   /* Semantic colors (Nova light) */
   --sheerly-background: oklch(1 0 0);

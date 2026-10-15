@@ -74,7 +74,7 @@
   background-color: var(--sheerly-popover);
   color: var(--sheerly-popover-foreground);
   box-shadow:
-    inset 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
+    0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
     var(--sheerly-shadow-md);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
@@ -314,6 +314,6 @@
   margin: 0 var(--sheerly-side-offset, var(--sheerly-spacing));
   min-width: calc(var(--sheerly-spacing) * 24);
   box-shadow:
-    inset 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
+    0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
     var(--sheerly-shadow-lg);
 }
