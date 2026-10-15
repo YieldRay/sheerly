@@ -1,0 +1,224 @@
+/*
+ * Item — a versatile row for media, title, description and actions.
+ * Group rows with .sheerly-item-group; divide them with .sheerly-item-separator.
+ *
+ * Usage:
+ *   <div class="sheerly-item-group">
+ *     <div class="sheerly-item" data-variant="outline">
+ *       <div class="sheerly-item-media" data-variant="icon"><svg …></svg></div>
+ *       <div class="sheerly-item-content">
+ *         <div class="sheerly-item-title">Title</div>
+ *         <p class="sheerly-item-description">Description</p>
+ *       </div>
+ *       <div class="sheerly-item-actions">
+ *         <button class="sheerly-button" data-variant="outline" data-size="sm">Action</button>
+ *       </div>
+ *     </div>
+ *     <div class="sheerly-item-separator" role="separator"></div>
+ *     <a class="sheerly-item" data-variant="outline" href="#">…</a>
+ *   </div>
+ *
+ * Whole-row links put .sheerly-item on the <a> itself (hover + focus come
+ * free). Header/footer parts take flex-basis 100%, so they wrap onto their
+ * own rows above/below the main line.
+ *
+ * Item variants (data-variant): default | outline | muted
+ * Item sizes (data-size): default | sm | xs
+ * Media variants (data-variant): default | icon | image
+ */
+
+.sheerly-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2.5);
+  width: 100%;
+  padding: calc(var(--sheerly-spacing) * 2.5) calc(var(--sheerly-spacing) * 3);
+  border: 1px solid transparent;
+  border-radius: var(--sheerly-radius-lg);
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheerly-foreground);
+  text-align: start;
+  text-decoration: none;
+  outline: none;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+
+  /* Interactive rows (whole-item links/buttons) */
+  &:is(a, button) {
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--sheerly-muted);
+    }
+  }
+
+  &:focus-visible {
+    border-color: var(--sheerly-ring);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  /* ========== Variants ========== */
+
+  &[data-variant="outline"] {
+    border-color: var(--sheerly-border);
+  }
+
+  &[data-variant="muted"] {
+    background-color: oklch(from var(--sheerly-muted) l c h / 50%);
+  }
+
+  /* ========== Sizes ========== */
+
+  &[data-size="xs"] {
+    gap: calc(var(--sheerly-spacing) * 2);
+    padding: calc(var(--sheerly-spacing) * 2) calc(var(--sheerly-spacing) * 2.5);
+  }
+
+  &[data-size="sm"] {
+    .sheerly-item-media[data-variant="image"] {
+      width: calc(var(--sheerly-spacing) * 8);
+      height: calc(var(--sheerly-spacing) * 8);
+    }
+  }
+
+  &[data-size="xs"] {
+    .sheerly-item-media[data-variant="image"] {
+      width: calc(var(--sheerly-spacing) * 6);
+      height: calc(var(--sheerly-spacing) * 6);
+    }
+
+    .sheerly-item-content {
+      gap: 0;
+    }
+
+    .sheerly-item-description {
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+
+  /* Media aligns with the title line once a description follows */
+  &:has(.sheerly-item-description) .sheerly-item-media {
+    align-self: flex-start;
+    translate: 0 calc(var(--sheerly-spacing) * 0.5);
+  }
+}
+
+/* Group — a vertical stack; the gap tightens for sm/xs items */
+.sheerly-item-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sheerly-spacing) * 4);
+
+  &:has(.sheerly-item[data-size="sm"]) {
+    gap: calc(var(--sheerly-spacing) * 2.5);
+  }
+
+  &:has(.sheerly-item[data-size="xs"]) {
+    gap: calc(var(--sheerly-spacing) * 2);
+  }
+}
+
+/* Separator — a divider between grouped items */
+.sheerly-item-separator {
+  flex-shrink: 0;
+  width: 100%;
+  height: 1px;
+  margin-block: calc(var(--sheerly-spacing) * 2);
+  background-color: var(--sheerly-border);
+}
+
+/* Media — icon, image or avatar leading the row */
+.sheerly-item-media {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+
+  & svg {
+    pointer-events: none;
+  }
+
+  &[data-variant="icon"] svg {
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+  }
+
+  &[data-variant="image"] {
+    width: calc(var(--sheerly-spacing) * 10);
+    height: calc(var(--sheerly-spacing) * 10);
+    overflow: hidden;
+    border-radius: var(--sheerly-radius-sm);
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+/* Content — title + description column */
+.sheerly-item-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sheerly-spacing);
+}
+
+/* A second content column (trailing metadata) stays content-sized */
+.sheerly-item-content + .sheerly-item-content {
+  flex: none;
+}
+
+.sheerly-item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  width: fit-content;
+  font-weight: 500;
+}
+
+.sheerly-item-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--sheerly-muted-foreground);
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--sheerly-primary);
+    }
+  }
+}
+
+/* Actions — trailing controls */
+.sheerly-item-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+}
+
+/* Header / footer — full-width rows that wrap onto their own line */
+.sheerly-item-header,
+.sheerly-item-footer {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--sheerly-spacing) * 2);
+}
+
+/* Dropdown-menu rows provide their own padding */
+.sheerly-dropdown-menu-item .sheerly-item,
+.sheerly-dropdown-menu-sub-trigger .sheerly-item {
+  padding: 0;
+}

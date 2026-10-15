@@ -32,7 +32,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import type { PositionArea } from '../src/utils/position-area'
-import { PlusIcon, ItalicIcon } from './components/icons'
+import { PlusIcon, ItalicIcon, InboxIcon, ChevronRightIcon } from './components/icons'
 
 export type ControlType = 'select' | 'boolean' | 'text'
 
@@ -1199,6 +1199,130 @@ const card: Component = {
   },
 }
 
+const item: Component = {
+  slug: 'item',
+  name: 'Item',
+  description: 'A versatile row for media, title, description and actions, groupable into lists.',
+  controls: [
+    { key: 'title', label: 'Title', type: 'text', default: 'Security Alert' },
+    { key: 'description', label: 'Description', type: 'text', default: 'New login detected from unknown device.' },
+    {
+      key: 'data-variant', label: 'Variant', type: 'select', default: 'outline',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'Outline', value: 'outline' },
+        { label: 'Muted', value: 'muted' },
+      ],
+    },
+    {
+      key: 'data-size', label: 'Size', type: 'select', default: 'default',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'SM', value: 'sm' },
+        { label: 'XS', value: 'xs' },
+      ],
+    },
+    {
+      key: 'media', label: 'Media', type: 'select', default: 'icon',
+      options: [
+        { label: 'None', value: 'none' },
+        { label: 'Icon', value: 'icon' },
+        { label: 'Avatar', value: 'avatar' },
+        { label: 'Image', value: 'image' },
+      ],
+    },
+    { key: 'link', label: 'Link row', type: 'boolean' },
+    { key: 'header', label: 'Header', type: 'boolean' },
+    { key: 'footer', label: 'Footer', type: 'boolean' },
+    { key: 'group', label: 'Group (3 rows)', type: 'boolean' },
+  ],
+  props: [
+    { name: 'data-variant', type: '"default" | "outline" | "muted"', default: '"default"', desc: 'Row surface: transparent, bordered, or muted tint.' },
+    { name: 'data-size', type: '"default" | "sm" | "xs"', default: '"default"', desc: 'Row density; xs also shrinks the description text and the group gap.' },
+    { name: 'data-variant', type: '"default" | "icon" | "image"', default: '"default"', desc: 'On .sheerly-item-media: sizes icons (16px) or the image box (40px; 32px sm, 24px xs).' },
+    { name: 'sheerly-item-group', type: '"Class"', default: NONE, desc: 'Vertical stack of items; the gap tightens for sm/xs items.' },
+    { name: 'sheerly-item-separator', type: '"Class"', default: NONE, desc: 'Divider between grouped items.' },
+    { name: 'sheerly-item-header / -footer', type: '"Class"', default: NONE, desc: 'Full-width rows that wrap above/below the main line (flex-basis 100%).' },
+  ],
+  render(s) {
+    const Tag = s.link ? 'a' : 'div'
+    const media =
+      s.media === 'icon' ? (
+        <div className="sheerly-item-media" data-variant="icon"><InboxIcon /></div>
+      ) : s.media === 'avatar' ? (
+        <div className="sheerly-item-media">
+          <span className="sheerly-avatar" data-size="lg">
+            <img src="https://github.com/shadcn.png" alt="" />
+          </span>
+        </div>
+      ) : s.media === 'image' ? (
+        <div className="sheerly-item-media" data-variant="image">
+          <img src="https://avatar.vercel.sh/item.png" alt="" />
+        </div>
+      ) : null
+
+    const actions = (
+      <div className="sheerly-item-actions">
+        {s.link
+          ? <ChevronRightIcon width="16" height="16" />
+          : <button className="sheerly-button" data-variant="outline" data-size="sm">Review</button>}
+      </div>
+    )
+
+    const row = (
+      <Tag
+        className="sheerly-item"
+        data-variant={s['data-variant']}
+        data-size={s['data-size']}
+        href={s.link ? '#' : undefined}
+      >
+        {s.header && (
+          <div className="sheerly-item-header">
+            <span className="text-xs font-medium text-(--sheerly-muted-foreground)">ACCOUNT</span>
+            <span className="sheerly-badge" data-variant="secondary">New</span>
+          </div>
+        )}
+        {media}
+        <div className="sheerly-item-content">
+          <div className="sheerly-item-title">{s.title}</div>
+          <p className="sheerly-item-description">{s.description}</p>
+        </div>
+        {actions}
+        {s.footer && (
+          <div className="sheerly-item-footer">
+            <span className="text-xs text-(--sheerly-muted-foreground)">Updated 2h ago</span>
+            <button className="sheerly-button" data-variant="outline" data-size="sm">Save</button>
+          </div>
+        )}
+      </Tag>
+    )
+
+    if (!s.group) return <div className="w-80">{row}</div>
+
+    return (
+      <div className="sheerly-item-group w-80">
+        {row}
+        <div className="sheerly-item-separator" role="separator" />
+        <a className="sheerly-item" data-variant={s['data-variant']} data-size={s['data-size']} href="#">
+          <div className="sheerly-item-content">
+            <div className="sheerly-item-title">Visit our documentation</div>
+            <p className="sheerly-item-description">Learn how to get started with our components.</p>
+          </div>
+          <div className="sheerly-item-actions">
+            <ChevronRightIcon width="16" height="16" />
+          </div>
+        </a>
+        <div className="sheerly-item" data-variant="muted" data-size={s['data-size']}>
+          <div className="sheerly-item-media" data-variant="icon"><InboxIcon /></div>
+          <div className="sheerly-item-content">
+            <div className="sheerly-item-title">Your profile has been verified.</div>
+          </div>
+        </div>
+      </div>
+    )
+  },
+}
+
 const accordion: Component = {
   slug: 'accordion',
   name: 'Accordion',
@@ -1787,7 +1911,7 @@ const typography: Component = {
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
 export {
-  button, buttonGroup, badge, alert, card, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
+  button, buttonGroup, badge, alert, card, item, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
   kbd, progress, radio, scrollbar, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
   carousel, typography,

@@ -825,6 +825,92 @@
       </div>
     </div>
 
+    <!-- Item -->
+    <div class="section">
+      <h2>Item</h2>
+      <div style="max-width: 420px; display: flex; flex-direction: column; gap: 24px;">
+        <!-- Variants -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="sheerly-item">
+            <div class="sheerly-item-media" data-variant="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+            </div>
+            <div class="sheerly-item-content">
+              <div class="sheerly-item-title">Default Variant</div>
+              <p class="sheerly-item-description">Transparent background with no border.</p>
+            </div>
+          </div>
+          <div class="sheerly-item" data-variant="outline">
+            <div class="sheerly-item-media" data-variant="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+            </div>
+            <div class="sheerly-item-content">
+              <div class="sheerly-item-title">Outline Variant</div>
+              <p class="sheerly-item-description">Outlined style with a visible border.</p>
+            </div>
+          </div>
+          <div class="sheerly-item" data-variant="muted" data-size="sm">
+            <div class="sheerly-item-media" data-variant="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+            </div>
+            <div class="sheerly-item-content">
+              <div class="sheerly-item-title">Muted Variant, SM Size</div>
+              <p class="sheerly-item-description">Muted background for secondary content.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Group with separator, avatar + image media, link rows -->
+        <div class="sheerly-item-group">
+          <a class="sheerly-item" data-variant="outline" href="#">
+            <div class="sheerly-item-media">
+              <span class="sheerly-avatar" data-size="lg"><img src="https://github.com/evilrabbit.png" alt="Evil Rabbit" /></span>
+            </div>
+            <div class="sheerly-item-content">
+              <div class="sheerly-item-title">Evil Rabbit</div>
+              <p class="sheerly-item-description">Last seen 5 months ago</p>
+            </div>
+            <div class="sheerly-item-actions">
+              <button class="sheerly-button" data-variant="outline" data-size="sm">Invite</button>
+            </div>
+          </a>
+          <div class="sheerly-item-separator" role="separator"></div>
+          <a class="sheerly-item" data-variant="outline" data-size="sm" href="#">
+            <div class="sheerly-item-media" data-variant="image">
+              <img src="https://avatar.vercel.sh/midnight-city-lights.png" alt="Midnight City Lights" />
+            </div>
+            <div class="sheerly-item-content">
+              <div class="sheerly-item-title">Midnight City Lights — Electric Nights</div>
+              <p class="sheerly-item-description">Neon Dreams</p>
+            </div>
+            <div class="sheerly-item-content">
+              <p class="sheerly-item-description">3:45</p>
+            </div>
+            <div class="sheerly-item-actions">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+            </div>
+          </a>
+        </div>
+        <!-- Header + footer -->
+        <div class="sheerly-item" data-variant="outline">
+          <div class="sheerly-item-header">
+            <span style="font-size: 12px; font-weight: 500; color: var(--sheerly-muted-foreground);">MODEL</span>
+            <span class="sheerly-badge" data-variant="secondary">New</span>
+          </div>
+          <div class="sheerly-item-media" data-variant="image">
+            <img src="https://avatar.vercel.sh/v0-2.0-mini.png" alt="v0-2.0-mini" />
+          </div>
+          <div class="sheerly-item-content">
+            <div class="sheerly-item-title">v0-2.0-mini</div>
+            <p class="sheerly-item-description">Open Source model for everyone.</p>
+          </div>
+          <div class="sheerly-item-footer">
+            <span style="font-size: 12px; color: var(--sheerly-muted-foreground);">Updated 2h ago</span>
+            <button class="sheerly-button" data-variant="outline" data-size="sm">Deploy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Skeleton -->
     <div class="section">
       <h2>Skeleton</h2>
