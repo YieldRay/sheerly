@@ -38,6 +38,8 @@ Using plain HTML:
         background-color: var(--sheerly-background);
         color: var(--sheerly-foreground);
         font-family: var(--sheerly-font-sans);
+        letter-spacing: var(--sheerly-tracking-normal);
+        -webkit-font-smoothing: antialiased;
         scrollbar-width: thin;
         scrollbar-color: oklch(from var(--sheerly-foreground) l c h / 20%) transparent;
       }
