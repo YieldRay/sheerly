@@ -1,0 +1,326 @@
+/*
+ * Field — a form control (input, textarea, select, checkbox, radio, switch)
+ * composed with a label, description, and error message.
+ *
+ * Usage (vertical — default, no attribute):
+ *   <div class="sheerly-field" role="group">
+ *     <label class="sheerly-field-label" for="email">Email</label>
+ *     <input class="sheerly-input" id="email" />
+ *     <p class="sheerly-field-description">Helper text.</p>
+ *     <p class="sheerly-field-error" role="alert">Validation message.</p>
+ *   </div>
+ *
+ * data-orientation="horizontal" puts label and control side by side; wrap
+ * label + description in .sheerly-field-content to keep them in one column:
+ *   <div class="sheerly-field" role="group" data-orientation="horizontal">
+ *     <input class="sheerly-checkbox" type="checkbox" id="c" />
+ *     <div class="sheerly-field-content">
+ *       <label class="sheerly-field-label" for="c">Label</label>
+ *       <p class="sheerly-field-description">…</p>
+ *     </div>
+ *   </div>
+ * data-orientation="responsive" is vertical until the nearest
+ * .sheerly-field-group container is 28rem wide, then horizontal.
+ *
+ * Choice card: nest a .sheerly-field inside a .sheerly-field-label — the
+ * label becomes a bordered card (hover/focus/checked key off :has()).
+ *
+ * Invalid: data-invalid="true" on .sheerly-field (or aria-invalid="true" on a
+ * direct-child control) tints the label destructive; the control restyles
+ * itself on aria-invalid. A <ul class="sheerly-field-error"> renders multiple
+ * messages as a list.
+ * Disabled: data-disabled="true" on .sheerly-field mutes label + title; the
+ * control restyles itself on :disabled.
+ *
+ * Groups:
+ *   <div class="sheerly-field-group"> …fields + .sheerly-field-separator… </div>
+ *   <fieldset class="sheerly-field-set">
+ *     <legend class="sheerly-field-legend">Title</legend>
+ *     <p class="sheerly-field-description">…</p>
+ *     <div class="sheerly-field-group">…</div>
+ *   </fieldset>
+ * FieldLegend variants (data-variant): legend (default, 16px) | label (14px).
+ * FieldSeparator: an empty .sheerly-field-separator draws a hairline; add a
+ * <span class="sheerly-field-separator-content"> for centered text over it.
+ */
+
+/* Group — stacks related fields; the query container for responsive fields */
+.sheerly-field-group {
+  container-type: inline-size;
+  container-name: sheerly-field-group;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sheerly-spacing) * 5);
+  width: 100%;
+  font-family: var(--sheerly-font-sans);
+
+  /* Nested groups pack tighter */
+  > .sheerly-field-group {
+    gap: calc(var(--sheerly-spacing) * 4);
+  }
+}
+
+/* Fieldset — semantic group; resets the native border/padding */
+.sheerly-field-set {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sheerly-spacing) * 4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--sheerly-font-sans);
+  color: var(--sheerly-foreground);
+
+  /* Radio groups stack tighter */
+  &:has(> .sheerly-radio-group) {
+    gap: calc(var(--sheerly-spacing) * 3);
+  }
+}
+
+.sheerly-field-legend {
+  margin-bottom: calc(var(--sheerly-spacing) * 1.5);
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+
+  /* Label-sized legend for control groups */
+  &[data-variant="label"] {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+.sheerly-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sheerly-spacing) * 2);
+  width: 100%;
+  font-family: var(--sheerly-font-sans);
+  color: var(--sheerly-foreground);
+
+  /* Vertical (default) and responsive below the group breakpoint: children stretch */
+  &:not([data-orientation="horizontal"]) > * {
+    width: 100%;
+  }
+
+  &[data-orientation="horizontal"] {
+    flex-direction: row;
+    align-items: center;
+
+    /* With a content column, the control aligns with its first line */
+    &:has(> .sheerly-field-content) {
+      align-items: flex-start;
+    }
+
+    > :is(.sheerly-field-label, .sheerly-field-title) {
+      flex: auto;
+    }
+
+    /* Optical alignment of a checkbox/radio with the first text line */
+    &:has(> .sheerly-field-content)
+      > :is(.sheerly-checkbox, .sheerly-radio, [role="checkbox"], [role="radio"]) {
+      margin-top: 1px;
+    }
+  }
+
+  /* Invalid: label + title turn destructive; the control restyles itself */
+  &[data-invalid="true"],
+  &:has(> [aria-invalid="true"]) {
+    color: var(--sheerly-destructive);
+
+    .sheerly-field-label {
+      color: var(--sheerly-destructive);
+    }
+  }
+}
+
+/* Responsive fields turn horizontal once the field group is 28rem wide */
+@container sheerly-field-group (width >= 28rem) {
+  .sheerly-field[data-orientation="responsive"] {
+    flex-direction: row;
+    align-items: center;
+
+    > * {
+      width: auto;
+    }
+
+    &:has(> .sheerly-field-content) {
+      align-items: flex-start;
+    }
+
+    > :is(.sheerly-field-label, .sheerly-field-title) {
+      flex: auto;
+    }
+
+    &:has(> .sheerly-field-content)
+      > :is(.sheerly-checkbox, .sheerly-radio, [role="checkbox"], [role="radio"]) {
+      margin-top: 1px;
+    }
+  }
+}
+
+/* Content — label + description column for horizontal fields */
+.sheerly-field-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--sheerly-spacing) * 0.5);
+  line-height: 1.375;
+}
+
+.sheerly-field-label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+  width: fit-content;
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--sheerly-foreground);
+  user-select: none;
+  cursor: pointer;
+
+  /* Muted when a preceding sibling control is disabled */
+  :disabled ~ & {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Muted when the field is disabled */
+  .sheerly-field[data-disabled="true"] & {
+    opacity: 0.5;
+  }
+
+  /* Choice card: the label wraps a nested field and becomes a bordered card */
+  &:has(> .sheerly-field) {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    border: 1px solid var(--sheerly-border);
+    border-radius: var(--sheerly-radius-lg);
+
+    > .sheerly-field {
+      padding: calc(var(--sheerly-spacing) * 2.5);
+    }
+
+    &:not(:has(:disabled, [data-disabled="true"])):hover {
+      background-color: oklch(from var(--sheerly-muted) l c h / 50%);
+    }
+
+    &:has(:focus-visible) {
+      border-color: var(--sheerly-ring);
+      box-shadow: var(--sheerly-focus-ring);
+    }
+
+    &:has(:checked) {
+      border-color: oklch(from var(--sheerly-primary) l c h / 30%);
+      background-color: oklch(from var(--sheerly-primary) l c h / 5%);
+    }
+  }
+}
+
+/* Title — non-label heading inside a content column (choice cards) */
+.sheerly-field-title {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+
+  .sheerly-field[data-disabled="true"] & {
+    opacity: 0.5;
+  }
+}
+
+.sheerly-field-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheerly-muted-foreground);
+  text-align: start;
+
+  /* Balanced wrap in horizontal fields */
+  .sheerly-field[data-orientation="horizontal"] & {
+    text-wrap: balance;
+  }
+
+  /* Optical tightening when stacked directly under a legend */
+  &:last-child {
+    margin-top: 0;
+  }
+
+  &:nth-last-child(2) {
+    margin-top: calc(var(--sheerly-spacing) * -1);
+  }
+
+  .sheerly-field-legend:not([data-variant="label"]) + & {
+    margin-top: calc(var(--sheerly-spacing) * -1.5);
+  }
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--sheerly-primary);
+    }
+  }
+}
+
+/* Error — validation message; a <ul> renders multiple messages as a list */
+.sheerly-field-error {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheerly-destructive);
+
+  &:is(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--sheerly-spacing) * 1);
+    margin-left: calc(var(--sheerly-spacing) * 4);
+    padding: 0;
+    list-style: disc;
+  }
+}
+
+/* Separator — hairline with optional centered text */
+.sheerly-field-separator {
+  position: relative;
+  height: calc(var(--sheerly-spacing) * 5);
+  margin-block: calc(var(--sheerly-spacing) * -2);
+  font-size: 14px;
+  line-height: 20px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 1px;
+    background-color: var(--sheerly-border);
+  }
+}
+
+.sheerly-field-separator-content {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: calc(var(--sheerly-spacing) * 2);
+  background-color: var(--sheerly-background);
+  color: var(--sheerly-muted-foreground);
+}
+
+/* Dark mode: softer checked choice-card tint */
+.dark .sheerly-field-label:has(> .sheerly-field) {
+  &:has(:checked) {
+    border-color: oklch(from var(--sheerly-primary) l c h / 20%);
+    background-color: oklch(from var(--sheerly-primary) l c h / 10%);
+  }
+}

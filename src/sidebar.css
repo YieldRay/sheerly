@@ -1,0 +1,706 @@
+/*
+ * Sidebar — an app-shell nav panel (header / scrollable content / footer with
+ * groups + menus) that collapses to a 3rem icon rail without JS.
+ *
+ * Layout contract:
+ *   <div class="sheerly-sidebar-wrapper">
+ *     <input type="checkbox" class="sheerly-sidebar-toggle-state" id="sb" />
+ *     <aside class="sheerly-sidebar"> … </aside>
+ *     <main class="sheerly-sidebar-inset"> … </main>
+ *   </div>
+ *
+ * The wrapper is the flex shell (min-height 100svh; the sticky panel stays
+ * viewport-height while the inset scrolls). The toggle-state input MUST be the
+ * wrapper's first child, immediately followed by the panel — the collapsed
+ * rules hang off `:checked + .sheerly-sidebar`. The input is visually hidden
+ * and position:absolute, so it takes no flex slot. While it is :checked the
+ * panel collapses to the icon rail: group labels fade out, badges/actions/
+ * sub-menus hide, and menu buttons shrink to centered 32px icons whose
+ * trailing <span> label reappears on hover/focus as an anchored tooltip (the
+ * button must sit directly inside a -menu-item, which scopes the anchor name).
+ *
+ * The trigger is a <label> whose `for` matches the toggle input's id — label
+ * activation toggles the checkbox from anywhere in the document. It renders
+ * an embedded panel-left glyph when empty:
+ *   <label class="sheerly-sidebar-trigger" for="sb" aria-label="Toggle sidebar"></label>
+ * Keyboard focus lands on the hidden input; the focus ring is forwarded to
+ * every .sheerly-sidebar-trigger in the wrapper via :has().
+ *
+ * Minimal working example:
+ *   <div class="sheerly-sidebar-wrapper">
+ *     <input type="checkbox" class="sheerly-sidebar-toggle-state" id="sb" />
+ *     <aside class="sheerly-sidebar">
+ *       <div class="sheerly-sidebar-header">
+ *         <ul class="sheerly-sidebar-menu">
+ *           <li class="sheerly-sidebar-menu-item">
+ *             <a class="sheerly-sidebar-menu-button" data-size="lg" href="#">
+ *               <svg …></svg><span>Acme Inc</span>
+ *             </a>
+ *           </li>
+ *         </ul>
+ *       </div>
+ *       <div class="sheerly-sidebar-content">
+ *         <div class="sheerly-sidebar-group">
+ *           <p class="sheerly-sidebar-group-label">Platform</p>
+ *           <button class="sheerly-sidebar-group-action" aria-label="Add project"></button>
+ *           <div class="sheerly-sidebar-group-content">
+ *             <ul class="sheerly-sidebar-menu">
+ *               <li class="sheerly-sidebar-menu-item">
+ *                 <a class="sheerly-sidebar-menu-button" href="#" aria-current="page">
+ *                   <svg …></svg><span>Playground</span>
+ *                 </a>
+ *                 <ul class="sheerly-sidebar-menu-sub">
+ *                   <li class="sheerly-sidebar-menu-sub-item">
+ *                     <a class="sheerly-sidebar-menu-sub-button" href="#"><span>History</span></a>
+ *                   </li>
+ *                 </ul>
+ *               </li>
+ *               <li class="sheerly-sidebar-menu-item">
+ *                 <a class="sheerly-sidebar-menu-button" href="#"><svg …></svg><span>Models</span></a>
+ *                 <span class="sheerly-sidebar-menu-badge">6</span>
+ *               </li>
+ *               <li class="sheerly-sidebar-menu-item">
+ *                 <a class="sheerly-sidebar-menu-button" href="#"><svg …></svg><span>Docs</span></a>
+ *                 <button class="sheerly-sidebar-menu-action" aria-label="More"></button>
+ *               </li>
+ *             </ul>
+ *           </div>
+ *         </div>
+ *       </div>
+ *       <div class="sheerly-sidebar-separator" role="separator"></div>
+ *       <div class="sheerly-sidebar-footer">
+ *         <ul class="sheerly-sidebar-menu">
+ *           <li class="sheerly-sidebar-menu-item">
+ *             <a class="sheerly-sidebar-menu-button" href="#"><svg …></svg><span>Settings</span></a>
+ *           </li>
+ *         </ul>
+ *       </div>
+ *     </aside>
+ *     <main class="sheerly-sidebar-inset">
+ *       <label class="sheerly-sidebar-trigger" for="sb" aria-label="Toggle sidebar"></label>
+ *       …main content…
+ *     </main>
+ *   </div>
+ *
+ * Order contract inside a -menu-item: the -menu-button first, then any of
+ * -menu-badge / -menu-action / -menu-sub (sibling selectors + :has() offsets
+ * depend on it). A -group-action sits directly inside the -group.
+ *
+ * Active row: aria-current="page" (or the data-active alias) on a
+ * -menu-button / -menu-sub-button. Sizes via data-size on -menu-button:
+ * default (32px) | sm (28px) | lg (48px); on -menu-sub-button: md | sm.
+ * data-variant="outline" gives a -menu-button a bordered surface.
+ * data-show-on-hover on a -menu-action reveals it on item hover/focus only.
+ * data-side="right" moves the panel border to the inline-start edge (place
+ * the aside after the inset in DOM). Widths are themable via
+ * --sheerly-sidebar-width / --sheerly-sidebar-width-icon on the wrapper.
+ *
+ * Embedding in a fixed-height box (docs demos): override the wrapper
+ * min-height and the panel height inline (min-height: 0; height: 100%).
+ *
+ * Out of scope (needs JS): persisted collapse state, a ⌘B keyboard shortcut,
+ * viewport-based mobile detection, a shared provider/context, drag-to-resize
+ * rail, randomized skeleton rows. For mobile, render the same menu inside a
+ * sheet dialog instead.
+ */
+
+.sheerly-sidebar-wrapper {
+  --sheerly-sidebar-width: calc(var(--sheerly-spacing) * 64);
+  --sheerly-sidebar-width-icon: calc(var(--sheerly-spacing) * 12);
+
+  display: flex;
+  width: 100%;
+  min-height: 100svh;
+}
+
+/* Visually hidden but focusable; absolute so it takes no flex slot. */
+.sheerly-sidebar-toggle-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Forward the hidden input's focus ring to the trigger label(s). */
+.sheerly-sidebar-wrapper:has(> .sheerly-sidebar-toggle-state:focus-visible) .sheerly-sidebar-trigger {
+  border-color: var(--sheerly-ring);
+  box-shadow: var(--sheerly-focus-ring);
+}
+
+.sheerly-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--sheerly-sidebar-width);
+  height: 100svh;
+  background-color: var(--sheerly-sidebar);
+  color: var(--sheerly-sidebar-foreground);
+  border-inline-end: 1px solid var(--sheerly-sidebar-border);
+  font-size: 14px;
+  line-height: 20px;
+  transition: width 0.2s linear;
+
+  &[data-side="right"] {
+    border-inline-end: none;
+    border-inline-start: 1px solid var(--sheerly-sidebar-border);
+  }
+}
+
+/* The main content area next to the panel. */
+.sheerly-sidebar-inset {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sheerly-background);
+  color: var(--sheerly-foreground);
+}
+
+.sheerly-sidebar-header,
+.sheerly-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sheerly-spacing) * 2);
+  padding: calc(var(--sheerly-spacing) * 2);
+  flex-shrink: 0;
+}
+
+.sheerly-sidebar-footer {
+  margin-top: auto;
+}
+
+/* Scrollable region between header and footer; scrollbars hidden. */
+.sheerly-sidebar-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.sheerly-sidebar-separator {
+  flex-shrink: 0;
+  height: 1px;
+  margin-inline: calc(var(--sheerly-spacing) * 2);
+  background-color: var(--sheerly-sidebar-border);
+}
+
+/* ---------- Group ---------- */
+
+.sheerly-sidebar-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: calc(var(--sheerly-spacing) * 2);
+}
+
+/* Negative margin + fade (not display:none) keeps the collapse animatable. */
+.sheerly-sidebar-group-label {
+  display: flex;
+  align-items: center;
+  height: calc(var(--sheerly-spacing) * 8);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding-inline: calc(var(--sheerly-spacing) * 2);
+  border-radius: var(--sheerly-radius-md);
+  color: oklch(from var(--sheerly-sidebar-foreground) l c h / 70%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  outline: none;
+  transition: margin-top 0.2s linear, opacity 0.2s linear;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-sidebar-ring) l c h / 50%);
+  }
+
+  & svg {
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+    flex-shrink: 0;
+  }
+}
+
+.sheerly-sidebar-group-content {
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Corner action on the group, vertically centered on the label row. */
+.sheerly-sidebar-group-action {
+  position: absolute;
+  top: calc(var(--sheerly-spacing) * 3.5);
+  inset-inline-end: calc(var(--sheerly-spacing) * 3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--sheerly-spacing) * 5);
+  height: calc(var(--sheerly-spacing) * 5);
+  box-sizing: border-box;
+  padding: 0;
+  border: none;
+  border-radius: var(--sheerly-radius-md);
+  background-color: transparent;
+  color: var(--sheerly-sidebar-foreground);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+
+  /* Larger invisible hit area */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--sheerly-spacing) * -2);
+  }
+
+  &:hover {
+    background-color: var(--sheerly-sidebar-accent);
+    color: var(--sheerly-sidebar-accent-foreground);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-sidebar-ring) l c h / 50%);
+  }
+
+  /* Default plus glyph when no child is provided */
+  &:empty::after {
+    content: "";
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M12 5v14'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+  }
+}
+
+/* ---------- Menu ---------- */
+
+.sheerly-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheerly-sidebar-menu-item {
+  position: relative;
+  min-width: 0;
+  /* Scopes the rail-tooltip anchor name to this item's own button. */
+  anchor-scope: --sheerly-anchor-sidebar-menu-button;
+}
+
+.sheerly-sidebar-menu-button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+  width: 100%;
+  height: calc(var(--sheerly-spacing) * 8);
+  box-sizing: border-box;
+  padding: calc(var(--sheerly-spacing) * 2);
+  border: none;
+  border-radius: var(--sheerly-radius-md);
+  background-color: transparent;
+  color: var(--sheerly-sidebar-foreground);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:active {
+    background-color: var(--sheerly-sidebar-accent);
+    color: var(--sheerly-sidebar-accent-foreground);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-sidebar-ring) l c h / 50%);
+  }
+
+  /* Active page (native aria-current; data-active as the alias) */
+  &[aria-current="page"],
+  &[data-active] {
+    background-color: var(--sheerly-sidebar-accent);
+    color: var(--sheerly-sidebar-accent-foreground);
+    font-weight: 500;
+  }
+
+  /* Pressed look while a popup it controls is open */
+  &[aria-expanded="true"] {
+    background-color: var(--sheerly-sidebar-accent);
+    color: var(--sheerly-sidebar-accent-foreground);
+  }
+
+  &[disabled],
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  &[data-size="sm"] {
+    height: calc(var(--sheerly-spacing) * 7);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  &[data-size="lg"] {
+    height: calc(var(--sheerly-spacing) * 12);
+  }
+
+  &[data-variant="outline"] {
+    background-color: var(--sheerly-background);
+    box-shadow: 0 0 0 1px var(--sheerly-sidebar-border);
+
+    &:hover:not(:focus-visible) {
+      box-shadow: 0 0 0 1px var(--sheerly-sidebar-accent);
+    }
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+  }
+
+  /* overflow:hidden zeroes the flex minimum, so truncation can kick in */
+  & > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Room for the absolutely positioned action on the row's trailing edge */
+.sheerly-sidebar-menu-item:has(> .sheerly-sidebar-menu-action) > .sheerly-sidebar-menu-button {
+  padding-inline-end: calc(var(--sheerly-spacing) * 8);
+}
+
+/* Badge / action: pinned to the row's trailing edge, top offset tracks the
+   button size (default 1.5, sm 1, lg 2.5). */
+.sheerly-sidebar-menu-badge,
+.sheerly-sidebar-menu-action {
+  position: absolute;
+  top: calc(var(--sheerly-spacing) * 1.5);
+  inset-inline-end: var(--sheerly-spacing);
+}
+
+.sheerly-sidebar-menu-item:has(> .sheerly-sidebar-menu-button[data-size="sm"]) > :is(.sheerly-sidebar-menu-badge, .sheerly-sidebar-menu-action) {
+  top: var(--sheerly-spacing);
+}
+
+.sheerly-sidebar-menu-item:has(> .sheerly-sidebar-menu-button[data-size="lg"]) > :is(.sheerly-sidebar-menu-badge, .sheerly-sidebar-menu-action) {
+  top: calc(var(--sheerly-spacing) * 2.5);
+}
+
+.sheerly-sidebar-menu-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--sheerly-spacing) * 5);
+  min-width: calc(var(--sheerly-spacing) * 5);
+  box-sizing: border-box;
+  padding-inline: var(--sheerly-spacing);
+  border-radius: var(--sheerly-radius-md);
+  color: var(--sheerly-sidebar-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* The badge sits on the accent surface when its row is hovered or active */
+.sheerly-sidebar-menu-button:hover ~ .sheerly-sidebar-menu-badge,
+.sheerly-sidebar-menu-button[aria-current="page"] ~ .sheerly-sidebar-menu-badge,
+.sheerly-sidebar-menu-button[data-active] ~ .sheerly-sidebar-menu-badge {
+  color: var(--sheerly-sidebar-accent-foreground);
+}
+
+.sheerly-sidebar-menu-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--sheerly-spacing) * 5);
+  height: calc(var(--sheerly-spacing) * 5);
+  box-sizing: border-box;
+  padding: 0;
+  border: none;
+  border-radius: var(--sheerly-radius-md);
+  background-color: transparent;
+  color: var(--sheerly-sidebar-foreground);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s ease;
+
+  /* Larger invisible hit area */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--sheerly-spacing) * -2);
+  }
+
+  &:hover {
+    background-color: var(--sheerly-sidebar-accent);
+    color: var(--sheerly-sidebar-accent-foreground);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-sidebar-ring) l c h / 50%);
+  }
+
+  /* Default ellipsis glyph when no child is provided */
+  &:empty::after {
+    content: "";
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3Ccircle cx='19' cy='12' r='1'/%3E%3Ccircle cx='5' cy='12' r='1'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+  }
+
+  /* Reveal on row hover/focus only */
+  &[data-show-on-hover] {
+    opacity: 0;
+  }
+
+  &[data-show-on-hover]:focus-visible,
+  &[data-show-on-hover][aria-expanded="true"] {
+    opacity: 1;
+  }
+}
+
+.sheerly-sidebar-menu-item:hover > .sheerly-sidebar-menu-action[data-show-on-hover],
+.sheerly-sidebar-menu-item:focus-within > .sheerly-sidebar-menu-action[data-show-on-hover] {
+  opacity: 1;
+}
+
+/* ---------- Sub menu ---------- */
+
+.sheerly-sidebar-menu-sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sheerly-spacing);
+  min-width: 0;
+  margin: 0;
+  margin-inline: calc(var(--sheerly-spacing) * 3.5);
+  padding: 0;
+  padding-block: calc(var(--sheerly-spacing) * 0.5);
+  padding-inline: calc(var(--sheerly-spacing) * 2.5);
+  list-style: none;
+  border-inline-start: 1px solid var(--sheerly-sidebar-border);
+}
+
+.sheerly-sidebar-menu-sub-item {
+  position: relative;
+  min-width: 0;
+}
+
+.sheerly-sidebar-menu-sub-button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+  width: 100%;
+  min-width: 0;
+  height: calc(var(--sheerly-spacing) * 7);
+  box-sizing: border-box;
+  padding-inline: calc(var(--sheerly-spacing) * 2);
+  border: none;
+  border-radius: var(--sheerly-radius-md);
+  background-color: transparent;
+  color: var(--sheerly-sidebar-foreground);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:active {
+    background-color: var(--sheerly-sidebar-accent);
+    color: var(--sheerly-sidebar-accent-foreground);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px oklch(from var(--sheerly-sidebar-ring) l c h / 50%);
+  }
+
+  &[aria-current="page"],
+  &[data-active] {
+    background-color: var(--sheerly-sidebar-accent);
+    color: var(--sheerly-sidebar-accent-foreground);
+  }
+
+  &[disabled],
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  &[data-size="sm"] {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+    color: var(--sheerly-sidebar-accent-foreground);
+  }
+
+  & > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Trigger ---------- */
+
+/* A <label for="…"> toggling the wrapper's hidden checkbox. Panel-left glyph
+   embedded when empty. */
+.sheerly-sidebar-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--sheerly-spacing) * 7);
+  height: calc(var(--sheerly-spacing) * 7);
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--sheerly-radius-md);
+  background-color: transparent;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: var(--sheerly-muted);
+  }
+
+  &:empty::before {
+    content: "";
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+  }
+}
+
+/* ---------- Collapsed (icon rail) ---------- */
+
+/* The toggle-state checkbox is the wrapper's first child with the panel right
+   after it, so `:checked + .sheerly-sidebar` gates every collapsed rule. */
+.sheerly-sidebar-toggle-state:checked + .sheerly-sidebar {
+  width: var(--sheerly-sidebar-width-icon);
+
+  & .sheerly-sidebar-content {
+    overflow: hidden;
+  }
+
+  /* Fades out and pulls the group content up over its own box */
+  & .sheerly-sidebar-group-label {
+    margin-top: calc(var(--sheerly-spacing) * -8);
+    opacity: 0;
+  }
+
+  & .sheerly-sidebar-group-action,
+  & .sheerly-sidebar-menu-action,
+  & .sheerly-sidebar-menu-badge,
+  & .sheerly-sidebar-menu-sub {
+    display: none;
+  }
+
+  & .sheerly-sidebar-menu-item > .sheerly-sidebar-menu-button {
+    anchor-name: --sheerly-anchor-sidebar-menu-button;
+    width: calc(var(--sheerly-spacing) * 8);
+    height: calc(var(--sheerly-spacing) * 8);
+    padding: 0;
+    justify-content: center;
+
+    /* The label becomes an anchored tooltip beside the rail on hover/focus.
+       No transition here: a discrete display transition would flash the
+       tooltip while the panel collapses. */
+    & > span:last-child {
+      display: none;
+      position: fixed;
+      position-anchor: --sheerly-anchor-sidebar-menu-button;
+      position-area: inline-end;
+      position-try-fallbacks: flip-inline;
+      position-visibility: anchors-visible;
+      inset: unset;
+      z-index: 50;
+      margin: var(--sheerly-side-offset, calc(var(--sheerly-spacing) * 1.5));
+      padding: calc(var(--sheerly-spacing) * 1.5) calc(var(--sheerly-spacing) * 3);
+      border-radius: var(--sheerly-radius-md);
+      background-color: var(--sheerly-foreground);
+      color: var(--sheerly-background);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      white-space: nowrap;
+    }
+
+    /* Transition only in the after state: fade-in on reveal, instant hide. */
+    &:hover > span:last-child,
+    &:focus-visible > span:last-child {
+      display: block;
+      opacity: 1;
+      transition: opacity 0.15s ease;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+}

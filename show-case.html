@@ -59,6 +59,10 @@
         letter-spacing: -1.28px;
         margin-bottom: 24px;
       }
+      .link {
+        color: var(--sheerly-primary);
+        text-underline-offset: 4px;
+      }
       .showcase-masonry {
         column-count: 3;
         column-gap: 24px;
@@ -141,20 +145,20 @@
           <select class="sheerly-select" id="theme-select">
             <button><selectedcontent></selectedcontent></button>
             <option value="default" selected>Default</option>
-            <option value="terminal">Terminal</option>
-            <option value="solarized">Solarized</option>
-            <option value="catppuccin">Catppuccin</option>
-            <option value="rosepine">Rosé Pine</option>
-            <option value="gruvbox">Gruvbox</option>
-            <option value="everforest">Everforest</option>
-            <option value="kanagawa">Kanagawa</option>
-            <option value="tokyonight">Tokyo Night</option>
-            <option value="onedark">One Dark</option>
-            <option value="github">GitHub</option>
-            <option value="ayu">Ayu</option>
-            <option value="nightowl">Night Owl</option>
-            <option value="dracula">Dracula</option>
-            <option value="nord">Nord</option>
+            <option value="Terminal">Terminal</option>
+            <option value="Solarized">Solarized</option>
+            <option value="Catppuccin">Catppuccin</option>
+            <option value="Rosé Pine">Rosé Pine</option>
+            <option value="Gruvbox">Gruvbox</option>
+            <option value="Everforest">Everforest</option>
+            <option value="Kanagawa">Kanagawa</option>
+            <option value="Tokyo Night">Tokyo Night</option>
+            <option value="One Dark">One Dark</option>
+            <option value="GitHub">GitHub</option>
+            <option value="Ayu">Ayu</option>
+            <option value="Night Owl">Night Owl</option>
+            <option value="Dracula">Dracula</option>
+            <option value="Nord">Nord</option>
           </select>
           <button class="sheerly-button" id="dark-toggle" data-variant="outline" data-size="icon" aria-label="Toggle dark mode" aria-pressed="false">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -409,6 +413,81 @@
       </div>
     </div>
 
+    <!-- Input Group -->
+<div class="section">
+  <h2>Input Group</h2>
+  <div class="col">
+    <p>Text addons</p>
+    <div class="sheerly-input-group" role="group">
+      <input class="sheerly-input-group-input" type="text" placeholder="0.00" />
+      <div class="sheerly-input-group-addon" role="group">
+        <span class="sheerly-input-group-text">$</span>
+      </div>
+      <div class="sheerly-input-group-addon" role="group" data-align="inline-end">
+        <span class="sheerly-input-group-text">USD</span>
+      </div>
+    </div>
+    <div class="sheerly-input-group" role="group">
+      <input class="sheerly-input-group-input" type="text" placeholder="example.com" />
+      <div class="sheerly-input-group-addon" role="group">
+        <span class="sheerly-input-group-text">https://</span>
+      </div>
+    </div>
+
+    <p>Icon addon</p>
+    <div class="sheerly-input-group" role="group">
+      <input class="sheerly-input-group-input" type="search" placeholder="Search..." />
+      <div class="sheerly-input-group-addon" role="group">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <div class="sheerly-input-group-addon" role="group" data-align="inline-end">
+        <kbd class="sheerly-kbd">⌘K</kbd>
+      </div>
+    </div>
+
+    <p>Button addon</p>
+    <div class="sheerly-input-group" role="group">
+      <input class="sheerly-input-group-input" type="text" value="https://sheerly.dev" readonly />
+      <div class="sheerly-input-group-addon" role="group" data-align="inline-end">
+        <button class="sheerly-input-group-button" type="button" data-size="icon-xs" aria-label="Copy">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheerly-input-group" role="group">
+      <input class="sheerly-input-group-input" type="text" placeholder="Type to search..." />
+      <div class="sheerly-input-group-addon" role="group" data-align="inline-end">
+        <button class="sheerly-input-group-button" type="button" data-variant="secondary">Search</button>
+      </div>
+    </div>
+
+    <p>Textarea with block-end addon</p>
+    <div class="sheerly-input-group" role="group">
+      <textarea class="sheerly-input-group-textarea" placeholder="Write a comment..."></textarea>
+      <div class="sheerly-input-group-addon" role="group" data-align="block-end">
+        <span class="sheerly-input-group-text">0/280</span>
+        <button class="sheerly-input-group-button" type="button" data-variant="default" data-size="sm" style="margin-left: auto;">Post</button>
+      </div>
+    </div>
+
+    <p>Invalid</p>
+    <div class="sheerly-input-group" role="group" aria-invalid="true">
+      <input class="sheerly-input-group-input" type="text" placeholder="Invalid" />
+      <div class="sheerly-input-group-addon" role="group">
+        <span class="sheerly-input-group-text">https://</span>
+      </div>
+    </div>
+
+    <p>Disabled</p>
+    <div class="sheerly-input-group" role="group" data-disabled="true">
+      <input class="sheerly-input-group-input" type="text" placeholder="Disabled" disabled />
+      <div class="sheerly-input-group-addon" role="group">
+        <span class="sheerly-input-group-text">https://</span>
+      </div>
+    </div>
+  </div>
+</div>
+
     <!-- Textarea -->
     <div class="section">
       <h2>Textarea</h2>
@@ -523,6 +602,57 @@
         <label class="sheerly-label" data-disabled="true">Disabled Label</label>
       </div>
     </div>
+
+<div class="section">
+  <h2>Field</h2>
+  <div class="col" style="gap: 24px; max-width: 448px;">
+    <!-- Vertical (default) -->
+    <div class="sheerly-field" role="group">
+      <label class="sheerly-field-label" for="field-email">Email</label>
+      <input class="sheerly-input" id="field-email" type="email" placeholder="m@example.com" />
+      <p class="sheerly-field-description">We&rsquo;ll never share your email.</p>
+    </div>
+
+    <!-- Horizontal -->
+    <div class="sheerly-field" role="group" data-orientation="horizontal">
+      <input class="sheerly-checkbox" type="checkbox" id="field-marketing" />
+      <div class="sheerly-field-content">
+        <label class="sheerly-field-label" for="field-marketing">Marketing emails</label>
+        <p class="sheerly-field-description">Receive emails about new products and features.</p>
+      </div>
+    </div>
+
+    <!-- Invalid -->
+    <div class="sheerly-field" role="group" data-invalid="true">
+      <label class="sheerly-field-label" for="field-username">Username</label>
+      <input class="sheerly-input" id="field-username" type="text" value="sh" aria-invalid="true" />
+      <p class="sheerly-field-error" role="alert">Username must be at least 3 characters.</p>
+    </div>
+
+    <!-- Fieldset + legend -->
+    <fieldset class="sheerly-field-set">
+      <legend class="sheerly-field-legend" data-variant="label">Show these items on the desktop</legend>
+      <p class="sheerly-field-description">Select the items you want to show on the desktop.</p>
+      <div class="sheerly-field-group">
+        <div class="sheerly-field" role="group" data-orientation="horizontal">
+          <input class="sheerly-checkbox" type="checkbox" id="field-disks" checked />
+          <label class="sheerly-field-label" for="field-disks">Hard disks</label>
+        </div>
+        <div class="sheerly-field" role="group" data-orientation="horizontal">
+          <input class="sheerly-checkbox" type="checkbox" id="field-servers" />
+          <label class="sheerly-field-label" for="field-servers">Connected servers</label>
+        </div>
+        <div class="sheerly-field-separator">
+          <span class="sheerly-field-separator-content">More</span>
+        </div>
+        <div class="sheerly-field" role="group" data-orientation="horizontal">
+          <input class="sheerly-checkbox" type="checkbox" id="field-sync" />
+          <label class="sheerly-field-label" for="field-sync">Sync Desktop &amp; Documents folders</label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>
 
     <!-- Checkbox -->
     <div class="section">
@@ -641,7 +771,7 @@
               <div style="display: grid; gap: 8px;">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                   <label class="sheerly-label" for="card-password">Password</label>
-                  <a href="#" style="font-size: 14px; text-underline-offset: 4px;">Forgot your password?</a>
+                  <a href="#" class="link">Forgot your password?</a>
                 </div>
                 <input class="sheerly-input" id="card-password" type="password" />
               </div>
@@ -931,7 +1061,7 @@
         <div class="sheerly-empty">
           <div class="sheerly-empty-header">
             <h3 class="sheerly-empty-title">No Notifications</h3>
-            <p class="sheerly-empty-description">You're all caught up. New notifications will appear here. <a href="#">Manage preferences</a></p>
+            <p class="sheerly-empty-description">You're all caught up. New notifications will appear here. <a href="#" class="link">Manage preferences</a></p>
           </div>
         </div>
       </div>
@@ -1353,6 +1483,88 @@
       </div>
     </div>
 
+    <div class="section">
+      <h2>Toggle Group</h2>
+
+      <p>Multiple (checkboxes)</p>
+      <div class="sheerly-toggle-group" role="group" aria-label="Text formatting" data-variant="outline" style="margin-top: 8px; margin-bottom: 24px;">
+        <label class="sheerly-toggle-group-item" aria-label="Toggle bold">
+          <input type="checkbox" value="bold" checked />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
+        </label>
+        <label class="sheerly-toggle-group-item" aria-label="Toggle italic">
+          <input type="checkbox" value="italic" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg>
+        </label>
+        <label class="sheerly-toggle-group-item" aria-label="Toggle underline">
+          <input type="checkbox" value="underline" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/></svg>
+        </label>
+      </div>
+
+      <p>Single (radios, connected)</p>
+      <div class="sheerly-toggle-group" role="group" aria-label="Text alignment" data-variant="outline" data-spacing="0" style="margin-top: 8px; margin-bottom: 24px;">
+        <label class="sheerly-toggle-group-item">
+          <input type="radio" name="tg-align" value="left" /> Left
+        </label>
+        <label class="sheerly-toggle-group-item">
+          <input type="radio" name="tg-align" value="center" checked /> Center
+        </label>
+        <label class="sheerly-toggle-group-item">
+          <input type="radio" name="tg-align" value="right" /> Right
+        </label>
+      </div>
+
+      <p>Sizes</p>
+      <div class="col" style="align-items: flex-start; margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-toggle-group" role="group" aria-label="Small toggle group" data-variant="outline" data-size="sm" data-spacing="0">
+          <label class="sheerly-toggle-group-item">
+            <input type="radio" name="tg-side-sm" value="top" checked /> Top
+          </label>
+          <label class="sheerly-toggle-group-item">
+            <input type="radio" name="tg-side-sm" value="bottom" /> Bottom
+          </label>
+        </div>
+        <div class="sheerly-toggle-group" role="group" aria-label="Large toggle group" data-variant="outline" data-size="lg" data-spacing="0">
+          <label class="sheerly-toggle-group-item">
+            <input type="radio" name="tg-side-lg" value="top" checked /> Top
+          </label>
+          <label class="sheerly-toggle-group-item">
+            <input type="radio" name="tg-side-lg" value="bottom" /> Bottom
+          </label>
+        </div>
+      </div>
+
+      <p>Vertical</p>
+      <div class="sheerly-toggle-group" role="group" aria-label="Text formatting vertical" data-orientation="vertical" data-spacing="1" style="margin-top: 8px; margin-bottom: 24px;">
+        <label class="sheerly-toggle-group-item" aria-label="Toggle bold">
+          <input type="checkbox" value="bold" checked />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
+        </label>
+        <label class="sheerly-toggle-group-item" aria-label="Toggle italic">
+          <input type="checkbox" value="italic" checked />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg>
+        </label>
+        <label class="sheerly-toggle-group-item" aria-label="Toggle underline">
+          <input type="checkbox" value="underline" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/></svg>
+        </label>
+      </div>
+
+      <p>Disabled item</p>
+      <div class="sheerly-toggle-group" role="group" aria-label="Text alignment with a disabled option" data-variant="outline" data-spacing="0" style="margin-top: 8px;">
+        <label class="sheerly-toggle-group-item">
+          <input type="radio" name="tg-align-d" value="left" /> Left
+        </label>
+        <label class="sheerly-toggle-group-item">
+          <input type="radio" name="tg-align-d" value="center" disabled /> Center
+        </label>
+        <label class="sheerly-toggle-group-item">
+          <input type="radio" name="tg-align-d" value="right" /> Right
+        </label>
+      </div>
+    </div>
+
     <!-- Table -->
     <div class="section">
       <h2>Table</h2>
@@ -1498,6 +1710,39 @@
       </div>
     </div>
 
+    <!-- Collapsible -->
+    <div class="section">
+      <h2>Collapsible</h2>
+      <div style="max-width: 480px; display: flex; flex-direction: column; gap: 24px;">
+        <details class="sheerly-collapsible">
+          <summary class="sheerly-collapsible-trigger" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 14px; font-weight: 500;">
+            Can I use this in my project?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; color: var(--sheerly-muted-foreground);"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+          </summary>
+          <div class="sheerly-collapsible-content" style="font-size: 14px; color: var(--sheerly-muted-foreground); padding-bottom: 10px;">
+            <p>Yes. Free to use for personal and commercial projects. No attribution required.</p>
+          </div>
+        </details>
+        <details class="sheerly-collapsible" open>
+          <summary class="sheerly-collapsible-trigger" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 14px; font-weight: 500;">
+            Order #4189
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; color: var(--sheerly-muted-foreground);"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+          </summary>
+          <div class="sheerly-collapsible-content" style="font-size: 14px; color: var(--sheerly-muted-foreground); padding-bottom: 10px;">
+            <p>Status: Shipped</p>
+            <p>Shipping address: 100 Market St, San Francisco</p>
+            <p>Items: 2x Studio Headphones</p>
+          </div>
+        </details>
+        <details class="sheerly-collapsible">
+          <summary class="sheerly-collapsible-trigger" aria-disabled="true" style="padding: 10px 0; font-size: 14px; font-weight: 500;">Premium feature information</summary>
+          <div class="sheerly-collapsible-content" style="font-size: 14px; color: var(--sheerly-muted-foreground);">
+            <p>This section contains information about premium features.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
     <!-- Dialog -->
     <div class="section">
       <h2>Dialog</h2>
@@ -1572,6 +1817,58 @@
       </dialog>
     </div>
 
+<!-- Alert Dialog -->
+    <div class="section">
+      <h2>Alert Dialog</h2>
+      <div class="row">
+        <button class="sheerly-button" data-variant="outline" commandfor="demo-alert-dialog" command="show-modal">
+          Show Dialog
+        </button>
+        <button class="sheerly-button" data-variant="destructive" commandfor="delete-alert-dialog" command="show-modal">
+          Delete Account
+        </button>
+        <button class="sheerly-button" data-variant="secondary" commandfor="small-alert-dialog" command="show-modal">
+          Small
+        </button>
+      </div>
+
+      <!-- Basic alert dialog -->
+      <dialog class="sheerly-alert-dialog" id="demo-alert-dialog" closedby="none">
+        <div class="sheerly-alert-dialog-header">
+          <h3 class="sheerly-alert-dialog-title">Are you absolutely sure?</h3>
+          <p class="sheerly-alert-dialog-description">This action cannot be undone. This will permanently delete your account and remove your data from our servers.</p>
+        </div>
+        <div class="sheerly-alert-dialog-footer">
+          <button class="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="demo-alert-dialog" command="close">Cancel</button>
+          <button class="sheerly-button sheerly-alert-dialog-action" commandfor="demo-alert-dialog" command="close">Continue</button>
+        </div>
+      </dialog>
+
+      <!-- Destructive alert dialog -->
+      <dialog class="sheerly-alert-dialog" id="delete-alert-dialog" closedby="none">
+        <div class="sheerly-alert-dialog-header">
+          <h3 class="sheerly-alert-dialog-title">Delete account?</h3>
+          <p class="sheerly-alert-dialog-description">This will permanently delete your account and all associated data. This action cannot be undone.</p>
+        </div>
+        <div class="sheerly-alert-dialog-footer">
+          <button class="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="delete-alert-dialog" command="close">Cancel</button>
+          <button class="sheerly-button sheerly-alert-dialog-action" data-variant="destructive" commandfor="delete-alert-dialog" command="close">Delete Account</button>
+        </div>
+      </dialog>
+
+      <!-- Small alert dialog -->
+      <dialog class="sheerly-alert-dialog" id="small-alert-dialog" data-size="sm" closedby="none">
+        <div class="sheerly-alert-dialog-header">
+          <h3 class="sheerly-alert-dialog-title">Allow accessory to connect?</h3>
+          <p class="sheerly-alert-dialog-description">Do you want to allow the USB accessory to connect to this device?</p>
+        </div>
+        <div class="sheerly-alert-dialog-footer">
+          <button class="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="small-alert-dialog" command="close">Don't Allow</button>
+          <button class="sheerly-button sheerly-alert-dialog-action" commandfor="small-alert-dialog" command="close">Allow</button>
+        </div>
+      </dialog>
+    </div>
+
     <!-- Sheet -->
     <div class="section">
       <h2>Sheet</h2>
@@ -1632,6 +1929,108 @@
       </dialog>
     </div>
 
+    <!-- Sidebar -->
+<div class="section">
+  <h2>Sidebar</h2>
+  <p>Collapses to an icon rail via a hidden checkbox — click the panel trigger in the content header. Collapsed row labels appear as hover tooltips.</p>
+  <div class="sheerly-sidebar-wrapper" style="min-height: 0; height: 440px; overflow: hidden; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-lg);">
+    <input type="checkbox" class="sheerly-sidebar-toggle-state" id="showcase-sb" />
+    <aside class="sheerly-sidebar" style="height: 100%;">
+      <div class="sheerly-sidebar-header">
+        <ul class="sheerly-sidebar-menu">
+          <li class="sheerly-sidebar-menu-item">
+            <a class="sheerly-sidebar-menu-button" data-size="lg" href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <span>Acme Inc</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="sheerly-sidebar-content">
+        <div class="sheerly-sidebar-group">
+          <p class="sheerly-sidebar-group-label">Platform</p>
+          <button class="sheerly-sidebar-group-action" aria-label="Add project"></button>
+          <div class="sheerly-sidebar-group-content">
+            <ul class="sheerly-sidebar-menu">
+              <li class="sheerly-sidebar-menu-item">
+                <a class="sheerly-sidebar-menu-button" href="#" aria-current="page">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                  <span>Playground</span>
+                </a>
+                <ul class="sheerly-sidebar-menu-sub">
+                  <li class="sheerly-sidebar-menu-sub-item">
+                    <a class="sheerly-sidebar-menu-sub-button" href="#" aria-current="page"><span>History</span></a>
+                  </li>
+                  <li class="sheerly-sidebar-menu-sub-item">
+                    <a class="sheerly-sidebar-menu-sub-button" href="#"><span>Starred</span></a>
+                  </li>
+                  <li class="sheerly-sidebar-menu-sub-item">
+                    <a class="sheerly-sidebar-menu-sub-button" href="#" data-size="sm"><span>Settings</span></a>
+                  </li>
+                </ul>
+              </li>
+              <li class="sheerly-sidebar-menu-item">
+                <a class="sheerly-sidebar-menu-button" href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                  <span>Models</span>
+                </a>
+                <span class="sheerly-sidebar-menu-badge">6</span>
+              </li>
+              <li class="sheerly-sidebar-menu-item">
+                <a class="sheerly-sidebar-menu-button" href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                  <span>Documentation</span>
+                </a>
+                <button class="sheerly-sidebar-menu-action" aria-label="More"></button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="sheerly-sidebar-separator" role="separator"></div>
+        <div class="sheerly-sidebar-group">
+          <p class="sheerly-sidebar-group-label">Projects</p>
+          <div class="sheerly-sidebar-group-content">
+            <ul class="sheerly-sidebar-menu">
+              <li class="sheerly-sidebar-menu-item">
+                <a class="sheerly-sidebar-menu-button" data-size="sm" href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="6" y2="6"/><line x1="22" x2="2" y1="18" y2="18"/><line x1="6" x2="6" y1="2" y2="22"/><line x1="18" x2="18" y1="2" y2="22"/></svg>
+                  <span>Design Engineering</span>
+                </a>
+                <button class="sheerly-sidebar-menu-action" data-show-on-hover aria-label="More"></button>
+              </li>
+              <li class="sheerly-sidebar-menu-item">
+                <a class="sheerly-sidebar-menu-button" data-variant="outline" href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  <span>New project</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="sheerly-sidebar-footer">
+        <ul class="sheerly-sidebar-menu">
+          <li class="sheerly-sidebar-menu-item">
+            <a class="sheerly-sidebar-menu-button" href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <main class="sheerly-sidebar-inset">
+      <div style="display: flex; align-items: center; gap: calc(var(--sheerly-spacing) * 2); padding: calc(var(--sheerly-spacing) * 2); border-bottom: 1px solid var(--sheerly-border);">
+        <label class="sheerly-sidebar-trigger" for="showcase-sb" aria-label="Toggle sidebar"></label>
+        <span style="font-size: 14px; font-weight: 500;">Playground</span>
+      </div>
+      <div style="padding: calc(var(--sheerly-spacing) * 3); font-size: 13px; color: var(--sheerly-muted-foreground);">
+        Main content area. The panel stays put while this column scrolls.
+      </div>
+    </main>
+  </div>
+</div>
+
     <!-- Typography -->
     <div class="section">
       <h2>Typography</h2>
@@ -1665,28 +2064,28 @@
       </div>
     </main>
 
-    <!-- Theme overrides: the header select toggles `disabled` on these links (`data-theme-link`; "default" = all off). -->
-    <link rel="stylesheet" href="./src/root.terminal.css" data-theme-link="terminal" disabled />
-    <link rel="stylesheet" href="./src/root.solarized.css" data-theme-link="solarized" disabled />
-    <link rel="stylesheet" href="./src/root.catppuccin.css" data-theme-link="catppuccin" disabled />
-    <link rel="stylesheet" href="./src/root.rosepine.css" data-theme-link="rosepine" disabled />
-    <link rel="stylesheet" href="./src/root.gruvbox.css" data-theme-link="gruvbox" disabled />
-    <link rel="stylesheet" href="./src/root.everforest.css" data-theme-link="everforest" disabled />
-    <link rel="stylesheet" href="./src/root.kanagawa.css" data-theme-link="kanagawa" disabled />
-    <link rel="stylesheet" href="./src/root.tokyonight.css" data-theme-link="tokyonight" disabled />
-    <link rel="stylesheet" href="./src/root.onedark.css" data-theme-link="onedark" disabled />
-    <link rel="stylesheet" href="./src/root.github.css" data-theme-link="github" disabled />
-    <link rel="stylesheet" href="./src/root.ayu.css" data-theme-link="ayu" disabled />
-    <link rel="stylesheet" href="./src/root.nightowl.css" data-theme-link="nightowl" disabled />
-    <link rel="stylesheet" href="./src/root.dracula.css" data-theme-link="dracula" disabled />
-    <link rel="stylesheet" href="./src/root.nord.css" data-theme-link="nord" disabled />
+    <!-- Theme overrides: the header select toggles `disabled` on these links (`data-theme-name`; "default" = all off). -->
+    <link rel="stylesheet" href="./src/root.terminal.css" data-theme-name="Terminal" disabled />
+    <link rel="stylesheet" href="./src/root.solarized.css" data-theme-name="Solarized" disabled />
+    <link rel="stylesheet" href="./src/root.catppuccin.css" data-theme-name="Catppuccin" disabled />
+    <link rel="stylesheet" href="./src/root.rosepine.css" data-theme-name="Rosé Pine" disabled />
+    <link rel="stylesheet" href="./src/root.gruvbox.css" data-theme-name="Gruvbox" disabled />
+    <link rel="stylesheet" href="./src/root.everforest.css" data-theme-name="Everforest" disabled />
+    <link rel="stylesheet" href="./src/root.kanagawa.css" data-theme-name="Kanagawa" disabled />
+    <link rel="stylesheet" href="./src/root.tokyonight.css" data-theme-name="Tokyo Night" disabled />
+    <link rel="stylesheet" href="./src/root.onedark.css" data-theme-name="One Dark" disabled />
+    <link rel="stylesheet" href="./src/root.github.css" data-theme-name="GitHub" disabled />
+    <link rel="stylesheet" href="./src/root.ayu.css" data-theme-name="Ayu" disabled />
+    <link rel="stylesheet" href="./src/root.nightowl.css" data-theme-name="Night Owl" disabled />
+    <link rel="stylesheet" href="./src/root.dracula.css" data-theme-name="Dracula" disabled />
+    <link rel="stylesheet" href="./src/root.nord.css" data-theme-name="Nord" disabled />
     <script>
       // Restore the persisted theme before first paint.
       try {
         var storedTheme = localStorage.getItem('sheerly-theme');
         if (storedTheme) {
-          document.querySelectorAll('link[data-theme-link]').forEach(function (link) {
-            link.disabled = link.dataset.themeLink !== storedTheme;
+          document.querySelectorAll('link[data-theme-name]').forEach(function (link) {
+            link.disabled = link.dataset.themeName !== storedTheme;
           });
         }
       } catch (e) { /* storage unavailable */ }
@@ -1698,8 +2097,8 @@
         var darkToggle = document.getElementById('dark-toggle');
 
         function applyTheme(theme) {
-          document.querySelectorAll('link[data-theme-link]').forEach(function (link) {
-            link.disabled = link.dataset.themeLink !== theme;
+          document.querySelectorAll('link[data-theme-name]').forEach(function (link) {
+            link.disabled = link.dataset.themeName !== theme;
           });
         }
 

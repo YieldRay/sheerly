@@ -1,0 +1,161 @@
+/*
+ * Alert Dialog — native <dialog> for confirmations that must not be
+ * light-dismissed. The dialog carries closedby="none": neither Esc nor a
+ * backdrop click closes it. Open via invoker command (command="show-modal");
+ * close only via the action/cancel buttons (command="close").
+ *
+ * Usage:
+ *   <button class="sheerly-button" commandfor="ad" command="show-modal">Show dialog</button>
+ *   <dialog id="ad" class="sheerly-alert-dialog" closedby="none">
+ *     <div class="sheerly-alert-dialog-header">
+ *       <h3 class="sheerly-alert-dialog-title">Are you absolutely sure?</h3>
+ *       <p class="sheerly-alert-dialog-description">This action cannot be undone.</p>
+ *     </div>
+ *     <div class="sheerly-alert-dialog-footer">
+ *       <button class="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="ad" command="close">Cancel</button>
+ *       <button class="sheerly-button sheerly-alert-dialog-action" commandfor="ad" command="close">Continue</button>
+ *     </div>
+ *   </dialog>
+ *
+ * data-size="sm" on the dialog keeps it narrow with a centered header and a
+ * two-column footer at every viewport. Destructive confirmations put
+ * data-variant="destructive" on the action button.
+ */
+.sheerly-alert-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 50;
+  flex-direction: column;
+  width: calc(100% - var(--sheerly-spacing) * 8);
+  max-width: calc(var(--sheerly-spacing) * 80);
+  max-height: calc(100dvh - var(--sheerly-spacing) * 16);
+  border: none;
+  border-radius: var(--sheerly-radius-xl);
+  background-color: var(--sheerly-popover);
+  color: var(--sheerly-popover-foreground);
+  box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
+  padding: 0;
+  margin: 0;
+  outline: none;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+
+  /* Closed state */
+  display: none;
+  opacity: 0;
+  scale: 0.95;
+
+  transition:
+    opacity 0.1s ease,
+    scale 0.1s ease,
+    display 0.1s allow-discrete,
+    overlay 0.1s allow-discrete;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  &::backdrop {
+    background-color: oklch(0 0 0 / 10%);
+    backdrop-filter: blur(1px);
+    opacity: 0;
+    transition: opacity 0.1s ease, overlay 0.1s allow-discrete, display 0.1s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Default size widens at ≥640px; sm stays narrow */
+  @media (width >= 640px) {
+    &:not([data-size="sm"]) {
+      max-width: calc(var(--sheerly-spacing) * 96);
+    }
+  }
+}
+
+/* Header is centered; the default size left-aligns it at ≥640px */
+.sheerly-alert-dialog-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 1.5);
+  padding: calc(var(--sheerly-spacing) * 4);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+@media (width >= 640px) {
+  .sheerly-alert-dialog:not([data-size="sm"]) .sheerly-alert-dialog-header {
+    align-items: flex-start;
+    text-align: start;
+  }
+}
+
+.sheerly-alert-dialog-title {
+  font-family: var(--sheerly-font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sheerly-popover-foreground);
+  margin: 0;
+}
+
+.sheerly-alert-dialog-description {
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--sheerly-muted-foreground);
+  margin: 0;
+  text-wrap: balance;
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--sheerly-foreground);
+    }
+  }
+}
+
+.sheerly-alert-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--sheerly-spacing) * 2);
+  padding: calc(var(--sheerly-spacing) * 4);
+  flex-shrink: 0;
+  border-top: 1px solid var(--sheerly-border);
+  border-radius: 0 0 var(--sheerly-radius-xl) var(--sheerly-radius-xl);
+  background-color: oklch(from var(--sheerly-muted) l c h / 50%);
+
+  /* Stack buttons (action on top) on narrow screens */
+  @media (width < 640px) {
+    flex-direction: column-reverse;
+  }
+}
+
+/* sm: two equal columns at every viewport */
+.sheerly-alert-dialog[data-size="sm"] .sheerly-alert-dialog-footer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}

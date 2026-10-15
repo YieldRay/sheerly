@@ -1,0 +1,67 @@
+/*
+ * Collapsible — a single expand/collapse panel on native <details>.
+ * The general-purpose disclosure primitive: it adds only behavior (animated
+ * open/close); trigger and content styling is up to the consumer. For an
+ * opinionated styled version use the accordion.
+ *
+ * Usage:
+ *   <details class="sheerly-collapsible" [open]>
+ *     <summary class="sheerly-collapsible-trigger">Trigger label</summary>
+ *     <div class="sheerly-collapsible-content">
+ *       <p>Panel body.</p>
+ *     </div>
+ *   </details>
+ *
+ * Contract:
+ *   - The trigger <summary> must be the first child; clicking it toggles the panel.
+ *   - `open` on the <details> starts it expanded.
+ *   - aria-disabled="true" on the trigger disables toggling.
+ */
+.sheerly-collapsible {
+  /* Enable animating height to/from the `auto` keyword. */
+  interpolate-size: allow-keywords;
+
+  & .sheerly-collapsible-trigger {
+    /* Unstyled trigger: just drop the disclosure marker and keep it clickable. */
+    list-style: none;
+    cursor: pointer;
+    outline: none;
+    border-radius: var(--sheerly-radius-md);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+
+    &:focus-visible {
+      box-shadow: var(--sheerly-focus-ring);
+    }
+
+    &[aria-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  /* Animate the content wrapper open/closed. `interpolate-size` above lets
+     height interpolate to/from `auto`; `allow-discrete` handles the
+     content-visibility flip so the collapse animates too. */
+  &::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      height 0.2s ease,
+      content-visibility 0.2s ease,
+      opacity 0.2s ease;
+    transition-behavior: allow-discrete;
+  }
+
+  &[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}

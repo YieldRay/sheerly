@@ -1960,9 +1960,502 @@ const typography: Component = {
 
 // Every component is a named export. The docs collect them with
 // `import * as registry` — so adding one below auto-surfaces it in the UI.
+const collapsible: Component = {
+  slug: 'collapsible',
+  name: 'Collapsible',
+  description: 'A single expand/collapse panel on native details/summary — behavior only; trigger and content styling are up to you (for a styled version, see Accordion).',
+  controls: [
+    { key: 'trigger', label: 'Trigger', type: 'text', default: 'Can I use this in my project?' },
+    {
+      key: 'content',
+      label: 'Content',
+      type: 'text',
+      default: 'Yes. Free to use for personal and commercial projects. No attribution required.',
+    },
+    { key: 'open', label: 'Open', type: 'boolean' },
+    { key: 'disabled', label: 'Disabled', type: 'boolean' },
+  ],
+  props: [
+    { name: 'open', type: 'boolean', default: NONE, desc: 'Opens the panel by default.' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables the trigger (on the summary).' },
+    { name: 'sheerly-collapsible-trigger', type: '"Class"', default: NONE, desc: 'On the <summary> — removes the disclosure marker; styling is the consumer\u2019s.' },
+    { name: 'sheerly-collapsible-content', type: '"Class"', default: NONE, desc: 'On the panel div below the trigger.' },
+  ],
+  render(s) {
+    return (
+      <details
+        className="sheerly-collapsible w-80"
+        open={s.open}
+        onToggle={(e) => { s.open = (e.currentTarget as HTMLDetailsElement).open }}
+      >
+        <summary className="sheerly-collapsible-trigger flex items-center justify-between gap-4 py-2.5 text-sm font-medium" aria-disabled={s.disabled ? 'true' : undefined}>
+          {s.trigger}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 text-(--sheerly-muted-foreground)"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg>
+        </summary>
+        <div className="sheerly-collapsible-content text-sm text-(--sheerly-muted-foreground)">
+          <p>{s.content}</p>
+        </div>
+      </details>
+    )
+  },
+}
+
+const field: Component = {
+  slug: 'field',
+  name: 'Field',
+  description:
+    'A composable form field: label, control, description, and error text — vertical, horizontal, or responsive.',
+  controls: [
+    { key: 'label', label: 'Label', type: 'text', default: 'Email' },
+    { key: 'description', label: 'Description', type: 'text', default: 'We’ll never share your email.' },
+    { key: 'error', label: 'Error text', type: 'text', default: 'Enter a valid email address.' },
+    { key: 'value', label: 'Value', type: 'text' },
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'vertical',
+      options: [
+        { label: 'Vertical', value: 'vertical' },
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Responsive', value: 'responsive' },
+      ],
+    },
+    ariaInvalidControl,
+    { key: 'disabled', label: 'Disabled', type: 'boolean' },
+  ],
+  props: [
+    { name: 'data-orientation', type: '"horizontal" | "responsive"', default: UNSET, desc: 'On .sheerly-field. Vertical is the default; responsive turns horizontal once the field group is ≥ 28rem wide.' },
+    { name: 'data-invalid', type: '"true"', default: UNSET, desc: 'On .sheerly-field: tints the label destructive.' },
+    { name: 'data-disabled', type: '"true"', default: UNSET, desc: 'On .sheerly-field: mutes the label and title.' },
+    { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'On the control: error ring; also tints the field label.' },
+    { name: 'role', type: '"group" | "alert"', default: UNSET, desc: '"group" on .sheerly-field, "alert" on .sheerly-field-error; the React wrappers set both for you.' },
+    { name: 'data-variant', type: '"label"', default: UNSET, desc: 'On .sheerly-field-legend: shrinks the legend to label size.' },
+    { name: 'sheerly-field-content', type: '"Class"', default: NONE, desc: 'Column wrapping label + description in horizontal fields.' },
+    { name: 'sheerly-field-separator-content', type: '"Class"', default: NONE, desc: 'Span inside .sheerly-field-separator: centered text over the hairline.' },
+  ],
+  render(s) {
+    const invalid = s['aria-invalid'] === 'true'
+    // Horizontal and responsive share the content-column structure
+    const sideBySide = s['data-orientation'] !== 'vertical'
+    // Responsive flips at a 28rem container — give it the full canvas width
+    const responsive = s['data-orientation'] === 'responsive'
+    const control = (
+      <input
+        className="sheerly-input"
+        id="field-demo"
+        type="email"
+        value={s.value}
+        onChange={(e) => { s.value = e.target.value }}
+        placeholder="m@example.com"
+        aria-invalid={s['aria-invalid']}
+        disabled={s.disabled}
+      />
+    )
+    return (
+      <div className={responsive ? 'sheerly-field-group w-full' : 'sheerly-field-group w-70'}>
+        <div
+          className="sheerly-field"
+          role="group"
+          data-orientation={s['data-orientation']}
+          data-invalid={invalid ? 'true' : undefined}
+        >
+          {sideBySide ? (
+            <>
+              <div className="sheerly-field-content">
+                <label className="sheerly-field-label" htmlFor="field-demo">{s.label}</label>
+                <p className="sheerly-field-description">{s.description}</p>
+              </div>
+              {control}
+            </>
+          ) : (
+            <>
+              <label className="sheerly-field-label" htmlFor="field-demo">{s.label}</label>
+              {control}
+              <p className="sheerly-field-description">{s.description}</p>
+            </>
+          )}
+          {invalid && <p className="sheerly-field-error" role="alert">{s.error}</p>}
+        </div>
+      </div>
+    )
+  },
+}
+
+const toggleGroup: Component = {
+  slug: 'toggle-group',
+  name: 'Toggle Group',
+  description:
+    'A row (or column) of two-state toggle items. Single mode uses radios sharing one name (exclusivity is native); multiple mode uses checkboxes. data-spacing="0" fuses items into a connected bar.',
+  controls: [
+    {
+      key: 'mode', label: 'Mode', type: 'select', default: 'multiple',
+      options: [
+        { label: 'Multiple (checkboxes)', value: 'multiple' },
+        { label: 'Single (radios)', value: 'single' },
+      ],
+    },
+    {
+      key: 'data-variant', label: 'Variant', type: 'select', default: 'outline',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'Outline', value: 'outline' },
+      ],
+    },
+    {
+      key: 'data-size', label: 'Size', type: 'select', default: 'default',
+      options: [
+        { label: 'SM', value: 'sm' },
+        { label: 'Default', value: 'default' },
+        { label: 'LG', value: 'lg' },
+      ],
+    },
+    {
+      key: 'data-spacing', label: 'Spacing', type: 'select', default: '2',
+      options: [
+        { label: '2 (default)', value: '2' },
+        { label: '1', value: '1' },
+        { label: '0 (connected)', value: '0' },
+      ],
+    },
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'horizontal',
+      options: [
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Vertical', value: 'vertical' },
+      ],
+    },
+    { key: 'bold', label: 'Bold pressed (multiple)', type: 'boolean' },
+    { key: 'italic', label: 'Italic pressed (multiple)', type: 'boolean' },
+    { key: 'underline', label: 'Underline pressed (multiple)', type: 'boolean' },
+    {
+      key: 'selected', label: 'Selected (single)', type: 'select', default: 'center',
+      options: [
+        { label: 'Left', value: 'left' },
+        { label: 'Center', value: 'center' },
+        { label: 'Right', value: 'right' },
+      ],
+    },
+    { key: 'disabled', label: 'Middle item disabled', type: 'boolean' },
+  ],
+  props: [
+    { name: 'data-variant', type: '"default" | "outline"', default: '"default"', desc: 'Item style; set on the group (flows to items).' },
+    { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'Item size — sm (28px), default (32px), lg (36px); on the group or per item.' },
+    { name: 'data-spacing', type: 'number', default: '2', desc: 'Item gap in --sheerly-spacing units; 0 fuses items into a connected bar (merged borders, outer radii only).' },
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Stacking direction (on the group).' },
+    { name: 'name', type: 'string', default: UNSET, desc: 'Shared name on the radio inputs — gives single-select exclusivity.' },
+    { name: 'checked', type: 'boolean', default: NONE, desc: 'Pressed state — on each item’s nested radio/checkbox input.' },
+    { name: 'aria-pressed', type: '"true"', default: UNSET, desc: 'Pressed alias of :checked.' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'On the nested input; disables the item (aria-disabled="true" on the label works too).' },
+    { name: 'aria-invalid', type: '"true"', default: UNSET, desc: 'Destructive border + ring on the item.' },
+    { name: 'data-icon', type: '"inline-start" | "inline-end"', default: UNSET, desc: 'On an svg child: tightens the padding on that side.' },
+  ],
+  render(s) {
+    if (s.mode === 'single') {
+      return (
+        <div
+          className="sheerly-toggle-group"
+          role="group"
+          aria-label="Text alignment"
+          data-variant={s['data-variant']}
+          data-size={s['data-size']}
+          data-spacing={s['data-spacing']}
+          data-orientation={s['data-orientation']}
+        >
+          {(['left', 'center', 'right'] as const).map((v, i) => (
+            <label key={v} className="sheerly-toggle-group-item">
+              <input
+                type="radio"
+                name="tg-align"
+                value={v}
+                checked={s.selected === v}
+                onChange={() => { s.selected = v }}
+                disabled={s.disabled && i === 1}
+              />
+              {v[0].toUpperCase() + v.slice(1)}
+            </label>
+          ))}
+        </div>
+      )
+    }
+    return (
+      <div
+        className="sheerly-toggle-group"
+        role="group"
+        aria-label="Text formatting"
+        data-variant={s['data-variant']}
+        data-size={s['data-size']}
+        data-spacing={s['data-spacing']}
+        data-orientation={s['data-orientation']}
+      >
+        <label className="sheerly-toggle-group-item" aria-label="Toggle bold">
+          <input
+            type="checkbox"
+            value="bold"
+            checked={s.bold}
+            onChange={(e) => { s.bold = e.target.checked }}
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" /><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" /></svg>
+        </label>
+        <label className="sheerly-toggle-group-item" aria-label="Toggle italic">
+          <input
+            type="checkbox"
+            value="italic"
+            checked={s.italic}
+            onChange={(e) => { s.italic = e.target.checked }}
+            disabled={s.disabled}
+          />
+          <ItalicIcon />
+        </label>
+        <label className="sheerly-toggle-group-item" aria-label="Toggle underline">
+          <input
+            type="checkbox"
+            value="underline"
+            checked={s.underline}
+            onChange={(e) => { s.underline = e.target.checked }}
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4" /><line x1="4" x2="20" y1="20" y2="20" /></svg>
+        </label>
+      </div>
+    )
+  },
+}
+
+const inputGroup: Component = {
+  slug: 'input-group',
+  name: 'Input Group',
+  description:
+    'A bare input or textarea framed by addons — text, icons, kbd or buttons — on any side. The group owns the border and focus ring.',
+  controls: [
+    { key: 'value', label: 'Value', type: 'text', default: '' },
+    { key: 'placeholder', label: 'Placeholder', type: 'text', default: 'example.com' },
+    {
+      key: 'data-align', label: 'Text addon align', type: 'select', default: 'inline-start',
+      options: [
+        { label: 'Inline start', value: 'inline-start' },
+        { label: 'Inline end', value: 'inline-end' },
+        { label: 'Block start', value: 'block-start' },
+        { label: 'Block end', value: 'block-end' },
+      ],
+    },
+    ariaInvalidControl,
+    { key: 'disabled', label: 'Disabled', type: 'boolean' },
+  ],
+  props: [
+    { name: 'data-align', type: '"inline-start" | "inline-end" | "block-start" | "block-end"', default: '"inline-start"', desc: 'Addon placement (on .sheerly-input-group-addon); block aligns stack the group into a column.' },
+    { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'On the group (or a descendant): destructive border + ring.' },
+    { name: 'data-disabled', type: '"true"', default: NONE, desc: 'On the group: dims and freezes it; a :disabled descendant does the same.' },
+    { name: 'role', type: '"group"', default: UNSET, desc: 'On the group and addons; the React wrappers set it for you.' },
+  ],
+  render(s) {
+    return (
+      <div className="sheerly-input-group w-75" role="group" aria-invalid={s['aria-invalid']}>
+        <input
+          className="sheerly-input-group-input"
+          type="text"
+          value={s.value}
+          onChange={(e) => { s.value = e.target.value }}
+          placeholder={s.placeholder}
+          disabled={s.disabled}
+        />
+        <div className="sheerly-input-group-addon" role="group" data-align={s['data-align']}>
+          <span className="sheerly-input-group-text">https://</span>
+        </div>
+        <div className="sheerly-input-group-addon" role="group" data-align="inline-end">
+          <button className="sheerly-input-group-button" type="button">Go</button>
+        </div>
+      </div>
+    )
+  },
+}
+
+const sidebar: Component = {
+  slug: 'sidebar',
+  name: 'Sidebar',
+  description:
+    'An app-shell nav panel — header, scrollable groups of menu rows, footer — that collapses to a 3rem icon rail via a hidden checkbox, no JS.',
+  controls: [
+    { key: 'collapsed', label: 'Collapsed (icon rail)', type: 'boolean' },
+    {
+      key: 'data-size', label: 'Menu button size', type: 'select', default: 'default',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'SM', value: 'sm' },
+        { label: 'LG', value: 'lg' },
+      ],
+    },
+  ],
+  props: [
+    { name: 'checked', type: 'boolean', default: NONE, desc: 'On .sheerly-sidebar-toggle-state: collapses the panel to the icon rail.' },
+    { name: '--sheerly-sidebar-width', type: 'string', default: '"16rem"', desc: 'CSS var on the wrapper: expanded panel width.' },
+    { name: '--sheerly-sidebar-width-icon', type: 'string', default: '"3rem"', desc: 'CSS var on the wrapper: collapsed rail width.' },
+    { name: 'data-side', type: '"left" | "right"', default: '"left"', desc: 'Panel border edge; right also expects the panel after the inset in DOM.' },
+    { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'On .sheerly-sidebar-menu-button: row height 28 / 32 / 48px.' },
+    { name: 'data-variant', type: '"outline"', default: UNSET, desc: 'On .sheerly-sidebar-menu-button: bordered surface.' },
+    { name: 'aria-current', type: '"page"', default: UNSET, desc: 'Marks the active menu row (data-active is the alias).' },
+    { name: 'data-size', type: '"md" | "sm"', default: '"md"', desc: 'On .sheerly-sidebar-menu-sub-button: sub-row text size.' },
+    { name: 'data-show-on-hover', type: 'boolean', default: NONE, desc: 'On .sheerly-sidebar-menu-action: reveals the action on row hover/focus only.' },
+    { name: 'sheerly-sidebar-toggle-state', type: '"Class"', default: NONE, desc: 'Hidden checkbox holding the collapse state; must be the wrapper’s first child, immediately before the panel.' },
+    { name: 'sheerly-sidebar-trigger', type: '"Class"', default: NONE, desc: 'A <label for="…"> that toggles the checkbox from anywhere; empty renders the panel glyph.' },
+  ],
+  render(s) {
+    const size = s['data-size'] === 'default' ? undefined : s['data-size']
+    return (
+      <div
+        className="sheerly-sidebar-wrapper"
+        style={{
+          minHeight: 0,
+          height: 340,
+          overflow: 'hidden',
+          border: '1px solid var(--sheerly-border)',
+          borderRadius: 'var(--sheerly-radius-lg)',
+        }}
+      >
+        <input
+          type="checkbox"
+          className="sheerly-sidebar-toggle-state"
+          id="sidebar-demo"
+          checked={s.collapsed}
+          onChange={(e) => { s.collapsed = e.target.checked }}
+        />
+        <aside className="sheerly-sidebar" style={{ height: '100%' }}>
+          <div className="sheerly-sidebar-header">
+            <ul className="sheerly-sidebar-menu">
+              <li className="sheerly-sidebar-menu-item">
+                <a className="sheerly-sidebar-menu-button" data-size="lg" href="#">
+                  <InboxIcon />
+                  <span>Acme Inc</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="sheerly-sidebar-content">
+            <div className="sheerly-sidebar-group">
+              <p className="sheerly-sidebar-group-label">Platform</p>
+              <div className="sheerly-sidebar-group-content">
+                <ul className="sheerly-sidebar-menu">
+                  <li className="sheerly-sidebar-menu-item">
+                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#" aria-current="page">
+                      <InboxIcon />
+                      <span>Playground</span>
+                    </a>
+                  </li>
+                  <li className="sheerly-sidebar-menu-item">
+                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                      <InboxIcon />
+                      <span>Models</span>
+                    </a>
+                    <span className="sheerly-sidebar-menu-badge">6</span>
+                  </li>
+                  <li className="sheerly-sidebar-menu-item">
+                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                      <InboxIcon />
+                      <span>Documentation</span>
+                    </a>
+                    <button className="sheerly-sidebar-menu-action" data-show-on-hover aria-label="More" />
+                  </li>
+                  <li className="sheerly-sidebar-menu-item">
+                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                      <InboxIcon />
+                      <span>Settings</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="sheerly-sidebar-footer">
+            <ul className="sheerly-sidebar-menu">
+              <li className="sheerly-sidebar-menu-item">
+                <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                  <InboxIcon />
+                  <span>Account</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+        <main className="sheerly-sidebar-inset">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 'calc(var(--sheerly-spacing) * 2)',
+              padding: 'calc(var(--sheerly-spacing) * 2)',
+              borderBottom: '1px solid var(--sheerly-border)',
+            }}
+          >
+            <label className="sheerly-sidebar-trigger" htmlFor="sidebar-demo" aria-label="Toggle sidebar" />
+            <span style={{ fontSize: 14, fontWeight: 500 }}>Playground</span>
+          </div>
+          <div style={{ padding: 'calc(var(--sheerly-spacing) * 3)', fontSize: 12, color: 'var(--sheerly-muted-foreground)' }}>
+            Main content. Toggle the icon rail with the panel button above.
+          </div>
+        </main>
+      </div>
+    )
+  },
+}
+
+const alertDialog: Component = {
+  slug: 'alert-dialog',
+  name: 'Alert Dialog',
+  description:
+    'A modal confirmation that ignores Esc and outside clicks (closedby="none") — it closes only via its action/cancel buttons. Opened via the command/commandfor invoker API.',
+  controls: [
+    { key: 'title', label: 'Title', type: 'text', default: 'Are you absolutely sure?' },
+    {
+      key: 'data-size', label: 'Size', type: 'select', default: 'default',
+      options: [
+        { label: 'Default', value: 'default' },
+        { label: 'SM', value: 'sm' },
+      ],
+    },
+    { key: 'destructive', label: 'Destructive', type: 'boolean' },
+  ],
+  props: [
+    { name: 'closedby', type: '"none"', default: '"none"', desc: 'Required on the dialog: blocks Esc and outside-click close.' },
+    { name: 'data-size', type: '"default" | "sm"', default: '"default"', desc: 'sm stays narrow (320px) with a centered header and a two-column footer.' },
+    { name: 'command', type: '"show-modal" | "close"', default: NONE, desc: 'Invoker command on the trigger and the action/cancel buttons.' },
+    { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the dialog the button controls.' },
+    { name: 'data-variant', type: '"destructive"', default: UNSET, desc: 'On .sheerly-alert-dialog-action for destructive confirmations.' },
+  ],
+  render(s) {
+    return (
+      <>
+        <button
+          className="sheerly-button"
+          data-variant={s.destructive ? 'destructive' : 'outline'}
+          commandfor="$alert-dialog"
+          command="show-modal"
+        >
+          {s.destructive ? 'Delete account' : 'Show dialog'}
+        </button>
+        <dialog className="sheerly-alert-dialog" id="$alert-dialog" closedby="none" data-size={s['data-size']}>
+          <div className="sheerly-alert-dialog-header">
+            <h3 className="sheerly-alert-dialog-title">{s.title}</h3>
+            <p className="sheerly-alert-dialog-description">
+              This action cannot be undone. This will permanently delete your account and remove your data from our servers.
+            </p>
+          </div>
+          <div className="sheerly-alert-dialog-footer">
+            <button className="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="$alert-dialog" command="close">Cancel</button>
+            <button
+              className="sheerly-button sheerly-alert-dialog-action"
+              data-variant={s.destructive ? 'destructive' : undefined}
+              commandfor="$alert-dialog"
+              command="close"
+            >
+              {s.destructive ? 'Delete' : 'Continue'}
+            </button>
+          </div>
+        </dialog>
+      </>
+    )
+  },
+}
+
 export {
-  button, buttonGroup, badge, alert, card, item, empty, checkbox, dialog, dropdownMenu, accordion, separator, input, label,
+  button, buttonGroup, badge, alert, card, item, empty, checkbox, dialog, alertDialog, dropdownMenu, accordion, collapsible,
+  separator, input, inputGroup, label, field,
   kbd, progress, radio, scrollbar, select, skeleton, slider, spinner, switchComp, table,
-  tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, pagination, breadcrumb, toggle,
+  tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, sidebar, pagination, breadcrumb, toggle, toggleGroup,
   carousel, typography,
 }
