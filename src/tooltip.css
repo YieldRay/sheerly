@@ -8,6 +8,7 @@
  *   </span>
  *
  * Position via --sheerly-position-area: block-start | block-end | inline-start | inline-end
+ * Opt-in arrow: data-arrow on the content. Needs the wrapper's anchor name.
  */
 
 .sheerly-tooltip {
@@ -32,6 +33,10 @@
   position-visibility: anchors-visible;
   inset: unset;
   margin: var(--sheerly-side-offset, calc(var(--sheerly-spacing) * 1.5));
+
+  /* Self-scoped name so the arrow can read this box's resolved position. */
+  anchor-name: --sheerly-anchor-tooltip-content;
+  anchor-scope: --sheerly-anchor-tooltip-content;
 
   /* Visual style */
   background-color: var(--sheerly-foreground);
@@ -67,21 +72,16 @@
     }
   }
 
-  /* Arrow pointing at the trigger (opt-in via data-arrow). It anchors to the
-     same invoker with the same position-area: the default anchor-side
-     alignment drops it into the margin gap at the content's facing edge,
-     centered on the anchor. */
+  /* Arrow pointing at the trigger (opt-in via data-arrow). Centered on the
+     midpoint between the trigger and content boxes: position-try fallbacks
+     resolve per element, so an arrow with its own position-area can stay
+     behind when the content flips. Two anchor() reads track either side. */
   &[data-arrow]::before {
     content: "";
     position: fixed;
-    position-anchor: --sheerly-anchor-tooltip;
-    position-area: var(--sheerly-position-area, block-start);
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
-    position-visibility: anchors-visible;
-    inset: unset;
-    /* Anchor-side alignment keeps the margin box flush to the trigger; offset
-       minus half the size puts the square's center on the content's edge. */
-    margin: calc(var(--sheerly-side-offset, calc(var(--sheerly-spacing) * 1.5)) - 4px);
+    left: calc((anchor(--sheerly-anchor-tooltip center) + anchor(--sheerly-anchor-tooltip-content center)) / 2);
+    top: calc((anchor(--sheerly-anchor-tooltip center) + anchor(--sheerly-anchor-tooltip-content center)) / 2);
+    translate: -50% -50%;
     width: calc(var(--sheerly-spacing) * 2.5);
     height: calc(var(--sheerly-spacing) * 2.5);
     rotate: 45deg;

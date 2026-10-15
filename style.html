@@ -315,20 +315,20 @@
             <select class="sheerly-select" id="theme-select" data-size="sm" style="width: 10rem">
               <button><selectedcontent></selectedcontent></button>
               <option value="default" selected>Default</option>
-              <option value="terminal">Terminal</option>
-              <option value="solarized">Solarized</option>
-              <option value="catppuccin">Catppuccin</option>
-              <option value="rosepine">Rosé Pine</option>
-              <option value="gruvbox">Gruvbox</option>
-              <option value="everforest">Everforest</option>
-              <option value="kanagawa">Kanagawa</option>
-              <option value="tokyonight">Tokyo Night</option>
-              <option value="onedark">One Dark</option>
-              <option value="github">GitHub</option>
-              <option value="ayu">Ayu</option>
-              <option value="nightowl">Night Owl</option>
-              <option value="dracula">Dracula</option>
-              <option value="nord">Nord</option>
+              <option value="Terminal">Terminal</option>
+              <option value="Solarized">Solarized</option>
+              <option value="Catppuccin">Catppuccin</option>
+              <option value="Rosé Pine">Rosé Pine</option>
+              <option value="Gruvbox">Gruvbox</option>
+              <option value="Everforest">Everforest</option>
+              <option value="Kanagawa">Kanagawa</option>
+              <option value="Tokyo Night">Tokyo Night</option>
+              <option value="One Dark">One Dark</option>
+              <option value="GitHub">GitHub</option>
+              <option value="Ayu">Ayu</option>
+              <option value="Night Owl">Night Owl</option>
+              <option value="Dracula">Dracula</option>
+              <option value="Nord">Nord</option>
             </select>
           </label>
           <label class="toolbar">
@@ -509,27 +509,27 @@
       </p>
     </div>
 
-    <link rel="stylesheet" href="/src/root.terminal.css" data-theme-link="terminal" disabled />
-    <link rel="stylesheet" href="/src/root.solarized.css" data-theme-link="solarized" disabled />
-    <link rel="stylesheet" href="/src/root.catppuccin.css" data-theme-link="catppuccin" disabled />
-    <link rel="stylesheet" href="/src/root.rosepine.css" data-theme-link="rosepine" disabled />
-    <link rel="stylesheet" href="/src/root.gruvbox.css" data-theme-link="gruvbox" disabled />
-    <link rel="stylesheet" href="/src/root.everforest.css" data-theme-link="everforest" disabled />
-    <link rel="stylesheet" href="/src/root.kanagawa.css" data-theme-link="kanagawa" disabled />
-    <link rel="stylesheet" href="/src/root.tokyonight.css" data-theme-link="tokyonight" disabled />
-    <link rel="stylesheet" href="/src/root.onedark.css" data-theme-link="onedark" disabled />
-    <link rel="stylesheet" href="/src/root.github.css" data-theme-link="github" disabled />
-    <link rel="stylesheet" href="/src/root.ayu.css" data-theme-link="ayu" disabled />
-    <link rel="stylesheet" href="/src/root.nightowl.css" data-theme-link="nightowl" disabled />
-    <link rel="stylesheet" href="/src/root.dracula.css" data-theme-link="dracula" disabled />
-    <link rel="stylesheet" href="/src/root.nord.css" data-theme-link="nord" disabled />
+    <link rel="stylesheet" href="/src/root.terminal.css" data-theme-name="Terminal" disabled />
+    <link rel="stylesheet" href="/src/root.solarized.css" data-theme-name="Solarized" disabled />
+    <link rel="stylesheet" href="/src/root.catppuccin.css" data-theme-name="Catppuccin" disabled />
+    <link rel="stylesheet" href="/src/root.rosepine.css" data-theme-name="Rosé Pine" disabled />
+    <link rel="stylesheet" href="/src/root.gruvbox.css" data-theme-name="Gruvbox" disabled />
+    <link rel="stylesheet" href="/src/root.everforest.css" data-theme-name="Everforest" disabled />
+    <link rel="stylesheet" href="/src/root.kanagawa.css" data-theme-name="Kanagawa" disabled />
+    <link rel="stylesheet" href="/src/root.tokyonight.css" data-theme-name="Tokyo Night" disabled />
+    <link rel="stylesheet" href="/src/root.onedark.css" data-theme-name="One Dark" disabled />
+    <link rel="stylesheet" href="/src/root.github.css" data-theme-name="GitHub" disabled />
+    <link rel="stylesheet" href="/src/root.ayu.css" data-theme-name="Ayu" disabled />
+    <link rel="stylesheet" href="/src/root.nightowl.css" data-theme-name="Night Owl" disabled />
+    <link rel="stylesheet" href="/src/root.dracula.css" data-theme-name="Dracula" disabled />
+    <link rel="stylesheet" href="/src/root.nord.css" data-theme-name="Nord" disabled />
     <script>
       // Restore the persisted theme before first paint.
       try {
         var storedTheme = localStorage.getItem('sheerly-theme');
         if (storedTheme) {
-          document.querySelectorAll('link[data-theme-link]').forEach(function (link) {
-            link.disabled = link.dataset.themeLink !== storedTheme;
+          document.querySelectorAll('link[data-theme-name]').forEach(function (link) {
+            link.disabled = link.dataset.themeName !== storedTheme;
           });
         }
       } catch (e) { /* storage unavailable */ }
@@ -671,8 +671,8 @@
       const themeSelect = document.getElementById("theme-select");
       themeSelect.value = localStorage.getItem("sheerly-theme") ?? "default";
       themeSelect.addEventListener("change", () => {
-        document.querySelectorAll("link[data-theme-link]").forEach((link) => {
-          link.disabled = link.dataset.themeLink !== themeSelect.value;
+        document.querySelectorAll("link[data-theme-name]").forEach((link) => {
+          link.disabled = link.dataset.themeName !== themeSelect.value;
         });
         localStorage.setItem("sheerly-theme", themeSelect.value);
         refreshValues();

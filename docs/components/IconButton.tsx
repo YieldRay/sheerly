@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 /** A borderless square icon button used throughout the docs chrome. */
 export function IconButton({
@@ -6,9 +6,10 @@ export function IconButton({
   onClick,
   label,
   className = 'inline-flex',
+  ...props
 }: {
   children: ReactNode
-  onClick: () => void
+  onClick?: () => void
   label: string
   /**
    * Controls the button's `display` (and any responsive visibility). Defaults
@@ -18,12 +19,14 @@ export function IconButton({
    * order, not class order, so a base `inline-flex` would fight `hidden`).
    */
   className?: string
-}) {
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'onClick' | 'aria-label'>) {
   return (
     <button
+      type="button"
       className={`${className} h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-docs-muted transition-colors duration-100 hover:bg-docs-hover hover:text-docs-fg`}
       onClick={onClick}
       aria-label={label}
+      {...props}
     >
       {children}
     </button>

@@ -15,25 +15,25 @@
   <body>
     <div id="root"></div>
     <script type="module" src="./main.tsx"></script>
-    <link rel="stylesheet" href="../src/root.terminal.css" data-theme-link="terminal" disabled />
-    <link rel="stylesheet" href="../src/root.solarized.css" data-theme-link="solarized" disabled />
-    <link rel="stylesheet" href="../src/root.catppuccin.css" data-theme-link="catppuccin" disabled />
-    <link rel="stylesheet" href="../src/root.rosepine.css" data-theme-link="rosepine" disabled />
-    <link rel="stylesheet" href="../src/root.gruvbox.css" data-theme-link="gruvbox" disabled />
-    <link rel="stylesheet" href="../src/root.everforest.css" data-theme-link="everforest" disabled />
-    <link rel="stylesheet" href="../src/root.kanagawa.css" data-theme-link="kanagawa" disabled />
-    <link rel="stylesheet" href="../src/root.tokyonight.css" data-theme-link="tokyonight" disabled />
-    <link rel="stylesheet" href="../src/root.onedark.css" data-theme-link="onedark" disabled />
-    <link rel="stylesheet" href="../src/root.github.css" data-theme-link="github" disabled />
-    <link rel="stylesheet" href="../src/root.ayu.css" data-theme-link="ayu" disabled />
-    <link rel="stylesheet" href="../src/root.nightowl.css" data-theme-link="nightowl" disabled />
-    <link rel="stylesheet" href="../src/root.dracula.css" data-theme-link="dracula" disabled />
-    <link rel="stylesheet" href="../src/root.nord.css" data-theme-link="nord" disabled />
+    <link rel="stylesheet" href="../src/root.terminal.css" data-theme-name="Terminal" disabled />
+    <link rel="stylesheet" href="../src/root.solarized.css" data-theme-name="Solarized" disabled />
+    <link rel="stylesheet" href="../src/root.catppuccin.css" data-theme-name="Catppuccin" disabled />
+    <link rel="stylesheet" href="../src/root.rosepine.css" data-theme-name="Rosé Pine" disabled />
+    <link rel="stylesheet" href="../src/root.gruvbox.css" data-theme-name="Gruvbox" disabled />
+    <link rel="stylesheet" href="../src/root.everforest.css" data-theme-name="Everforest" disabled />
+    <link rel="stylesheet" href="../src/root.kanagawa.css" data-theme-name="Kanagawa" disabled />
+    <link rel="stylesheet" href="../src/root.tokyonight.css" data-theme-name="Tokyo Night" disabled />
+    <link rel="stylesheet" href="../src/root.onedark.css" data-theme-name="One Dark" disabled />
+    <link rel="stylesheet" href="../src/root.github.css" data-theme-name="GitHub" disabled />
+    <link rel="stylesheet" href="../src/root.ayu.css" data-theme-name="Ayu" disabled />
+    <link rel="stylesheet" href="../src/root.nightowl.css" data-theme-name="Night Owl" disabled />
+    <link rel="stylesheet" href="../src/root.dracula.css" data-theme-name="Dracula" disabled />
+    <link rel="stylesheet" href="../src/root.nord.css" data-theme-name="Nord" disabled />
     <script>
       // Apply the persisted theme before first paint.
       try {
         var t = localStorage.getItem('sheerly-theme');
-        if (t) document.querySelectorAll('link[data-theme-link]').forEach(function (l) { l.disabled = l.dataset.themeLink !== t; });
+        if (t) document.querySelectorAll('link[data-theme-name]').forEach(function (l) { l.disabled = l.dataset.themeName !== t; });
       } catch (e) { /* storage unavailable */ }
     </script>
   </body>

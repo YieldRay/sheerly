@@ -130,8 +130,8 @@ export function App() {
 
   // Theme overrides are conditional stylesheets in index.html; enable the selected one.
   useEffect(() => {
-    document.querySelectorAll<HTMLLinkElement>('link[data-theme-link]').forEach((link) => {
-      link.disabled = link.dataset.themeLink !== theme
+    document.querySelectorAll<HTMLLinkElement>('link[data-theme-name]').forEach((link) => {
+      link.disabled = link.dataset.themeName !== theme
     })
     try {
       localStorage.setItem('sheerly-theme', theme)
@@ -175,14 +175,6 @@ export function App() {
         components={components}
         activeSlug={activeSlug}
         onSelect={select}
-        dark={dark}
-        onToggleDark={setDark}
-        theme={theme}
-        onThemeChange={setTheme}
-        lang={lang}
-        onToggleLang={setLang}
-        sheerlyOnly={sheerlyOnly}
-        onToggleSheerlyOnly={setSheerlyOnly}
       />
 
       <Drawer
