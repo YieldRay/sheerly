@@ -1743,6 +1743,37 @@
       </div>
     </div>
 
+    <!-- Command -->
+    <div class="section">
+      <h2>Command</h2>
+      <div class="row">
+        <button class="sheerly-button" data-variant="outline" commandfor="demo-command" command="show-modal">Open Command Palette</button>
+      </div>
+      <dialog class="sheerly-command-dialog" id="demo-command" closedby="any" aria-label="Command palette">
+        <div class="sheerly-command">
+          <div class="sheerly-command-input-wrapper">
+            <input class="sheerly-command-input" placeholder="Type a command or search…" />
+          </div>
+          <div class="sheerly-command-list">
+            <div class="sheerly-command-empty" hidden>No results found.</div>
+            <div class="sheerly-command-group">
+              <div class="sheerly-command-group-heading">Suggestions</div>
+              <div class="sheerly-command-item" data-selected="true" data-checked="true">Calendar</div>
+              <div class="sheerly-command-item">Search Emoji</div>
+              <div class="sheerly-command-item">Calculator</div>
+            </div>
+            <div class="sheerly-command-separator" role="separator"></div>
+            <div class="sheerly-command-group">
+              <div class="sheerly-command-group-heading">Settings</div>
+              <div class="sheerly-command-item">Profile <span class="sheerly-command-shortcut">⌘P</span></div>
+              <div class="sheerly-command-item">Billing <span class="sheerly-command-shortcut">⌘B</span></div>
+              <div class="sheerly-command-item" aria-disabled="true">Settings <span class="sheerly-command-shortcut">⌘S</span></div>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </div>
+
     <!-- Dialog -->
     <div class="section">
       <h2>Dialog</h2>

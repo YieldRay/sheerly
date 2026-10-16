@@ -1,0 +1,305 @@
+/*
+ * Command — a command palette panel: a search input over grouped, scrollable
+ * items. Static markup + CSS only — filtering and keyboard navigation are the
+ * consumer's JS. Drive filtering by toggling `hidden` on items (a group whose
+ * items are all hidden hides itself) and toggle .sheerly-command-empty when
+ * nothing matches.
+ *
+ * Usage:
+ *   <div class="sheerly-command">
+ *     <div class="sheerly-command-input-wrapper">
+ *       <input class="sheerly-command-input" placeholder="Type a command or search…" />
+ *     </div>
+ *     <div class="sheerly-command-list">
+ *       <div class="sheerly-command-empty" hidden>No results found.</div>
+ *       <div class="sheerly-command-group">
+ *         <div class="sheerly-command-group-heading">Suggestions</div>
+ *         <div class="sheerly-command-item">Calendar</div>
+ *         <div class="sheerly-command-item" data-selected="true">Search Emoji</div>
+ *         <div class="sheerly-command-item" aria-disabled="true">
+ *           Settings <span class="sheerly-command-shortcut">⌘S</span>
+ *         </div>
+ *       </div>
+ *       <div class="sheerly-command-separator" role="separator"></div>
+ *       <div class="sheerly-command-group">…</div>
+ *     </div>
+ *   </div>
+ *
+ * The panel is bare (no surface of its own): embedded standalone it takes your
+ * frame; in a modal wrap it in <dialog class="sheerly-command-dialog"> (below),
+ * which carries the ring + backdrop.
+ *
+ * Contract:
+ *   - Items are direct children of their group (the filtered-group auto-hide
+ *     counts them).
+ *   - The search glyph is embedded over the input's left padding; an <svg>
+ *     child of the input wrapper replaces it (same spot).
+ *   - Item states: data-selected / aria-selected="true" highlight (the same
+ *     surface as :hover / :focus-visible); data-checked / aria-checked="true"
+ *     reveals a trailing check glyph, suppressed when the item carries a
+ *     shortcut; disabled / data-disabled / aria-disabled dims the row.
+ */
+.sheerly-command {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--sheerly-spacing);
+  border-radius: var(--sheerly-radius-xl);
+  background-color: var(--sheerly-popover);
+  color: var(--sheerly-popover-foreground);
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ----- Command Dialog -----
+ * The palette in a modal: a native <dialog> carrying the surface (ring, no
+ * padding); the .sheerly-command inside fills it. Open via invoker command
+ * (command="show-modal") or .showModal(); give the dialog an accessible name
+ * (aria-label).
+ *
+ *   <button class="sheerly-button" commandfor="cmd" command="show-modal">Open</button>
+ *   <dialog id="cmd" class="sheerly-command-dialog" closedby="any" aria-label="Command palette">
+ *     <div class="sheerly-command">…</div>
+ *   </dialog>
+ */
+.sheerly-command-dialog {
+  position: fixed;
+  /* Top-third of the viewport, horizontally centered */
+  top: 33.333%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 50;
+  flex-direction: column;
+  width: calc(100% - 32px);
+  max-width: calc(var(--sheerly-spacing) * 128);
+  max-height: calc(66.667dvh - 32px);
+  border: none;
+  border-radius: var(--sheerly-radius-xl);
+  background-color: var(--sheerly-popover);
+  color: var(--sheerly-popover-foreground);
+  box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
+  padding: 0;
+  margin: 0;
+  outline: none;
+  overflow: hidden;
+
+  /* Closed state */
+  display: none;
+  opacity: 0;
+  scale: 0.95;
+
+  transition:
+    opacity 0.1s ease,
+    scale 0.1s ease,
+    display 0.1s allow-discrete,
+    overlay 0.1s allow-discrete;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  &::backdrop {
+    background-color: oklch(0 0 0 / 10%);
+    backdrop-filter: blur(1px);
+    opacity: 0;
+    transition: opacity 0.1s ease, overlay 0.1s allow-discrete, display 0.1s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Wrapper positions the search glyph over the input's left padding. */
+.sheerly-command-input-wrapper {
+  position: relative;
+  padding: var(--sheerly-spacing) var(--sheerly-spacing) 0;
+
+  &::before,
+  & > svg {
+    position: absolute;
+    top: calc(var(--sheerly-spacing) * 3);
+    inset-inline-start: calc(var(--sheerly-spacing) * 3);
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+    color: oklch(from var(--sheerly-foreground) l c h / 50%);
+    pointer-events: none;
+  }
+
+  /* Embedded search glyph; an <svg> child replaces it. */
+  &:not(:has(> svg))::before {
+    content: "";
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+
+.sheerly-command-input {
+  width: 100%;
+  height: calc(var(--sheerly-spacing) * 8);
+  box-sizing: border-box;
+  border: 1px solid color-mix(in oklab, var(--sheerly-input) 30%, transparent);
+  border-radius: var(--sheerly-radius-lg);
+  background-color: color-mix(in oklab, var(--sheerly-input) 30%, transparent);
+  /* Room for the search glyph on the inline-start side */
+  padding: 0 calc(var(--sheerly-spacing) * 2.5);
+  padding-inline-start: calc(var(--sheerly-spacing) * 9);
+  font-family: var(--sheerly-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheerly-foreground);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &::placeholder {
+    color: var(--sheerly-muted-foreground);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.sheerly-command-list {
+  max-height: calc(var(--sheerly-spacing) * 72);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-padding-block: var(--sheerly-spacing);
+  outline: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* No display here, so the `hidden` attribute keeps working. */
+.sheerly-command-empty {
+  padding-block: calc(var(--sheerly-spacing) * 6);
+  text-align: center;
+  font-size: 14px;
+}
+
+.sheerly-command-group {
+  overflow: hidden;
+  padding: var(--sheerly-spacing);
+  color: var(--sheerly-foreground);
+}
+
+/* A group with items but none visible (filtered out) hides itself. */
+.sheerly-command-group:has(> .sheerly-command-item):not(:has(> .sheerly-command-item:not([hidden]))) {
+  display: none;
+}
+
+.sheerly-command-group-heading {
+  padding: calc(var(--sheerly-spacing) * 1.5) calc(var(--sheerly-spacing) * 2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--sheerly-muted-foreground);
+}
+
+.sheerly-command-separator {
+  height: 1px;
+  margin-inline: calc(-1 * var(--sheerly-spacing));
+  background-color: var(--sheerly-border);
+}
+
+.sheerly-command-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sheerly-spacing) * 2);
+  padding: calc(var(--sheerly-spacing) * 1.5) calc(var(--sheerly-spacing) * 2);
+  border-radius: var(--sheerly-radius-sm);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: default;
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  /* Consumer filtering toggles `hidden`; display:flex above would win
+     over the UA rule without this guard. */
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[data-selected="true"],
+  &[aria-selected="true"] {
+    background-color: var(--sheerly-muted);
+    color: var(--sheerly-foreground);
+  }
+
+  &[disabled],
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+  }
+
+  /* Trailing check glyph, revealed by data-checked / aria-checked. Always
+     rendered (invisible) so toggling it never shifts the row. */
+  &::after {
+    content: "";
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    width: calc(var(--sheerly-spacing) * 4);
+    height: calc(var(--sheerly-spacing) * 4);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+  }
+
+  &[data-checked="true"]::after,
+  &[aria-checked="true"]::after {
+    opacity: 1;
+  }
+
+  /* A shortcut takes the trailing slot — no check glyph then. */
+  &:has(> .sheerly-command-shortcut)::after {
+    content: none;
+  }
+}
+
+.sheerly-command-shortcut {
+  margin-inline-start: auto;
+  padding-inline-start: calc(var(--sheerly-spacing) * 2);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: var(--sheerly-tracking-widest);
+  color: var(--sheerly-muted-foreground);
+}
+
+.sheerly-command-item:is(:hover, :focus-visible, [data-selected="true"], [aria-selected="true"]) > .sheerly-command-shortcut {
+  color: var(--sheerly-foreground);
+}

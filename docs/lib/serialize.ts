@@ -65,6 +65,14 @@ const STATE: Record<string, StateCfg> = {
 
 const STATE_ATTRS = new Set(['checked', 'value', 'open', 'defaultChecked', 'defaultValue', 'defaultOpen', 'defaultPressed'])
 
+// Components whose class sits on a wrapper element while a fixed inner
+// element is the real control (CommandInput = wrapper div + <input>): the
+// inner element's attributes hoist onto the component tag and it drops out
+// of the children.
+const INNER_CONTROL: Record<string, string> = {
+  'sheerly-command-input-wrapper': 'input',
+}
+
 // Attributes that are genuinely boolean: an empty value is the "on" form, so
 // JSX writes them bare (`disabled`, `defaultChecked`). Everything else with an
 // empty value is a real string prop and must be written `name=""` — JSX treats
@@ -172,6 +180,19 @@ function formatReactNode(node: Node, indent = 0, sheerlyOnly = false, model: Rea
       if (val) stateProp = typeof val === 'boolean' ? cfg.prop : `${cfg.prop}="${val}"`
       if (compClass === 'sheerly-toggle') {
         children = children.filter((ch) => !(ch instanceof HTMLElement && ch.matches('input[type="checkbox"]')))
+      }
+    }
+
+    const innerSel = INNER_CONTROL[compClass!]
+    if (innerSel) {
+      const inner = el.querySelector(innerSel)
+      if (inner) {
+        parts.push(
+          ...Array.from(inner.attributes)
+            .filter((a) => a.name !== 'class' && !STATE_ATTRS.has(a.name))
+            .map((a) => ({ name: JSX_ATTR[a.name] ?? a.name, value: a.value })),
+        )
+        children = children.filter((ch) => ch !== inner)
       }
     }
 

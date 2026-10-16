@@ -2450,8 +2450,93 @@ const alertDialog: Component = {
   },
 }
 
+const command: Component = {
+  slug: 'command',
+  name: 'Command',
+  description:
+    'A command palette: a search input over grouped, scrollable items. Static markup only — filtering is consumer-side: toggle hidden on items (a group with no visible items hides itself) and show the -empty part when nothing matches.',
+  controls: [
+    { key: 'query', label: 'Query (filters live)', type: 'text', default: '' },
+    { key: 'checked', label: 'Checked item', type: 'boolean' },
+    { key: 'disabled', label: 'Disable an item', type: 'boolean' },
+  ],
+  props: [
+    { name: 'hidden', type: 'boolean', default: NONE, desc: 'On items you filter out; a group whose items are all hidden hides itself. Also toggles .sheerly-command-empty.' },
+    { name: 'data-selected', type: '"true"', default: UNSET, desc: 'Selected item surface (alias aria-selected="true"); :hover / :focus-visible match it.' },
+    { name: 'data-checked', type: '"true"', default: UNSET, desc: 'Trailing check glyph (alias aria-checked="true"); suppressed when the item has a shortcut.' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables an item (alias of disabled / data-disabled="true").' },
+    { name: 'sheerly-command-dialog', type: '"Class"', default: NONE, desc: 'On a <dialog> wrapping the panel: modal surface (ring + backdrop), top-third placement. Open via command="show-modal".' },
+    { name: 'closedby', type: '"any"', default: UNSET, desc: 'On the dialog: Esc + backdrop-click close.' },
+    { name: 'sheerly-command-group-heading', type: '"Class"', default: NONE, desc: 'Group heading; first child of a group.' },
+    { name: 'sheerly-command-shortcut', type: '"Class"', default: NONE, desc: 'Trailing keyboard hint inside an item.' },
+  ],
+  render(s) {
+    const q = String(s.query || '').trim().toLowerCase()
+    const show = (label: string) => !q || label.toLowerCase().includes(q)
+    const suggestions = ['Calendar', 'Search Emoji', 'Calculator']
+    const settings = [
+      { label: 'Profile', shortcut: '⌘P' },
+      { label: 'Billing', shortcut: '⌘B' },
+      { label: 'Settings', shortcut: '⌘S' },
+    ]
+    const visSugg = suggestions.filter(show)
+    const visSet = settings.filter((i) => show(i.label))
+    return (
+      <>
+        <button className="sheerly-button" data-variant="outline" commandfor="$command" command="show-modal">Open command palette</button>
+        <dialog className="sheerly-command-dialog" id="$command" closedby="any" aria-label="Command palette">
+          <div className="sheerly-command">
+            <div className="sheerly-command-input-wrapper">
+              <input
+                className="sheerly-command-input"
+                placeholder="Type a command or search…"
+                value={s.query}
+                onChange={(e) => { s.query = e.target.value }}
+              />
+            </div>
+            <div className="sheerly-command-list">
+              <div className="sheerly-command-empty" hidden={visSugg.length + visSet.length > 0}>
+                No results found.
+              </div>
+              <div className="sheerly-command-group">
+                <div className="sheerly-command-group-heading">Suggestions</div>
+                {suggestions.map((label, i) => (
+                  <div
+                    key={label}
+                    className="sheerly-command-item"
+                    hidden={!show(label)}
+                    data-selected={i === 0 ? 'true' : undefined}
+                    data-checked={label === 'Calendar' && s.checked ? 'true' : undefined}
+                  >
+                    {label}
+                  </div>
+                ))}
+              </div>
+              {visSugg.length > 0 && visSet.length > 0 && <div className="sheerly-command-separator" role="separator" />}
+              <div className="sheerly-command-group">
+                <div className="sheerly-command-group-heading">Settings</div>
+                {settings.map((i) => (
+                  <div
+                    key={i.label}
+                    className="sheerly-command-item"
+                    hidden={!show(i.label)}
+                    aria-disabled={i.label === 'Settings' && s.disabled ? 'true' : undefined}
+                  >
+                    {i.label}
+                    <span className="sheerly-command-shortcut">{i.shortcut}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </dialog>
+      </>
+    )
+  },
+}
+
 export {
-  button, buttonGroup, badge, alert, card, item, empty, checkbox, dialog, alertDialog, dropdownMenu, accordion, collapsible,
+  button, buttonGroup, badge, alert, card, item, empty, checkbox, dialog, alertDialog, dropdownMenu, command, accordion, collapsible,
   separator, input, inputGroup, label, field,
   kbd, progress, radio, scrollbar, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, sidebar, pagination, breadcrumb, toggle, toggleGroup,

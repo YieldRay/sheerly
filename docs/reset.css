@@ -1,7 +1,10 @@
+/**
+ * Reset style is shared. it must use only sheerly token.
+ */
 body {
-  background: var(--color-docs-bg);
-  color: var(--color-docs-fg);
-  font-family: var(--font-sans);
+  background: var(--sheerly-background);
+  color: var(--sheerly-foreground);
+  font-family: var(--sheerly-font-sans);
   letter-spacing: var(--sheerly-tracking-normal);
   -webkit-font-smoothing: antialiased;
 }
