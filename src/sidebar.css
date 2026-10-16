@@ -147,6 +147,7 @@
   border-inline-end: 1px solid var(--sheerly-sidebar-border);
   font-size: 14px;
   line-height: 20px;
+  -webkit-tap-highlight-color: transparent;
   transition: width 0.2s linear;
 
   &[data-side="right"] {
@@ -615,6 +616,7 @@
   background-color: transparent;
   cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   flex-shrink: 0;
 
   &:hover {

@@ -8,6 +8,7 @@
   transition: background-color 0.15s ease;
   outline: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   appearance: none;
   position: relative;
 

@@ -54,6 +54,7 @@
   background-color: transparent;
   cursor: pointer;
   outline: none;
+  -webkit-tap-highlight-color: transparent;
   transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {

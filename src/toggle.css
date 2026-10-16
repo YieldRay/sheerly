@@ -30,6 +30,7 @@
   outline: none;
   transition: all 0.15s ease;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 
   /* Default size (32px) */
   height: calc(var(--sheerly-spacing) * 8);

@@ -73,6 +73,8 @@
   border-radius: var(--sheerly-radius-lg);
   background-color: var(--sheerly-popover);
   color: var(--sheerly-popover-foreground);
+  /* Inherited by every item/label inside, sub-content included. */
+  -webkit-tap-highlight-color: transparent;
   box-shadow:
     0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%),
     var(--sheerly-shadow-md);

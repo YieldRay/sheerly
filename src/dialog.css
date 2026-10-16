@@ -165,6 +165,7 @@
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
   outline: none;
+  -webkit-tap-highlight-color: transparent;
   z-index: 1;
 
   &:hover {

@@ -63,6 +63,7 @@
   outline: none;
   transition: color 0.15s ease;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     color: var(--sheerly-foreground);
@@ -151,6 +152,7 @@
   /* Interactive (a <button> trigger or a dropdown trigger): ghost-button hover. */
   &:is(button, [role="button"], a) {
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 
     &:hover {
       background-color: var(--sheerly-accent);

@@ -14,6 +14,7 @@
   color: var(--sheerly-foreground);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   outline: none;
+  -webkit-tap-highlight-color: transparent;
   resize: vertical;
   field-sizing: content;
 

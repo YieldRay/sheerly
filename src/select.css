@@ -26,6 +26,7 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   outline: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   /* Default size (32px) */
   height: calc(var(--sheerly-spacing) * 8);

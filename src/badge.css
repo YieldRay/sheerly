@@ -16,6 +16,7 @@
   line-height: 16px;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 
   /* Default variant */
   background-color: var(--sheerly-foreground);

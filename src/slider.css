@@ -8,6 +8,7 @@
   border-radius: var(--sheerly-radius-full);
   outline: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   margin: calc(var(--sheerly-spacing) * 2) 0;
 
   &::-webkit-slider-runnable-track {

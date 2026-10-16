@@ -48,6 +48,7 @@
   /* Interactive rows (whole-item links/buttons) */
   &:is(a, button) {
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 
     &:hover {
       background-color: var(--sheerly-muted);

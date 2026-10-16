@@ -194,6 +194,7 @@
   line-height: 20px;
   color: var(--sheerly-foreground);
   outline: none;
+  -webkit-tap-highlight-color: transparent;
 
   /* 14px from the md breakpoint up; 16px below (prevents mobile focus-zoom) */
   @media (width >= 768px) {
@@ -221,6 +222,7 @@
   line-height: 20px;
   color: var(--sheerly-foreground);
   outline: none;
+  -webkit-tap-highlight-color: transparent;
   resize: none;
   field-sizing: content;
 
@@ -257,6 +259,7 @@
   user-select: none;
   cursor: pointer;
   outline: none;
+  -webkit-tap-highlight-color: transparent;
   transition: all 0.15s ease;
 
   /* Default = ghost variant */
