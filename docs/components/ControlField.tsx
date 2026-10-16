@@ -11,8 +11,8 @@ export function ControlField({ control, value, present, onChange }: {
   onChange: (v: string | null) => void
 }) {
   return (
-    <div className="flex items-center justify-between border-t border-docs-border py-3.5">
-      <label className="text-sm text-docs-muted">{control.label}</label>
+    <div className="flex items-center justify-between border-t border-border py-3.5">
+      <label className="text-sm text-muted-foreground">{control.label}</label>
       <div className="flex items-center">
         {control.type === 'select' && (
           <select
@@ -28,7 +28,7 @@ export function ControlField({ control, value, present, onChange }: {
         )}
         {control.type === 'text' && (
           <input
-            className="h-[30px] w-[150px] rounded-lg border border-docs-border bg-docs-bg px-2.5 text-sm text-docs-fg outline-none focus:border-docs-muted"
+            className="h-[30px] w-[150px] rounded-lg border border-border bg-background px-2.5 text-sm text-foreground outline-none focus:border-muted-foreground"
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}

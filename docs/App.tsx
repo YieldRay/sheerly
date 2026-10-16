@@ -2,8 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { parseAsString, parseAsStringLiteral, useQueryState, useQueryStates, type SingleParserBuilder } from 'nuqs'
 import * as registry from './registry.tsx'
 import { type Component, type ControlType, type State, type StateProxy } from './registry.tsx'
-import { serialize, serializeReact } from './lib/serialize.ts'
-import { reactModel } from './lib/reactModel.tsx'
+import { toHtmlSnippet, toReactSnippet } from './lib/snippet.ts'
 import { type SnippetLang } from './components/CodePanel.tsx'
 import { Sidebar } from './components/Sidebar.tsx'
 import { Drawer } from './components/Drawer.tsx'
@@ -117,11 +116,16 @@ export function App() {
   // (HTML form, or React wrapper-component form derived from the same DOM).
   useLayoutEffect(() => {
     if (!stageRef.current) return
-    setSnippet(
-      lang === 'html'
-        ? serialize(stageRef.current, sheerlyOnly)
-        : serializeReact(stageRef.current, sheerlyOnly, reactModel),
-    )
+    if (lang === 'html') {
+      setSnippet(toHtmlSnippet(stageRef.current, sheerlyOnly))
+      return
+    }
+    // The wrapper map loads lazily on first use; skip stale resolutions.
+    let stale = false
+    toReactSnippet(stageRef.current, sheerlyOnly).then((s) => {
+      if (!stale) setSnippet(s)
+    })
+    return () => { stale = true }
   }, [node, sheerlyOnly, lang])
 
   useEffect(() => {
@@ -170,7 +174,7 @@ export function App() {
   }
 
   return (
-    <div className="grid h-screen grid-cols-[220px_1fr_480px] overflow-hidden font-sans text-docs-fg max-[1100px]:grid-cols-[1fr_480px] max-[900px]:h-auto max-[900px]:min-h-screen max-[900px]:grid-cols-1 max-[900px]:overflow-visible">
+    <div className="grid h-screen grid-cols-[220px_1fr_480px] overflow-hidden font-sans text-foreground max-[1100px]:grid-cols-[1fr_480px] max-[900px]:h-auto max-[900px]:min-h-screen max-[900px]:grid-cols-1 max-[900px]:overflow-visible">
       <Sidebar
         components={components}
         activeSlug={activeSlug}

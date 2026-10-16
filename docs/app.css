@@ -1,21 +1,28 @@
 @import "tailwindcss";
 
-/* Utilities apply on `.dark` ancestor (matches Sheerly's dark-mode convention),
-   not the OS media query. */
+/* matches Sheerly's dark-mode convention */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Docs palette aliases Sheerly's semantic tokens, so the docs chrome follows
-   the active theme (`root.{theme}.css`) and dark mode with no overrides of its
-   own. `faint` has no token: it's muted-foreground blended toward background.
-   Also registers the docs font families as `font-sans` / `font-mono`. */
 @theme {
-  --color-docs-bg: var(--sheerly-background);
-  --color-docs-fg: var(--sheerly-foreground);
-  --color-docs-muted: var(--sheerly-muted-foreground);
-  --color-docs-faint: color-mix(in oklch, var(--sheerly-muted-foreground) 60%, var(--sheerly-background));
-  --color-docs-border: var(--sheerly-border);
-  --color-docs-panel: var(--sheerly-sidebar);
-  --color-docs-hover: var(--sheerly-accent);
+  --color-background: var(--sheerly-background);
+  --color-foreground: var(--sheerly-foreground);
+  --color-card: var(--sheerly-card);
+  --color-card-foreground: var(--sheerly-card-foreground);
+  --color-popover: var(--sheerly-popover);
+  --color-popover-foreground: var(--sheerly-popover-foreground);
+  --color-primary: var(--sheerly-primary);
+  --color-primary-foreground: var(--sheerly-primary-foreground);
+  --color-secondary: var(--sheerly-secondary);
+  --color-secondary-foreground: var(--sheerly-secondary-foreground);
+  --color-muted: var(--sheerly-muted);
+  --color-muted-foreground: var(--sheerly-muted-foreground);
+  --color-accent: var(--sheerly-accent);
+  --color-accent-foreground: var(--sheerly-accent-foreground);
+  --color-destructive: var(--sheerly-destructive);
+  --color-border: var(--sheerly-border);
+  --color-input: var(--sheerly-input);
+  --color-ring: var(--sheerly-ring);
+  --color-sidebar: var(--sheerly-sidebar);
 
   --font-sans: var(--sheerly-font-sans);
   --font-mono: var(--sheerly-font-mono);

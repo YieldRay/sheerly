@@ -15,7 +15,7 @@ export function NavList({
       {components.map((c) => (
         <button
           key={c.slug}
-          className="cursor-pointer border-0 bg-transparent p-0 text-left font-sans text-sm leading-[26px] text-docs-faint transition-colors duration-100 hover:text-docs-muted data-[active=true]:font-medium data-[active=true]:text-docs-fg"
+          className="cursor-pointer border-0 bg-transparent p-0 text-left font-sans text-sm leading-[26px] text-muted-foreground/60 transition-colors duration-100 hover:text-muted-foreground data-[active=true]:font-medium data-[active=true]:text-foreground"
           data-active={c.slug === activeSlug ? 'true' : 'false'}
           onClick={() => onSelect(c.slug)}
         >

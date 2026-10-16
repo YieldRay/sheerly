@@ -25,11 +25,11 @@ export function Toggle({
       />
       <span
         aria-hidden
-        className="absolute inset-0 rounded-full bg-docs-border transition-colors duration-150 peer-checked:bg-docs-fg"
+        className="absolute inset-0 rounded-full bg-border transition-colors duration-150 peer-checked:bg-foreground"
       />
       <span
         aria-hidden
-        className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-docs-bg transition-transform duration-150 peer-checked:translate-x-[14px]"
+        className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-background transition-transform duration-150 peer-checked:translate-x-[14px]"
       />
     </label>
   )

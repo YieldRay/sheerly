@@ -30,13 +30,13 @@ export function Drawer({
         onClick={onClose}
       />
       <aside
-        className="pointer-events-auto fixed inset-y-0 left-0 flex w-65 max-w-[82vw] -translate-x-full flex-col overflow-y-auto border-r border-docs-border bg-docs-bg px-5 py-[18px] transition-transform duration-200 data-[open=true]:translate-x-0"
+        className="pointer-events-auto fixed inset-y-0 left-0 flex w-65 max-w-[82vw] -translate-x-full flex-col overflow-y-auto border-r border-border bg-background px-5 py-[18px] transition-transform duration-200 data-[open=true]:translate-x-0"
         data-open={dataOpen}
         role="dialog"
         aria-label="Components"
       >
         <div className="mb-5 flex items-center justify-between">
-          <a href="./" className="text-docs-fg"><Logo /></a>
+          <a href="./" className="text-foreground"><Logo /></a>
           <IconButton onClick={onClose} label="Close navigation"><CloseIcon /></IconButton>
         </div>
         <NavList components={components} activeSlug={activeSlug} onSelect={onSelect} />

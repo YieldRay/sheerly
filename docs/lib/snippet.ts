@@ -1,23 +1,35 @@
 // Pure helpers for turning the live preview DOM into a pretty-printed,
-// syntax-highlighted snippet. No React here.
+// syntax-highlighted snippet.
 //
 // Two sibling functions share one source of truth — the mounted DOM:
-//   - serialize()     → HTML source (`class="…"`, `checked`, `<div></div>`)
-//   - serializeReact()→ React source using the wrapper components (`<Card>`,
-//                       `<CardHeader>`, `<Button as="a">`, `defaultChecked`).
+//   - toHtmlSnippet()  → HTML source (`class="…"`, `checked`, `<div></div>`)
+//   - toReactSnippet() → React source using the wrapper components (`<Card>`,
+//                        `<CardHeader>`, `<Button as="a">`, `defaultChecked`).
 //
-// serializeReact() reverse-maps each element's `sheerly-*` class back to the
-// wrapper component that renders it (via the model built in reactModel.ts),
-// dropping the implied class and emitting the wrapper's own props. Elements
-// without a component class (utility wrappers, `<option>`, `<selectedcontent>`,
-// plain `<div>`s) fall back to JSX form (`className`, self-closing).
+// toReactSnippet() reverse-maps each element's `sheerly-*` class back to the
+// wrapper component that renders it (via the lazily built wrapper map — loaded
+// on first call, so the docs never render the wrapper library for the default
+// HTML view), dropping the implied class and emitting the wrapper's own props.
+// Elements without a component class (utility wrappers, `<option>`,
+// `<selectedcontent>`, plain `<div>`s) fall back to JSX form (`className`,
+// self-closing).
 
-import type { ReactModel } from './reactModel.tsx'
+import type { WrapperMap, WrapperMatch } from './wrapper-map.ts'
+
+// The wrapper map renders every src/ wrapper once. Load it on the first
+// React-snippet request only: the dynamic import keeps the whole wrapper
+// library out of the initial bundle, and the module defers its build to a
+// macrotask so it never runs inside a React lifecycle.
+let pending: Promise<WrapperMap> | null = null
+function loadWrapperMap(): Promise<WrapperMap> {
+  pending ??= import('./wrapper-map.ts').then((m) => m.loadWrapperMap())
+  return pending
+}
 
 const VOID_TAGS = new Set(['input', 'img', 'br', 'hr', 'source', 'track', 'wbr', 'col', 'area', 'base', 'embed', 'link', 'meta', 'param'])
 
 // HTML attribute names that need camelCasing (or renaming) in JSX.
-const JSX_ATTR: Record<string, string> = {
+const JSX_PROP: Record<string, string> = {
   class: 'className',
   for: 'htmlFor',
   tabindex: 'tabIndex',
@@ -42,12 +54,12 @@ interface Attr {
 // Reflected state (a controlled DOM property, not an attribute) is re-emitted
 // under the *component's* own uncontrolled prop name. Keyed by the component's
 // root class so each wrapper gets the prop it actually understands.
-interface StateCfg {
+interface ReflectedState {
   prop: string
   /** Read the live state off the DOM node. */
   read: (el: Element) => string | boolean | null
 }
-const STATE: Record<string, StateCfg> = {
+const REFLECTED_STATE: Record<string, ReflectedState> = {
   'sheerly-checkbox': { prop: 'defaultChecked', read: (e) => (e instanceof HTMLInputElement && e.type === 'checkbox' ? e.checked : null) },
   'sheerly-radio': { prop: 'defaultChecked', read: (e) => (e instanceof HTMLInputElement && e.type === 'radio' ? e.checked : null) },
   'sheerly-switch': { prop: 'defaultChecked', read: (e) => (e instanceof HTMLInputElement && e.type === 'checkbox' ? e.checked : null) },
@@ -63,13 +75,13 @@ const STATE: Record<string, StateCfg> = {
   },
 }
 
-const STATE_ATTRS = new Set(['checked', 'value', 'open', 'defaultChecked', 'defaultValue', 'defaultOpen', 'defaultPressed'])
+const REFLECTED_ATTRS = new Set(['checked', 'value', 'open', 'defaultChecked', 'defaultValue', 'defaultOpen', 'defaultPressed'])
 
 // Components whose class sits on a wrapper element while a fixed inner
 // element is the real control (CommandInput = wrapper div + <input>): the
 // inner element's attributes hoist onto the component tag and it drops out
 // of the children.
-const INNER_CONTROL: Record<string, string> = {
+const HOISTED_INNER: Record<string, string> = {
   'sheerly-command-input-wrapper': 'input',
 }
 
@@ -92,7 +104,7 @@ function propsString(parts: Attr[]): string {
 }
 
 /** Pretty-print a live DOM node into indented, HTML-source-like markup. */
-function formatNode(node: Node, indent = 0, sheerlyOnly = false): string {
+function nodeToHtml(node: Node, indent = 0, sheerlyOnly = false): string {
   const pad = '  '.repeat(indent)
   if (node.nodeType === Node.TEXT_NODE) {
     const text = node.textContent?.trim() ?? ''
@@ -130,7 +142,7 @@ function formatNode(node: Node, indent = 0, sheerlyOnly = false): string {
   if (VOID_TAGS.has(tag)) return pad + open.replace(/>$/, ' />')
 
   const children = Array.from(el.childNodes)
-    .map((c) => formatNode(c, indent + 1, sheerlyOnly))
+    .map((c) => nodeToHtml(c, indent + 1, sheerlyOnly))
     .filter(Boolean)
 
   if (children.length === 0) return `${pad}${open}</${tag}>`
@@ -143,7 +155,7 @@ function formatNode(node: Node, indent = 0, sheerlyOnly = false): string {
 }
 
 /** Pretty-print a live DOM node as React (wrapper components + JSX for the rest). */
-function formatReactNode(node: Node, indent = 0, sheerlyOnly = false, model: ReactModel): string {
+function nodeToReact(node: Node, indent = 0, sheerlyOnly = false, map: WrapperMap): string {
   const pad = '  '.repeat(indent)
   if (node.nodeType === Node.TEXT_NODE) {
     const text = node.textContent?.trim() ?? ''
@@ -155,55 +167,74 @@ function formatReactNode(node: Node, indent = 0, sheerlyOnly = false, model: Rea
   const tag = el.tagName.toLowerCase()
   const classList = (el.getAttribute('class') ?? '').split(/\s+/)
 
-  // Is this element produced by a React wrapper? Match on its sheerly-* class,
-  // disambiguating shared classes by the rendered tag.
-  const compClass = classList.find((c) => model.byClass.has(c))
-  const candidates = compClass ? model.byClass.get(compClass) : undefined
-  const cand = candidates?.find((c) => c.defaultTag === tag) ?? candidates?.[0]
+  // Is this element produced by a React wrapper? Candidates come from its
+  // sheerly-* classes; the rendered tag disambiguates shared classes
+  // (DropdownMenuItem=<button> vs DropdownMenuLinkItem=<a>), then full coverage
+  // of the wrapper's own class list wins — a bare sheerly-button is Button,
+  // sheerly-button + sheerly-alert-dialog-action is AlertDialogAction.
+  const candidates: WrapperMatch[] = []
+  for (const cls of classList) {
+    for (const m of map.get(cls) ?? []) {
+      if (!candidates.includes(m)) candidates.push(m)
+    }
+  }
+  const byTag = candidates.filter((m) => m.defaultTag === tag)
+  const pool = byTag.length > 0 ? byTag : candidates
+  const elClasses = new Set(classList)
+  const score = (m: WrapperMatch) => {
+    const cover = m.classes.filter((c) => elClasses.has(c)).length
+    return (cover === m.classes.length ? 1000 : 0) + cover
+  }
+  const match = pool.reduce<WrapperMatch | undefined>(
+    (best, m) => (best === undefined || score(m) > score(best) ? m : best),
+    undefined,
+  )
 
-  if (cand) {
+  if (match) {
     // Props: every attribute except the implied class (and the dropped readonly),
     // remapped to JSX names, minus reflected-state attrs we re-emit ourselves.
     let parts: Attr[] = Array.from(el.attributes)
-      .filter((a) => a.name !== 'class' && a.name !== 'readonly' && !STATE_ATTRS.has(a.name))
-      .map((a) => ({ name: JSX_ATTR[a.name] ?? a.name, value: a.value }))
+      .filter((a) => a.name !== 'class' && a.name !== 'readonly' && !REFLECTED_ATTRS.has(a.name))
+      .map((a) => ({ name: JSX_PROP[a.name] ?? a.name, value: a.value }))
 
     // Polymorphic `as`: if the DOM tag isn't the wrapper's default, say so.
-    if (cand.defaultTag !== tag) parts.unshift({ name: 'as', value: tag })
+    if (match.defaultTag !== tag) parts.unshift({ name: 'as', value: tag })
 
     // Reflected controlled state → the wrapper's uncontrolled prop.
     let stateProp: string | null = null
     let children = Array.from(el.childNodes)
-    const cfg = STATE[compClass!]
+    const stateKey = match.classes.find((c) => c in REFLECTED_STATE)
+    const cfg = stateKey ? REFLECTED_STATE[stateKey] : undefined
     if (cfg) {
       const val = cfg.read(el)
       if (val) stateProp = typeof val === 'boolean' ? cfg.prop : `${cfg.prop}="${val}"`
-      if (compClass === 'sheerly-toggle') {
+      if (stateKey === 'sheerly-toggle') {
         children = children.filter((ch) => !(ch instanceof HTMLElement && ch.matches('input[type="checkbox"]')))
       }
     }
 
-    const innerSel = INNER_CONTROL[compClass!]
+    const hoistKey = match.classes.find((c) => c in HOISTED_INNER)
+    const innerSel = hoistKey ? HOISTED_INNER[hoistKey] : undefined
     if (innerSel) {
       const inner = el.querySelector(innerSel)
       if (inner) {
         parts.push(
           ...Array.from(inner.attributes)
-            .filter((a) => a.name !== 'class' && !STATE_ATTRS.has(a.name))
-            .map((a) => ({ name: JSX_ATTR[a.name] ?? a.name, value: a.value })),
+            .filter((a) => a.name !== 'class' && !REFLECTED_ATTRS.has(a.name))
+            .map((a) => ({ name: JSX_PROP[a.name] ?? a.name, value: a.value })),
         )
         children = children.filter((ch) => ch !== inner)
       }
     }
 
     const propStr = [stateProp, propsString(parts)].filter(Boolean).join(' ')
-    const open = propStr ? `<${cand.name} ${propStr}>` : `<${cand.name}>`
-    const rendered = children.map((c) => formatReactNode(c, indent + 1, sheerlyOnly, model)).filter(Boolean)
-    if (rendered.length === 0) return `${pad}${open.replace(/>$/, ' />')}`
-    if (rendered.length === 1 && children[0].nodeType === Node.TEXT_NODE) {
-      return `${pad}${open}${rendered[0].trim()}</${cand.name}>`
+    const open = propStr ? `<${match.name} ${propStr}>` : `<${match.name}>`
+    const childCode = children.map((c) => nodeToReact(c, indent + 1, sheerlyOnly, map)).filter(Boolean)
+    if (childCode.length === 0) return `${pad}${open.replace(/>$/, ' />')}`
+    if (childCode.length === 1 && children[0].nodeType === Node.TEXT_NODE) {
+      return `${pad}${open}${childCode[0].trim()}</${match.name}>`
     }
-    return `${pad}${open}\n${rendered.join('\n')}\n${pad}</${cand.name}>`
+    return `${pad}${open}\n${childCode.join('\n')}\n${pad}</${match.name}>`
   }
 
   // --- Plain (non-component) element → JSX form ---
@@ -215,7 +246,7 @@ function formatReactNode(node: Node, indent = 0, sheerlyOnly = false, model: Rea
       return { name: a.name, value: kept }
     })
     .filter((a) => !(sheerlyOnly && a.name === 'class' && a.value === ''))
-  for (const a of parts) a.name = JSX_ATTR[a.name] ?? a.name
+  for (const a of parts) a.name = JSX_PROP[a.name] ?? a.name
 
   if (el instanceof HTMLInputElement) {
     if ((el.type === 'checkbox' || el.type === 'radio') && el.checked && !el.hasAttribute('checked')) parts.push({ name: 'defaultChecked', value: '' })
@@ -230,7 +261,7 @@ function formatReactNode(node: Node, indent = 0, sheerlyOnly = false, model: Rea
   if (VOID_TAGS.has(tag)) return pad + open.replace(/>$/, ' />')
 
   const children = Array.from(el.childNodes)
-    .map((c) => formatReactNode(c, indent + 1, sheerlyOnly, model))
+    .map((c) => nodeToReact(c, indent + 1, sheerlyOnly, map))
     .filter(Boolean)
 
   if (children.length === 0) return `${pad}${open.replace(/>$/, ' />')}`
@@ -241,16 +272,17 @@ function formatReactNode(node: Node, indent = 0, sheerlyOnly = false, model: Rea
   return `${pad}${open}\n${children.join('\n')}\n${pad}</${tag}>`
 }
 
-export function serialize(container: HTMLElement, sheerlyOnly = false): string {
+export function toHtmlSnippet(container: HTMLElement, sheerlyOnly = false): string {
   return Array.from(container.childNodes)
-    .map((n) => formatNode(n, 0, sheerlyOnly))
+    .map((n) => nodeToHtml(n, 0, sheerlyOnly))
     .filter(Boolean)
     .join('\n')
 }
 
-export function serializeReact(container: HTMLElement, sheerlyOnly: boolean, model: ReactModel): string {
+export async function toReactSnippet(container: HTMLElement, sheerlyOnly: boolean): Promise<string> {
+  const map = await loadWrapperMap()
   return Array.from(container.childNodes)
-    .map((n) => formatReactNode(n, 0, sheerlyOnly, model))
+    .map((n) => nodeToReact(n, 0, sheerlyOnly, map))
     .filter(Boolean)
     .join('\n')
 }

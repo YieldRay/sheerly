@@ -23,7 +23,7 @@ export function IconButton({
   return (
     <button
       type="button"
-      className={`${className} h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-docs-muted transition-colors duration-100 hover:bg-docs-hover hover:text-docs-fg`}
+      className={`${className} h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors duration-100 hover:bg-accent hover:text-foreground`}
       onClick={onClick}
       aria-label={label}
       {...props}

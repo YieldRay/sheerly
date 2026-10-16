@@ -45,7 +45,7 @@ export function Topbar({
         <IconButton onClick={onPrev} label="Previous"><ChevronLeftIcon /></IconButton>
         <IconButton onClick={onNext} label="Next"><ChevronRightIcon /></IconButton>
       </div>
-      <span className="text-sm font-medium text-docs-muted max-[900px]:hidden">{title}</span>
+      <span className="text-sm font-medium text-muted-foreground max-[900px]:hidden">{title}</span>
 
       <OptionsMenu
         className="ml-auto"

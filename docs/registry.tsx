@@ -51,7 +51,7 @@ export interface PropRow {
    * A TypeScript-style type string (documentation hint only — HTML values are
    * always strings at runtime). Use a primitive (`string`, `number`, `boolean`),
    * a union of literals (`'"xs" | "sm" | "default" | "lg"'`), or a plain label
-   * for anything else (e.g. `"Method"`, `"Class"`, `"Inline"`).
+   * for anything else (e.g. `"Method"`, `"Inline"`).
    */
   type: string
   default: string
@@ -502,8 +502,6 @@ const avatar: Component = {
   ],
   props: [
     { name: 'data-size', type: '"sm" | "default" | "lg" | "xl"', default: '"default"', desc: 'sm (24px), default (32px), lg (40px), xl (56px).' },
-    { name: 'sheerly-avatar-badge', type: '"Class"', default: NONE, desc: 'Status badge pinned bottom-right of the avatar.' },
-    { name: 'sheerly-avatar-group-count', type: '"Class"', default: NONE, desc: '“+N” bubble trailing a .sheerly-avatar-group; sizes off the group.' },
   ],
   render(s) {
     return (
@@ -547,8 +545,6 @@ const progress: Component = {
     { name: 'value', type: 'number', default: UNSET, desc: 'Current value (0-max).' },
     { name: 'data-variant', type: '"default" | "blue" | "success" | "error" | "warning"', default: '"default"', desc: 'Color variant.' },
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (4px), default (8px), lg (12px).' },
-    { name: 'sheerly-progress-group', type: '"Class"', default: NONE, desc: 'Wrapper laying out a label/value row above the track.' },
-    { name: 'sheerly-progress-label / sheerly-progress-value', type: '"Class"', default: NONE, desc: 'Text parts inside the group; the value is author-written text.' },
   ],
   render(s) {
     const bar = (
@@ -1079,8 +1075,6 @@ const dropdownMenu: Component = {
     { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the menu (or submenu) the button controls.' },
     { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-dropdown-menu-content.' },
     { name: 'data-variant', type: '"destructive"', default: UNSET, desc: 'Destructive styling on a .sheerly-dropdown-menu-item.' },
-    { name: 'sheerly-dropdown-menu-checkbox-item', type: '"Class"', default: NONE, desc: 'On a <label> wrapping a hidden checkbox: checkable row that keeps the menu open.' },
-    { name: 'sheerly-dropdown-menu-radio-item', type: '"Class"', default: NONE, desc: 'On a <label> wrapping a hidden radio; shared name = exclusive.' },
     { name: 'popovertarget', type: 'string', default: NONE, desc: 'On a .sheerly-dropdown-menu-sub-trigger: id of the submenu it opens (use with popovertargetaction="toggle").' },
     { name: '--sheerly-position-area', type: '<position-area>', default: '"block-end"', desc: 'CSS var: placement relative to the anchor — block-end, top, span-all, …' },
   ],
@@ -1238,9 +1232,6 @@ const item: Component = {
     { name: 'data-variant', type: '"default" | "outline" | "muted"', default: '"default"', desc: 'Row surface: transparent, bordered, or muted tint.' },
     { name: 'data-size', type: '"default" | "sm" | "xs"', default: '"default"', desc: 'Row density; xs also shrinks the description text and the group gap.' },
     { name: 'data-variant', type: '"default" | "icon" | "image"', default: '"default"', desc: 'On .sheerly-item-media: sizes icons (16px) or the image box (40px; 32px sm, 24px xs).' },
-    { name: 'sheerly-item-group', type: '"Class"', default: NONE, desc: 'Vertical stack of items; the gap tightens for sm/xs items.' },
-    { name: 'sheerly-item-separator', type: '"Class"', default: NONE, desc: 'Divider between grouped items.' },
-    { name: 'sheerly-item-header / -footer', type: '"Class"', default: NONE, desc: 'Full-width rows that wrap above/below the main line (flex-basis 100%).' },
   ],
   render(s) {
     const Tag = s.link ? 'a' : 'div'
@@ -1334,7 +1325,6 @@ const accordion: Component = {
     { name: 'name', type: 'string', default: UNSET, desc: 'Shared name for exclusive open behaviour.' },
     { name: 'open', type: 'boolean', default: NONE, desc: 'Opens the item by default.' },
     { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables an item (on the summary).' },
-    { name: 'sheerly-accordion-group', type: '"Class"', default: NONE, desc: 'Wrapper class: draws the bordered box around sibling items.' },
   ],
   render(s) {
     return (
@@ -1976,8 +1966,6 @@ const collapsible: Component = {
   props: [
     { name: 'open', type: 'boolean', default: NONE, desc: 'Opens the panel by default.' },
     { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables the trigger (on the summary).' },
-    { name: 'sheerly-collapsible-trigger', type: '"Class"', default: NONE, desc: 'On the <summary> — removes the disclosure marker; styling is the consumer\u2019s.' },
-    { name: 'sheerly-collapsible-content', type: '"Class"', default: NONE, desc: 'On the panel div below the trigger.' },
   ],
   render(s) {
     return (
@@ -2026,8 +2014,6 @@ const field: Component = {
     { name: 'aria-invalid', type: '"true" | "false"', default: UNSET, desc: 'On the control: error ring; also tints the field label.' },
     { name: 'role', type: '"group" | "alert"', default: UNSET, desc: '"group" on .sheerly-field, "alert" on .sheerly-field-error; the React wrappers set both for you.' },
     { name: 'data-variant', type: '"label"', default: UNSET, desc: 'On .sheerly-field-legend: shrinks the legend to label size.' },
-    { name: 'sheerly-field-content', type: '"Class"', default: NONE, desc: 'Column wrapping label + description in horizontal fields.' },
-    { name: 'sheerly-field-separator-content', type: '"Class"', default: NONE, desc: 'Span inside .sheerly-field-separator: centered text over the hairline.' },
   ],
   render(s) {
     const invalid = s['aria-invalid'] === 'true'
@@ -2290,8 +2276,6 @@ const sidebar: Component = {
     { name: 'aria-current', type: '"page"', default: UNSET, desc: 'Marks the active menu row (data-active is the alias).' },
     { name: 'data-size', type: '"md" | "sm"', default: '"md"', desc: 'On .sheerly-sidebar-menu-sub-button: sub-row text size.' },
     { name: 'data-show-on-hover', type: 'boolean', default: NONE, desc: 'On .sheerly-sidebar-menu-action: reveals the action on row hover/focus only.' },
-    { name: 'sheerly-sidebar-toggle-state', type: '"Class"', default: NONE, desc: 'Hidden checkbox holding the collapse state; must be the wrapper’s first child, immediately before the panel.' },
-    { name: 'sheerly-sidebar-trigger', type: '"Class"', default: NONE, desc: 'A <label for="…"> that toggles the checkbox from anywhere; empty renders the panel glyph.' },
   ],
   render(s) {
     const size = s['data-size'] === 'default' ? undefined : s['data-size']
@@ -2465,10 +2449,7 @@ const command: Component = {
     { name: 'data-selected', type: '"true"', default: UNSET, desc: 'Selected item surface (alias aria-selected="true"); :hover / :focus-visible match it.' },
     { name: 'data-checked', type: '"true"', default: UNSET, desc: 'Trailing check glyph (alias aria-checked="true"); suppressed when the item has a shortcut.' },
     { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables an item (alias of disabled / data-disabled="true").' },
-    { name: 'sheerly-command-dialog', type: '"Class"', default: NONE, desc: 'On a <dialog> wrapping the panel: modal surface (ring + backdrop), top-third placement. Open via command="show-modal".' },
     { name: 'closedby', type: '"any"', default: UNSET, desc: 'On the dialog: Esc + backdrop-click close.' },
-    { name: 'sheerly-command-group-heading', type: '"Class"', default: NONE, desc: 'Group heading; first child of a group.' },
-    { name: 'sheerly-command-shortcut', type: '"Class"', default: NONE, desc: 'Trailing keyboard hint inside an item.' },
   ],
   render(s) {
     const q = String(s.query || '').trim().toLowerCase()

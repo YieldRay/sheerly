@@ -13,10 +13,10 @@ export function Sidebar({
   onSelect: (slug: string) => void
 }) {
   return (
-    <aside className="flex flex-col overflow-y-auto border-r border-docs-border px-5 py-[22px] max-[1100px]:hidden">
-      <a href="../" className="mb-7 text-docs-fg"><Logo /></a>
+    <aside className="flex flex-col overflow-y-auto border-r border-border px-5 py-[22px] max-[1100px]:hidden">
+      <a href="../" className="mb-7 text-foreground"><Logo /></a>
       <NavList components={components} activeSlug={activeSlug} onSelect={onSelect} />
-      <p className="mt-6 text-xs leading-[18px] text-docs-faint">
+      <p className="mt-6 text-xs leading-[18px] text-muted-foreground/60">
         Sheerly Docs<br />
         A CSS-only component library.
       </p>
