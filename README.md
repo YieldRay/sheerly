@@ -1,5 +1,8 @@
 # Sheerly
 
+[![](https://badgen.net/packagephobia/install/sheerly)](https://packagephobia.com/result?p=sheerly)
+[![](https://img.shields.io/npm/v/sheerly)](https://www.npmjs.com/package/sheerly)  
+
 A minimal, CSS-only component library.
 
 ## Getting Started
