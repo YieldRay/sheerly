@@ -40,8 +40,9 @@ export function PropsPanel({
           </thead>
         )}
         <tbody>
-          {active.props.map((p) => (
-            <tr key={p.name} className="border-b border-border">
+          {active.props.map((p, i) => (
+            // The same attribute can be documented on several parts → name + index
+            <tr key={`${p.name}-${i}`} className="border-b border-border">
               <td className="py-3 pr-4 align-top">
                 <code className="mb-1 block font-mono text-[13px] text-foreground">{p.name}</code>
                 <span className="text-xs leading-[17px] text-muted-foreground">{p.desc}</span>

@@ -297,15 +297,22 @@ const buttonGroup: Component = {
   render(s) {
     const vertical = s['data-orientation'] === 'vertical'
     return (
-      <div className="sheerly-button-group" role="group" aria-label="Button group" data-orientation={s['data-orientation']}>
-        <button className="sheerly-button" data-variant={s['data-variant']}>Button</button>
-        {s.separator && (
-          <div className="sheerly-button-group-separator" role="separator" data-orientation={vertical ? 'horizontal' : undefined} />
-        )}
-        <button className="sheerly-button" data-variant={s['data-variant']}>Group</button>
-        <button className="sheerly-button" data-variant={s['data-variant']} data-size="icon" aria-label="Add">
-          <PlusIcon />
-        </button>
+      <div className="flex flex-col gap-6">
+        <div className="sheerly-button-group" role="group" aria-label="Button group" data-orientation={s['data-orientation']}>
+          <button className="sheerly-button" data-variant={s['data-variant']}>Button</button>
+          {s.separator && (
+            <div className="sheerly-button-group-separator" role="separator" data-orientation={vertical ? 'horizontal' : undefined} />
+          )}
+          <button className="sheerly-button" data-variant={s['data-variant']}>Group</button>
+          <button className="sheerly-button" data-variant={s['data-variant']} data-size="icon" aria-label="Add">
+            <PlusIcon />
+          </button>
+        </div>
+        <div className="sheerly-button-group" role="group" aria-label="Filter group" data-orientation={s['data-orientation']}>
+          <span className="sheerly-button-group-text">Sort by</span>
+          <input className="sheerly-input" type="text" placeholder="Type to filter…" aria-label="Filter" />
+          <button className="sheerly-button" data-variant={s['data-variant']}>Apply</button>
+        </div>
       </div>
     )
   },
@@ -431,6 +438,9 @@ const alert: Component = {
       <div className="sheerly-alert" role="alert" data-variant={s['data-variant']}>
         <div className="sheerly-alert-title">{s.title}</div>
         <div className="sheerly-alert-description">{s.description}</div>
+        <div className="sheerly-alert-action">
+          <button className="sheerly-button" data-variant="outline" data-size="sm">Undo</button>
+        </div>
       </div>
     )
   },
@@ -505,11 +515,19 @@ const avatar: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-avatar" data-size={s['data-size']}>
-        {s.kind === 'fallback'
-          ? <span className="sheerly-avatar-fallback">{s.initials}</span>
-          : <img src="https://github.com/shadcn.png" alt="avatar" />}
-        {s.badge && <span className="sheerly-avatar-badge" />}
+      <div className="flex items-center gap-6">
+        <div className="sheerly-avatar" data-size={s['data-size']}>
+          {s.kind === 'fallback'
+            ? <span className="sheerly-avatar-fallback">{s.initials}</span>
+            : <img src="https://github.com/shadcn.png" alt="avatar" />}
+          {s.badge && <span className="sheerly-avatar-badge" />}
+        </div>
+        <div className="sheerly-avatar-group">
+          <div className="sheerly-avatar"><img src="https://github.com/shadcn.png" alt="shadcn" /></div>
+          <div className="sheerly-avatar"><span className="sheerly-avatar-fallback">CN</span></div>
+          <div className="sheerly-avatar"><span className="sheerly-avatar-fallback">JD</span></div>
+          <span className="sheerly-avatar-group-count">+5</span>
+        </div>
       </div>
     )
   },
@@ -1177,6 +1195,9 @@ const card: Component = {
         <div className="sheerly-card-header" data-border={s.borderedHeader || undefined}>
           <h3 className="sheerly-card-title">{s.title}</h3>
           <p className="sheerly-card-description">{s.description}</p>
+          <div className="sheerly-card-action">
+            <button className="sheerly-button" data-variant="outline" data-size="sm">Manage</button>
+          </div>
         </div>
         <div className="sheerly-card-content">
           <p className="text-sm">Manage how you receive updates.</p>
@@ -2058,6 +2079,28 @@ const field: Component = {
           )}
           {invalid && <p className="sheerly-field-error" role="alert">{s.error}</p>}
         </div>
+        <div className="sheerly-field-separator"><span className="sheerly-field-separator-content">Notifications</span></div>
+        <fieldset className="sheerly-field-set">
+          <legend className="sheerly-field-legend" data-variant="label">Email preferences</legend>
+          <div className="sheerly-field" role="group" data-orientation="horizontal">
+            <input className="sheerly-checkbox" type="checkbox" id="field-demo-updates" defaultChecked />
+            <div className="sheerly-field-content">
+              <label className="sheerly-field-label" htmlFor="field-demo-updates">Product updates</label>
+              <p className="sheerly-field-description">New features and fixes.</p>
+            </div>
+          </div>
+          <div className="sheerly-field" role="group">
+            <p className="sheerly-field-title">Digest frequency</p>
+            <div className="sheerly-radio-group">
+              <label className="flex items-center gap-2 text-sm">
+                <input className="sheerly-radio" type="radio" name="field-demo-digest" defaultChecked />Daily
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input className="sheerly-radio" type="radio" name="field-demo-digest" />Weekly
+              </label>
+            </div>
+          </div>
+        </fieldset>
       </div>
     )
   },
@@ -2230,20 +2273,29 @@ const inputGroup: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-input-group w-75" role="group" aria-invalid={s['aria-invalid']}>
-        <input
-          className="sheerly-input-group-input"
-          type="text"
-          value={s.value}
-          onChange={(e) => { s.value = e.target.value }}
-          placeholder={s.placeholder}
-          disabled={s.disabled}
-        />
-        <div className="sheerly-input-group-addon" role="group" data-align={s['data-align']}>
-          <span className="sheerly-input-group-text">https://</span>
+      <div className="flex flex-col gap-6">
+        <div className="sheerly-input-group w-75" role="group" aria-invalid={s['aria-invalid']}>
+          <input
+            className="sheerly-input-group-input"
+            type="text"
+            value={s.value}
+            onChange={(e) => { s.value = e.target.value }}
+            placeholder={s.placeholder}
+            disabled={s.disabled}
+          />
+          <div className="sheerly-input-group-addon" role="group" data-align={s['data-align']}>
+            <span className="sheerly-input-group-text">https://</span>
+          </div>
+          <div className="sheerly-input-group-addon" role="group" data-align="inline-end">
+            <button className="sheerly-input-group-button" type="button">Go</button>
+          </div>
         </div>
-        <div className="sheerly-input-group-addon" role="group" data-align="inline-end">
-          <button className="sheerly-input-group-button" type="button">Go</button>
+        <div className="sheerly-input-group w-75" role="group">
+          <textarea className="sheerly-input-group-textarea" defaultValue="Sheerly makes forms easy." aria-label="Comment" />
+          <div className="sheerly-input-group-addon" role="group" data-align="block-end">
+            <span className="sheerly-input-group-text">Markdown supported</span>
+            <span className="sheerly-kbd ml-auto">⌘↵</span>
+          </div>
         </div>
       </div>
     )
@@ -2284,7 +2336,7 @@ const sidebar: Component = {
         className="sheerly-sidebar-wrapper"
         style={{
           minHeight: 0,
-          height: 340,
+          height: 460,
           overflow: 'hidden',
           border: '1px solid var(--sheerly-border)',
           borderRadius: 'var(--sheerly-radius-lg)',
@@ -2338,6 +2390,29 @@ const sidebar: Component = {
                       <InboxIcon />
                       <span>Settings</span>
                     </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="sheerly-sidebar-separator" role="separator" />
+            <div className="sheerly-sidebar-group">
+              <p className="sheerly-sidebar-group-label">Projects</p>
+              <button className="sheerly-sidebar-group-action" aria-label="Add project" />
+              <div className="sheerly-sidebar-group-content">
+                <ul className="sheerly-sidebar-menu">
+                  <li className="sheerly-sidebar-menu-item">
+                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                      <InboxIcon />
+                      <span>Design system</span>
+                    </a>
+                    <ul className="sheerly-sidebar-menu-sub">
+                      <li className="sheerly-sidebar-menu-sub-item">
+                        <a className="sheerly-sidebar-menu-sub-button" href="#">Components</a>
+                      </li>
+                      <li className="sheerly-sidebar-menu-sub-item">
+                        <a className="sheerly-sidebar-menu-sub-button" href="#">Tokens</a>
+                      </li>
+                    </ul>
                   </li>
                 </ul>
               </div>

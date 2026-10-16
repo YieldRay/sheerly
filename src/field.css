@@ -182,6 +182,7 @@
   color: var(--sheerly-foreground);
   user-select: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   /* Muted when a preceding sibling control is disabled */
   :disabled ~ & {
@@ -265,6 +266,7 @@
   & a {
     text-decoration: underline;
     text-underline-offset: 4px;
+    -webkit-tap-highlight-color: transparent;
 
     &:hover {
       color: var(--sheerly-primary);

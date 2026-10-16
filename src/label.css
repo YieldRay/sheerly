@@ -10,6 +10,7 @@
   color: var(--sheerly-foreground);
   user-select: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   &[data-disabled="true"] {
     color: var(--sheerly-muted-foreground);
