@@ -10,7 +10,7 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - Component geometry (paddings, gaps, control heights) is `calc(var(--sheerly-spacing) * N)`; components never hardcode a font stack. Floating layers are borderless: outer `foreground/10%` ring (Tailwind `ring-1`, never `inset`) + `--sheerly-shadow-md` (submenus and sheets use `-lg`), small lifts `--sheerly-shadow-sm`/`-xs`.
 - `src/root.{theme}.css` — optional theme overrides. Consumers import them **after** `index.css`; they redefine tokens for `:root`/`.dark` across every aspect: fonts, letter-spacing, spacing, radius, shadow params, charts, colors.
 - `src/{component}.css` + `src/{component}.tsx` — colocated pair per component. Barrels: `src/index.css` (CSS), `src/index.ts` (React).
-- `src/utils/` — `cn.ts` (class join), `polymorphic.ts` (`PolymorphicProps`), `position-area.ts` (`PositionArea`, the CSS `<position-area>` grammar), `cssvar.ts` (`useCSSVar`, the library's one React hook).
+- `src/utils/` — `cn.ts` (class join), `polymorphic.ts` (`PolymorphicProps`), `position-area.ts` (`PositionArea`, the CSS `<position-area>` grammar).
 - `src/types.d.ts` — the one ambient file typing cutting-edge HTML for React (`interestfor`, `popover="hint"`, `command`/`commandfor`, `closedby`, `<selectedcontent>`). Shared with `docs/`.
 - `index.html`, `show-case.html` (static, no React), `style.html` (live token reference); `vite.config` globs `**/*.html`.
 
@@ -21,7 +21,7 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - State from **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`); `[data-state]`/`aria-*` accepted as aliases where shadcn uses them.
 - Icons are **embedded in CSS** as a masked `::before`/`::after` — never an `<svg>` child. Conditional glyphs key off `:empty`, so children override them.
 - Floating layers use the **popover API + anchor positioning**, never JS: `popover="hint"` + `interestfor` for hover, `popover` + invoker commands for click. The wrapper declares `anchor-name` + `anchor-scope` as **`--sheerly-anchor-{component}`**; a unique inline `anchor-name` needs no wrapper (flat tooltip demo in the registry).
-- Placement via `--sheerly-position-area`, which the four wrappers that read it expose as a prop typed `PositionArea`; the trigger↔content gap is the shared `--sheerly-side-offset` var.
+- Placement via the `--sheerly-position-area` inline var — consumers set it through `style` (csstype has no `--*` keys, so the literal needs an `as CSSProperties` cast); the trigger↔content gap is the shared `--sheerly-side-offset` var.
 - State aliases accepted alongside native selectors: `aria-invalid` = destructive border + ring, `aria-expanded` = pressed look on buttons, `aria-disabled` = disabled. `data-icon="inline-start" | "inline-end"` on an `<svg>` child tightens the padding on that side.
 - Interactive classes (anything styling `:focus-visible`) carry `-webkit-tap-highlight-color: transparent` on their own selector — the focus ring replaces the tap flash. Never set it globally (`:root`/`html`/`body`): the library's only global output is tokens.
 - Visuals track **shadcn Nova**: oklch semantic tokens, focus = ring border + `0 0 0 3px ring/50%`, no shadows on controls (cards ring instead), destructive is tinted not solid. Token set in `src/root.css`. Where dark mode needs more than the token swap (active fills, switch thumbs, tinted variants), the override lives in a `.dark &` block at the end of the component's CSS.
@@ -29,7 +29,7 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 
 ## React wrappers
 
-Thin and **hookless** — no state, refs or effects. A wrapper adds a class and types, nothing else. The one exception is a floating-layer content (`TooltipContent`, `PopoverContent`, `HoverCardContent`, `DropdownMenuContent`): it takes `--sheerly-position-area` typed `PositionArea` and passes it to `useCSSVar`, which writes the inline var and returns the ref the wrapper attaches.
+Thin and **hookless** — no state, refs or effects. A wrapper adds a class and types, nothing else.
 
 ```tsx
 export type XProps<T extends ElementType = 'div'> = PolymorphicProps<T, { 'data-variant'?: 'line' }>

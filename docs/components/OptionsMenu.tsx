@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -58,7 +59,12 @@ export function OptionsMenu({
       </IconButton>
       {/* Right-aligned under the gear (span-inline-start hugs the trigger's
           inline-end edge). */}
-      <DropdownMenuContent id="docs-options" popover="" role="menu" {...{ '--sheerly-position-area': 'block-end span-inline-start' } as const}>
+      <DropdownMenuContent
+        id="docs-options"
+        popover=""
+        role="menu"
+        style={{ '--sheerly-position-area': 'block-end span-inline-start' } as CSSProperties}
+      >
         <DropdownMenuGroup role="group">
           <DropdownMenuCheckboxItem>
             <input type="checkbox" checked={dark} onChange={(e) => onToggleDark(e.target.checked)} />

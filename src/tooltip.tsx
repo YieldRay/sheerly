@@ -1,8 +1,6 @@
 import type { ElementType } from 'react'
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
-import type { PositionArea } from './utils/position-area'
-import { useCSSVar } from './utils/cssvar'
 
 export type TooltipProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
@@ -24,21 +22,14 @@ export function Tooltip<T extends ElementType = 'span'>({
   return <Tag className={cn('sheerly-tooltip', className)} {...props} />
 }
 
-export type TooltipContentProps<T extends ElementType = 'span'> = PolymorphicProps<
-  T,
-  {
-    '--sheerly-position-area'?: PositionArea
-  }
->
+export type TooltipContentProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
 /** The floating label. Give it `popover="hint"` and an `id` matched by the trigger's `interestfor`. */
 export function TooltipContent<T extends ElementType = 'span'>({
   as,
   className,
-  '--sheerly-position-area': positionArea,
   ...props
 }: TooltipContentProps<T>) {
   const Tag = as ?? 'span'
-  const { ref } = useCSSVar<HTMLSpanElement>('--sheerly-position-area', positionArea)
-  return <Tag className={cn('sheerly-tooltip-content', className)} ref={ref} {...props} />
+  return <Tag className={cn('sheerly-tooltip-content', className)} {...props} />
 }

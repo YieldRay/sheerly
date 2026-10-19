@@ -8,7 +8,9 @@ export type AlertProps<T extends ElementType = 'div'> = PolymorphicProps<
 >
 
 /**
- * A callout. The leading icon is embedded in CSS and swaps per `data-variant`.
+ * A callout. The leading icon is embedded in CSS and swaps per `data-variant`;
+ * an <AlertIcon> child replaces it (the builtin only shows when no custom
+ * icon is present).
  *
  * Polymorphic: pass `as` to change the rendered tag (defaults to `div`).
  *
@@ -26,6 +28,30 @@ export function Alert<T extends ElementType = 'div'>({
   const Tag = as ?? 'div'
   return (
     <Tag role="alert" className={cn('sheerly-alert', className)} {...props} />
+  )
+}
+
+export type AlertIconProps<T extends ElementType = 'span'> = PolymorphicProps<T>
+
+/**
+ * Custom leading icon — its presence suppresses the CSS-embedded glyph.
+ * Decorative by default (`aria-hidden`).
+ *
+ * Polymorphic: pass `as` to change the rendered tag (defaults to `span`,
+ * e.g. `as={SomeIcon}` or `as="svg"`).
+ */
+export function AlertIcon<T extends ElementType = 'span'>({
+  as,
+  className,
+  ...props
+}: AlertIconProps<T>) {
+  const Tag = as ?? 'span'
+  return (
+    <Tag
+      aria-hidden="true"
+      className={cn('sheerly-alert-icon', className)}
+      {...props}
+    />
   )
 }
 

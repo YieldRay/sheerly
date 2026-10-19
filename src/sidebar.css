@@ -92,8 +92,7 @@
  * data-variant="outline" gives a -menu-button a bordered surface.
  * data-show-on-hover on a -menu-action reveals it on item hover/focus only.
  * data-side="right" moves the panel border to the inline-start edge (place
- * the aside after the inset in DOM). Widths are themable via
- * --sheerly-sidebar-width / --sheerly-sidebar-width-icon on the wrapper.
+ * the aside after the inset in DOM).
  *
  * Embedding in a fixed-height box (docs demos): override the wrapper
  * min-height and the panel height inline (min-height: 0; height: 100%).
@@ -105,9 +104,6 @@
  */
 
 .sheerly-sidebar-wrapper {
-  --sheerly-sidebar-width: calc(var(--sheerly-spacing) * 64);
-  --sheerly-sidebar-width-icon: calc(var(--sheerly-spacing) * 12);
-
   display: flex;
   width: 100%;
   min-height: 100svh;
@@ -140,7 +136,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: var(--sheerly-sidebar-width);
+  width: calc(var(--sheerly-spacing) * 64);
   height: 100svh;
   background-color: var(--sheerly-sidebar);
   color: var(--sheerly-sidebar-foreground);
@@ -644,7 +640,7 @@
 /* The toggle-state checkbox is the wrapper's first child with the panel right
    after it, so `:checked + .sheerly-sidebar` gates every collapsed rule. */
 .sheerly-sidebar-toggle-state:checked + .sheerly-sidebar {
-  width: var(--sheerly-sidebar-width-icon);
+  width: calc(var(--sheerly-spacing) * 12);
 
   & .sheerly-sidebar-content {
     overflow: hidden;

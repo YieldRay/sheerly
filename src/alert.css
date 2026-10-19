@@ -1,13 +1,21 @@
 /*
  * Alert — a callout for user attention. <div role="alert">
  * The leading icon is embedded in CSS (via a masked ::before) and swaps
- * per variant, so no <svg> child is required.
+ * per variant, so no <svg> child is required. A direct child with
+ * .sheerly-alert-icon replaces it: the embedded glyph drops out and the
+ * child takes over the icon track — omit it to fall back to the builtin.
  *
  * Usage:
  *   <div class="sheerly-alert" role="alert">
  *     <div class="sheerly-alert-title">Payment successful</div>
  *     <div class="sheerly-alert-description">Your payment has been processed.</div>
  *     <div class="sheerly-alert-action"><button class="sheerly-button">Undo</button></div>
+ *   </div>
+ *
+ * Custom icon (class on the icon itself or a wrapper around it):
+ *   <div class="sheerly-alert" role="alert">
+ *     <svg class="sheerly-alert-icon" aria-hidden="true">…</svg>
+ *     <div class="sheerly-alert-title">New message</div>
  *   </div>
  *
  * Variants (data-variant): default | destructive | success | info | warning
@@ -29,8 +37,10 @@
   line-height: 20px;
   text-align: left;
 
-  /* Embedded leading icon (default: info) — spans both text rows. */
-  &::before {
+  /* Embedded leading icon (default: info) — spans both text rows. A custom
+     .sheerly-alert-icon child suppresses it (variants only swap mask-image,
+     which is inert once content drops out). */
+  &:not(:has(> .sheerly-alert-icon))::before {
     content: "";
     grid-row: 1 / span 2;
     align-self: start;
@@ -104,6 +114,24 @@
 
   &[data-variant="info"] {
     color: oklch(0.488 0.243 264.38);
+  }
+}
+
+/* Custom leading icon — mirrors the embedded glyph's track and metrics, so
+   the two are visually interchangeable. Wins grid-column over the `> *`
+   catch-all via the two-class specificity. */
+.sheerly-alert > .sheerly-alert-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  translate: 0 2px;
+  width: calc(var(--sheerly-spacing) * 4);
+  height: calc(var(--sheerly-spacing) * 4);
+
+  /* Wrapper usage: the icon inside fills the slot. */
+  & svg {
+    width: 100%;
+    height: 100%;
   }
 }
 

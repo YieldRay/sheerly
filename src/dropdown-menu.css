@@ -67,7 +67,6 @@
      closed, so a closed (esp. sub-)menu can't float over and block clicks. */
   flex-direction: column;
   min-width: calc(var(--sheerly-spacing) * 32);
-  max-height: var(--sheerly-dropdown-menu-max-height, auto);
   padding: var(--sheerly-spacing);
   border: none;
   border-radius: var(--sheerly-radius-lg);

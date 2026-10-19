@@ -410,7 +410,7 @@ const alert: Component = {
   slug: 'alert',
   name: 'Alert',
   description:
-    'A callout for user attention. The leading icon is embedded in CSS and swaps per variant.',
+    'A callout for user attention. The leading icon is embedded in CSS and swaps per variant; a custom icon child replaces it.',
   controls: [
     { key: 'title', label: 'Title', type: 'text', default: 'Heads up!' },
     {
@@ -429,13 +429,16 @@ const alert: Component = {
         { label: 'Destructive', value: 'destructive' },
       ],
     },
+    { key: 'icon', label: 'Custom icon', type: 'boolean' },
   ],
   props: [
     { name: 'data-variant', type: '"default" | "info" | "success" | "warning" | "destructive"', default: '"default"', desc: 'Color variant; also swaps the embedded icon.' },
+    { name: 'sheerly-alert-icon', type: 'class', default: NONE, desc: 'On a direct-child icon: replaces the embedded glyph.' },
   ],
   render(s) {
     return (
       <div className="sheerly-alert" role="alert" data-variant={s['data-variant']}>
+        {s.icon && <InboxIcon className="sheerly-alert-icon" aria-hidden="true" />}
         <div className="sheerly-alert-title">{s.title}</div>
         <div className="sheerly-alert-description">{s.description}</div>
         <div className="sheerly-alert-action">
@@ -2320,8 +2323,6 @@ const sidebar: Component = {
   ],
   props: [
     { name: 'checked', type: 'boolean', default: NONE, desc: 'On .sheerly-sidebar-toggle-state: collapses the panel to the icon rail.' },
-    { name: '--sheerly-sidebar-width', type: 'string', default: '"16rem"', desc: 'CSS var on the wrapper: expanded panel width.' },
-    { name: '--sheerly-sidebar-width-icon', type: 'string', default: '"3rem"', desc: 'CSS var on the wrapper: collapsed rail width.' },
     { name: 'data-side', type: '"left" | "right"', default: '"left"', desc: 'Panel border edge; right also expects the panel after the inset in DOM.' },
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'On .sheerly-sidebar-menu-button: row height 28 / 32 / 48px.' },
     { name: 'data-variant', type: '"outline"', default: UNSET, desc: 'On .sheerly-sidebar-menu-button: bordered surface.' },
