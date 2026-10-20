@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@vortexlabs/kirari/theme.css";
 
 /* matches Sheerly's dark-mode convention */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -37,30 +38,54 @@ body,
 
 /* ---------- Kept CSS bits (not expressible / not worth expressing in utilities) ---------- */
 
-/* Syntax-highlight token colors for the code snippet. These are applied to
-   spans injected via dangerouslySetInnerHTML, so they can't carry className. */
-.tok-tag {
-  color: oklch(0.55 0.2 264);
+/* Kirari token colors use Sheerly's semantic palette and follow the docs theme. */
+.kirari {
+  color: var(--sheerly-foreground);
+  background: var(--sheerly-sidebar);
 }
 
-.tok-attr {
-  color: oklch(0.6 0.14 40);
+.kirari-text,
+.kirari-variable {
+  color: var(--sheerly-foreground);
 }
 
-.tok-str {
-  color: oklch(0.52 0.16 150);
+.kirari-keyword,
+.kirari-type,
+.kirari-tag {
+  color: var(--sheerly-primary);
 }
 
-.dark .tok-tag {
-  color: oklch(0.78 0.13 264);
+.kirari-property,
+.kirari-attribute {
+  color: var(--sheerly-accent-foreground);
 }
 
-.dark .tok-attr {
-  color: oklch(0.82 0.11 60);
+.kirari-function {
+  color: var(--sheerly-chart-1);
 }
 
-.dark .tok-str {
-  color: oklch(0.78 0.13 150);
+.kirari-string,
+.kirari-inserted {
+  color: var(--sheerly-chart-2);
+}
+
+.kirari-number,
+.kirari-boolean,
+.kirari-null,
+.kirari-entity {
+  color: var(--sheerly-chart-3);
+}
+
+.kirari-comment {
+  color: var(--sheerly-muted-foreground);
+}
+
+.kirari-operator {
+  color: var(--sheerly-destructive);
+}
+
+.kirari-punctuation {
+  color: var(--sheerly-muted-foreground);
 }
 
 /* Select control — reuses the Sheerly customizable <select> but styled bare to

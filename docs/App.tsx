@@ -216,6 +216,7 @@ export function App() {
         <CodePanel
           filename={`${active.slug}.${lang === 'html' ? 'html' : 'tsx'}`}
           snippet={snippet}
+          lang={lang}
           copied={copied}
           onCopy={copy}
         />

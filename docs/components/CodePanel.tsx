@@ -1,4 +1,6 @@
-import { highlight } from '../lib/snippet.ts'
+import { Code } from '@vortexlabs/kirari-react'
+import { html } from '@vortexlabs/kirari/languages/html'
+import { tsx } from '@vortexlabs/kirari/languages/tsx'
 import { CopyIcon } from './icons.tsx'
 
 export type SnippetLang = 'html' | 'react'
@@ -7,11 +9,13 @@ export type SnippetLang = 'html' | 'react'
 export function CodePanel({
   filename,
   snippet,
+  lang,
   copied,
   onCopy,
 }: {
   filename: string
   snippet: string
+  lang: SnippetLang
   copied: boolean
   onCopy: () => void
 }) {
@@ -27,9 +31,12 @@ export function CodePanel({
           {copied ? 'Copied' : 'Copy snippet'}
         </button>
       </div>
-      <pre className="max-h-[33vh] overflow-auto px-[18px] py-4">
-        <code className="whitespace-pre font-mono text-[13px] leading-5 text-foreground" dangerouslySetInnerHTML={{ __html: highlight(snippet) }} />
-      </pre>
+      <Code
+        className="max-h-[33vh] overflow-auto px-[18px] py-4 font-mono text-[13px] leading-5"
+        language={lang === 'html' ? html : tsx}
+      >
+        {snippet}
+      </Code>
     </div>
   )
 }

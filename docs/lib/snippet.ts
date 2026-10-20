@@ -286,12 +286,3 @@ export async function toReactSnippet(container: HTMLElement, sheerlyOnly: boolea
     .filter(Boolean)
     .join('\n')
 }
-
-export function highlight(code: string): string {
-  const esc = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  return esc
-    .replace(/([\w-]+)=(&quot;|")(.*?)(&quot;|")/g, (_m, name, q1, val, q2) =>
-      `<span class="tok-attr">${name}</span>=<span class="tok-str">${q1}${val}${q2}</span>`,
-    )
-    .replace(/(&lt;\/?)([\w-]+)/g, `$1<span class="tok-tag">$2</span>`)
-}
