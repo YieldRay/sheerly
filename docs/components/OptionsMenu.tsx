@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import {
+  Button,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -11,7 +12,6 @@ import {
   DropdownMenuSubTrigger,
 } from '../../src/index'
 import { type SnippetLang } from './CodePanel.tsx'
-import { IconButton } from './IconButton.tsx'
 import { SettingsIcon } from './icons.tsx'
 
 // The theme list is read live from the theme stylesheets declared in
@@ -54,9 +54,9 @@ export function OptionsMenu({
 }) {
   return (
     <DropdownMenu className={className}>
-      <IconButton commandfor="docs-options" command="toggle-popover" aria-haspopup="menu" label="Options">
+      <Button type="button" data-variant="ghost" data-size="icon-sm" commandfor="docs-options" command="toggle-popover" aria-haspopup="menu" aria-label="Options">
         <SettingsIcon />
-      </IconButton>
+      </Button>
       {/* Right-aligned under the gear (span-inline-start hugs the trigger's
           inline-end edge). */}
       <DropdownMenuContent

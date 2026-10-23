@@ -1,3 +1,4 @@
+import { Sidebar as SheerlySidebar, SidebarContent, SidebarFooter, SidebarHeader } from '../../src/index'
 import { type Component } from '../registry.tsx'
 import { Logo } from './icons.tsx'
 import { NavList } from './NavList.tsx'
@@ -13,13 +14,19 @@ export function Sidebar({
   onSelect: (slug: string) => void
 }) {
   return (
-    <aside className="flex flex-col overflow-y-auto border-r border-border px-5 py-[22px] max-[1100px]:hidden">
-      <a href="../" className="mb-7 text-foreground"><Logo /></a>
-      <NavList components={components} activeSlug={activeSlug} onSelect={onSelect} />
-      <p className="mt-6 text-xs leading-[18px] text-muted-foreground/60">
-        Sheerly Docs<br />
-        A CSS-only component library.
-      </p>
-    </aside>
+    <SheerlySidebar className="docs-sidebar">
+      <SidebarHeader>
+        <a href="../" aria-label="Sheerly home" className="text-foreground"><Logo /></a>
+      </SidebarHeader>
+      <SidebarContent className="sheerly-scrollbar">
+        <NavList components={components} activeSlug={activeSlug} onSelect={onSelect} />
+      </SidebarContent>
+      <SidebarFooter>
+        <p className="text-xs leading-[18px] text-muted-foreground">
+          Sheerly Docs<br />
+          A CSS-only component library.
+        </p>
+      </SidebarFooter>
+    </SheerlySidebar>
   )
 }

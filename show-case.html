@@ -2143,7 +2143,7 @@
         // Reflect the prefs the head script already applied into the controls.
         try {
           var storedTheme = localStorage.getItem('sheerly-theme');
-          if (storedTheme) themeSelect.value = storedTheme;
+          themeSelect.value = Array.from(themeSelect.options).some(function (option) { return option.value === storedTheme; }) ? storedTheme : 'default';
         } catch (e) { /* storage unavailable */ }
         darkToggle.setAttribute('aria-pressed', String(root.classList.contains('dark')));
 
@@ -2156,6 +2156,19 @@
           var dark = root.classList.toggle('dark');
           darkToggle.setAttribute('aria-pressed', String(dark));
           try { localStorage.setItem('sheerly-dark', dark ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+        });
+
+        window.addEventListener('storage', function (event) {
+          if (event.key !== null && event.key !== 'sheerly-theme' && event.key !== 'sheerly-dark') return;
+          try {
+            if (event.storageArea !== localStorage) return;
+            var storedTheme = localStorage.getItem('sheerly-theme');
+            themeSelect.value = Array.from(themeSelect.options).some(function (option) { return option.value === storedTheme; }) ? storedTheme : 'default';
+            applyTheme(themeSelect.value);
+            var dark = localStorage.getItem('sheerly-dark') === '1';
+            root.classList.toggle('dark', dark);
+            darkToggle.setAttribute('aria-pressed', String(dark));
+          } catch (e) { /* storage unavailable */ }
         });
       })();
     </script>

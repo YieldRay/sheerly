@@ -1,5 +1,5 @@
+import { Button } from '../../src/index'
 import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from './icons.tsx'
-import { IconButton } from './IconButton.tsx'
 import { type SnippetLang } from './CodePanel.tsx'
 import { OptionsMenu } from './OptionsMenu.tsx'
 
@@ -10,7 +10,6 @@ import { OptionsMenu } from './OptionsMenu.tsx'
  */
 export function Topbar({
   title,
-  onOpenDrawer,
   onPrev,
   onNext,
   dark,
@@ -23,7 +22,6 @@ export function Topbar({
   onToggleSheerlyOnly,
 }: {
   title: string
-  onOpenDrawer: () => void
   onPrev: () => void
   onNext: () => void
   dark: boolean
@@ -38,12 +36,16 @@ export function Topbar({
   return (
     <div className="flex min-h-[60px] shrink-0 items-center gap-x-4 px-7 py-4 max-[900px]:px-5">
       {/* Hamburger opens the component nav drawer (sidebar hidden / medium + compact). */}
-      <IconButton className="hidden max-[1100px]:inline-flex" onClick={onOpenDrawer} label="Open navigation">
+      <Button type="button" data-variant="ghost" data-size="icon-sm" className="docs-nav-trigger" commandfor="docs-navigation" command="show-modal" aria-haspopup="dialog" aria-label="Open navigation">
         <MenuIcon />
-      </IconButton>
+      </Button>
       <div className="flex gap-1.5">
-        <IconButton onClick={onPrev} label="Previous"><ChevronLeftIcon /></IconButton>
-        <IconButton onClick={onNext} label="Next"><ChevronRightIcon /></IconButton>
+        <Button type="button" data-variant="ghost" data-size="icon-sm" onClick={onPrev} aria-label="Previous">
+          <ChevronLeftIcon />
+        </Button>
+        <Button type="button" data-variant="ghost" data-size="icon-sm" onClick={onNext} aria-label="Next">
+          <ChevronRightIcon />
+        </Button>
       </div>
       <span className="text-sm font-medium text-muted-foreground max-[900px]:hidden">{title}</span>
 

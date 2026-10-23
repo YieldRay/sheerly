@@ -5,6 +5,11 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>sheerly — design tokens</title>
+    <script>
+      try {
+        document.documentElement.classList.toggle('dark', localStorage.getItem('sheerly-dark') === '1');
+      } catch (e) { /* storage unavailable */ }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -663,19 +668,39 @@
       refreshValues();
 
       const toggle = document.getElementById("dark-toggle");
+      toggle.checked = root.classList.contains("dark");
       toggle.addEventListener("change", () => {
         root.classList.toggle("dark", toggle.checked);
+        try { localStorage.setItem("sheerly-dark", toggle.checked ? "1" : "0"); } catch (e) { /* storage unavailable */ }
         refreshValues();
       });
 
       const themeSelect = document.getElementById("theme-select");
-      themeSelect.value = localStorage.getItem("sheerly-theme") ?? "default";
+      try {
+        const storedTheme = localStorage.getItem("sheerly-theme");
+        themeSelect.value = Array.from(themeSelect.options).some((option) => option.value === storedTheme) ? storedTheme : "default";
+      } catch (e) { /* storage unavailable */ }
       themeSelect.addEventListener("change", () => {
         document.querySelectorAll("link[data-theme-name]").forEach((link) => {
           link.disabled = link.dataset.themeName !== themeSelect.value;
         });
-        localStorage.setItem("sheerly-theme", themeSelect.value);
+        try { localStorage.setItem("sheerly-theme", themeSelect.value); } catch (e) { /* storage unavailable */ }
         refreshValues();
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key !== null && event.key !== "sheerly-theme" && event.key !== "sheerly-dark") return;
+        try {
+          if (event.storageArea !== localStorage) return;
+          const storedTheme = localStorage.getItem("sheerly-theme");
+          themeSelect.value = Array.from(themeSelect.options).some((option) => option.value === storedTheme) ? storedTheme : "default";
+          document.querySelectorAll("link[data-theme-name]").forEach((link) => {
+            link.disabled = link.dataset.themeName !== themeSelect.value;
+          });
+          toggle.checked = localStorage.getItem("sheerly-dark") === "1";
+          root.classList.toggle("dark", toggle.checked);
+          refreshValues();
+        } catch (e) { /* storage unavailable */ }
       });
     </script>
   </body>

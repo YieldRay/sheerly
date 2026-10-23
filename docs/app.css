@@ -1,5 +1,9 @@
+@layer theme, base, sheerly, components, utilities;
+
 @import "tailwindcss";
-@import "@vortexlabs/kirari/theme.css";
+@import "../src/index.css" layer(sheerly);
+@import "./reset.css" layer(base);
+@import "@vortexlabs/kirari/theme.css" layer(components);
 
 /* matches Sheerly's dark-mode convention */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -29,88 +33,208 @@
   --font-mono: var(--sheerly-font-mono);
 }
 
-html,
-body,
-#root {
-  height: 100%;
-}
+@layer components {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
 
 
-/* ---------- Kept CSS bits (not expressible / not worth expressing in utilities) ---------- */
+  /* Docs-specific layout around the library components. */
+  .docs-sidebar {
+    position: static;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
 
-/* Kirari token colors use Sheerly's semantic palette and follow the docs theme. */
-.kirari {
-  color: var(--sheerly-foreground);
-  background: var(--sheerly-sidebar);
-}
+    & > .sheerly-sidebar-header {
+      padding: calc(var(--sheerly-spacing) * 5);
+    }
 
-.kirari-text,
-.kirari-variable {
-  color: var(--sheerly-foreground);
-}
+    & > .sheerly-sidebar-content {
+      padding-inline: calc(var(--sheerly-spacing) * 3);
+    }
 
-.kirari-keyword,
-.kirari-type,
-.kirari-tag {
-  color: var(--sheerly-primary);
-}
+    & > .sheerly-sidebar-footer {
+      padding: calc(var(--sheerly-spacing) * 5);
+    }
+  }
 
-.kirari-property,
-.kirari-attribute {
-  color: var(--sheerly-accent-foreground);
-}
+  .docs-drawer[data-side="left"] {
+    max-width: min(calc(var(--sheerly-spacing) * 65), 82vw);
+  }
 
-.kirari-function {
-  color: var(--sheerly-chart-1);
-}
+  .docs-nav-list {
+    & .sheerly-sidebar-menu {
+      gap: calc(var(--sheerly-spacing) * 0.5);
+    }
 
-.kirari-string,
-.kirari-inserted {
-  color: var(--sheerly-chart-2);
-}
+    & .sheerly-sidebar-menu-button {
+      height: auto;
+      padding: 0;
+      background-color: transparent;
+      color: oklch(from var(--sheerly-muted-foreground) l c h / 60%);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 26px;
 
-.kirari-number,
-.kirari-boolean,
-.kirari-null,
-.kirari-entity {
-  color: var(--sheerly-chart-3);
-}
+      &:hover {
+        color: var(--sheerly-muted-foreground);
+      }
 
-.kirari-comment {
-  color: var(--sheerly-muted-foreground);
-}
+      &[aria-current="page"] {
+        color: var(--sheerly-foreground);
+        font-weight: 500;
+      }
+    }
+  }
 
-.kirari-operator {
-  color: var(--sheerly-destructive);
-}
+  .docs-control {
+    width: min(calc(var(--sheerly-spacing) * 38), 50%);
+    min-width: 0;
+    flex-shrink: 0;
+  }
 
-.kirari-punctuation {
-  color: var(--sheerly-muted-foreground);
-}
+  /* Bare trigger; the customizable picker keeps its component styling. */
+  .ctl-select.sheerly-select {
+    border: none;
+    background: transparent;
+    padding: 0;
+    height: auto;
+    gap: 4px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sheerly-foreground);
+  }
 
-/* Select control — reuses the Sheerly customizable <select> but styled bare to
-   match the docs panel. The ::picker-icon pseudo-element can't be targeted with
-   Tailwind utilities. */
-.ctl-select.sheerly-select {
-  border: none;
-  background: transparent;
-  padding: 0;
-  height: auto;
-  gap: 4px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--sheerly-foreground);
-}
+  .ctl-select.sheerly-select:focus-visible {
+    border: none;
+    box-shadow: none;
+    outline: none;
+  }
 
-.ctl-select.sheerly-select:focus-visible {
-  border: none;
-  box-shadow: none;
-  outline: none;
-}
+  .ctl-select.sheerly-select::picker-icon {
+    color: var(--sheerly-muted-foreground);
+    width: 12px;
+    height: 12px;
+  }
 
-.ctl-select.sheerly-select::picker-icon {
-  color: var(--sheerly-muted-foreground);
-  width: 12px;
-  height: 12px;
+  .docs-controls > .sheerly-field,
+  .docs-props-table.sheerly-table :is(th, td) {
+    padding: calc(var(--sheerly-spacing) * 3) calc(var(--sheerly-spacing) * 2);
+  }
+
+  .docs-controls {
+    gap: 0;
+  }
+
+  .docs-code-panel {
+    background-color: var(--sheerly-sidebar);
+    gap: 0;
+    padding-block: 0;
+
+    & > .sheerly-card-header {
+      align-items: center;
+      padding: calc(var(--sheerly-spacing) * 2);
+    }
+
+    & > .sheerly-card-content {
+      padding: calc(var(--sheerly-spacing) * 2);
+    }
+
+    & .sheerly-card-action {
+      align-self: center;
+    }
+
+    & .sheerly-card-title {
+      font-family: var(--sheerly-font-mono);
+      font-size: 13px;
+    }
+  }
+
+  .docs-props-table {
+    font-size: 13px;
+
+    & th {
+      color: var(--sheerly-muted-foreground);
+      font-weight: 400;
+    }
+
+    & td {
+      vertical-align: top;
+    }
+
+    & td:not(:last-child) {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    & td:first-child {
+      min-width: calc(var(--sheerly-spacing) * 32);
+    }
+  }
+
+  @media (width > 1100px) {
+    .docs-nav-trigger {
+      display: none;
+    }
+  }
+
+  @media (width <= 1100px) {
+    .docs-sidebar {
+      display: none;
+    }
+  }
+
+  /* Kirari token colors use Sheerly's semantic palette and follow the docs theme. */
+  .kirari {
+    color: var(--sheerly-foreground);
+    background: var(--sheerly-sidebar);
+  }
+
+  .kirari-text,
+  .kirari-variable {
+    color: var(--sheerly-foreground);
+  }
+
+  .kirari-keyword,
+  .kirari-type,
+  .kirari-tag {
+    color: var(--sheerly-primary);
+  }
+
+  .kirari-property,
+  .kirari-attribute {
+    color: var(--sheerly-accent-foreground);
+  }
+
+  .kirari-function {
+    color: var(--sheerly-chart-1);
+  }
+
+  .kirari-string,
+  .kirari-inserted {
+    color: var(--sheerly-chart-2);
+  }
+
+  .kirari-number,
+  .kirari-boolean,
+  .kirari-null,
+  .kirari-entity {
+    color: var(--sheerly-chart-3);
+  }
+
+  .kirari-comment {
+    color: var(--sheerly-muted-foreground);
+  }
+
+  .kirari-operator {
+    color: var(--sheerly-destructive);
+  }
+
+  .kirari-punctuation {
+    color: var(--sheerly-muted-foreground);
+  }
 }

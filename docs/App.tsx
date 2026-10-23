@@ -24,14 +24,71 @@ const components: Component[] = Object.values(registry).filter(
 
 const SLUGS = components.map((c) => c.slug)
 
+function readTheme(value: string | null): string {
+  const available = Array.from(document.querySelectorAll<HTMLLinkElement>('link[data-theme-name]'))
+    .some((link) => link.dataset.themeName === value)
+  return value && available ? value : 'default'
+}
+
+function readFlag(value: string | null): boolean {
+  return value === '1'
+}
+
+function writeFlag(value: boolean): string {
+  return value ? '1' : '0'
+}
+
+function readLang(value: string | null): SnippetLang {
+  return value === 'react' ? 'react' : 'html'
+}
+
+function useStoredPreference<T>(
+  key: string,
+  fallback: T,
+  decode: (value: string | null) => T,
+  encode: (value: T) => string = String,
+): [T, (value: T) => void] {
+  const [value, setValue] = useState<T>(() => {
+    try {
+      return decode(localStorage.getItem(key))
+    } catch {
+      return fallback
+    }
+  })
+
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key !== key && event.key !== null) return
+      try {
+        if (event.storageArea === localStorage) setValue(decode(localStorage.getItem(key)))
+      } catch {
+        /* storage unavailable */
+      }
+    }
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [key, decode])
+
+  const update = useCallback((next: T) => {
+    setValue(next)
+    // Write only local changes; restoring or syncing must not overwrite another tab.
+    try {
+      localStorage.setItem(key, encode(next))
+    } catch {
+      /* storage unavailable */
+    }
+  }, [key, encode])
+
+  return [value, update]
+}
+
 export function App() {
-  const [dark, setDark] = useState(false)
-  const [theme, setTheme] = useState(() => localStorage.getItem('sheerly-theme') ?? 'default')
+  const [dark, setDark] = useStoredPreference('sheerly-dark', false, readFlag, writeFlag)
+  const [theme, setTheme] = useStoredPreference('sheerly-theme', 'default', readTheme)
   const [copied, setCopied] = useState(false)
   const [snippet, setSnippet] = useState('')
-  const [sheerlyOnly, setSheerlyOnly] = useState(false)
-  const [lang, setLang] = useState<SnippetLang>('html')
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [sheerlyOnly, setSheerlyOnly] = useStoredPreference('sheerly-only', false, readFlag, writeFlag)
+  const [lang, setLang] = useStoredPreference<SnippetLang>('sheerly-snippet-lang', 'html', readLang)
   const stageRef = useRef<HTMLDivElement>(null)
 
   // Active component synced to ?@=<slug>.
@@ -137,11 +194,6 @@ export function App() {
     document.querySelectorAll<HTMLLinkElement>('link[data-theme-name]').forEach((link) => {
       link.disabled = link.dataset.themeName !== theme
     })
-    try {
-      localStorage.setItem('sheerly-theme', theme)
-    } catch {
-      /* storage unavailable */
-    }
   }, [theme])
 
   // When the active component changes, clear the previous component's control
@@ -162,7 +214,6 @@ export function App() {
   const idx = components.findIndex((c) => c.slug === activeSlug)
   const select = (slug: string) => {
     setActiveSlug(slug)
-    setDrawerOpen(false)
   }
   const go = (delta: number) =>
     select(components[(idx + delta + components.length) % components.length].slug)
@@ -182,8 +233,6 @@ export function App() {
       />
 
       <Drawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
         components={components}
         activeSlug={activeSlug}
         onSelect={select}
@@ -195,7 +244,6 @@ export function App() {
       <main className="flex min-w-0 flex-col overflow-hidden max-[900px]:overflow-visible">
         <Topbar
           title={active.name}
-          onOpenDrawer={() => setDrawerOpen(true)}
           onPrev={() => go(-1)}
           onNext={() => go(1)}
           dark={dark}
@@ -208,7 +256,7 @@ export function App() {
           onToggleSheerlyOnly={setSheerlyOnly}
         />
 
-        <div className="flex-1 overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8">
+        <div className="sheerly-scrollbar flex-1 overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8">
           {/* Live preview: React renders the component's JSX here directly. */}
           <div className="min-h-full flex items-center justify-center"  ref={stageRef}>{node}</div>
         </div>
