@@ -21,6 +21,8 @@ export default defineConfig({
     react(),
     dts({
       include: ["src"],
+      copyDtsFiles: true,
+      clearPureImport: false,
       tsconfigPath: resolve(import.meta.dirname, "tsconfig.app.json"),
     }),
   ],

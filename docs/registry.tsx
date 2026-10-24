@@ -96,14 +96,6 @@ export interface Component {
   render: (s: StateProxy) => ReactNode
 }
 
-export function initialState(c: Component): State {
-  const s: State = {}
-  for (const ctl of c.controls) {
-    if (ctl.default !== undefined) s[ctl.key] = ctl.default
-  }
-  return s
-}
-
 // ---------- render helpers ----------
 
 // Placeholders for the props table's Default column.
@@ -234,9 +226,9 @@ const button: Component = {
       ],
     },
     {
-      key: 'data-rounded', label: 'Shape', type: 'select', default: 'square',
+      key: 'data-rounded', label: 'Shape', type: 'select',
       options: [
-        { label: 'Square', value: 'square' },
+        { label: 'Square', value: '' },
         { label: 'Rounded', value: 'full' },
       ],
     },
@@ -852,9 +844,9 @@ const tabs: Component = {
       ],
     },
     {
-      key: 'data-variant', label: 'Variant', type: 'select', default: 'default',
+      key: 'data-variant', label: 'Variant', type: 'select',
       options: [
-        { label: 'Default', value: 'default' },
+        { label: 'Default', value: '' },
         { label: 'Line', value: 'line' },
       ],
     },
@@ -867,7 +859,7 @@ const tabs: Component = {
     },
   ],
   props: [
-    { name: 'data-variant', type: '"default" | "line"', default: '"default"', desc: 'Variant (on the list).' },
+    { name: 'data-variant', type: '"line"', default: UNSET, desc: 'Variant (on the list); omit for the default style.' },
     { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Orientation (on the root); vertical stacks list and panels side by side.' },
     { name: 'aria-selected', type: '"true" | "false"', default: UNSET, desc: 'Marks the active trigger.' },
     { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables a trigger (alias of disabled).' },
@@ -1348,7 +1340,8 @@ const accordion: Component = {
   props: [
     { name: 'name', type: 'string', default: UNSET, desc: 'Shared name for exclusive open behaviour.' },
     { name: 'open', type: 'boolean', default: NONE, desc: 'Opens the item by default.' },
-    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables an item (on the summary).' },
+    { name: 'inert', type: 'boolean', default: NONE, desc: 'Disables pointer and keyboard activation (on the summary).' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disabled appearance only; use inert to prevent activation.' },
   ],
   render(s) {
     return (
@@ -1365,7 +1358,7 @@ const accordion: Component = {
           </div>
         </details>
         <details className="sheerly-accordion" name="faq">
-          <summary aria-disabled={s.disabled ? 'true' : undefined}>What is your return policy?</summary>
+          <summary inert={s.disabled} aria-disabled={s.disabled ? 'true' : undefined}>What is your return policy?</summary>
           <div className="sheerly-accordion-content">
             <p>We accept returns within 30 days of purchase.</p>
           </div>
@@ -1388,9 +1381,9 @@ const empty: Component = {
       default: "You haven't created any projects yet. Get started by creating your first project.",
     },
     {
-      key: 'data-variant', label: 'Variant', type: 'select', default: 'default',
+      key: 'data-variant', label: 'Variant', type: 'select',
       options: [
-        { label: 'Default', value: 'default' },
+        { label: 'Default', value: '' },
         { label: 'Outline', value: 'outline' },
       ],
     },
@@ -1989,7 +1982,8 @@ const collapsible: Component = {
   ],
   props: [
     { name: 'open', type: 'boolean', default: NONE, desc: 'Opens the panel by default.' },
-    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables the trigger (on the summary).' },
+    { name: 'inert', type: 'boolean', default: NONE, desc: 'Disables pointer and keyboard activation (on the summary).' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disabled appearance only; use inert to prevent activation.' },
   ],
   render(s) {
     return (
@@ -1998,7 +1992,7 @@ const collapsible: Component = {
         open={s.open}
         onToggle={(e) => { s.open = (e.currentTarget as HTMLDetailsElement).open }}
       >
-        <summary className="sheerly-collapsible-trigger flex items-center justify-between gap-4 py-2.5 text-sm font-medium" aria-disabled={s.disabled ? 'true' : undefined}>
+        <summary className="sheerly-collapsible-trigger flex items-center justify-between gap-4 py-2.5 text-sm font-medium" inert={s.disabled} aria-disabled={s.disabled ? 'true' : undefined}>
           {s.trigger}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 text-(--sheerly-muted-foreground)"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg>
         </summary>
@@ -2021,9 +2015,9 @@ const field: Component = {
     { key: 'error', label: 'Error text', type: 'text', default: 'Enter a valid email address.' },
     { key: 'value', label: 'Value', type: 'text' },
     {
-      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'vertical',
+      key: 'data-orientation', label: 'Orientation', type: 'select',
       options: [
-        { label: 'Vertical', value: 'vertical' },
+        { label: 'Vertical', value: '' },
         { label: 'Horizontal', value: 'horizontal' },
         { label: 'Responsive', value: 'responsive' },
       ],
@@ -2042,7 +2036,7 @@ const field: Component = {
   render(s) {
     const invalid = s['aria-invalid'] === 'true'
     // Horizontal and responsive share the content-column structure
-    const sideBySide = s['data-orientation'] !== 'vertical'
+    const sideBySide = s['data-orientation'] === 'horizontal' || s['data-orientation'] === 'responsive'
     // Responsive flips at a 28rem container — give it the full canvas width
     const responsive = s['data-orientation'] === 'responsive'
     const control = (
@@ -2297,7 +2291,7 @@ const inputGroup: Component = {
           <textarea className="sheerly-input-group-textarea" defaultValue="Sheerly makes forms easy." aria-label="Comment" />
           <div className="sheerly-input-group-addon" role="group" data-align="block-end">
             <span className="sheerly-input-group-text">Markdown supported</span>
-            <span className="sheerly-kbd ml-auto">⌘↵</span>
+            <kbd className="sheerly-kbd ml-auto">⌘↵</kbd>
           </div>
         </div>
       </div>

@@ -54,7 +54,7 @@
     background-color: var(--sheerly-foreground);
 
     &::before {
-      transform: translateX(14px) translateY(-50%);
+      transform: translateX(calc(var(--sheerly-spacing) * 3.5)) translateY(-50%);
       background-color: var(--sheerly-background);
     }
   }
@@ -84,7 +84,7 @@
     &:checked,
     &[data-state="checked"] {
       &::before {
-        transform: translateX(10px) translateY(-50%);
+        transform: translateX(calc(var(--sheerly-spacing) * 2.5)) translateY(-50%);
       }
     }
   }

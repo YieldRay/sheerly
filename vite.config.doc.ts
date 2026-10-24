@@ -3,6 +3,84 @@ import { globSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import ts from "typescript";
+
+function snippetProps() {
+  const entry = resolve(import.meta.dirname, "src/index.ts");
+  const virtual = resolve(import.meta.dirname, "docs/.snippet-props.ts");
+  const options: ts.CompilerOptions = {
+    target: ts.ScriptTarget.ESNext,
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    jsx: ts.JsxEmit.ReactJSX,
+    strict: true,
+    skipLibCheck: true,
+    types: [],
+  };
+  const program = ts.createProgram([entry], options);
+  const checker = program.getTypeChecker();
+  const source = program.getSourceFile(entry)!;
+  const declarations = [
+    "import type * as W from '../src/index';",
+    "import type { JSX } from 'react/jsx-runtime';",
+    "export type Elements = JSX.IntrinsicElements;",
+  ];
+  for (const symbol of checker.getExportsOfModule(checker.getSymbolAtLocation(source)!)) {
+    const signature = checker.getTypeOfSymbolAtLocation(symbol, source).getCallSignatures()[0];
+    if (!signature) continue;
+    const defaults = signature.getDeclaration()?.typeParameters?.map((p) => p.default?.getText());
+    const args = defaults?.length ? `<${defaults.join(",")}>` : "";
+    declarations.push(`export type ${symbol.name} = Parameters<typeof W.${symbol.name}${args}>[0];`);
+  }
+  // Instantiate polymorphic props at their declared defaults without writing a file.
+  const host = ts.createCompilerHost(options);
+  const read = host.readFile, exists = host.fileExists;
+  host.readFile = (file) => file === virtual ? declarations.join("\n") : read(file);
+  host.fileExists = (file) => file === virtual || exists(file);
+  const propsProgram = ts.createProgram([entry, virtual], options, host);
+  const propsChecker = propsProgram.getTypeChecker();
+  const propsSource = propsProgram.getSourceFile(virtual)!;
+  const schemas: Record<string, string>[] = [{}];
+  const interned = new Map<string, number>();
+  const schema = (type: ts.Type) => {
+    const props: Record<string, string> = {};
+    for (const prop of propsChecker.getPropertiesOfType(type)) {
+      if (/^(on[A-Z]|ref$|key$|children$)/.test(prop.name)) continue;
+      const value = propsChecker.getNonNullableType(propsChecker.getTypeOfSymbolAtLocation(prop, propsSource));
+      const members = value.isUnion() ? value.types : [value];
+      props[prop.name] = members.every((t) => t.flags & ts.TypeFlags.BooleanLike) ? "boolean"
+        : members.every((t) => t.flags & ts.TypeFlags.NumberLike) ? "number"
+        : members.every((t) => t.flags & ts.TypeFlags.StringLike) ? "string" : "other";
+    }
+    const parent = schemas[1];
+    if (parent) {
+      for (const [name, kind] of Object.entries(props)) {
+        if (parent[name] === kind) delete props[name];
+      }
+    }
+    const key = JSON.stringify(props);
+    let index = interned.get(key);
+    if (index === undefined) {
+      index = schemas.length;
+      interned.set(key, index);
+      schemas.push(props);
+    }
+    return index;
+  };
+  const elements: Record<string, number> = {}, wrappers: Record<string, number> = {};
+  for (const symbol of propsChecker.getExportsOfModule(propsChecker.getSymbolAtLocation(propsSource)!)) {
+    const type = propsChecker.getDeclaredTypeOfSymbol(symbol);
+    if (symbol.name === "Elements") {
+      const tags = propsChecker.getPropertiesOfType(type);
+      const base = tags.find((tag) => tag.name === "div")!;
+      schema(propsChecker.getTypeOfSymbolAtLocation(base, propsSource));
+      for (const tag of tags) {
+        elements[tag.name] = schema(propsChecker.getTypeOfSymbolAtLocation(tag, propsSource));
+      }
+    } else wrappers[symbol.name] = schema(type);
+  }
+  return { schemas, elements, wrappers };
+}
 
 const input = globSync("**/*.html", { cwd: import.meta.dirname, exclude: ["node_modules/**", "dist/**"] }).reduce(
   (acc, file) => {
@@ -15,7 +93,16 @@ const input = globSync("**/*.html", { cwd: import.meta.dirname, exclude: ["node_
 // https://vite.dev/config/
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), {
+    name: "sheerly-snippet-props",
+    async handleHotUpdate({ file, server }) {
+      if (file.startsWith(resolve(import.meta.dirname, "src") + "/") && /\.tsx?$/.test(file)) {
+        await server.restart();
+        return [];
+      }
+    },
+  }],
+  define: { __SHEERLY_SNIPPET_PROPS__: JSON.stringify(snippetProps()) },
   build: {
     // External CSS files, not inlined data: URLs — show-case.html and docs toggle theme stylesheets via `disabled`.
     assetsInlineLimit: (filePath) => (filePath.endsWith(".css") ? false : undefined),

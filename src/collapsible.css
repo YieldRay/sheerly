@@ -15,7 +15,8 @@
  * Contract:
  *   - The trigger <summary> must be the first child; clicking it toggles the panel.
  *   - `open` on the <details> starts it expanded.
- *   - aria-disabled="true" on the trigger disables toggling.
+ *   - `inert` on the trigger disables pointer and keyboard toggling.
+ *     aria-disabled="true" supplies the matching disabled appearance only.
  */
 .sheerly-collapsible {
   /* Enable animating height to/from the `auto` keyword. */
@@ -41,6 +42,7 @@
       box-shadow: var(--sheerly-focus-ring);
     }
 
+    &[inert],
     &[aria-disabled="true"] {
       pointer-events: none;
       opacity: 0.5;

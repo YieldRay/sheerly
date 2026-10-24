@@ -1,21 +1,29 @@
-// Builds the reverse map from `sheerly-*` class names back to the React
-// wrapper components that produce them. It derives the map *from the actual
-// library wrappers* (render each with no props, read its root tag + class), so
-// it can never drift from `src/` — no hand-maintained table.
-//
-// A class can map to several components (e.g. `sheerly-dropdown-menu-item` is
-// `DropdownMenuItem` when the tag is `button`, `DropdownMenuLinkItem` when `a`);
-// the matches' `defaultTag` disambiguates during serialization.
-//
-// The build is lazy and always deferred to a macrotask (loadWrapperMap):
-// createRoot + flushSync during a React render/commit is a no-op and yields an
-// empty map, so it must never run inside a React lifecycle. Deferral makes any
-// call site safe; memoization renders the wrapper library once.
+// Inspect the hookless wrappers directly; no React root or mounted DOM needed.
 
-import { createElement, type FC } from 'react'
-import { createRoot } from 'react-dom/client'
-import { flushSync } from 'react-dom'
+import { createElement, isValidElement, type ReactNode } from 'react'
 import * as W from '../../src/index'
+
+export type PropKind = 'boolean' | 'number' | 'string' | 'other'
+export type PropSchema = Record<string, PropKind>
+
+export interface PropMetadata {
+  schemas: PropSchema[]
+  elements: Record<string, number>
+  wrappers: Record<string, number>
+}
+
+declare const __SHEERLY_SNIPPET_PROPS__: PropMetadata
+
+const metadata = __SHEERLY_SNIPPET_PROPS__
+
+type Wrapper = (props: Record<string, unknown>) => ReactNode
+
+export interface PropRoute {
+  prop: string
+  attribute: string
+  selector: string
+  classes?: string[]
+}
 
 export interface WrapperMatch {
   /** The exported wrapper component's name, e.g. `CardHeader`. */
@@ -24,41 +32,68 @@ export interface WrapperMatch {
   defaultTag: string
   /** Every class the wrapper's root renders by default — scores the match. */
   classes: string[]
+  /** Attributes supplied by the wrapper rather than the consumer. */
+  attributes: Record<string, string>
+  props: PropSchema
+  routes: PropRoute[]
+  generated: string[]
 }
 
 export type WrapperMap = Map<string, WrapperMatch[]>
 
-function buildWrapperMap(): WrapperMap {
-  const host = document.createElement('div')
-  document.body.appendChild(host)
-  const root = createRoot(host)
-  const byClass: WrapperMap = new Map()
-  for (const [name, Comp] of Object.entries(W) as [string, FC][]) {
-    if (typeof Comp !== 'function') continue
-    try {
-      flushSync(() => root.render(createElement(Comp)))
-    } catch {
-      continue // a wrapper that needs props to render contributes nothing
+// Symbolic props expose forwarding/renaming without component-specific rules.
+function inspectWrapper(Comp: Wrapper, props: PropSchema) {
+  const marker = createElement('span', { 'data-snippet-child': '' })
+  const probes = Object.fromEntries(Object.keys(props).filter((p) => p !== 'as').map((p) => [p, `__snippet_${p}__`]))
+  const routes: PropRoute[] = [], generated: string[] = []
+  const visit = (node: ReactNode, selector = '') => {
+    if (!isValidElement<Record<string, unknown>>(node) || node === marker || typeof node.type !== 'string') return
+    for (const [attribute, value] of Object.entries(node.props)) {
+      if (attribute === 'children' || typeof value !== 'string') continue
+      for (const [prop, token] of Object.entries(probes)) {
+        if (value === token || (attribute === 'className' && value.split(/\s+/).includes(token))) {
+          routes.push({ prop, attribute, selector, classes: attribute === 'className' ? value.split(/\s+/).filter((c) => c !== token) : undefined })
+        }
+      }
     }
-    const rootEl = host.firstElementChild
-    if (!rootEl) continue
-    const classes = (rootEl.className ?? '').split(/\s+/).filter(Boolean)
+    const counts: Record<string, number> = {}
+    const children = [node.props.children].flat(Infinity) as ReactNode[]
+    for (const child of children) {
+      if (!isValidElement(child) || child === marker || typeof child.type !== 'string') continue
+      const index = counts[child.type] = (counts[child.type] ?? 0) + 1
+      const path = `${selector || ':scope'} > ${child.type}:nth-of-type(${index})`
+      if (!selector) generated.push(path)
+      visit(child, path)
+    }
+  }
+  visit(Comp({ ...probes, children: marker }))
+  return { routes, generated }
+}
+
+function buildWrapperMap(): WrapperMap {
+  const byClass: WrapperMap = new Map()
+  for (const [name, Comp] of Object.entries(W) as [string, Wrapper][]) {
+    if (typeof Comp !== 'function') continue
+    const node = Comp({})
+    if (!isValidElement<Record<string, unknown>>(node) || typeof node.type !== 'string') continue
+    const classes = String(node.props.className ?? '').split(/\s+/).filter(Boolean)
+    const props = { ...metadata.schemas[1], ...metadata.schemas[metadata.wrappers[name]] }
+    const attributes = Object.fromEntries(Object.entries(node.props)
+      .filter(([key, value]) => key !== 'children' && value != null && value !== false && typeof value !== 'function')
+      .map(([key, value]) => [key.replace(/-/g, '').toLowerCase(), value === true && props[key] === 'boolean' ? '' : String(value)]))
+    const match = { name, defaultTag: node.type, classes, attributes, props, ...inspectWrapper(Comp, props) }
     for (const cls of classes) {
       if (!cls.startsWith('sheerly-')) continue
       const matches = byClass.get(cls) ?? []
-      matches.push({ name, defaultTag: rootEl.tagName.toLowerCase(), classes })
+      matches.push(match)
       byClass.set(cls, matches)
     }
   }
-  root.unmount()
-  host.remove()
   return byClass
 }
 
-let pending: Promise<WrapperMap> | null = null
+let map: WrapperMap | undefined
 
-/** Loads the wrapper map on first call (async so the build leaves the React task). */
-export function loadWrapperMap(): Promise<WrapperMap> {
-  pending ??= new Promise((resolve) => setTimeout(() => resolve(buildWrapperMap()), 0))
-  return pending
+export function loadWrapperMap(): WrapperMap {
+  return map ??= buildWrapperMap()
 }

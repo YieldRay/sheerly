@@ -25,6 +25,7 @@
  */
 
 .sheerly-empty {
+  box-sizing: border-box;
   display: flex;
   width: 100%;
   min-width: 0;

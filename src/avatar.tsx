@@ -8,7 +8,8 @@ export type AvatarProps<T extends ElementType = 'div'> = PolymorphicProps<
 >
 
 /**
- * A circular avatar. Nest an <AvatarImage> with an <AvatarFallback> for initials.
+ * A circular avatar. The image overlays the initials fallback. Hide or omit
+ * an unavailable image to reveal the fallback; image errors are not detected.
  *
  * Polymorphic: pass `as` to change the rendered tag (defaults to `div`, e.g.
  * `as="a"` for a linkable avatar).

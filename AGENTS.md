@@ -1,35 +1,34 @@
 # AGENTS.md
 
-Sheerly is a **CSS-only** component library: tokens (`--sheerly-*`) plus component classes (`.sheerly-*`). No Tailwind, no shadcn runtime, **no component JS** — every component is native HTML styled with modern CSS. Optional hookless React wrappers add types.
+Sheerly is **CSS-only**: `--sheerly-*` tokens and `.sheerly-*` classes style native HTML. The library has no Tailwind, shadcn runtime, or component JS; optional React wrappers are hookless. The docs app may use React hooks and Tailwind.
 
 Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style`, `appearance: base-select`, nesting, `field-sizing`, anchor positioning, `::scroll-marker`, `interestfor`, invoker commands).
 
 ## Layout
 
-- `src/root.css` — tokens only (light `:root`, dark `.dark`). Token names mirror shadcn's theme variables with a `--sheerly-` prefix: semantic/sidebar/chart colors, `font-sans/-serif/-mono`, `letter-spacing` + `tracking-*` scale, `spacing`, `radius` + derived scale, `shadow-*` params + scale (defaults reproduce Tailwind's shadow scale exactly).
-- Component geometry (paddings, gaps, control heights) is `calc(var(--sheerly-spacing) * N)`; components never hardcode a font stack. Floating layers are borderless: outer `foreground/10%` ring (Tailwind `ring-1`, never `inset`) + `--sheerly-shadow-md` (submenus and sheets use `-lg`), small lifts `--sheerly-shadow-sm`/`-xs`.
-- `src/root.{theme}.css` — optional theme overrides. Consumers import them **after** `index.css`; they redefine tokens for `:root`/`.dark` across every aspect: fonts, letter-spacing, spacing, radius, shadow params, charts, colors.
-- `src/{component}.css` + `src/{component}.tsx` — colocated pair per component. Barrels: `src/index.css` (CSS), `src/index.ts` (React).
-- `src/utils/` — `cn.ts` (class join), `polymorphic.ts` (`PolymorphicProps`), `position-area.ts` (`PositionArea`, the CSS `<position-area>` grammar).
-- `src/types.d.ts` — the one ambient file typing cutting-edge HTML for React (`interestfor`, `popover="hint"`, `command`/`commandfor`, `closedby`, `<selectedcontent>`). Shared with `docs/`.
-- `index.html`, `show-case.html` (static, no React), `style.html` (live token reference); `vite.config` globs `**/*.html`.
+- `src/root.css`: tokens only; light `:root`, dark `.dark`. Names mirror shadcn with a `--sheerly-` prefix; default shadows match Tailwind's scale.
+- `src/root.{theme}.css`: token overrides imported **after** `index.css`, including fonts, spacing, radius, shadows, and colors.
+- `src/{component}.css` + `.tsx`: colocated stylesheet and wrapper; exported through `src/index.css` and `src/index.ts`.
+- `src/types.d.ts`: shared React augmentations for modern HTML. Keep reachable from the published type entry and free of Vite dependencies.
+- `show-case.html`: static component demos; `style.html`: live token reference.
 
 ## CSS conventions
 
 - Each `src/{component}.css` opens with a usage header — the source of truth for that component's markup contract (required children, attributes, parts). Keep it current.
 - `.sheerly-{component}`, parts `.sheerly-{component}-{part}`. Variants/sizes via `data-variant`/`data-size`; the default needs **no** attribute.
-- State from **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`); `[data-state]`/`aria-*` accepted as aliases where shadcn uses them.
+- Geometry uses `calc(var(--sheerly-spacing) * N)`; fonts use tokens. Scope `box-sizing: border-box` to components that need it; the library's only global output is tokens.
+- State uses **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`), with `data-state`/`aria-*` aliases. ARIA alone does not disable native activation; use `disabled` or `inert` where appropriate.
 - Icons are **embedded in CSS** as a masked `::before`/`::after` — never an `<svg>` child. Conditional glyphs key off `:empty`, so children override them.
-- Floating layers use the **popover API + anchor positioning**, never JS: `popover="hint"` + `interestfor` for hover, `popover` + invoker commands for click. The wrapper declares `anchor-name` + `anchor-scope` as **`--sheerly-anchor-{component}`**; a unique inline `anchor-name` needs no wrapper (flat tooltip demo in the registry).
-- Placement via the `--sheerly-position-area` inline var — consumers set it through `style` (csstype has no `--*` keys, so the literal needs an `as CSSProperties` cast); the trigger↔content gap is the shared `--sheerly-side-offset` var.
-- State aliases accepted alongside native selectors: `aria-invalid` = destructive border + ring, `aria-expanded` = pressed look on buttons, `aria-disabled` = disabled. `data-icon="inline-start" | "inline-end"` on an `<svg>` child tightens the padding on that side.
-- Interactive classes (anything styling `:focus-visible`) carry `-webkit-tap-highlight-color: transparent` on their own selector — the focus ring replaces the tap flash. Never set it globally (`:root`/`html`/`body`): the library's only global output is tokens.
-- Visuals track **shadcn Nova**: oklch semantic tokens, focus = ring border + `0 0 0 3px ring/50%`, no shadows on controls (cards ring instead), destructive is tinted not solid. Token set in `src/root.css`. Where dark mode needs more than the token swap (active fills, switch thumbs, tinted variants), the override lives in a `.dark &` block at the end of the component's CSS.
+- Floating layers use **popover + anchor positioning**: `popover="hint"` + `interestfor` for hover, invoker commands for click. Wrappers scope **`--sheerly-anchor-{component}`**; a unique inline anchor needs no wrapper.
+- Placement uses inline `--sheerly-position-area` (`as CSSProperties` in JSX); gap uses `--sheerly-side-offset`. Surfaces are borderless: outer `foreground/10%` ring + shadow `-md` (`-lg` for submenus/sheets); small lifts use `-sm`/`-xs`.
+- `aria-invalid` adds destructive border/ring; `aria-expanded` gives buttons a pressed look. `data-icon="inline-start" | "inline-end"` on an SVG tightens padding on that side.
+- Interactive classes with `:focus-visible` set `-webkit-tap-highlight-color: transparent` locally.
+- Visuals track **shadcn Nova**: oklch tokens, focus border + `0 0 0 3px ring/50%`, shadowless controls, ringed cards, tinted destructive states. Extra dark-mode styling goes in `.dark &` at the component's end.
 - Comments stay short and factual — explain non-obvious constraints only. No shadcn references, no cross-file pointers.
 
 ## React wrappers
 
-Thin and **hookless** — no state, refs or effects. A wrapper adds a class and types, nothing else.
+Add classes, native markup, and types only. Docs inspect these functions directly, so keep them **hookless** and side-effect-free.
 
 ```tsx
 export type XProps<T extends ElementType = 'div'> = PolymorphicProps<T, { 'data-variant'?: 'line' }>
@@ -40,19 +39,23 @@ export function X<T extends ElementType = 'div'>({ as, className, ...props }: XP
 }
 ```
 
-- **Polymorphic by default**, defaulting to the **semantic** tag for the role (`nav`, `ol`, `li`, `a`, `h3`, `p`, …) — not `div` for everything. The generic default and the `as ??` fallback must name the same tag.
-- **Exception — if the component's name names a tag, it *is* that element**: keep it non-polymorphic with `*HTMLAttributes<…>`, since `as` would contradict the name. Covers `Input`, `Textarea`, `Select`, `Label`, `Table`, `Kbd`, `Progress`, `Slider`, `Dialog`, the aliases (`Checkbox`/`Radio`/`Switch`/`Toggle` → `<input>`, `Accordion` → `<details>`, `Sheet` → `<dialog>`, `AvatarImage` → `<img>`), invoker buttons needing a real `<button>` (`DialogClose`, `SheetClose`, `DropdownMenuItem`, `DropdownMenuSubTrigger`), and checkable menu rows needing a real `<label>` to wrap a hidden input (`DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`). **`Button` is the deliberate exception** — `as="a"` is too useful. Anything component-named (`Card`, `Tabs`, `Breadcrumb…`) that *isn't* polymorphic is a bug.
-- Element-specific attributes are **not** a reason to skip `as`: `ComponentPropsWithoutRef<'table'>` equals `TableHTMLAttributes`, so `cellPadding`/`htmlFor` still typecheck at the default `T`. Decide by the name test.
+- **Polymorphic by default**, with a semantic tag; generic default and `as ??` fallback must match. Component names such as `Card`, `Tabs`, and `Breadcrumb` do not justify fixed tags.
+- **Fixed native elements**: tag-named wrappers (`Input`, `Select`, `Table`, etc.), native aliases (`Checkbox`/`Radio`/`Switch`/`Slider`, `Accordion`, `Sheet`, `AvatarImage`), invoker buttons, and checkable menu labels use element-specific attribute types. `Toggle` is a fixed label wrapping a checkbox. **`Button` stays polymorphic** for `as="a"`.
+- Element-specific attributes alone do not prevent polymorphism; default-tag props already include them.
 - Put component-specific `data-*` in `Extra` as literal unions; React already types `aria-*`. Composite components export their parts (`Card`/`CardHeader`/…).
 - Consumers import the CSS themselves (`import 'sheerly/index.css'`); `tsconfig.app.json` covers `src`, so the build type-checks wrappers.
 
 ## Docs explorer (`docs/`)
 
-Component nav · live preview · controls + props table. `docs/registry.tsx` is the single source of truth: one **named `export const`** per component with `controls`, `props`, and `render(state)`; `App.tsx` does `import * as registry`, so a new export auto-surfaces. Snippets are serialized from the mounted DOM (`docs/lib/snippet.ts`: `toHtmlSnippet` / `toReactSnippet`), so preview and snippet can't drift. The snippet panel has an **HTML / React** toggle: `toHtmlSnippet()` emits HTML, `toReactSnippet()` reverse-maps each element's `sheerly-*` class back to the wrapper component via `docs/lib/wrapper-map.ts` (which renders the real `src/` wrappers once to build the class→component map — never a hand-maintained table; tag disambiguates shared classes like `DropdownMenuItem`=`<button>` vs `DropdownMenuLinkItem`=`<a>`, then full class-list coverage wins, so a bare `sheerly-button` is `Button` but `sheerly-button sheerly-alert-dialog-action` is `AlertDialogAction`). The map is **lazy**: `toReactSnippet` dynamically imports wrapper-map on the first React-view request, and the build is deferred to a macrotask — `createRoot`/`flushSync` inside a React render/commit is a no-op that yields an empty map, so it must never run synchronously in a lifecycle. State is a URL-synced **presence map of strings** read through a two-way `StateProxy` whose coercion follows the control `type` — so a string-valued on/off attribute (`aria-invalid`) is a `select` control, not a `boolean`. **The header comment in `docs/registry.tsx` is authoritative; read it before touching the registry.**
+- **Registry**: read the authoritative header in `docs/registry.tsx` before editing it. Each named component export supplies `controls`, `props`, and `render(state)`; `App.tsx` discovers exports automatically.
+- **State**: URL-backed presence map of strings, exposed through a two-way `StateProxy`. Control type governs coercion; `aria-invalid` is a string-valued select, not a boolean. Key previews by component slug to reset native state on navigation.
+- **Snippets**: `docs/lib/snippet.ts` uses one mounted-DOM traversal for HTML and React. `useSnippet` reads after commit and on native `input`/`change`/`toggle`; reflect live properties, escape markup, and reject stale async results.
+- **Attributes**: `vite.config.doc.ts` derives JSX prop names/kinds from TypeScript and default-tag wrapper types. It injects compact metadata; TypeScript stays build-side. Derive rules from types, not per-component tables.
+- **Wrappers**: lazily import `docs/lib/wrapper-map.ts` on the first React snippet. Inspect real hookless wrapper return trees directly, without mounting React roots. Root tag and full class coverage disambiguate matches; symbolic props reveal forwarded attributes and generated children, avoiding duplicated native internals.
+- **Preferences**: theme, dark mode, snippet language, and class filtering share localStorage persistence and cross-tab storage synchronization. Copy feedback belongs to `CodePanel`.
+- **Styles**: reuse Sheerly components. Keep the layer order in `docs/app.css` so utility classes override library geometry.
 
 ## Gotchas
-
-Each cost a debugging session.
 
 - **Polymorphic + attribute default:** never destructure a default (`{ role = 'tab', ... }`) — `TS2322`, since `ComponentProps<T>[string]` is opaque for unresolved `T`. Put it **before** the spread (`<Tag role="tab" {...props} />`); callers still win.
 - **Don't delegate between two polymorphic components** — `<PaginationLink {...props}>` inside a generic `PaginationPrevious<T>` won't typecheck. Render `<Tag>` directly and repeat the class.
@@ -61,6 +64,7 @@ Each cost a debugging session.
 - **`scale` on an anchored element breaks fixed-position pseudos** — any non-`none` `scale` makes the element the containing block for `position: fixed` descendants, so their anchor positioning resolves against the element instead of the anchor.
 - **`position-area: none` is the only keyword that clears an inherited area** — `normal` and `auto` are rejected and the base value wins.
 - **A definite `width` defeats `max-width: 100%` in shrink-to-fit parents** — a fixed width inflates the flex wrapper's automatic minimum; use `width: min(20rem, 100%)` so percentage resolution keeps the parent shrinkable.
+- **Avatar fallback**: hide or omit an unavailable image; CSS cannot detect failed network requests.
 
 ## Adding a component
 

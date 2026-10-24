@@ -1,6 +1,7 @@
-/// <reference types="vite/client" />
-
 import 'react'
+import 'react/jsx-runtime'
+
+export {}
 
 // Sheerly leans on cutting-edge HTML that React's types don't cover yet:
 //   - <selectedcontent> (customizable <select> API)

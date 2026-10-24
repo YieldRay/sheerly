@@ -1,5 +1,6 @@
 /* Textarea — <textarea> that auto-grows via field-sizing: content */
 .sheerly-textarea {
+  box-sizing: border-box;
   display: block;
   width: 100%;
   min-height: calc(var(--sheerly-spacing) * 16);

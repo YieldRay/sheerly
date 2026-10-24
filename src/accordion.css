@@ -1,4 +1,5 @@
-/* Accordion — native <details>; shared name attribute makes items exclusive */
+/* Accordion — native <details>; shared name attribute makes items exclusive.
+   Set inert on a summary to disable activation; aria-disabled only styles it. */
 .sheerly-accordion {
   /* Enable animating height to/from the `auto` keyword. */
   interpolate-size: allow-keywords;
@@ -60,6 +61,7 @@
     }
 
     /* Disabled item */
+    &[inert],
     &[aria-disabled="true"] {
       pointer-events: none;
       opacity: 0.5;

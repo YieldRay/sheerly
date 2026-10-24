@@ -126,6 +126,7 @@
 /* Item — an interactive row (shadcn: gap-1.5 rounded-md px-1.5 py-1 text-sm focus:bg-accent). */
 .sheerly-dropdown-menu-item,
 .sheerly-dropdown-menu-sub-trigger {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: calc(var(--sheerly-spacing) * 1.5);
@@ -212,6 +213,7 @@
    aria-checked alias). Radio items share one `name` for exclusivity. */
 .sheerly-dropdown-menu-checkbox-item,
 .sheerly-dropdown-menu-radio-item {
+  box-sizing: border-box;
   position: relative;
   display: flex;
   align-items: center;

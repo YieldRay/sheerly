@@ -21,6 +21,7 @@
  * Variants (data-variant): default | destructive | success | info | warning
  */
 .sheerly-alert {
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: calc(var(--sheerly-spacing) * 2);
