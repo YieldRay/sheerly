@@ -1,58 +1,31 @@
-// Component registry for the Sheerly docs.
+// Each named component export supplies metadata, controls, a props table, and
+// render(state). Snippets serialize the mounted DOM, including live native state.
 //
-// Each entry declares:
-//   - meta: name + short description
-//   - controls: the interactive props shown in the right panel
-//   - props: the static reference table (Prop / Type / Default + desc)
-//   - render(state): returns JSX. React mounts it into the preview canvas,
-//     and the code snippet is derived from the mounted node's outerHTML —
-//     so preview and snippet share one source of truth, in real time.
-//
-// Model: components are pure HTML/CSS. The underlying URL-backed state is a
-// presence map of STRINGS (HTML has no other type): a key *present* (incl. "")
-// means the attribute is set; *absent* means omitted.
-//
-// render() does NOT receive that raw map — it receives a two-way `StateProxy`
-// (see the type below; App.tsx builds it). The control `type` governs coercion,
-// so render() reads/writes each key in its natural shape:
-//   - boolean control  → reads as a real boolean; assign a boolean to toggle
-//                         presence. Only for genuine HTML boolean attributes
-//                         (checked / disabled / open).
-//   - select / text    → reads as a string (or undefined when absent, so the
-//                         attribute omits); assign a string to set, null to
-//                         delete ("" also deletes for a select). String-valued
-//                         on/off attributes (aria-invalid, data-disabled) are
-//                         therefore SELECT controls, not boolean toggles.
-// Interacting with the live preview writes straight back through the proxy →
-// state → URL → controls → snippet, so every interactive render is controlled
-// (value/checked + onChange, or onToggle/onClick assigning state.x = …).
-//
-// A prop is a plain HTML attribute unless its name starts with "--", in which
-// case it is a CSS custom property applied via inline style.
+// StateProxy resolves URL strings with control defaults:
+// - boolean: presence becomes true; assign true/false to add/remove the key.
+//   Use for native boolean attributes or demo switches such as icon/footer.
+// - text/select: string or undefined; assign null to remove the key. Empty text
+//   is retained; an empty select resets to its default. Invalid options reset too.
+//   String-valued states such as aria-invalid use select, not boolean.
+// Bind controlled inputs with `value={s.value ?? ''}` and write preview changes
+// back through the proxy. Uncontrolled example fields only update the snippet.
+// Controls may describe demo content, HTML attributes, or inline "--*" CSS vars.
 
 import type { CSSProperties, ReactNode } from 'react'
 import type { PositionArea } from '../src/utils/position-area'
 import { PlusIcon, ItalicIcon, InboxIcon, ChevronRightIcon } from './components/icons'
 
-export type ControlType = 'select' | 'boolean' | 'text'
-
-export interface Control {
+export type Control = {
   key: string
   label: string
-  type: ControlType
-  options?: { label: string; value: string }[]
   default?: string
-}
+} & ({ type: 'select'; options: { label: string; value: string }[] }
+  | { type: 'boolean' | 'text' })
 
 export interface PropRow {
-  /** HTML attribute, or a CSS custom property when it starts with "--". */
+  /** Attribute, CSS property, component part, or native method. */
   name: string
-  /**
-   * A TypeScript-style type string (documentation hint only — HTML values are
-   * always strings at runtime). Use a primitive (`string`, `number`, `boolean`),
-   * a union of literals (`'"xs" | "sm" | "default" | "lg"'`), or a plain label
-   * for anything else (e.g. `"Method"`, `"Inline"`).
-   */
+  /** Display-only type hint, not the serializer's attribute schema. */
   type: string
   default: string
   desc: string
@@ -61,30 +34,8 @@ export interface PropRow {
 /** All values are strings. A key present == attribute set; absent == omitted. */
 export type State = Record<string, string>
 
-/**
- * The object passed to render(). It's a live Proxy over the URL-backed state,
- * indexed by control key. The *control type* decides how a key reads and writes
- * (App.tsx builds the traps):
- *
- *   - boolean → reads as a real `boolean` (present == true). Assigning a boolean
- *     toggles presence. Use for genuine HTML boolean attributes:
- *     `disabled={state.disabled}`, `checked={state.checked}`.
- *   - select / text → reads as a `string` (coalesced to "" when unset, so it is
- *     always a valid controlled value). Assigning a string sets it; assigning
- *     "" for a boolean-less value key means empty. Use directly:
- *     `value={state.value}`, `aria-invalid={state['aria-invalid']}`.
- *
- * Deleting (attribute absent) is done by assigning `null` (or `false` to a
- * boolean). render() never needs `'key' in state`, `?? ''`, or `? 'x' : undefined`.
- *
- * Values are intentionally typed as `any` (an index signature): the *control
- * type* — not the static type — governs coercion, and no single concrete type
- * is assignable to every call site at once (`value={s.value}` wants string,
- * `disabled={s.disabled}` wants boolean, `s.keys.split(',')` wants string
- * methods, `s.footer ? …` wants truthiness). `any` lets render() read and write
- * each key in whatever shape its control type implies.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// Control types govern values at runtime; a heterogeneous index needs `any`
+// to support both native string and boolean props without per-entry casts.
 export type StateProxy = Record<string, any>
 
 export interface Component {
@@ -98,19 +49,11 @@ export interface Component {
 
 // ---------- render helpers ----------
 
-// Placeholders for the props table's Default column.
-// UNSET: the attribute has no default — it's absent (or "") unless set. Shown
-// as "" since HTML has no nil.
+// Default-column display values: unset string and not applicable.
 const UNSET = '""'
-// NONE: the prop isn't a value-bearing attribute — a method, class, inline
-// style, or a presence-based boolean attribute (disabled/checked/open) that is
-// simply absent when off. So a string default is not applicable; shown as an
-// em dash.
 const NONE = '\u2014'
 
-// The keyword groups of the <position-area> grammar, mirroring the PositionArea
-// type. Each group is checked against the type, so the control can only offer
-// values the prop accepts.
+// Keyword groups follow the position-area grammar; combinations are built below.
 const X_AXIS = [
   'left', 'center', 'right', 'span-left', 'span-right',
   'x-start', 'x-end', 'span-x-start', 'span-x-end',
@@ -143,8 +86,6 @@ const eitherOrder = <A extends PositionArea, B extends PositionArea>(
 const oneOrTwo = <A extends PositionArea>(x: readonly A[]): PositionArea[] =>
   [...x, ...x.flatMap((a) => x.map((b) => `${a} ${b}`))] as PositionArea[]
 
-// Every <position-area> the prop accepts, labelled by value, so the Position
-// control can express any placement the prop can.
 const POSITION_AREA_VALUES: PositionArea[] = [
   ...new Set([
     ...eitherOrder(X_AXIS, Y_AXIS),
@@ -157,16 +98,7 @@ const POSITION_AREA_VALUES: PositionArea[] = [
 
 const POSITION_AREA_OPTIONS = POSITION_AREA_VALUES.map((value) => ({ label: value, value }))
 
-// render() reads/writes through the StateProxy: `s.propName` yields a string
-// (or undefined when absent) for text/select controls, and a real boolean for
-// boolean controls. Assigning writes back (null / "" deletes). No `'key' in s`
-// or `?? ''` gymnastics needed — the control type does the coercion.
-
-/**
- * Merge "--*" custom-property props from state into a style object. A key is
- * skipped when it's absent, empty, or equal to its implicit default in
- * `defaults` (so the default value adds no inline style).
- */
+// Omit unset custom properties and implicit defaults from the inline style.
 const cssVars = (
   s: StateProxy,
   keys: string[],
@@ -184,8 +116,6 @@ const cssVars = (
   return Object.keys(merged).length ? (merged as CSSProperties) : undefined
 }
 
-// A reusable `aria-invalid` control. It's a select (true / false / unset), not
-// a boolean toggle, so render() can bind it directly: `aria-invalid={s['aria-invalid']}`.
 const ariaInvalidControl = {
   key: 'aria-invalid', label: 'Invalid', type: 'select',
   options: [
@@ -349,7 +279,7 @@ const input: Component = {
       <input
         className="sheerly-input w-65"
         type={s.type}
-        value={s.value}
+        value={s.value ?? ''}
         onChange={(e) => { s.value = e.target.value }}
         placeholder={s.placeholder}
         data-size={s['data-size']}
@@ -409,7 +339,7 @@ const alert: Component = {
       key: 'description',
       label: 'Description',
       type: 'text',
-      default: 'You can add components to your app using the CLI.',
+      default: 'Style native HTML with Sheerly component classes.',
     },
     {
       key: 'data-variant', label: 'Variant', type: 'select', default: 'default',
@@ -650,7 +580,7 @@ const textarea: Component = {
     return (
       <textarea
         className="sheerly-textarea w-75"
-        value={s.value}
+        value={s.value ?? ''}
         onChange={(e) => { s.value = e.target.value }}
         placeholder={s.placeholder}
         aria-invalid={s['aria-invalid']}
@@ -862,7 +792,7 @@ const tabs: Component = {
     { name: 'data-variant', type: '"line"', default: UNSET, desc: 'Variant (on the list); omit for the default style.' },
     { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Orientation (on the root); vertical stacks list and panels side by side.' },
     { name: 'aria-selected', type: '"true" | "false"', default: UNSET, desc: 'Marks the active trigger.' },
-    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables a trigger (alias of disabled).' },
+    { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disabled appearance; use disabled on button triggers to prevent activation.' },
     { name: 'data-icon', type: '"inline-start" | "inline-end"', default: UNSET, desc: 'On an svg child: tightens trigger padding on that side.' },
   ],
   render(s) {
@@ -910,13 +840,10 @@ const tooltip: Component = {
   ],
   render(s) {
     const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-start' })
-    // Flat (wrapper-free) variant: the trigger declares its own unique
-    // anchor-name and the content points at it via position-anchor. No
-    // .sheerly-tooltip wrapper / anchor-scope needed since the name is unique.
+    // A unique anchor name needs no wrapper scope.
     const flatContentStyle = { ...style, positionAnchor: '--tip-flat' } as React.CSSProperties
     return (
       <div className="flex gap-4">
-        {/* Wrapper variant: shared --sheerly-anchor-tooltip name, scoped by .sheerly-tooltip */}
         <span className="sheerly-tooltip" style={style}>
           <button className="sheerly-button" data-variant="secondary" interestfor="tip-1">Hover me</button>
           <span className="sheerly-tooltip-content" id="tip-1" popover="hint">
@@ -924,7 +851,6 @@ const tooltip: Component = {
             {s.kbd && <> <kbd className="sheerly-kbd">⌘K</kbd></>}
           </span>
         </span>
-        {/* Flat variant: unique anchor-name, no wrapper */}
         <button className="sheerly-button" data-variant="secondary" interestfor="tip-2" style={{ anchorName: '--tip-flat' } as React.CSSProperties}>Hover me too</button>
         <span className="sheerly-tooltip-content" id="tip-2" popover="hint" style={flatContentStyle}>Second tooltip</span>
       </div>
@@ -1084,8 +1010,8 @@ const dropdownMenu: Component = {
     { key: 'disabled', label: 'Disable an item', type: 'boolean' },
   ],
   props: [
-    { name: 'command', type: '"toggle-popover" | "show-popover" | "hide-popover"', default: NONE, desc: 'Invoker command on the trigger / sub-trigger button.' },
-    { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the menu (or submenu) the button controls.' },
+    { name: 'command', type: '"toggle-popover" | "show-popover" | "hide-popover"', default: NONE, desc: 'Invoker command on the root trigger or item; sub-triggers use popovertarget.' },
+    { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the root menu the button controls.' },
     { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-dropdown-menu-content.' },
     { name: 'data-variant', type: '"destructive"', default: UNSET, desc: 'Destructive styling on a .sheerly-dropdown-menu-item.' },
     { name: 'popovertarget', type: 'string', default: NONE, desc: 'On a .sheerly-dropdown-menu-sub-trigger: id of the submenu it opens (use with popovertargetaction="toggle").' },
@@ -1434,11 +1360,11 @@ const dialog: Component = {
     return (
       <>
         <button className="sheerly-button" commandfor="$dialog" command="show-modal">{s.title}</button>
-        <dialog className="sheerly-dialog" id="$dialog" closedby="any">
+        <dialog className="sheerly-dialog" id="$dialog" closedby="any" aria-labelledby="dialog-title" aria-describedby="dialog-description">
           <button className="sheerly-dialog-close" commandfor="$dialog" command="close" aria-label="Close" />
           <div className="sheerly-dialog-header">
-            <h3 className="sheerly-dialog-title">{s.title}</h3>
-            <p className="sheerly-dialog-description">Make changes here. Click save when you're done.</p>
+            <h3 className="sheerly-dialog-title" id="dialog-title">{s.title}</h3>
+            <p className="sheerly-dialog-description" id="dialog-description">Make changes here. Click save when you're done.</p>
           </div>
           <div className="sheerly-dialog-body">
             <form className="flex flex-col gap-4">
@@ -1486,11 +1412,11 @@ const sheet: Component = {
     return (
       <>
         <button className="sheerly-button" data-variant="outline" commandfor="$sheet" command="show-modal">Open</button>
-        <dialog className="sheerly-sheet" id="$sheet" data-side={s['data-side']} closedby="any">
+        <dialog className="sheerly-sheet" id="$sheet" data-side={s['data-side']} closedby="any" aria-labelledby="sheet-title" aria-describedby="sheet-description">
           <button className="sheerly-sheet-close" commandfor="$sheet" command="close" aria-label="Close" />
           <div className="sheerly-sheet-header">
-            <h3 className="sheerly-sheet-title">Edit profile</h3>
-            <p className="sheerly-sheet-description">Make changes to your profile here. Click save when you're done.</p>
+            <h3 className="sheerly-sheet-title" id="sheet-title">Edit profile</h3>
+            <p className="sheerly-sheet-description" id="sheet-description">Make changes to your profile here. Click save when you're done.</p>
           </div>
           <div className="sheerly-sheet-body">
             <div className="grid gap-6">
@@ -1906,7 +1832,7 @@ const toggle: Component = {
 const typography: Component = {
   slug: 'typography',
   name: 'Typography',
-  description: 'A prose wrapper. Unlike shadcn (per-element utility classes), Sheerly styles every child element (h1–h4, p, a, blockquote, ul/ol, li, code, table, …) via one .sheerly-typography class.',
+  description: 'A prose wrapper that styles semantic headings, paragraphs, links, lists, code, and tables with one .sheerly-typography class.',
   controls: [
     { key: 'title', label: 'Title', type: 'text', default: 'The Joke Tax' },
     { key: 'lead', label: 'Lead text', type: 'text', default: 'Once upon a time, in a far-off land, there was a very lazy king.' },
@@ -1963,8 +1889,6 @@ const typography: Component = {
   },
 }
 
-// Every component is a named export. The docs collect them with
-// `import * as registry` — so adding one below auto-surfaces it in the UI.
 const collapsible: Component = {
   slug: 'collapsible',
   name: 'Collapsible',
@@ -2044,7 +1968,7 @@ const field: Component = {
         className="sheerly-input"
         id="field-demo"
         type="email"
-        value={s.value}
+        value={s.value ?? ''}
         onChange={(e) => { s.value = e.target.value }}
         placeholder="m@example.com"
         aria-invalid={s['aria-invalid']}
@@ -2167,7 +2091,7 @@ const toggleGroup: Component = {
     { name: 'name', type: 'string', default: UNSET, desc: 'Shared name on the radio inputs — gives single-select exclusivity.' },
     { name: 'checked', type: 'boolean', default: NONE, desc: 'Pressed state — on each item’s nested radio/checkbox input.' },
     { name: 'aria-pressed', type: '"true"', default: UNSET, desc: 'Pressed alias of :checked.' },
-    { name: 'disabled', type: 'boolean', default: NONE, desc: 'On the nested input; disables the item (aria-disabled="true" on the label works too).' },
+    { name: 'disabled', type: 'boolean', default: NONE, desc: 'On the nested input; disables the item. aria-disabled on the label only changes its appearance.' },
     { name: 'aria-invalid', type: '"true"', default: UNSET, desc: 'Destructive border + ring on the item.' },
     { name: 'data-icon', type: '"inline-start" | "inline-end"', default: UNSET, desc: 'On an svg child: tightens the padding on that side.' },
   ],
@@ -2275,7 +2199,7 @@ const inputGroup: Component = {
           <input
             className="sheerly-input-group-input"
             type="text"
-            value={s.value}
+            value={s.value ?? ''}
             onChange={(e) => { s.value = e.target.value }}
             placeholder={s.placeholder}
             disabled={s.disabled}
@@ -2480,10 +2404,10 @@ const alertDialog: Component = {
         >
           {s.destructive ? 'Delete account' : 'Show dialog'}
         </button>
-        <dialog className="sheerly-alert-dialog" id="$alert-dialog" closedby="none" data-size={s['data-size']}>
+        <dialog className="sheerly-alert-dialog" id="$alert-dialog" closedby="none" data-size={s['data-size']} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
           <div className="sheerly-alert-dialog-header">
-            <h3 className="sheerly-alert-dialog-title">{s.title}</h3>
-            <p className="sheerly-alert-dialog-description">
+            <h3 className="sheerly-alert-dialog-title" id="alert-dialog-title">{s.title}</h3>
+            <p className="sheerly-alert-dialog-description" id="alert-dialog-description">
               This action cannot be undone. This will permanently delete your account and remove your data from our servers.
             </p>
           </div>

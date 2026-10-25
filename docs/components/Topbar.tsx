@@ -1,41 +1,19 @@
 import { Button } from '../../src/index'
 import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from './icons.tsx'
-import { type SnippetLang } from './CodePanel.tsx'
-import { OptionsMenu } from './OptionsMenu.tsx'
+import { OptionsMenu, type OptionsMenuProps } from './OptionsMenu.tsx'
 
-/**
- * Center-column top bar: hamburger (when the sidebar is hidden), prev/next
- * arrows, the component title, and the docs options menu (gear) at the right
- * end — the same single options implementation at every breakpoint.
- */
 export function Topbar({
   title,
   onPrev,
   onNext,
-  dark,
-  onToggleDark,
-  theme,
-  onThemeChange,
-  lang,
-  onToggleLang,
-  sheerlyOnly,
-  onToggleSheerlyOnly,
+  ...options
 }: {
   title: string
   onPrev: () => void
   onNext: () => void
-  dark: boolean
-  onToggleDark: (v: boolean) => void
-  theme: string
-  onThemeChange: (v: string) => void
-  lang: SnippetLang
-  onToggleLang: (v: SnippetLang) => void
-  sheerlyOnly: boolean
-  onToggleSheerlyOnly: (v: boolean) => void
-}) {
+} & Omit<OptionsMenuProps, 'className'>) {
   return (
     <div className="flex min-h-[60px] shrink-0 items-center gap-x-4 px-7 py-4 max-[900px]:px-5">
-      {/* Hamburger opens the component nav drawer (sidebar hidden / medium + compact). */}
       <Button type="button" data-variant="ghost" data-size="icon-sm" className="docs-nav-trigger" commandfor="docs-navigation" command="show-modal" aria-haspopup="dialog" aria-label="Open navigation">
         <MenuIcon />
       </Button>
@@ -49,17 +27,7 @@ export function Topbar({
       </div>
       <span className="text-sm font-medium text-muted-foreground max-[900px]:hidden">{title}</span>
 
-      <OptionsMenu
-        className="ml-auto"
-        dark={dark}
-        onToggleDark={onToggleDark}
-        theme={theme}
-        onThemeChange={onThemeChange}
-        lang={lang}
-        onToggleLang={onToggleLang}
-        sheerlyOnly={sheerlyOnly}
-        onToggleSheerlyOnly={onToggleSheerlyOnly}
-      />
+      <OptionsMenu className="ml-auto" {...options} />
     </div>
   )
 }

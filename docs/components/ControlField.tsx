@@ -22,7 +22,7 @@ export function ControlField({ control, value, present, onChange }: {
           value={value}
           onChange={(e) => onChange(e.target.value)}
         >
-          {control.options!.map((o) => (
+          {control.options.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </Select>

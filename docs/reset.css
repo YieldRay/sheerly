@@ -1,6 +1,4 @@
-/**
- * Reset style is shared. it must use only sheerly token.
- */
+/* Shared page defaults; component geometry remains scoped to the library. */
 body {
   background: var(--sheerly-background);
   color: var(--sheerly-foreground);

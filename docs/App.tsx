@@ -16,6 +16,7 @@ const components: Component[] = Object.values(registry).filter(
 )
 
 const SLUGS = components.map((c) => c.slug)
+const CONTROL_PARSERS = Object.fromEntries(components.flatMap((c) => c.controls.map(({ key }) => [key, parseAsString])))
 
 function readTheme(value: string | null): string {
   const available = Array.from(document.querySelectorAll<HTMLLinkElement>('link[data-theme-name]'))
@@ -76,17 +77,22 @@ function useStoredPreference<T>(
 }
 
 function useComponentState(active: Component) {
-  const parsers = useMemo(() => Object.fromEntries(active.controls.map((c) => [c.key, parseAsString])), [active])
-  const [rawState, setState] = useQueryStates(parsers)
+  // Cleanup shares nuqs' URL queue with edits and navigation.
+  const [rawState, setState] = useQueryStates(CONTROL_PARSERS)
   const state = useMemo<State>(() => {
     const result: State = {}
     for (const c of active.controls) {
-      const value = rawState[c.key] ?? c.default
+      const raw = rawState[c.key]
+      const valid = raw !== null && (c.type !== 'select' || c.options.some((o) => o.value === raw))
+      const value = valid ? raw : c.default
       if (value !== undefined) result[c.key] = value
     }
     return result
   }, [active, rawState])
-  const setProp = useCallback((key: string, value: string | null) => setState({ [key]: value }), [setState])
+  const setProp = useCallback((key: string, value: string | null) => {
+    const control = active.controls.find((c) => c.key === key)
+    return setState({ [key]: control?.type === 'select' && value === '' ? null : value })
+  }, [active, setState])
 
   // Presence is boolean state; other controls retain their string values.
   const proxy = useMemo<StateProxy>(() => {
@@ -95,25 +101,21 @@ function useComponentState(active: Component) {
       get: (target, key: string) => types[key] === 'boolean' ? key in target : target[key],
       set(_t, key: string, value: unknown) {
         const next = types[key] === 'boolean' ? (value ? '' : null)
-          : value == null || (types[key] === 'select' && value === '') ? null : String(value)
+          : value == null ? null : String(value)
         setProp(key, next)
         return true
       },
     })
   }, [active, state, setProp])
 
-  const prevControls = useRef<string[]>([])
   useEffect(() => {
-    const stale = prevControls.current.filter(
-      (k) => !active.controls.some((c) => c.key === k),
-    )
-    if (stale.length) {
-      const url = new URL(window.location.href)
-      for (const k of stale) url.searchParams.delete(k)
-      window.history.replaceState(window.history.state, '', url)
-    }
-    prevControls.current = active.controls.map((c) => c.key)
-  }, [active])
+    const stale = Object.keys(rawState).filter((key) => {
+      if (rawState[key] === null) return false
+      const control = active.controls.find((c) => c.key === key)
+      return !control || (control.type === 'select' && !control.options.some((o) => o.value === rawState[key]))
+    })
+    if (stale.length) setState(Object.fromEntries(stale.map((key) => [key, null])))
+  }, [active, rawState, setState])
 
   const node = useMemo(() => active.render(proxy), [active, proxy])
   return { state, setProp, node }

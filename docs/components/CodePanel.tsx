@@ -7,7 +7,6 @@ import { CopyIcon } from './icons.tsx'
 
 export type SnippetLang = 'html' | 'react'
 
-/** The syntax-highlighted snippet panel with a copy button. */
 export function CodePanel({
   filename,
   snippet,
@@ -32,7 +31,7 @@ export function CodePanel({
   }
   return (
     <Card as="section" data-size="sm" aria-label="Code snippet" className="docs-code-panel mx-7 mb-7 shrink-0 max-[900px]:mx-5 max-[900px]:mb-5">
-      <CardHeader data-border className='py-1 px-3'>
+      <CardHeader data-border className="py-1 px-3">
         <CardTitle as="h2">{filename}</CardTitle>
         <CardAction>
           <Button

@@ -1,7 +1,6 @@
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '../../src/index'
 import { type Component } from '../registry.tsx'
 
-/** Vertical list of component nav buttons, shared by the sidebar and drawer. */
 export function NavList({
   components,
   activeSlug,

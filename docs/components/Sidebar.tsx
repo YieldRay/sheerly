@@ -3,7 +3,6 @@ import { type Component } from '../registry.tsx'
 import { Logo } from './icons.tsx'
 import { NavList } from './NavList.tsx'
 
-/** Wide-screen left sidebar: brand, component nav, footer. */
 export function Sidebar({
   components,
   activeSlug,

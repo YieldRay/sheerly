@@ -18,7 +18,7 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - `.sheerly-{component}`, parts `.sheerly-{component}-{part}`. Variants/sizes via `data-variant`/`data-size`; the default needs **no** attribute.
 - Geometry uses `calc(var(--sheerly-spacing) * N)`; fonts use tokens. Scope `box-sizing: border-box` to components that need it; the library's only global output is tokens.
 - State uses **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`), with `data-state`/`aria-*` aliases. ARIA alone does not disable native activation; use `disabled` or `inert` where appropriate.
-- Icons are **embedded in CSS** as a masked `::before`/`::after` — never an `<svg>` child. Conditional glyphs key off `:empty`, so children override them.
+- Built-in glyphs use masked CSS `::before`/`::after`; consumer icons may use SVG children. Conditional glyphs key off `:empty`, so children override them.
 - Floating layers use **popover + anchor positioning**: `popover="hint"` + `interestfor` for hover, invoker commands for click. Wrappers scope **`--sheerly-anchor-{component}`**; a unique inline anchor needs no wrapper.
 - Placement uses inline `--sheerly-position-area` (`as CSSProperties` in JSX); gap uses `--sheerly-side-offset`. Surfaces are borderless: outer `foreground/10%` ring + shadow `-md` (`-lg` for submenus/sheets); small lifts use `-sm`/`-xs`.
 - `aria-invalid` adds destructive border/ring; `aria-expanded` gives buttons a pressed look. `data-icon="inline-start" | "inline-end"` on an SVG tightens padding on that side.
@@ -47,13 +47,12 @@ export function X<T extends ElementType = 'div'>({ as, className, ...props }: XP
 
 ## Docs explorer (`docs/`)
 
-- **Registry**: read the authoritative header in `docs/registry.tsx` before editing it. Each named component export supplies `controls`, `props`, and `render(state)`; `App.tsx` discovers exports automatically.
-- **State**: URL-backed presence map of strings, exposed through a two-way `StateProxy`. Control type governs coercion; `aria-invalid` is a string-valued select, not a boolean. Key previews by component slug to reset native state on navigation.
-- **Snippets**: `docs/lib/snippet.ts` uses one mounted-DOM traversal for HTML and React. `useSnippet` reads after commit and on native `input`/`change`/`toggle`; reflect live properties, escape markup, and reject stale async results.
-- **Attributes**: `vite.config.doc.ts` derives JSX prop names/kinds from TypeScript and default-tag wrapper types. It injects compact metadata; TypeScript stays build-side. Derive rules from types, not per-component tables.
-- **Wrappers**: lazily import `docs/lib/wrapper-map.ts` on the first React snippet. Inspect real hookless wrapper return trees directly, without mounting React roots. Root tag and full class coverage disambiguate matches; symbolic props reveal forwarded attributes and generated children, avoiding duplicated native internals.
-- **Preferences**: theme, dark mode, snippet language, and class filtering share localStorage persistence and cross-tab storage synchronization. Copy feedback belongs to `CodePanel`.
-- **Styles**: reuse Sheerly components. Keep the layer order in `docs/app.css` so utility classes override library geometry.
+- **Registry**: before editing `docs/registry.tsx`, read its authoritative header for controls and `StateProxy`. Named component exports auto-surface in `App.tsx`.
+- **State**: use the nuqs queue for edits and cleanup; remove inactive control keys and invalid select values, preserving unrelated query parameters. Key previews by slug to reset native state.
+- **Snippets**: serialize mounted DOM; preserve mixed-content whitespace and live form values, reject stale async results, and fall back to native JSX when a wrapper cannot preserve attributes.
+- **Derivation**: `vite.config.doc.ts` extracts prop metadata from TypeScript at build time; `docs/lib/wrapper-map.ts` lazily inspects hookless wrappers for classes, tags, forwarding, and generated children. Keep these mappings derived, not hand-maintained.
+- **Preferences**: persist theme, dark mode, snippet language, and class filtering in localStorage with cross-tab synchronization.
+- **UI**: reuse Sheerly components; preserve `docs/app.css` layer order so utilities override geometry. Keep keyboard focus visible and label dialogs with `aria-labelledby`.
 
 ## Gotchas
 
@@ -70,4 +69,4 @@ export function X<T extends ElementType = 'div'>({ as, className, ...props }: XP
 
 1. `src/{component}.css` (usage header first), `@import`ed from `src/index.css`.
 2. `src/{component}.tsx` per the pattern above; export from `src/index.ts`.
-3. `export const` in `docs/registry.tsx`; section in `show-case.html`.
+3. Add a component entry to `docs/registry.tsx` and its named export list; add a section in `show-case.html`.

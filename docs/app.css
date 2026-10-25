@@ -112,7 +112,8 @@
   .ctl-select.sheerly-select:focus-visible {
     border: none;
     box-shadow: none;
-    outline: none;
+    outline: 2px solid var(--sheerly-ring);
+    outline-offset: 4px;
   }
 
   .ctl-select.sheerly-select::picker-icon {

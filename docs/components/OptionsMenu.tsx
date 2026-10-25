@@ -14,9 +14,7 @@ import {
 import { type SnippetLang } from './CodePanel.tsx'
 import { SettingsIcon } from './icons.tsx'
 
-// The theme list is read live from the theme stylesheets declared in
-// docs/index.html (`<link data-theme-name="…">`); the attribute value doubles
-// as the display label. "default" = every link disabled.
+// Theme names come from stylesheet links; default disables all overrides.
 const THEMES = [
   { value: 'default', label: 'Default' },
   ...Array.from(document.querySelectorAll<HTMLLinkElement>('link[data-theme-name]')).map((link) => {
@@ -25,12 +23,18 @@ const THEMES = [
   }),
 ]
 
-/**
- * The docs options (dark mode, snippet view, theme) as one Sheerly dropdown
- * menu, opened from the gear button at the right end of the topbar. Toggles
- * are checkbox items (the menu stays open); the theme picker is a radio-item
- * submenu. Single implementation for every breakpoint.
- */
+export interface OptionsMenuProps {
+  className?: string
+  dark: boolean
+  onToggleDark: (value: boolean) => void
+  theme: string
+  onThemeChange: (value: string) => void
+  lang: SnippetLang
+  onToggleLang: (value: SnippetLang) => void
+  sheerlyOnly: boolean
+  onToggleSheerlyOnly: (value: boolean) => void
+}
+
 export function OptionsMenu({
   className,
   dark,
@@ -41,24 +45,13 @@ export function OptionsMenu({
   onToggleLang,
   sheerlyOnly,
   onToggleSheerlyOnly,
-}: {
-  className?: string
-  dark: boolean
-  onToggleDark: (v: boolean) => void
-  theme: string
-  onThemeChange: (v: string) => void
-  lang: SnippetLang
-  onToggleLang: (v: SnippetLang) => void
-  sheerlyOnly: boolean
-  onToggleSheerlyOnly: (v: boolean) => void
-}) {
+}: OptionsMenuProps) {
   return (
     <DropdownMenu className={className}>
       <Button type="button" data-variant="ghost" data-size="icon-sm" commandfor="docs-options" command="toggle-popover" aria-haspopup="menu" aria-label="Options">
         <SettingsIcon />
       </Button>
-      {/* Right-aligned under the gear (span-inline-start hugs the trigger's
-          inline-end edge). */}
+      {/* Align the content's inline-end edge with the trigger. */}
       <DropdownMenuContent
         id="docs-options"
         popover=""

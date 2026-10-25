@@ -1,17 +1,16 @@
-import { FieldGroup, Table, TableContainer } from '../../src/index';
-import { type Component, type State } from "../registry.tsx";
-import { ControlField } from "./ControlField.tsx";
+import { FieldGroup, Table, TableContainer } from '../../src/index'
+import { type Component, type State } from '../registry.tsx'
+import { ControlField } from './ControlField.tsx'
 
-/** Right panel: title, description, interactive controls, and props table. */
 export function PropsPanel({
   active,
   state,
   onSetProp,
 }: {
-  active: Component;
-  state: State;
+  active: Component
+  state: State
   /** null removes the key from the URL (attribute absent). */
-  onSetProp: (key: string, value: string | null) => void;
+  onSetProp: (key: string, value: string | null) => void
 }) {
   return (
     <aside className="sheerly-scrollbar min-w-0 overflow-y-auto border-l border-border px-7 pb-10 pt-7 max-[900px]:border-l-0 max-[900px]:border-t max-[900px]:border-border max-[900px]:overflow-y-visible max-[900px]:px-5" aria-label="Component properties">
@@ -23,7 +22,7 @@ export function PropsPanel({
           <ControlField
             key={c.key}
             control={c}
-            value={state[c.key] ?? c.default ?? ""}
+            value={state[c.key] ?? ''}
             present={c.key in state}
             onChange={(v) => onSetProp(c.key, v)}
           />
@@ -43,7 +42,7 @@ export function PropsPanel({
           )}
           <tbody>
             {active.props.map((p, i) => (
-              // The same attribute can be documented on several parts → name + index
+              // Parts can share an attribute name.
               <tr key={`${p.name}-${i}`}>
                 <td>
                   <code className="mb-1 block font-mono text-[13px] text-foreground">{p.name}</code>
@@ -59,5 +58,5 @@ export function PropsPanel({
         </Table>
       </TableContainer>
     </aside>
-  );
+  )
 }

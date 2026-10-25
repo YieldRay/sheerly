@@ -5,7 +5,16 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import ts from "typescript";
 
-function snippetProps() {
+export type PropSchema = Record<string, "boolean" | "number" | "string" | "other">;
+
+export interface PropMetadata {
+  base: number;
+  schemas: PropSchema[];
+  elements: Record<string, number>;
+  wrappers: Record<string, number>;
+}
+
+function snippetProps(): PropMetadata {
   const entry = resolve(import.meta.dirname, "src/index.ts");
   const virtual = resolve(import.meta.dirname, "docs/.snippet-props.ts");
   const options: ts.CompilerOptions = {
@@ -38,12 +47,18 @@ function snippetProps() {
   host.readFile = (file) => file === virtual ? declarations.join("\n") : read(file);
   host.fileExists = (file) => file === virtual || exists(file);
   const propsProgram = ts.createProgram([entry, virtual], options, host);
+  const errors = ts.getPreEmitDiagnostics(propsProgram).filter((d) => d.category === ts.DiagnosticCategory.Error);
+  if (errors.length) throw new Error(ts.formatDiagnostics(errors, {
+    getCanonicalFileName: (file) => file,
+    getCurrentDirectory: () => import.meta.dirname,
+    getNewLine: () => "\n",
+  }));
   const propsChecker = propsProgram.getTypeChecker();
   const propsSource = propsProgram.getSourceFile(virtual)!;
-  const schemas: Record<string, string>[] = [{}];
+  const schemas: PropSchema[] = [];
   const interned = new Map<string, number>();
-  const schema = (type: ts.Type) => {
-    const props: Record<string, string> = {};
+  const schema = (type: ts.Type, parent: PropSchema = {}) => {
+    const props: PropSchema = {};
     for (const prop of propsChecker.getPropertiesOfType(type)) {
       if (/^(on[A-Z]|ref$|key$|children$)/.test(prop.name)) continue;
       const value = propsChecker.getNonNullableType(propsChecker.getTypeOfSymbolAtLocation(prop, propsSource));
@@ -52,11 +67,8 @@ function snippetProps() {
         : members.every((t) => t.flags & ts.TypeFlags.NumberLike) ? "number"
         : members.every((t) => t.flags & ts.TypeFlags.StringLike) ? "string" : "other";
     }
-    const parent = schemas[1];
-    if (parent) {
-      for (const [name, kind] of Object.entries(props)) {
-        if (parent[name] === kind) delete props[name];
-      }
+    for (const [name, kind] of Object.entries(props)) {
+      if (parent[name] === kind) delete props[name];
     }
     const key = JSON.stringify(props);
     let index = interned.get(key);
@@ -68,18 +80,19 @@ function snippetProps() {
     return index;
   };
   const elements: Record<string, number> = {}, wrappers: Record<string, number> = {};
-  for (const symbol of propsChecker.getExportsOfModule(propsChecker.getSymbolAtLocation(propsSource)!)) {
-    const type = propsChecker.getDeclaredTypeOfSymbol(symbol);
-    if (symbol.name === "Elements") {
-      const tags = propsChecker.getPropertiesOfType(type);
-      const base = tags.find((tag) => tag.name === "div")!;
-      schema(propsChecker.getTypeOfSymbolAtLocation(base, propsSource));
-      for (const tag of tags) {
-        elements[tag.name] = schema(propsChecker.getTypeOfSymbolAtLocation(tag, propsSource));
-      }
-    } else wrappers[symbol.name] = schema(type);
+  const exports = propsChecker.getExportsOfModule(propsChecker.getSymbolAtLocation(propsSource)!);
+  const intrinsic = exports.find((symbol) => symbol.name === "Elements")!;
+  const tags = propsChecker.getPropertiesOfType(propsChecker.getDeclaredTypeOfSymbol(intrinsic));
+  const div = tags.find((tag) => tag.name === "div")!;
+  // Store shared native props explicitly, independent of module export order.
+  const base = schema(propsChecker.getTypeOfSymbolAtLocation(div, propsSource));
+  for (const tag of tags) {
+    elements[tag.name] = schema(propsChecker.getTypeOfSymbolAtLocation(tag, propsSource), schemas[base]);
   }
-  return { schemas, elements, wrappers };
+  for (const symbol of exports.filter((symbol) => symbol !== intrinsic)) {
+    wrappers[symbol.name] = schema(propsChecker.getDeclaredTypeOfSymbol(symbol), schemas[base]);
+  }
+  return { base, schemas, elements, wrappers };
 }
 
 const input = globSync("**/*.html", { cwd: import.meta.dirname, exclude: ["node_modules/**", "dist/**"] }).reduce(
