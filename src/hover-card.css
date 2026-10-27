@@ -23,6 +23,20 @@
  *   style="--sheerly-interest-delay: 0.1s 0.3s"
  */
 
+.sheerly-hover-card,
+.sheerly-hover-card-content {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-hover-card {
   anchor-name: --sheerly-anchor-hover-card;
   anchor-scope: --sheerly-anchor-hover-card;

@@ -47,6 +47,16 @@
  * padding.
  */
 .sheerly-toggle-group {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
   display: flex;
   width: fit-content;
   align-items: center;
@@ -136,14 +146,16 @@
     background-color: var(--sheerly-muted);
   }
 
-  /* ========== Variant (on the group, or per item) ========== */
+  /* --- Variants --- */
+  /* Set on the group or per item. */
 
   .sheerly-toggle-group[data-variant="outline"] > &,
   &[data-variant="outline"] {
     border-color: var(--sheerly-input);
   }
 
-  /* ========== Sizes (on the group, or per item) ========== */
+  /* --- Sizes --- */
+  /* Set on the group or per item. */
 
   .sheerly-toggle-group[data-size="sm"] > &,
   &[data-size="sm"] {
@@ -166,7 +178,7 @@
     padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
-  /* ========== Icon padding ========== */
+  /* --- Icon padding --- */
 
   &:has([data-icon="inline-start"]) {
     padding-inline-start: calc(var(--sheerly-spacing) * 2);
@@ -194,8 +206,8 @@
   }
 }
 
-/* ========== Connected (data-spacing="0") ==========
-   Square inner corners, tighter padding, merged borders (outline only). */
+/* --- Connected (data-spacing="0") --- */
+/* Square inner corners, tighter padding, merged borders (outline only). */
 .sheerly-toggle-group[data-spacing="0"] > .sheerly-toggle-group-item {
   border-radius: 0;
   padding-inline: calc(var(--sheerly-spacing) * 2);

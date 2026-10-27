@@ -46,6 +46,26 @@
  *   block-start | block-end | inline-start | inline-end
  */
 
+.sheerly-dropdown-menu,
+.sheerly-dropdown-menu-content,
+.sheerly-dropdown-menu-group,
+.sheerly-dropdown-menu-label,
+.sheerly-dropdown-menu-item,
+.sheerly-dropdown-menu-shortcut,
+.sheerly-dropdown-menu-separator,
+.sheerly-dropdown-menu-sub {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-dropdown-menu {
   anchor-name: --sheerly-anchor-dropdown-menu;
   anchor-scope: --sheerly-anchor-dropdown-menu;

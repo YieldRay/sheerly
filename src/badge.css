@@ -1,5 +1,9 @@
-/* Badge — pill-shaped <span> label */
+/* Badge — pill-shaped span label; a/button for an interactive badge. */
 .sheerly-badge {
+  box-sizing: border-box;
+  margin: 0;
+  text-decoration: none;
+  list-style: none;
   display: inline-flex;
   width: fit-content;
   flex-shrink: 0;
@@ -10,10 +14,8 @@
   border-radius: var(--sheerly-radius-full);
   border: 1px solid transparent;
   padding: calc(var(--sheerly-spacing) * 0.5) calc(var(--sheerly-spacing) * 2);
-  font-family: var(--sheerly-font-sans);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
+  font: 500 12px/16px var(--sheerly-font-sans);
+  text-align: center;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
@@ -49,7 +51,7 @@
     box-shadow: 0 0 0 3px oklch(from var(--sheerly-destructive) l c h / 20%);
   }
 
-  &:is(a):not([data-variant]):hover {
+  &:is(a, button):not([data-variant]):hover {
     background-color: oklch(from var(--sheerly-foreground) l c h / 80%);
   }
 
@@ -57,7 +59,7 @@
     background-color: var(--sheerly-muted);
     color: var(--sheerly-muted-foreground);
 
-    &:is(a):hover {
+    &:is(a, button):hover {
       background-color: oklch(from var(--sheerly-secondary) l c h / 80%);
     }
   }
@@ -66,7 +68,7 @@
     background-color: oklch(from var(--sheerly-destructive) l c h / 10%);
     color: var(--sheerly-destructive);
 
-    &:is(a):hover {
+    &:is(a, button):hover {
       background-color: oklch(from var(--sheerly-destructive) l c h / 20%);
     }
   }
@@ -76,7 +78,7 @@
     background-color: transparent;
     color: var(--sheerly-foreground);
 
-    &:is(a):hover {
+    &:is(a, button):hover {
       background-color: var(--sheerly-muted);
       color: var(--sheerly-muted-foreground);
     }

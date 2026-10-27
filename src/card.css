@@ -1,4 +1,24 @@
-/* Card — content container */
+/* Card — content container; div/article, or a/button for an interactive surface.
+   Interactive cards must not contain other interactive elements. */
+.sheerly-card,
+.sheerly-card-header,
+.sheerly-card-title,
+.sheerly-card-description,
+.sheerly-card-action,
+.sheerly-card-content,
+.sheerly-card-footer {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-card {
   --sheerly-card-spacing: calc(var(--sheerly-spacing) * 4);
 
@@ -9,10 +29,23 @@
   border-radius: var(--sheerly-radius-xl);
   background-color: var(--sheerly-card);
   color: var(--sheerly-card-foreground);
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
+  font-weight: 400;
   line-height: 20px;
+  text-align: start;
   box-shadow: 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 10%);
   padding-block: var(--sheerly-card-spacing);
+
+  &:is(a, button) {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline: 1px solid var(--sheerly-ring);
+      box-shadow: 0 0 0 1px var(--sheerly-ring), var(--sheerly-focus-ring);
+    }
+  }
 
   /* Remove bottom padding when footer is present */
   &:has(.sheerly-card-footer) {
@@ -67,7 +100,6 @@
   font-weight: 500;
   line-height: 1.3;
   color: var(--sheerly-card-foreground);
-  margin: 0;
 
   .sheerly-card[data-size="sm"] & {
     font-size: 14px;
@@ -80,7 +112,6 @@
   font-weight: 400;
   line-height: 20px;
   color: var(--sheerly-muted-foreground);
-  margin: 0;
 }
 
 .sheerly-card-action {

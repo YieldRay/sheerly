@@ -18,6 +18,23 @@
  *   block-start | block-end | inline-start | inline-end
  */
 
+.sheerly-popover,
+.sheerly-popover-content,
+.sheerly-popover-header,
+.sheerly-popover-title,
+.sheerly-popover-description {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-popover {
   anchor-name: --sheerly-anchor-popover;
   anchor-scope: --sheerly-anchor-popover;

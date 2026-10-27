@@ -10,6 +10,20 @@
  * Position via --sheerly-position-area: block-start | block-end | inline-start | inline-end
  */
 
+.sheerly-tooltip,
+.sheerly-tooltip-content {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-tooltip {
   anchor-name: --sheerly-anchor-tooltip;
   anchor-scope: --sheerly-anchor-tooltip;

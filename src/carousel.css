@@ -24,6 +24,20 @@
  * wouldn't highlight). Set height/aspect-ratio on the items yourself.
  */
 
+.sheerly-carousel,
+.sheerly-carousel-item {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-carousel {
   anchor-name: --sheerly-anchor-carousel;
   anchor-scope: --sheerly-anchor-carousel;
@@ -34,11 +48,6 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scroll-marker-group: after;
-
-  /* Reset in case of ul/ol. */
-  list-style: none;
-  margin: 0;
-  padding: 0;
 
   display: flex;
 
@@ -79,7 +88,7 @@
     scroll-snap-align: end;
   }
 
-  /* ----- Prev / Next scroll buttons ----- */
+  /* --- Scroll buttons --- */
   &::scroll-button(*) {
     all: unset;
     position: fixed;
@@ -137,7 +146,8 @@
     opacity: 0;
   }
 
-  /* ----- Dot markers (pill group pinned to the bottom) ----- */
+  /* --- Dot markers --- */
+  /* The pill group is pinned to the bottom. */
   &:empty::scroll-marker-group {
     display: none;
   }
@@ -190,7 +200,7 @@
     background-color: var(--sheerly-primary);
   }
 
-  /* ----- Vertical orientation ----- */
+  /* --- Vertical orientation --- */
   &[data-orientation="vertical"] {
     overflow: hidden auto;
     overscroll-behavior-y: contain;

@@ -5,10 +5,24 @@
  * element (h1–h4, p, a, blockquote, ul/ol, li, code, table, small, etc.).
  * Follows the shadcn Nova typography scale. */
 .sheerly-typography {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
   font-family: var(--sheerly-font-sans);
   color: var(--sheerly-foreground);
   font-size: 16px;
   line-height: 1.75;
+
+  & :where(h1, h2, h3, h4, p, blockquote, ul, ol, table, pre) {
+    margin: 0;
+    padding: 0;
+  }
 
   & h1 {
     font-size: 36px;

@@ -85,6 +85,7 @@
  * Order contract inside a -menu-item: the -menu-button first, then any of
  * -menu-badge / -menu-action / -menu-sub (sibling selectors + :has() offsets
  * depend on it). A -group-action sits directly inside the -group.
+ * Menu/submenu links may be buttons; groups and lists may use other containers.
  *
  * Active row: aria-current="page" (or the data-active alias) on a
  * -menu-button / -menu-sub-button. Sizes via data-size on -menu-button:
@@ -102,6 +103,35 @@
  * rail, randomized skeleton rows. For mobile, render the same menu inside a
  * sheet dialog instead.
  */
+
+.sheerly-sidebar-wrapper,
+.sheerly-sidebar,
+.sheerly-sidebar-inset,
+.sheerly-sidebar-header,
+.sheerly-sidebar-content,
+.sheerly-sidebar-footer,
+.sheerly-sidebar-separator,
+.sheerly-sidebar-group,
+.sheerly-sidebar-group-label,
+.sheerly-sidebar-group-content,
+.sheerly-sidebar-menu,
+.sheerly-sidebar-menu-item,
+.sheerly-sidebar-menu-button,
+.sheerly-sidebar-menu-badge,
+.sheerly-sidebar-menu-sub,
+.sheerly-sidebar-menu-sub-item,
+.sheerly-sidebar-menu-sub-button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
 
 .sheerly-sidebar-wrapper {
   display: flex;
@@ -135,7 +165,6 @@
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
   width: calc(var(--sheerly-spacing) * 64);
   height: 100svh;
   background-color: var(--sheerly-sidebar);
@@ -187,20 +216,20 @@
 }
 
 .sheerly-sidebar-separator {
+  margin-block: 0;
   flex-shrink: 0;
   height: 1px;
   margin-inline: calc(var(--sheerly-spacing) * 2);
   background-color: var(--sheerly-sidebar-border);
 }
 
-/* ---------- Group ---------- */
+/* --- Group --- */
 
 .sheerly-sidebar-group {
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
-  box-sizing: border-box;
   min-width: 0;
   padding: calc(var(--sheerly-spacing) * 2);
 }
@@ -211,8 +240,6 @@
   align-items: center;
   height: calc(var(--sheerly-spacing) * 8);
   flex-shrink: 0;
-  box-sizing: border-box;
-  margin: 0;
   padding-inline: calc(var(--sheerly-spacing) * 2);
   border-radius: var(--sheerly-radius-md);
   color: oklch(from var(--sheerly-sidebar-foreground) l c h / 70%);
@@ -293,16 +320,13 @@
   }
 }
 
-/* ---------- Menu ---------- */
+/* --- Menu --- */
 
 .sheerly-sidebar-menu {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .sheerly-sidebar-menu-item {
@@ -318,17 +342,13 @@
   gap: calc(var(--sheerly-spacing) * 2);
   width: 100%;
   height: calc(var(--sheerly-spacing) * 8);
-  box-sizing: border-box;
   padding: calc(var(--sheerly-spacing) * 2);
   border: none;
   border-radius: var(--sheerly-radius-md);
-  background-color: transparent;
   color: var(--sheerly-sidebar-foreground);
-  font: inherit;
   font-size: 14px;
   line-height: 20px;
   text-align: start;
-  text-decoration: none;
   cursor: pointer;
   outline: none;
   overflow: hidden;
@@ -437,7 +457,6 @@
   justify-content: center;
   height: calc(var(--sheerly-spacing) * 5);
   min-width: calc(var(--sheerly-spacing) * 5);
-  box-sizing: border-box;
   padding-inline: var(--sheerly-spacing);
   border-radius: var(--sheerly-radius-md);
   color: var(--sheerly-sidebar-foreground);
@@ -521,19 +540,16 @@
   opacity: 1;
 }
 
-/* ---------- Sub menu ---------- */
+/* --- Submenu --- */
 
 .sheerly-sidebar-menu-sub {
   display: flex;
   flex-direction: column;
   gap: var(--sheerly-spacing);
   min-width: 0;
-  margin: 0;
   margin-inline: calc(var(--sheerly-spacing) * 3.5);
-  padding: 0;
   padding-block: calc(var(--sheerly-spacing) * 0.5);
   padding-inline: calc(var(--sheerly-spacing) * 2.5);
-  list-style: none;
   border-inline-start: 1px solid var(--sheerly-sidebar-border);
 }
 
@@ -549,17 +565,13 @@
   width: 100%;
   min-width: 0;
   height: calc(var(--sheerly-spacing) * 7);
-  box-sizing: border-box;
   padding-inline: calc(var(--sheerly-spacing) * 2);
   border: none;
   border-radius: var(--sheerly-radius-md);
-  background-color: transparent;
   color: var(--sheerly-sidebar-foreground);
-  font: inherit;
   font-size: 14px;
   line-height: 20px;
   text-align: start;
-  text-decoration: none;
   cursor: pointer;
   outline: none;
   overflow: hidden;
@@ -607,7 +619,7 @@
   }
 }
 
-/* ---------- Trigger ---------- */
+/* --- Trigger --- */
 
 /* A <label for="…"> toggling the wrapper's hidden checkbox. Panel-left glyph
    embedded when empty. */
@@ -647,7 +659,7 @@
   }
 }
 
-/* ---------- Collapsed (icon rail) ---------- */
+/* --- Collapsed (icon rail) --- */
 
 /* The toggle-state checkbox is the wrapper's first child with the panel right
    after it, so `:checked + .sheerly-sidebar` gates every collapsed rule. */

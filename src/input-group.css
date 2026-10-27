@@ -1,5 +1,6 @@
 /* Input Group — <div role="group"> framing a bare input/textarea with addons.
    The group owns the border, radius and focus ring; the field inside is bare.
+   Group/addon/text tags may vary; fields and buttons remain native.
 
    Parts:
    - .sheerly-input-group-input / .sheerly-input-group-textarea — the field
@@ -24,6 +25,21 @@
        <button class="sheerly-input-group-button" type="button">Go</button>
      </div>
    </div> */
+.sheerly-input-group,
+.sheerly-input-group-addon,
+.sheerly-input-group-text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-input-group {
   display: flex;
   align-items: center;
@@ -31,10 +47,8 @@
   width: 100%;
   min-width: 0;
   height: calc(var(--sheerly-spacing) * 8);
-  box-sizing: border-box;
   border: 1px solid var(--sheerly-input);
   border-radius: var(--sheerly-radius-lg);
-  background-color: transparent;
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
   line-height: 20px;
@@ -303,7 +317,8 @@
     margin-inline-end: calc(var(--sheerly-spacing) * -0.5);
   }
 
-  /* ========== Variants (default = ghost, above) ========== */
+  /* --- Variants --- */
+  /* Default: ghost. */
 
   &[data-variant="default"],
   &[data-variant="primary"] {
@@ -372,7 +387,8 @@
     }
   }
 
-  /* ========== Sizes (default = xs, above) ========== */
+  /* --- Sizes --- */
+  /* Default: xs. */
 
   /* SM (28px) */
   &[data-size="sm"] {

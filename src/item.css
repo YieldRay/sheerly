@@ -19,7 +19,8 @@
  *   </div>
  *
  * Whole-row links put .sheerly-item on the <a> itself (hover + focus come
- * free). Header/footer parts take flex-basis 100%, so they wrap onto their
+ * free); <button> rows must not contain other interactive elements.
+ * Header/footer parts take flex-basis 100%, so they wrap onto their
  * own rows above/below the main line.
  *
  * Item variants (data-variant): default | outline | muted
@@ -27,8 +28,29 @@
  * Media variants (data-variant): default | icon | image
  */
 
-.sheerly-item {
+.sheerly-item,
+.sheerly-item-media,
+.sheerly-item-content,
+.sheerly-item-title,
+.sheerly-item-description,
+.sheerly-item-actions,
+.sheerly-item-header,
+.sheerly-item-footer,
+.sheerly-item-group,
+.sheerly-item-separator {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
+.sheerly-item {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -39,10 +61,10 @@
   border-radius: var(--sheerly-radius-lg);
   font-family: var(--sheerly-font-sans);
   font-size: 14px;
+  font-weight: 400;
   line-height: 20px;
   color: var(--sheerly-foreground);
   text-align: start;
-  text-decoration: none;
   outline: none;
   transition: background-color 0.1s ease, border-color 0.1s ease;
 
@@ -61,7 +83,7 @@
     box-shadow: var(--sheerly-focus-ring);
   }
 
-  /* ========== Variants ========== */
+  /* --- Variants --- */
 
   &[data-variant="outline"] {
     border-color: var(--sheerly-border);
@@ -71,7 +93,7 @@
     background-color: oklch(from var(--sheerly-muted) l c h / 50%);
   }
 
-  /* ========== Sizes ========== */
+  /* --- Sizes --- */
 
   &[data-size="xs"] {
     gap: calc(var(--sheerly-spacing) * 2);
@@ -125,6 +147,7 @@
 
 /* Separator — a divider between grouped items */
 .sheerly-item-separator {
+  margin-inline: 0;
   flex-shrink: 0;
   width: 100%;
   height: 1px;

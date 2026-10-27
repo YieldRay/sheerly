@@ -12,7 +12,7 @@
 // Controls may describe demo content, HTML attributes, or inline "--*" CSS vars.
 
 import type { CSSProperties, ReactNode } from 'react'
-import type { PositionArea } from '../src/utils/position-area'
+import type { PositionArea } from './lib/position-area'
 import { PlusIcon, ItalicIcon, InboxIcon, ChevronRightIcon } from './components/icons'
 
 export type Control = {
@@ -47,7 +47,7 @@ export interface Component {
   render: (s: StateProxy) => ReactNode
 }
 
-// ---------- render helpers ----------
+/* --- Render helpers --- */
 
 // Default-column display values: unset string and not applicable.
 const UNSET = '""'
@@ -125,7 +125,7 @@ const ariaInvalidControl = {
   ],
 } satisfies Control
 
-// ---------- components ----------
+/* --- Components --- */
 
 const button: Component = {
   slug: 'button',

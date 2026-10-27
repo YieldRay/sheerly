@@ -44,6 +44,25 @@
  * <span class="sheerly-field-separator-content"> for centered text over it.
  */
 
+.sheerly-field,
+.sheerly-field-group,
+.sheerly-field-content,
+.sheerly-field-title,
+.sheerly-field-description,
+.sheerly-field-error,
+.sheerly-field-separator {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 /* Group — stacks related fields; the query container for responsive fields */
 .sheerly-field-group {
   container-type: inline-size;
@@ -239,8 +258,8 @@
 }
 
 .sheerly-field-description {
-  margin: 0;
   font-size: 14px;
+  font-weight: 400;
   line-height: 20px;
   color: var(--sheerly-muted-foreground);
   text-align: start;
@@ -276,8 +295,8 @@
 
 /* Error — validation message; a <ul> renders multiple messages as a list */
 .sheerly-field-error {
-  margin: 0;
   font-size: 14px;
+  font-weight: 400;
   line-height: 20px;
   color: var(--sheerly-destructive);
 
@@ -293,6 +312,7 @@
 
 /* Separator — hairline with optional centered text */
 .sheerly-field-separator {
+  margin-inline: 0;
   position: relative;
   height: calc(var(--sheerly-spacing) * 5);
   margin-block: calc(var(--sheerly-spacing) * -2);

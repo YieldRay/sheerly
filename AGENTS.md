@@ -17,6 +17,9 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - Each `src/{component}.css` opens with a usage header — the source of truth for that component's markup contract (required children, attributes, parts). Keep it current.
 - `.sheerly-{component}`, parts `.sheerly-{component}-{part}`. Variants/sizes via `data-variant`/`data-size`; the default needs **no** attribute.
 - Geometry uses `calc(var(--sheerly-spacing) * N)`; fonts use tokens. Scope `box-sizing: border-box` to components that need it; the library's only global output is tokens.
+- **Tag-independent visuals**: normalize native defaults in each component/part's CSS for supported tag substitutions (button/link surfaces, heading/paragraph text, lists, and hr separators). Use explicit class groups and property resets before component styling; preserve dedicated native-control styling and focus visibility. No global/prefix-selector reset, blanket `all: unset`, or dependency on consumer resets. Wrappers remain markup-only; consumers choose valid HTML and behavior attributes.
+- **Minimal resets**: reset only native defaults that affect the component's visuals; reuse its existing declarations and group shared properties locally. Do not copy exhaustive text-inheritance resets or reset text on purely visual parts. Compare minified and gzip CSS sizes when expanding resets.
+- **Reset verification**: compare computed styles across default and supported alternative tags in Chrome with only library CSS, without docs resets or Tailwind Preflight; check unclassed elements and native controls remain unchanged.
 - State uses **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`), with `data-state`/`aria-*` aliases. ARIA alone does not disable native activation; use `disabled` or `inert` where appropriate.
 - Built-in glyphs use masked CSS `::before`/`::after`; consumer icons may use SVG children. Conditional glyphs key off `:empty`, so children override them.
 - Floating layers use **popover + anchor positioning**: `popover="hint"` + `interestfor` for hover, invoker commands for click. Wrappers scope **`--sheerly-anchor-{component}`**; a unique inline anchor needs no wrapper.
@@ -25,6 +28,7 @@ Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style
 - Interactive classes with `:focus-visible` set `-webkit-tap-highlight-color: transparent` locally.
 - Visuals track **shadcn Nova**: oklch tokens, focus border + `0 0 0 3px ring/50%`, shadowless controls, ringed cards, tinted destructive states. Extra dark-mode styling goes in `.dark &` at the component's end.
 - Comments stay short and factual — explain non-obvious constraints only. No shadcn references, no cross-file pointers.
+- **Section badges**: use `/* --- Section title --- */` with exactly three ASCII hyphens on each side and sentence-case titles (`Variants`, `Sizes`, `Icon padding`). Keep badges on one line; put explanations in a separate ordinary comment immediately after them. Usage headers and explanatory comments are not badges.
 
 ## React wrappers
 

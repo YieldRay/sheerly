@@ -20,8 +20,24 @@
  *
  * Variants (data-variant): default | destructive | success | info | warning
  */
-.sheerly-alert {
+.sheerly-alert,
+.sheerly-alert-icon,
+.sheerly-alert-title,
+.sheerly-alert-description,
+.sheerly-alert-action {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
+.sheerly-alert {
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: calc(var(--sheerly-spacing) * 2);
@@ -137,7 +153,6 @@
 }
 
 .sheerly-alert-title {
-  color: inherit;
   font-weight: 500;
   line-height: 20px;
   letter-spacing: -0.006em;

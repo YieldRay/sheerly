@@ -1,5 +1,22 @@
 /* Avatar — circular image over an initials fallback. Hide or omit an unavailable
    image to reveal the fallback; CSS cannot detect a failed image request. */
+.sheerly-avatar,
+.sheerly-avatar-fallback,
+.sheerly-avatar-group,
+.sheerly-avatar-badge,
+.sheerly-avatar-group-count {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-avatar {
   position: relative;
   display: grid;

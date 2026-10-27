@@ -81,7 +81,7 @@
     background-color: var(--sheerly-muted);
   }
 
-  /* ========== Variants ========== */
+  /* --- Variants --- */
 
   &[data-variant="default"] {
     background-color: transparent;
@@ -96,7 +96,7 @@
     }
   }
 
-  /* ========== Sizes ========== */
+  /* --- Sizes --- */
 
   &[data-size="default"] {
     height: calc(var(--sheerly-spacing) * 8);

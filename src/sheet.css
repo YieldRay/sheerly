@@ -17,6 +17,23 @@
  *   </dialog>
  */
 
+.sheerly-sheet-header,
+.sheerly-sheet-title,
+.sheerly-sheet-description,
+.sheerly-sheet-body,
+.sheerly-sheet-footer {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-sheet {
   position: fixed;
   z-index: 50;
@@ -68,7 +85,7 @@
     }
   }
 
-  /* --- Sides ------------------------------------------------------------ */
+  /* --- Sides --- */
 
   /* Right (default) */
   inset: 0 0 0 auto;
@@ -152,7 +169,6 @@
   font-weight: 500;
   line-height: 1;
   color: var(--sheerly-foreground);
-  margin: 0;
   padding-right: calc(var(--sheerly-spacing) * 8);
 }
 
@@ -162,7 +178,6 @@
   font-weight: 400;
   line-height: 20px;
   color: var(--sheerly-muted-foreground);
-  margin: 0;
 }
 
 /* Scrollable content area */

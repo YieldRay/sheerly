@@ -38,11 +38,31 @@
  *     surface as :hover / :focus-visible); data-checked / aria-checked="true"
  *     reveals a trailing check glyph, suppressed when the item carries a
  *     shortcut; disabled / data-disabled / aria-disabled dims the row.
+ *   - Items may be buttons or links; lists/groups may use ul/ol.
  */
+.sheerly-command,
+.sheerly-command-list,
+.sheerly-command-empty,
+.sheerly-command-group,
+.sheerly-command-group-heading,
+.sheerly-command-item,
+.sheerly-command-shortcut,
+.sheerly-command-separator {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-command {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -55,8 +75,8 @@
   line-height: 20px;
 }
 
-/* ----- Command Dialog -----
- * The palette in a modal: a native <dialog> carrying the surface (ring, no
+/* --- Command dialog --- */
+/* The palette in a modal: a native <dialog> carrying the surface (ring, no
  * padding); the .sheerly-command inside fills it. Open via invoker command
  * (command="show-modal") or .showModal(); give the dialog an accessible name
  * (aria-label).
@@ -220,12 +240,14 @@
 }
 
 .sheerly-command-separator {
+  margin-block: 0;
   height: 1px;
   margin-inline: calc(-1 * var(--sheerly-spacing));
   background-color: var(--sheerly-border);
 }
 
 .sheerly-command-item {
+  text-align: start;
   position: relative;
   display: flex;
   align-items: center;

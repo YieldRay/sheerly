@@ -25,7 +25,25 @@
  * The Previous / Next chevron glyphs are embedded in CSS (masked ::before /
  * ::after) and swap by data-role, so no <svg> child is required. Active page
  * is marked with `aria-current="page"` (renders like the outline button).
+ * Links may use buttons for client-side page changes.
  */
+.sheerly-pagination,
+.sheerly-pagination-content,
+.sheerly-pagination-item,
+.sheerly-pagination-link,
+.sheerly-pagination-ellipsis {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-pagination {
   display: flex;
   justify-content: center;
@@ -40,9 +58,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sheerly-spacing);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .sheerly-pagination-item {
@@ -61,12 +76,12 @@
   padding: 0 calc(var(--sheerly-spacing) * 2.5);
   border: 1px solid transparent;
   border-radius: var(--sheerly-radius-lg);
-  background-color: transparent;
   color: var(--sheerly-foreground);
+  font-family: var(--sheerly-font-sans);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  text-decoration: none;
+  text-align: center;
   white-space: nowrap;
   user-select: none;
   cursor: pointer;

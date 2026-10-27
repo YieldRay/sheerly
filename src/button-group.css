@@ -1,6 +1,21 @@
 /* Button Group — <div role="group"> fusing related controls into one bar.
    Children collapse shared borders/radii; nested groups get spacing instead.
    data-orientation="vertical" stacks children top to bottom. */
+.sheerly-button-group,
+.sheerly-button-group-text,
+.sheerly-button-group-separator {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-button-group {
   display: flex;
   width: fit-content;
@@ -105,6 +120,7 @@
    horizontal groups) by default; data-orientation="horizontal" for vertical
    groups. */
 .sheerly-button-group-separator {
+  margin-block: 0;
   position: relative;
   align-self: stretch;
   flex-shrink: 0;

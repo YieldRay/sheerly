@@ -1,4 +1,17 @@
 /* Kbd — <kbd> key hint */
+.sheerly-kbd-group {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
 .sheerly-kbd {
   display: inline-flex;
   align-items: center;
