@@ -200,6 +200,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  box-sizing: border-box;
   min-width: 0;
   padding: calc(var(--sheerly-spacing) * 2);
 }
@@ -331,7 +332,12 @@
   cursor: pointer;
   outline: none;
   overflow: hidden;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    width 0.2s linear,
+    height 0.2s linear,
+    padding 0.2s linear,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover,
   &:active {
@@ -394,6 +400,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s linear;
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 }
 
@@ -642,6 +654,11 @@
 .sheerly-sidebar-toggle-state:checked + .sheerly-sidebar {
   width: calc(var(--sheerly-spacing) * 12);
 
+  /* Sticky creates a stacking context; lift it while a rail tooltip is visible. */
+  &:has(.sheerly-sidebar-menu-item > .sheerly-sidebar-menu-button:is(:hover, :focus-visible) > span:last-child) {
+    z-index: 50;
+  }
+
   & .sheerly-sidebar-content {
     overflow: hidden;
   }
@@ -663,14 +680,14 @@
     anchor-name: --sheerly-anchor-sidebar-menu-button;
     width: calc(var(--sheerly-spacing) * 8);
     height: calc(var(--sheerly-spacing) * 8);
-    padding: 0;
-    justify-content: center;
+    padding: calc(var(--sheerly-spacing) * 2);
 
     /* The label becomes an anchored tooltip beside the rail on hover/focus.
        No transition here: a discrete display transition would flash the
        tooltip while the panel collapses. */
     & > span:last-child {
       display: none;
+      transition: none;
       position: fixed;
       position-anchor: --sheerly-anchor-sidebar-menu-button;
       position-area: inline-end;
@@ -700,5 +717,14 @@
         opacity: 0;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheerly-sidebar,
+  .sheerly-sidebar-group-label,
+  .sheerly-sidebar-menu-button,
+  .sheerly-sidebar-menu-button > span:last-child {
+    transition: none !important;
   }
 }
