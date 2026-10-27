@@ -16,7 +16,7 @@ export interface PropMetadata {
 
 function snippetProps(): PropMetadata {
   const entry = resolve(import.meta.dirname, "src/index.ts");
-  const virtual = resolve(import.meta.dirname, "docs/.snippet-props.ts");
+  const virtual = resolve(import.meta.dirname, "docs/.snippet-props.ts").replaceAll("\\", "/");
   const options: ts.CompilerOptions = {
     target: ts.ScriptTarget.ESNext,
     module: ts.ModuleKind.ESNext,
