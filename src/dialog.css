@@ -64,9 +64,8 @@
     transition:
       opacity 0.1s ease,
       scale 0.1s ease,
-      display 0.1s,
-      overlay 0.1s;
-    transition-behavior: allow-discrete;
+      display 0.1s allow-discrete,
+      overlay 0.1s allow-discrete;
   }
 
   &[open] {
@@ -90,8 +89,7 @@
     opacity: 0;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: opacity 0.1s ease, overlay 0.1s, display 0.1s;
-      transition-behavior: allow-discrete;
+      transition: opacity 0.1s ease, overlay 0.1s allow-discrete, display 0.1s allow-discrete;
     }
   }
 

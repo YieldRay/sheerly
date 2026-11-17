@@ -172,7 +172,10 @@
     grid-auto-flow: column;
     gap: 0.25rem;
     max-inline-size: 80%;
-    padding: 0.125rem calc(var(--sheerly-spacing) * 1.5);
+    /* Tight across the dots so the pill hugs them; roomy along the scroll axis
+       so the first/last dot can center against the ends. */
+    padding-block: 0.125rem;
+    padding-inline: calc(var(--sheerly-spacing) * 1.5);
 
     background-color: oklch(from var(--sheerly-background) l c h / 70%);
     border: 1px solid var(--sheerly-border);
@@ -266,6 +269,10 @@
       grid-auto-flow: row;
       max-inline-size: none;
       max-block-size: 80%;
+      /* Rotate the padding with the flow: tight across the dots, roomy along
+         the vertical scroll axis. */
+      padding-block: calc(var(--sheerly-spacing) * 1.5);
+      padding-inline: 0.125rem;
       overflow-x: visible;
       overflow-y: auto;
       scroll-snap-type: y mandatory;

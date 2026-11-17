@@ -68,9 +68,8 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       opacity 0.15s ease,
-      display 0.15s,
-      overlay 0.15s;
-    transition-behavior: allow-discrete;
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
   }
 
   &:popover-open {

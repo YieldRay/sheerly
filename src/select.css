@@ -109,9 +109,8 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       opacity 0.2s,
-      display 0.2s,
-      overlay 0.2s;
-    transition-behavior: allow-discrete;
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
   }
 
   /* Sheerly-styled scrollbar (replaces the native one) */

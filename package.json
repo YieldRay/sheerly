@@ -17,21 +17,21 @@
     "lib"
   ],
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^26.6.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
+    "@vitejs/plugin-react": "^6.3.0",
     "@vortexlabs/kirari": "^1.1.4",
     "@vortexlabs/kirari-react": "^1.1.1",
-    "nuqs": "^2.10.2",
-    "oxlint": "^1.89.0",
+    "nuqs": "^2.10.3",
+    "oxlint": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "unplugin-dts": "^1.1.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.8"
   },
-  "packageManager": "pnpm@11.28.8"
+  "packageManager": "pnpm@11.28.12"
 }
