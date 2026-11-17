@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="text-scale" content="scale" />
     <title>Sheerly Components</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,13 +15,27 @@
     <script>
       // Restore the dark-mode pref before first paint to avoid a flash.
       try {
-        if (localStorage.getItem('sheerly-dark') === '1') {
-          document.documentElement.classList.add('dark');
+        var darkPref = localStorage.getItem('sheerly-dark');
+        if (darkPref === '1' || darkPref === '0') {
+          var isDark = darkPref === '1';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.querySelector('meta[name="color-scheme"]').content = isDark ? 'dark' : 'light';
         }
       } catch (e) { /* storage unavailable */ }
     </script>
     <style>
-      * {
+      body,
+      h1,
+      h2,
+      p,
+      .showcase-shell,
+      .showcase-header,
+      .showcase-controls,
+      .showcase-masonry,
+      .section,
+      .row,
+      .col,
+      .label-row {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -28,11 +44,11 @@
         font-family: var(--sheerly-font-sans);
         background-color: var(--sheerly-background);
         color: var(--sheerly-foreground);
-        padding: clamp(20px, 4vw, 48px);
+        padding: clamp(1.25rem, 4vw, 3rem);
         line-height: 1.5;
       }
       .showcase-shell {
-        max-width: 1280px;
+        max-width: 80rem;
         margin: 0 auto;
       }
       .showcase-header {
@@ -40,8 +56,8 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
       }
       .showcase-header h1 {
         margin-bottom: 0;
@@ -50,14 +66,14 @@
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 0.5rem;
       }
       h1 {
-        font-size: 32px;
+        font-size: 2rem;
         font-weight: 600;
-        line-height: 40px;
-        letter-spacing: -1.28px;
-        margin-bottom: 24px;
+        line-height: 1.25;
+        letter-spacing: -0.04em;
+        margin-bottom: 1.5rem;
       }
       .link {
         color: var(--sheerly-primary);
@@ -65,39 +81,39 @@
       }
       .showcase-masonry {
         column-count: 3;
-        column-gap: 24px;
+        column-gap: 1.5rem;
       }
       .section {
         display: inline-block;
         width: 100%;
-        margin: 0 0 24px;
+        margin: 0 0 1.5rem;
         break-inside: avoid;
-        padding: 12px;
+        padding: 0.75rem;
         border: 1px solid var(--sheerly-border);
         border-radius: var(--sheerly-radius-xl);
         background: var(--sheerly-card);
       }
       .section h2 {
-        font-size: 20px;
+        font-size: 1.25rem;
         font-weight: 600;
-        line-height: 26px;
-        letter-spacing: -0.4px;
-        margin-bottom: 16px;
-        padding-bottom: 8px;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
         border-bottom: 1px solid var(--sheerly-border);
       }
-      .section p {
-        font-size: 13px;
+      .section > p {
+        font-size: 0.8125rem;
         font-weight: 400;
-        line-height: 16px;
-        margin-bottom: 8px;
+        line-height: 1.25;
+        margin-bottom: 0.5rem;
       }
       .row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 16px;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
       }
       .section > .row:last-child,
       .section > .col:last-child {
@@ -106,30 +122,41 @@
       .col {
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        width: min(100%, 320px);
+        gap: 0.75rem;
+        width: min(100%, 20rem);
       }
       .label-row {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 0.5rem;
       }
-      .sheerly-table-container,
-      .sheerly-typography {
-        max-width: 100% !important;
-      }
-      .sheerly-card {
-        width: min(100%, 380px) !important;
-      }
-      .sheerly-carousel {
-        width: 100%;
-      }
-      @media (max-width: 1000px) {
+
+      /* Repeated demo layout classes (single-use layout stays inline) */
+      .demo-mt { margin-top: 0.5rem; }
+      .demo-stack { margin-top: 0.5rem; margin-bottom: 1.5rem; }
+      .col--start { align-items: flex-start; }
+      .col--wide { width: min(100%, 28rem); gap: 1.5rem; }
+      .demo-grid-sm { display: grid; gap: 0.5rem; }
+      .demo-grid-md { display: grid; gap: 0.75rem; }
+      .demo-popover { width: min(20rem, calc(100vw - 2rem)); }
+      .demo-form-row { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 1rem; }
+      .demo-scroll-row { background: var(--sheerly-muted); border-radius: var(--sheerly-radius-md); padding: 0.5rem 0.75rem; }
+      .demo-scroll-tile { flex: 0 0 auto; width: 6rem; height: 4rem; background: var(--sheerly-muted); border-radius: var(--sheerly-radius-md); display: flex; align-items: center; justify-content: center; font-size: 0.875rem; }
+      .demo-carousel-slide { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600; }
+      .demo-tab-panel-text { font-size: 0.875rem; padding: 0.5rem 0; }
+      .demo-table-id { font-weight: 500; }
+      .demo-table-amount { text-align: right; }
+      .demo-collapsible-trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0; font-size: 0.875rem; font-weight: 500; }
+      .demo-collapsible-trigger svg { width: 1rem; height: 1rem; color: var(--sheerly-muted-foreground); }
+      .demo-collapsible-content { font-size: 0.875rem; color: var(--sheerly-muted-foreground); padding-bottom: 0.625rem; }
+      .demo-dialog-p { margin-bottom: 1rem; font-size: 0.875rem; line-height: 1.4285714; }
+
+      @media (width <= 62.5em) {
         .showcase-masonry {
           column-count: 2;
         }
       }
-      @media (max-width: 640px) {
+      @media (width <= 40em) {
         .showcase-masonry {
           column-count: 1;
         }
@@ -192,29 +219,29 @@
 
       <p>Icon Buttons</p>
       <div class="row">
-        <button class="sheerly-button" data-size="icon-xs">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        <button class="sheerly-button" data-size="icon-xs" aria-label="Add item (XS)">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
-        <button class="sheerly-button" data-size="icon-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        <button class="sheerly-button" data-size="icon-sm" aria-label="Add item (SM)">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
-        <button class="sheerly-button" data-size="icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        <button class="sheerly-button" data-size="icon" aria-label="Add item">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
-        <button class="sheerly-button" data-size="icon-lg">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        <button class="sheerly-button" data-size="icon-lg" aria-label="Add item (LG)">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
       </div>
 
       <p>With Icon</p>
       <div class="row">
         <button class="sheerly-button">
-          <svg data-icon="inline-start" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <svg aria-hidden="true" data-icon="inline-start" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
           New Branch
         </button>
         <button class="sheerly-button" data-variant="secondary">
           Download
-          <svg data-icon="inline-end" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <svg aria-hidden="true" data-icon="inline-end" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         </button>
       </div>
 
@@ -222,8 +249,8 @@
       <div class="row">
         <button class="sheerly-button" data-rounded="full">Get Started</button>
         <button class="sheerly-button" data-variant="secondary" data-rounded="full">Learn More</button>
-        <button class="sheerly-button" data-size="icon" data-rounded="full">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <button class="sheerly-button" data-size="icon" data-rounded="full" aria-label="Scroll to top">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
         </button>
       </div>
 
@@ -240,7 +267,7 @@
       <h2>Button Group</h2>
 
       <p>Horizontal (default)</p>
-      <div class="sheerly-button-group" role="group" aria-label="Button group" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Button group">
         <button class="sheerly-button" data-variant="outline">Button</button>
         <button class="sheerly-button" data-variant="outline">Group</button>
         <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Add">
@@ -249,7 +276,7 @@
       </div>
 
       <p>Sizes</p>
-      <div class="col" style="align-items: flex-start; margin-top: 8px; margin-bottom: 24px;">
+      <div class="col col--start demo-stack">
         <div class="sheerly-button-group" role="group" aria-label="Small button group">
           <button class="sheerly-button" data-variant="outline" data-size="sm">Small</button>
           <button class="sheerly-button" data-variant="outline" data-size="sm">Button</button>
@@ -277,7 +304,7 @@
       </div>
 
       <p>Vertical</p>
-      <div class="sheerly-button-group" data-orientation="vertical" role="group" aria-label="Media controls" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" data-orientation="vertical" role="group" aria-label="Media controls">
         <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Increase">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
@@ -287,7 +314,7 @@
       </div>
 
       <p>Nested</p>
-      <div class="sheerly-button-group" role="group" aria-label="Message actions" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Message actions">
         <div class="sheerly-button-group" role="group" aria-label="Navigation">
           <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Go back">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
@@ -306,14 +333,14 @@
       </div>
 
       <p>Separator</p>
-      <div class="sheerly-button-group" role="group" aria-label="Clipboard actions" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Clipboard actions">
         <button class="sheerly-button" data-variant="secondary" data-size="sm">Copy</button>
         <div class="sheerly-button-group-separator" role="separator"></div>
         <button class="sheerly-button" data-variant="secondary" data-size="sm">Paste</button>
       </div>
 
       <p>Split</p>
-      <div class="sheerly-button-group" role="group" aria-label="Split button" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Split button">
         <button class="sheerly-button" data-variant="secondary">Button</button>
         <div class="sheerly-button-group-separator" role="separator"></div>
         <button class="sheerly-button" data-variant="secondary" data-size="icon" aria-label="Add">
@@ -322,21 +349,21 @@
       </div>
 
       <p>With input</p>
-      <div class="sheerly-button-group" role="group" aria-label="Search" style="margin-top: 8px; margin-bottom: 24px;">
-        <input class="sheerly-input" type="search" placeholder="Search..." />
-        <button class="sheerly-button" data-variant="outline" aria-label="Search">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Search">
+        <input class="sheerly-input" type="search" placeholder="Search..." aria-label="Search" />
+        <button class="sheerly-button" type="button" data-variant="outline" aria-label="Search">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
       </div>
 
       <p>With text</p>
-      <div class="sheerly-button-group" role="group" aria-label="Name field" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Name field">
         <div class="sheerly-button-group-text">Text</div>
-        <input class="sheerly-input" type="text" placeholder="Type something here..." />
+        <input class="sheerly-input" type="text" placeholder="Type something here..." aria-label="Name" />
       </div>
 
       <p>With select</p>
-      <div class="sheerly-button-group" role="group" aria-label="Send amount" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Send amount">
         <div class="sheerly-button-group" role="group" aria-label="Amount">
           <select class="sheerly-select" aria-label="Currency" style="font-family: var(--sheerly-font-mono);">
             <button><selectedcontent></selectedcontent></button>
@@ -344,7 +371,7 @@
             <option value="€">€</option>
             <option value="£">£</option>
           </select>
-          <input class="sheerly-input" type="text" placeholder="10.00" pattern="[0-9]*" />
+          <input class="sheerly-input" type="text" placeholder="10.00" pattern="[0-9]*" aria-label="Amount" />
         </div>
         <div class="sheerly-button-group" role="group" aria-label="Send">
           <button class="sheerly-button" data-variant="outline" data-size="icon" aria-label="Send">
@@ -354,7 +381,7 @@
       </div>
 
       <p>With dropdown menu</p>
-      <div class="sheerly-button-group" role="group" aria-label="Follow actions" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-button-group demo-stack" role="group" aria-label="Follow actions">
         <button class="sheerly-button" data-variant="outline">Follow</button>
         <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-start;">
           <button class="sheerly-button" data-variant="outline" commandfor="bg-dm" command="toggle-popover" aria-haspopup="menu" aria-label="More options">
@@ -371,16 +398,16 @@
       </div>
 
       <p>With popover</p>
-      <div class="sheerly-button-group" role="group" aria-label="Copilot actions" style="margin-top: 8px;">
+      <div class="sheerly-button-group demo-mt" role="group" aria-label="Copilot actions">
         <button class="sheerly-button" data-variant="outline">Copilot</button>
         <span class="sheerly-popover" style="--sheerly-position-area: block-end span-inline-start;">
           <button class="sheerly-button" data-variant="outline" data-size="icon" commandfor="bg-pop" command="toggle-popover" aria-label="Open popover">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="sheerly-popover-content" id="bg-pop" popover style="width: 300px; max-width: none;">
-            <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;">
-              <h4 style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1;">Start a new task with Copilot</h4>
-              <p style="margin: 0; font-size: 14px; color: var(--sheerly-muted-foreground);">Describe your task in natural language.</p>
+          <div class="sheerly-popover-content" id="bg-pop" popover style="width: min(18.75rem, calc(100vw - 2rem));">
+            <div style="display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.5rem;">
+              <h4 style="margin: 0; font-size: 0.875rem; font-weight: 500; line-height: 1;">Start a new task with Copilot</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--sheerly-muted-foreground);">Describe your task in natural language.</p>
             </div>
             <textarea class="sheerly-textarea" placeholder="I need to..." style="resize: none;"></textarea>
           </div>
@@ -392,24 +419,24 @@
     <div class="section">
       <h2>Input</h2>
       <div class="col">
-        <input class="sheerly-input" type="text" placeholder="SM (28px)" data-size="sm" />
-        <input class="sheerly-input" type="text" placeholder="Default (32px)" />
-        <input class="sheerly-input" type="text" placeholder="LG (36px)" data-size="lg" />
+        <input class="sheerly-input" type="text" placeholder="SM (28px)" aria-label="Small input" data-size="sm" />
+        <input class="sheerly-input" type="text" placeholder="Default (32px)" aria-label="Default input" />
+        <input class="sheerly-input" type="text" placeholder="LG (36px)" aria-label="Large input" data-size="lg" />
 
         <p>Date &amp; time</p>
-        <input class="sheerly-input" type="date" />
-        <input class="sheerly-input" type="time" />
-        <input class="sheerly-input" type="datetime-local" />
-        <input class="sheerly-input" type="month" />
-        <input class="sheerly-input" type="week" />
+        <input class="sheerly-input" type="date" aria-label="Date" />
+        <input class="sheerly-input" type="time" aria-label="Time" />
+        <input class="sheerly-input" type="datetime-local" aria-label="Date and time" />
+        <input class="sheerly-input" type="month" aria-label="Month" />
+        <input class="sheerly-input" type="week" aria-label="Week" />
 
         <p>Color &amp; file</p>
-        <input class="sheerly-input" type="color" value="#f97316" />
-        <input class="sheerly-input" type="file" />
+        <input class="sheerly-input" type="color" value="#f97316" aria-label="Color" />
+        <input class="sheerly-input" type="file" aria-label="File" />
 
         <p>States</p>
-        <input class="sheerly-input" type="text" placeholder="Disabled" disabled />
-        <input class="sheerly-input" type="text" placeholder="Invalid" aria-invalid="true" />
+        <input class="sheerly-input" type="text" placeholder="Disabled" aria-label="Disabled input" disabled />
+        <input class="sheerly-input" type="text" placeholder="Invalid" aria-label="Invalid input" aria-invalid="true" />
       </div>
     </div>
 
@@ -466,7 +493,7 @@
       <textarea class="sheerly-input-group-textarea" placeholder="Write a comment..."></textarea>
       <div class="sheerly-input-group-addon" role="group" data-align="block-end">
         <span class="sheerly-input-group-text">0/280</span>
-        <button class="sheerly-input-group-button" type="button" data-variant="default" data-size="sm" style="margin-left: auto;">Post</button>
+        <button class="sheerly-input-group-button" type="button" data-variant="default" data-size="sm" style="margin-inline-start: auto;">Post</button>
       </div>
     </div>
 
@@ -492,9 +519,9 @@
     <div class="section">
       <h2>Textarea</h2>
       <div class="col">
-        <textarea class="sheerly-textarea" placeholder="Write something..."></textarea>
-        <textarea class="sheerly-textarea" placeholder="Disabled" disabled></textarea>
-        <textarea class="sheerly-textarea" placeholder="Invalid" aria-invalid="true"></textarea>
+        <textarea class="sheerly-textarea" placeholder="Write something..." aria-label="Message"></textarea>
+        <textarea class="sheerly-textarea" placeholder="Disabled" aria-label="Disabled textarea" disabled></textarea>
+        <textarea class="sheerly-textarea" placeholder="Invalid" aria-label="Invalid textarea" aria-invalid="true"></textarea>
       </div>
     </div>
 
@@ -502,32 +529,32 @@
     <div class="section">
       <h2>Select</h2>
       <div class="col">
-        <select class="sheerly-select">
+        <select class="sheerly-select" aria-label="Default select">
           <button><selectedcontent></selectedcontent></button>
           <option value="">Choose an option</option>
           <option value="1">Option 1</option>
           <option value="2">Option 2</option>
           <option value="3">Option 3</option>
         </select>
-        <select class="sheerly-select" data-size="sm">
+        <select class="sheerly-select" data-size="sm" aria-label="Small select">
           <button><selectedcontent></selectedcontent></button>
           <option value="">SM select</option>
           <option value="a">Alpha</option>
           <option value="b">Beta</option>
         </select>
-        <select class="sheerly-select" data-size="lg">
+        <select class="sheerly-select" data-size="lg" aria-label="Large select">
           <button><selectedcontent></selectedcontent></button>
           <option value="">LG select</option>
           <option value="a">Alpha</option>
           <option value="b">Beta</option>
         </select>
-        <select class="sheerly-select" disabled>
+        <select class="sheerly-select" disabled aria-label="Disabled select">
           <button><selectedcontent></selectedcontent></button>
           <option>Disabled</option>
         </select>
 
         <p>With separator + destructive option</p>
-        <select class="sheerly-select">
+        <select class="sheerly-select" aria-label="Account actions">
           <button><selectedcontent></selectedcontent></button>
           <option value="">Account actions</option>
           <option value="profile">Profile</option>
@@ -605,7 +632,7 @@
 
 <div class="section">
   <h2>Field</h2>
-  <div class="col" style="gap: 24px; max-width: 448px;">
+  <div class="col col--wide">
     <!-- Vertical (default) -->
     <div class="sheerly-field" role="group">
       <label class="sheerly-field-label" for="field-email">Email</label>
@@ -751,10 +778,10 @@
     <!-- Card -->
     <div class="section">
       <h2>Card</h2>
-      <div class="row" style="align-items: flex-start; gap: 16px; flex-wrap: wrap;">
+      <div class="row" style="align-items: flex-start; gap: 1rem;">
 
         <!-- Login card -->
-        <div class="sheerly-card" style="width: 380px;">
+        <div class="sheerly-card" style="width: min(100%, 23.75rem);">
           <div class="sheerly-card-header">
             <h3 class="sheerly-card-title">Login to your account</h3>
             <p class="sheerly-card-description">Enter your email below to login to your account</p>
@@ -763,34 +790,34 @@
             </div>
           </div>
           <div class="sheerly-card-content">
-            <form style="display: flex; flex-direction: column; gap: 24px;">
-              <div style="display: grid; gap: 8px;">
+            <form id="login-card-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <div class="demo-grid-sm">
                 <label class="sheerly-label" for="card-email">Email</label>
-                <input class="sheerly-input" id="card-email" type="email" placeholder="m@example.com" />
+                <input class="sheerly-input" id="card-email" name="email" type="email" autocomplete="username" spellcheck="false" placeholder="m@example.com" required />
               </div>
-              <div style="display: grid; gap: 8px;">
+              <div class="demo-grid-sm">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                   <label class="sheerly-label" for="card-password">Password</label>
                   <a href="#" class="link">Forgot your password?</a>
                 </div>
-                <input class="sheerly-input" id="card-password" type="password" />
+                <input class="sheerly-input" id="card-password" name="password" type="password" autocomplete="current-password" required />
               </div>
             </form>
           </div>
           <div class="sheerly-card-footer" data-direction="column">
-            <button class="sheerly-button">Login</button>
-            <button class="sheerly-button" data-variant="outline">Login with Google</button>
+            <button class="sheerly-button" type="submit" form="login-card-form">Login</button>
+            <button class="sheerly-button" type="button" data-variant="outline">Login with Google</button>
           </div>
         </div>
 
         <!-- Small size card -->
-        <div class="sheerly-card" data-size="sm" style="width: 320px;">
+        <div class="sheerly-card" data-size="sm" style="width: min(100%, 20rem);">
           <div class="sheerly-card-header">
             <h3 class="sheerly-card-title">Notifications</h3>
             <p class="sheerly-card-description">You have 3 unread messages.</p>
           </div>
           <div class="sheerly-card-content">
-            <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
               <div class="label-row">
                 <input class="sheerly-switch" type="checkbox" role="switch" id="card-switch1" checked />
                 <label class="sheerly-label" for="card-switch1">Push Notifications</label>
@@ -807,8 +834,8 @@
         </div>
 
         <!-- Card with image -->
-        <div class="sheerly-card" style="width: 320px;">
-          <img src="https://placehold.co/640x200/f2f2f2/a8a8a8?text=Cover+Image" alt="Cover" style="width: 100%; height: 160px; object-fit: cover;" />
+        <div class="sheerly-card" style="width: min(100%, 20rem);">
+          <img src="https://placehold.co/640x200/f2f2f2/a8a8a8?text=Cover+Image" alt="Cover" style="width: 100%; height: 10rem; object-fit: cover;" />
           <div class="sheerly-card-header">
             <h3 class="sheerly-card-title">Project Update</h3>
             <p class="sheerly-card-description">Latest deployment completed successfully.</p>
@@ -840,7 +867,7 @@
         <a class="sheerly-badge" data-variant="link" href="#">Link</a>
       </div>
       <p>As links (hover states)</p>
-      <div class="row" style="margin-top: 8px;">
+      <div class="row demo-mt">
         <a class="sheerly-badge" href="#">Default</a>
         <a class="sheerly-badge" data-variant="secondary" href="#">Secondary</a>
         <a class="sheerly-badge" data-variant="destructive" href="#">Destructive</a>
@@ -853,7 +880,7 @@
     <!-- Alert -->
     <div class="section">
       <h2>Alert</h2>
-      <div class="col" style="gap: 16px; max-width: 448px;">
+      <div class="col" style="gap: 1rem; width: min(100%, 28rem);">
         <div class="sheerly-alert" role="alert">
           <div class="sheerly-alert-title">Heads up!</div>
           <div class="sheerly-alert-description">
@@ -915,7 +942,7 @@
         </div>
       </div>
       <p>Avatar Group</p>
-      <div class="sheerly-avatar-group" style="margin-top: 8px;">
+      <div class="sheerly-avatar-group demo-mt">
         <div class="sheerly-avatar">
           <img src="https://github.com/shadcn.png" alt="user1" />
         </div>
@@ -928,7 +955,7 @@
         <div class="sheerly-avatar-group-count">+3</div>
       </div>
       <p>With badge</p>
-      <div class="row" style="margin-top: 8px;">
+      <div class="row demo-mt">
         <div class="sheerly-avatar" data-size="sm">
           <img src="https://github.com/shadcn.png" alt="shadcn" />
           <span class="sheerly-avatar-badge"></span>
@@ -947,17 +974,17 @@
     <!-- Separator -->
     <div class="section">
       <h2>Separator</h2>
-      <div style="max-width: 400px;">
-        <p style="font-size: 14px; margin-bottom: 8px;">Horizontal separator:</p>
+      <div style="max-width: 25rem;">
+        <p style="font-size: 0.875rem; margin-bottom: 0.5rem;">Horizontal separator:</p>
         <div class="sheerly-separator"></div>
-        <p style="font-size: 14px; margin-top: 8px; margin-bottom: 16px;">Content below separator.</p>
-        <p style="font-size: 14px; margin-bottom: 8px;">Vertical separator (inline):</p>
-        <div style="display: flex; align-items: center; gap: 12px; height: 20px;">
-          <span style="font-size: 14px;">Blog</span>
+        <p style="font-size: 0.875rem; margin-top: 0.5rem; margin-bottom: 1rem;">Content below separator.</p>
+        <p style="font-size: 0.875rem; margin-bottom: 0.5rem;">Vertical separator (inline):</p>
+        <div style="display: flex; align-items: center; gap: 0.75rem; height: 1.25rem; font-size: 0.875rem;">
+          <span>Blog</span>
           <div class="sheerly-separator" data-orientation="vertical"></div>
-          <span style="font-size: 14px;">Docs</span>
+          <span>Docs</span>
           <div class="sheerly-separator" data-orientation="vertical"></div>
-          <span style="font-size: 14px;">Source</span>
+          <span>Source</span>
         </div>
       </div>
     </div>
@@ -965,9 +992,9 @@
     <!-- Item -->
     <div class="section">
       <h2>Item</h2>
-      <div style="max-width: 420px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="max-width: 26.25rem; display: flex; flex-direction: column; gap: 1.5rem;">
         <!-- Variants -->
-        <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
           <div class="sheerly-item">
             <div class="sheerly-item-media" data-variant="icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
@@ -1030,7 +1057,7 @@
         <!-- Header + footer -->
         <div class="sheerly-item" data-variant="outline">
           <div class="sheerly-item-header">
-            <span style="font-size: 12px; font-weight: 500; color: var(--sheerly-muted-foreground);">MODEL</span>
+            <span style="font-size: 0.75rem; font-weight: 500; color: var(--sheerly-muted-foreground);">MODEL</span>
             <span class="sheerly-badge" data-variant="secondary">New</span>
           </div>
           <div class="sheerly-item-media" data-variant="image">
@@ -1041,7 +1068,7 @@
             <p class="sheerly-item-description">Open Source model for everyone.</p>
           </div>
           <div class="sheerly-item-footer">
-            <span style="font-size: 12px; color: var(--sheerly-muted-foreground);">Updated 2h ago</span>
+            <span style="font-size: 0.75rem; color: var(--sheerly-muted-foreground);">Updated 2h ago</span>
             <button class="sheerly-button" data-variant="outline" data-size="sm">Deploy</button>
           </div>
         </div>
@@ -1051,7 +1078,7 @@
     <!-- Empty -->
     <div class="section">
       <h2>Empty</h2>
-      <div style="max-width: 420px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="max-width: 26.25rem; display: flex; flex-direction: column; gap: 1.5rem;">
         <div class="sheerly-empty" data-variant="outline">
           <div class="sheerly-empty-header">
             <div class="sheerly-empty-media" data-variant="icon">
@@ -1077,11 +1104,11 @@
     <!-- Skeleton -->
     <div class="section">
       <h2>Skeleton</h2>
-      <div style="display: flex; align-items: center; gap: 16px;">
-        <div class="sheerly-skeleton" style="width: 40px; height: 40px; border-radius: 9999px;"></div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div class="sheerly-skeleton" style="width: 200px; height: 14px;"></div>
-          <div class="sheerly-skeleton" style="width: 140px; height: 14px;"></div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div class="sheerly-skeleton" style="width: 2.5rem; height: 2.5rem; border-radius: var(--sheerly-radius-full);"></div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <div class="sheerly-skeleton" style="width: 12.5rem; height: 0.875rem;"></div>
+          <div class="sheerly-skeleton" style="width: 8.75rem; height: 0.875rem;"></div>
         </div>
       </div>
     </div>
@@ -1089,34 +1116,34 @@
     <!-- Scrollbar -->
     <div class="section">
       <h2>Scrollbar</h2>
-      <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
         <div
           class="sheerly-scrollbar"
           data-orientation="vertical"
-          style="max-height: 160px; width: 260px; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-lg); padding: 12px;"
+          style="max-height: 10rem; width: 16.25rem; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-lg); padding: 0.75rem;"
         >
-          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px;">
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 1</div>
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 2</div>
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 3</div>
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 4</div>
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 5</div>
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 6</div>
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 7</div>
-            <div style="background: var(--sheerly-muted); border-radius: 6px; padding: 8px 12px;">Row 8</div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+            <div class="demo-scroll-row">Row 1</div>
+            <div class="demo-scroll-row">Row 2</div>
+            <div class="demo-scroll-row">Row 3</div>
+            <div class="demo-scroll-row">Row 4</div>
+            <div class="demo-scroll-row">Row 5</div>
+            <div class="demo-scroll-row">Row 6</div>
+            <div class="demo-scroll-row">Row 7</div>
+            <div class="demo-scroll-row">Row 8</div>
           </div>
         </div>
         <div
           class="sheerly-scrollbar"
           data-orientation="horizontal"
-          style="width: 260px; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-lg); padding: 12px;"
+          style="width: 16.25rem; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-lg); padding: 0.75rem;"
         >
-          <div style="display: flex; gap: 12px;">
-            <div style="flex: 0 0 auto; width: 96px; height: 64px; background: var(--sheerly-muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px;">Item 1</div>
-            <div style="flex: 0 0 auto; width: 96px; height: 64px; background: var(--sheerly-muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px;">Item 2</div>
-            <div style="flex: 0 0 auto; width: 96px; height: 64px; background: var(--sheerly-muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px;">Item 3</div>
-            <div style="flex: 0 0 auto; width: 96px; height: 64px; background: var(--sheerly-muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px;">Item 4</div>
-            <div style="flex: 0 0 auto; width: 96px; height: 64px; background: var(--sheerly-muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px;">Item 5</div>
+          <div style="display: flex; gap: 0.75rem;">
+            <div class="demo-scroll-tile">Item 1</div>
+            <div class="demo-scroll-tile">Item 2</div>
+            <div class="demo-scroll-tile">Item 3</div>
+            <div class="demo-scroll-tile">Item 4</div>
+            <div class="demo-scroll-tile">Item 5</div>
           </div>
         </div>
       </div>
@@ -1166,25 +1193,25 @@
       <div class="row">
         <span class="sheerly-popover">
           <button class="sheerly-button" data-variant="secondary" commandfor="pop-dim" command="toggle-popover">Open popover</button>
-          <div class="sheerly-popover-content" id="pop-dim" popover style="width: 320px; max-width: none;">
+          <div class="sheerly-popover-content demo-popover" id="pop-dim" popover>
             <div class="sheerly-popover-header">
-              <h4 class="sheerly-popover-title" style="margin: 0;">Dimensions</h4>
-              <p class="sheerly-popover-description" style="margin: 0;">Set the dimensions for the layer.</p>
+              <h4 class="sheerly-popover-title">Dimensions</h4>
+              <p class="sheerly-popover-description">Set the dimensions for the layer.</p>
             </div>
-            <div style="display: grid; gap: 8px; margin-top: 12px;">
-              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+            <div style="display: grid; gap: 0.5rem; margin-top: 0.75rem;">
+              <div class="demo-form-row">
                 <label class="sheerly-label" for="pop-w">Width</label>
                 <input class="sheerly-input" id="pop-w" value="100%" />
               </div>
-              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+              <div class="demo-form-row">
                 <label class="sheerly-label" for="pop-maxw">Max. width</label>
                 <input class="sheerly-input" id="pop-maxw" value="300px" />
               </div>
-              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+              <div class="demo-form-row">
                 <label class="sheerly-label" for="pop-h">Height</label>
                 <input class="sheerly-input" id="pop-h" value="25px" />
               </div>
-              <div style="display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 16px;">
+              <div class="demo-form-row">
                 <label class="sheerly-label" for="pop-maxh">Max. height</label>
                 <input class="sheerly-input" id="pop-maxh" value="none" />
               </div>
@@ -1200,15 +1227,15 @@
       <div class="row">
         <span class="sheerly-hover-card">
           <button class="sheerly-button" data-variant="link" interestfor="hc-next">@nextjs</button>
-          <div class="sheerly-hover-card-content" id="hc-next" popover="hint" style="width: 320px; max-width: none;">
-            <div style="display: flex; gap: 16px;">
+          <div class="sheerly-hover-card-content demo-popover" id="hc-next" popover="hint">
+            <div style="display: flex; gap: 1rem;">
               <div class="sheerly-avatar">
                 <div class="sheerly-avatar-fallback">VC</div>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 4px;">
-                <h4 style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1;">@nextjs</h4>
-                <p style="margin: 0; font-size: 14px;">The React Framework – created and maintained by @vercel.</p>
-                <span style="font-size: 12px; color: var(--sheerly-muted-foreground);">Joined December 2021</span>
+              <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <h4 style="margin: 0; font-size: 0.875rem; font-weight: 600; line-height: 1;">@nextjs</h4>
+                <p style="margin: 0; font-size: 0.875rem;">The React Framework – created and maintained by @vercel.</p>
+                <span style="font-size: 0.75rem; color: var(--sheerly-muted-foreground);">Joined December 2021</span>
               </div>
             </div>
           </div>
@@ -1220,22 +1247,22 @@
     <div class="section">
       <h2>Carousel</h2>
       <div class="row" style="padding: 0 3rem;">
-        <ul class="sheerly-carousel" style="width: min(20rem, 100%);">
-          <li class="sheerly-carousel-item" data-name="Slide 1" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">1</li>
-          <li class="sheerly-carousel-item" data-name="Slide 2" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">2</li>
-          <li class="sheerly-carousel-item" data-name="Slide 3" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">3</li>
-          <li class="sheerly-carousel-item" data-name="Slide 4" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">4</li>
-          <li class="sheerly-carousel-item" data-name="Slide 5" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">5</li>
+        <ul class="sheerly-carousel" style="width: 100%;">
+          <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 1">1</li>
+          <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 2">2</li>
+          <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 3">3</li>
+          <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 4">4</li>
+          <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 5">5</li>
         </ul>
 
-        <p style="margin-top: 16px; flex-basis: 100%;">Vertical</p>
+        <p style="margin-top: 1rem; flex-basis: 100%;">Vertical</p>
         <div class="row" style="padding: 3rem 0; flex-basis: 100%;">
-          <ul class="sheerly-carousel" data-orientation="vertical" style="width: min(20rem, 100%); height: 20rem;">
-            <li class="sheerly-carousel-item" data-name="Slide 1" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">1</li>
-            <li class="sheerly-carousel-item" data-name="Slide 2" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">2</li>
-            <li class="sheerly-carousel-item" data-name="Slide 3" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">3</li>
-            <li class="sheerly-carousel-item" data-name="Slide 4" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">4</li>
-            <li class="sheerly-carousel-item" data-name="Slide 5" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600;">5</li>
+          <ul class="sheerly-carousel" data-orientation="vertical" style="width: 100%; height: 20rem;">
+            <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 1">1</li>
+            <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 2">2</li>
+            <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 3">3</li>
+            <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 4">4</li>
+            <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 5">5</li>
           </ul>
         </div>
       </div>
@@ -1248,7 +1275,7 @@
         <!-- Basic -->
         <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-basic" command="toggle-popover" aria-haspopup="menu">Open</button>
-          <div class="sheerly-dropdown-menu-content" id="dm-basic" popover role="menu">
+          <div class="sheerly-dropdown-menu-content" id="dm-basic" popover role="menu" focusgroup="menu nomemory">
             <div class="sheerly-dropdown-menu-group" role="group">
               <div class="sheerly-dropdown-menu-label">My Account</div>
               <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-basic" command="hide-popover">Profile</button>
@@ -1265,7 +1292,7 @@
         <!-- Shortcuts + destructive -->
         <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-shortcuts" command="toggle-popover" aria-haspopup="menu">Account</button>
-          <div class="sheerly-dropdown-menu-content" id="dm-shortcuts" popover role="menu">
+          <div class="sheerly-dropdown-menu-content" id="dm-shortcuts" popover role="menu" focusgroup="menu nomemory">
             <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-shortcuts" command="hide-popover">
               Profile
               <span class="sheerly-dropdown-menu-shortcut">⇧⌘P</span>
@@ -1285,7 +1312,7 @@
         <!-- Checkbox + radio items -->
         <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-check" command="toggle-popover" aria-haspopup="menu">Checkboxes</button>
-          <div class="sheerly-dropdown-menu-content" id="dm-check" popover role="menu">
+          <div class="sheerly-dropdown-menu-content" id="dm-check" popover role="menu" focusgroup="menu nomemory">
             <label class="sheerly-dropdown-menu-checkbox-item" role="menuitemcheckbox">
               <input type="checkbox" checked /> Mark as Read
             </label>
@@ -1311,11 +1338,11 @@
         <!-- Submenu -->
         <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-sub" command="toggle-popover" aria-haspopup="menu">With submenu</button>
-          <div class="sheerly-dropdown-menu-content" id="dm-sub" popover role="menu">
+          <div class="sheerly-dropdown-menu-content" id="dm-sub" popover role="menu" focusgroup="menu nomemory">
             <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-sub" command="hide-popover">Team</button>
             <div class="sheerly-dropdown-menu-sub">
               <button class="sheerly-dropdown-menu-sub-trigger" role="menuitem" popovertarget="dm-sub-invite" popovertargetaction="toggle" aria-haspopup="menu">Invite users</button>
-              <div class="sheerly-dropdown-menu-content" id="dm-sub-invite" popover role="menu">
+              <div class="sheerly-dropdown-menu-content" id="dm-sub-invite" popover role="menu" focusgroup="menu nomemory">
                 <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-sub" command="hide-popover">Email</button>
                 <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-sub" command="hide-popover">Message</button>
                 <div class="sheerly-dropdown-menu-separator" role="separator"></div>
@@ -1334,52 +1361,52 @@
     <!-- Tabs -->
     <div class="section">
       <h2>Tabs</h2>
-      <div style="max-width: 400px;">
+      <div style="max-width: 25rem;">
         <p>Default variant</p>
-        <div class="sheerly-tabs" style="margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-tabs demo-stack">
           <div class="sheerly-tabs-list" role="tablist">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Account</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false" disabled>Disabled</button>
           </div>
           <div class="sheerly-tabs-content">
-            <p style="font-size: 14px; padding: 8px 0;">Make changes to your account here.</p>
+            <p class="demo-tab-panel-text">Make changes to your account here.</p>
           </div>
         </div>
 
         <p>Line variant</p>
-        <div class="sheerly-tabs" style="margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-tabs demo-stack">
           <div class="sheerly-tabs-list" data-variant="line" role="tablist">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Overview</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Analytics</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Reports</button>
           </div>
           <div class="sheerly-tabs-content">
-            <p style="font-size: 14px; padding: 8px 0;">Overview content goes here.</p>
+            <p class="demo-tab-panel-text">Overview content goes here.</p>
           </div>
         </div>
 
         <p>Vertical</p>
-        <div class="sheerly-tabs" data-orientation="vertical" style="margin-top: 8px; margin-bottom: 24px;">
+        <div class="sheerly-tabs demo-stack" data-orientation="vertical">
           <div class="sheerly-tabs-list" role="tablist" aria-orientation="vertical">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Account</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Notifications</button>
           </div>
           <div class="sheerly-tabs-content">
-            <p style="font-size: 14px; padding: 8px 0;">Make changes to your account here.</p>
+            <p class="demo-tab-panel-text">Make changes to your account here.</p>
           </div>
         </div>
 
         <p>Vertical line variant</p>
-        <div class="sheerly-tabs" data-orientation="vertical" style="margin-top: 8px;">
+        <div class="sheerly-tabs demo-mt" data-orientation="vertical">
           <div class="sheerly-tabs-list" data-variant="line" role="tablist" aria-orientation="vertical">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Overview</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Analytics</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Reports</button>
           </div>
           <div class="sheerly-tabs-content">
-            <p style="font-size: 14px; padding: 8px 0;">Overview content goes here.</p>
+            <p class="demo-tab-panel-text">Overview content goes here.</p>
           </div>
         </div>
       </div>
@@ -1388,7 +1415,7 @@
     <!-- Pagination -->
     <div class="section">
       <h2>Pagination</h2>
-      <nav class="sheerly-pagination" role="navigation" aria-label="pagination" style="margin-bottom: 24px;">
+      <nav class="sheerly-pagination" aria-label="pagination" style="margin-bottom: 1.5rem;">
         <ul class="sheerly-pagination-content">
           <li class="sheerly-pagination-item">
             <a class="sheerly-pagination-link" data-role="previous" href="#" aria-label="Go to previous page">Previous</a>
@@ -1412,7 +1439,7 @@
       </nav>
 
       <p>Icons only</p>
-      <nav class="sheerly-pagination" role="navigation" aria-label="pagination" style="margin-top: 8px;">
+      <nav class="sheerly-pagination demo-mt" aria-label="pagination">
         <ul class="sheerly-pagination-content">
           <li class="sheerly-pagination-item">
             <a class="sheerly-pagination-link" data-role="previous" href="#" aria-label="Go to previous page"></a>
@@ -1427,7 +1454,7 @@
     <!-- Breadcrumb -->
     <div class="section">
       <h2>Breadcrumb</h2>
-      <nav class="sheerly-breadcrumb" aria-label="breadcrumb" style="margin-bottom: 24px;">
+      <nav class="sheerly-breadcrumb" aria-label="breadcrumb" style="margin-bottom: 1.5rem;">
         <ol class="sheerly-breadcrumb-list">
           <li class="sheerly-breadcrumb-item">
             <a class="sheerly-breadcrumb-link" href="#">Home</a>
@@ -1444,7 +1471,7 @@
       </nav>
 
       <p>With ellipsis (collapsed)</p>
-      <nav class="sheerly-breadcrumb" aria-label="breadcrumb" style="margin-top: 8px;">
+      <nav class="sheerly-breadcrumb demo-mt" aria-label="breadcrumb">
         <ol class="sheerly-breadcrumb-list">
           <li class="sheerly-breadcrumb-item">
             <a class="sheerly-breadcrumb-link" href="#">Home</a>
@@ -1494,7 +1521,7 @@
       <h2>Toggle Group</h2>
 
       <p>Multiple (checkboxes)</p>
-      <div class="sheerly-toggle-group" role="group" aria-label="Text formatting" data-variant="outline" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-toggle-group demo-stack" role="group" aria-label="Text formatting" data-variant="outline">
         <label class="sheerly-toggle-group-item" aria-label="Toggle bold">
           <input type="checkbox" value="bold" checked />
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
@@ -1510,7 +1537,7 @@
       </div>
 
       <p>Single (radios, connected)</p>
-      <div class="sheerly-toggle-group" role="group" aria-label="Text alignment" data-variant="outline" data-spacing="0" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-toggle-group demo-stack" role="group" aria-label="Text alignment" data-variant="outline" data-spacing="0">
         <label class="sheerly-toggle-group-item">
           <input type="radio" name="tg-align" value="left" /> Left
         </label>
@@ -1523,7 +1550,7 @@
       </div>
 
       <p>Sizes</p>
-      <div class="col" style="align-items: flex-start; margin-top: 8px; margin-bottom: 24px;">
+      <div class="col col--start demo-stack">
         <div class="sheerly-toggle-group" role="group" aria-label="Small toggle group" data-variant="outline" data-size="sm" data-spacing="0">
           <label class="sheerly-toggle-group-item">
             <input type="radio" name="tg-side-sm" value="top" checked /> Top
@@ -1543,7 +1570,7 @@
       </div>
 
       <p>Vertical</p>
-      <div class="sheerly-toggle-group" role="group" aria-label="Text formatting vertical" data-orientation="vertical" data-spacing="1" style="margin-top: 8px; margin-bottom: 24px;">
+      <div class="sheerly-toggle-group demo-stack" role="group" aria-label="Text formatting vertical" data-orientation="vertical" data-spacing="1">
         <label class="sheerly-toggle-group-item" aria-label="Toggle bold">
           <input type="checkbox" value="bold" checked />
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
@@ -1559,7 +1586,7 @@
       </div>
 
       <p>Disabled item</p>
-      <div class="sheerly-toggle-group" role="group" aria-label="Text alignment with a disabled option" data-variant="outline" data-spacing="0" style="margin-top: 8px;">
+      <div class="sheerly-toggle-group demo-mt" role="group" aria-label="Text alignment with a disabled option" data-variant="outline" data-spacing="0">
         <label class="sheerly-toggle-group-item">
           <input type="radio" name="tg-align-d" value="left" /> Left
         </label>
@@ -1575,53 +1602,53 @@
     <!-- Table -->
     <div class="section">
       <h2>Table</h2>
-      <div class="sheerly-table-container" style="max-width: 640px;">
+      <div class="sheerly-table-container" style="max-width: 40rem;">
         <table class="sheerly-table">
           <caption>A list of your recent invoices.</caption>
           <thead>
             <tr>
-              <th style="width: 100px;">Invoice</th>
+              <th style="width: 6.25rem;">Invoice</th>
               <th>Status</th>
               <th>Method</th>
-              <th style="text-align: right;">Amount</th>
+              <th class="demo-table-amount">Amount</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="font-weight: 500;">INV001</td>
+              <td class="demo-table-id">INV001</td>
               <td>Paid</td>
               <td>Credit Card</td>
-              <td style="text-align: right;">$250.00</td>
+              <td class="demo-table-amount">$250.00</td>
             </tr>
             <tr>
-              <td style="font-weight: 500;">INV002</td>
+              <td class="demo-table-id">INV002</td>
               <td>Pending</td>
               <td>PayPal</td>
-              <td style="text-align: right;">$150.00</td>
+              <td class="demo-table-amount">$150.00</td>
             </tr>
             <tr>
-              <td style="font-weight: 500;">INV003</td>
+              <td class="demo-table-id">INV003</td>
               <td>Unpaid</td>
               <td>Bank Transfer</td>
-              <td style="text-align: right;">$350.00</td>
+              <td class="demo-table-amount">$350.00</td>
             </tr>
             <tr>
-              <td style="font-weight: 500;">INV004</td>
+              <td class="demo-table-id">INV004</td>
               <td>Paid</td>
               <td>Credit Card</td>
-              <td style="text-align: right;">$450.00</td>
+              <td class="demo-table-amount">$450.00</td>
             </tr>
             <tr>
-              <td style="font-weight: 500;">INV005</td>
+              <td class="demo-table-id">INV005</td>
               <td>Paid</td>
               <td>PayPal</td>
-              <td style="text-align: right;">$550.00</td>
+              <td class="demo-table-amount">$550.00</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
               <td colspan="3">Total</td>
-              <td style="text-align: right; font-weight: 500;">$1,750.00</td>
+              <td class="demo-table-amount" style="font-weight: 500;">$1,750.00</td>
             </tr>
           </tfoot>
         </table>
@@ -1637,7 +1664,7 @@
         <input class="sheerly-slider" type="range" min="0" max="100" value="25" disabled />
       </div>
       <p>Vertical</p>
-      <div class="row" style="height: 128px; align-items: stretch;">
+      <div class="row" style="height: 8rem; align-items: stretch;">
         <input class="sheerly-slider" type="range" min="0" max="100" value="60" data-orientation="vertical" />
         <input class="sheerly-slider" type="range" min="0" max="100" value="30" data-orientation="vertical" />
       </div>
@@ -1673,7 +1700,7 @@
     <!-- Accordion -->
     <div class="section">
       <h2>Accordion</h2>
-      <div style="max-width: 480px;">
+      <div style="max-width: 30rem;">
         <details class="sheerly-accordion" name="faq" open>
           <summary>What are your shipping options?</summary>
           <div class="sheerly-accordion-content">
@@ -1693,8 +1720,8 @@
           </div>
         </details>
 
-        <p style="margin-top: 16px;">Bordered group</p>
-        <div class="sheerly-accordion-group" style="margin-top: 8px;">
+        <p style="margin-top: 1rem;">Bordered group</p>
+        <div class="sheerly-accordion-group demo-mt">
           <details class="sheerly-accordion" name="faq-bordered" open>
             <summary>How does billing work?</summary>
             <div class="sheerly-accordion-content">
@@ -1720,30 +1747,30 @@
     <!-- Collapsible -->
     <div class="section">
       <h2>Collapsible</h2>
-      <div style="max-width: 480px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="max-width: 30rem; display: flex; flex-direction: column; gap: 1.5rem;">
         <details class="sheerly-collapsible">
-          <summary class="sheerly-collapsible-trigger" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 14px; font-weight: 500;">
+          <summary class="sheerly-collapsible-trigger demo-collapsible-trigger">
             Can I use this in my project?
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; color: var(--sheerly-muted-foreground);"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
           </summary>
-          <div class="sheerly-collapsible-content" style="font-size: 14px; color: var(--sheerly-muted-foreground); padding-bottom: 10px;">
+          <div class="sheerly-collapsible-content demo-collapsible-content">
             <p>Yes. Free to use for personal and commercial projects. No attribution required.</p>
           </div>
         </details>
         <details class="sheerly-collapsible" open>
-          <summary class="sheerly-collapsible-trigger" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 14px; font-weight: 500;">
+          <summary class="sheerly-collapsible-trigger demo-collapsible-trigger">
             Order #4189
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; color: var(--sheerly-muted-foreground);"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
           </summary>
-          <div class="sheerly-collapsible-content" style="font-size: 14px; color: var(--sheerly-muted-foreground); padding-bottom: 10px;">
+          <div class="sheerly-collapsible-content demo-collapsible-content">
             <p>Status: Shipped</p>
             <p>Shipping address: 100 Market St, San Francisco</p>
             <p>Items: 2x Studio Headphones</p>
           </div>
         </details>
         <details class="sheerly-collapsible">
-          <summary class="sheerly-collapsible-trigger" aria-disabled="true" style="padding: 10px 0; font-size: 14px; font-weight: 500;">Premium feature information</summary>
-          <div class="sheerly-collapsible-content" style="font-size: 14px; color: var(--sheerly-muted-foreground);">
+          <summary class="sheerly-collapsible-trigger demo-collapsible-trigger" aria-disabled="true">Premium feature information</summary>
+          <div class="sheerly-collapsible-content demo-collapsible-content" style="padding-bottom: 0;">
             <p>This section contains information about premium features.</p>
           </div>
         </details>
@@ -1797,60 +1824,60 @@
       </div>
 
       <!-- Edit profile dialog -->
-      <dialog class="sheerly-dialog" id="demo-dialog" closedby="any">
-        <button class="sheerly-dialog-close" commandfor="demo-dialog" command="close" aria-label="Close"></button>
+      <dialog class="sheerly-dialog" id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
+        <button class="sheerly-dialog-close" type="button" commandfor="demo-dialog" command="close" aria-label="Close"></button>
         <div class="sheerly-dialog-header">
-          <h3 class="sheerly-dialog-title">Edit Profile</h3>
+          <h3 class="sheerly-dialog-title" id="demo-dialog-title">Edit Profile</h3>
           <p class="sheerly-dialog-description">Make changes to your profile here. Click save when you're done.</p>
         </div>
         <div class="sheerly-dialog-body">
-          <form style="display: flex; flex-direction: column; gap: 16px;">
-            <div style="display: grid; gap: 8px;">
+          <form style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="demo-grid-sm">
               <label class="sheerly-label" for="dialog-name">Name</label>
               <input class="sheerly-input" id="dialog-name" type="text" value="Pedro Duarte" />
             </div>
-            <div style="display: grid; gap: 8px;">
+            <div class="demo-grid-sm">
               <label class="sheerly-label" for="dialog-username">Username</label>
               <input class="sheerly-input" id="dialog-username" type="text" value="@peduarte" />
             </div>
           </form>
         </div>
         <div class="sheerly-dialog-footer">
-          <button class="sheerly-button" data-variant="outline" commandfor="demo-dialog" command="close">Cancel</button>
-          <button class="sheerly-button" commandfor="demo-dialog" command="close">Save Changes</button>
+          <button class="sheerly-button" type="button" data-variant="outline" commandfor="demo-dialog" command="close">Cancel</button>
+          <button class="sheerly-button" type="button" commandfor="demo-dialog" command="close">Save Changes</button>
         </div>
       </dialog>
 
       <!-- Confirm delete dialog -->
-      <dialog class="sheerly-dialog" id="confirm-dialog" closedby="any">
-        <button class="sheerly-dialog-close" commandfor="confirm-dialog" command="close" aria-label="Close"></button>
+      <dialog class="sheerly-dialog" id="confirm-dialog" closedby="any" aria-labelledby="confirm-dialog-title">
+        <button class="sheerly-dialog-close" type="button" commandfor="confirm-dialog" command="close" aria-label="Close"></button>
         <div class="sheerly-dialog-header">
-          <h3 class="sheerly-dialog-title">Are you absolutely sure?</h3>
+          <h3 class="sheerly-dialog-title" id="confirm-dialog-title">Are you absolutely sure?</h3>
           <p class="sheerly-dialog-description">This action cannot be undone. This will permanently delete your project and remove all associated data from our servers.</p>
         </div>
         <div class="sheerly-dialog-footer">
-          <button class="sheerly-button" data-variant="outline" commandfor="confirm-dialog" command="close">Cancel</button>
-          <button class="sheerly-button" data-variant="destructive" commandfor="confirm-dialog" command="close">Delete Project</button>
+          <button class="sheerly-button" type="button" data-variant="outline" commandfor="confirm-dialog" command="close">Cancel</button>
+          <button class="sheerly-button" type="button" data-variant="destructive" commandfor="confirm-dialog" command="close">Delete Project</button>
         </div>
       </dialog>
 
       <!-- Scrollable content dialog with sticky footer -->
-      <dialog class="sheerly-dialog" id="scroll-dialog" closedby="any">
-        <button class="sheerly-dialog-close" commandfor="scroll-dialog" command="close" aria-label="Close"></button>
+      <dialog class="sheerly-dialog" id="scroll-dialog" closedby="any" aria-labelledby="scroll-dialog-title">
+        <button class="sheerly-dialog-close" type="button" commandfor="scroll-dialog" command="close" aria-label="Close"></button>
         <div class="sheerly-dialog-header">
-          <h3 class="sheerly-dialog-title">Terms of Service</h3>
+          <h3 class="sheerly-dialog-title" id="scroll-dialog-title">Terms of Service</h3>
           <p class="sheerly-dialog-description">Please read and accept the terms below.</p>
         </div>
         <div class="sheerly-dialog-body">
-          <p style="margin-bottom: 16px; font-size: 14px; line-height: 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          <p style="margin-bottom: 16px; font-size: 14px; line-height: 20px;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-          <p style="margin-bottom: 16px; font-size: 14px; line-height: 20px;">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-          <p style="margin-bottom: 16px; font-size: 14px; line-height: 20px;">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
-          <p style="font-size: 14px; line-height: 20px;">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+          <p class="demo-dialog-p">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p class="demo-dialog-p">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p class="demo-dialog-p">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+          <p class="demo-dialog-p">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
+          <p class="demo-dialog-p" style="margin-bottom: 0;">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
         </div>
         <div class="sheerly-dialog-footer">
-          <button class="sheerly-button" data-variant="outline" onclick="this.closest('dialog').close()">Decline</button>
-          <button class="sheerly-button" onclick="this.closest('dialog').close()">Accept</button>
+          <button class="sheerly-button" type="button" data-variant="outline" commandfor="scroll-dialog" command="close">Decline</button>
+          <button class="sheerly-button" type="button" commandfor="scroll-dialog" command="close">Accept</button>
         </div>
       </dialog>
     </div>
@@ -1871,38 +1898,38 @@
       </div>
 
       <!-- Basic alert dialog -->
-      <dialog class="sheerly-alert-dialog" id="demo-alert-dialog" closedby="none">
+      <dialog class="sheerly-alert-dialog" id="demo-alert-dialog" closedby="none" aria-labelledby="demo-alert-dialog-title">
         <div class="sheerly-alert-dialog-header">
-          <h3 class="sheerly-alert-dialog-title">Are you absolutely sure?</h3>
+          <h3 class="sheerly-alert-dialog-title" id="demo-alert-dialog-title">Are you absolutely sure?</h3>
           <p class="sheerly-alert-dialog-description">This action cannot be undone. This will permanently delete your account and remove your data from our servers.</p>
         </div>
         <div class="sheerly-alert-dialog-footer">
-          <button class="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="demo-alert-dialog" command="close">Cancel</button>
-          <button class="sheerly-button sheerly-alert-dialog-action" commandfor="demo-alert-dialog" command="close">Continue</button>
+          <button class="sheerly-button sheerly-alert-dialog-cancel" type="button" data-variant="outline" commandfor="demo-alert-dialog" command="close">Cancel</button>
+          <button class="sheerly-button sheerly-alert-dialog-action" type="button" commandfor="demo-alert-dialog" command="close">Continue</button>
         </div>
       </dialog>
 
       <!-- Destructive alert dialog -->
-      <dialog class="sheerly-alert-dialog" id="delete-alert-dialog" closedby="none">
+      <dialog class="sheerly-alert-dialog" id="delete-alert-dialog" closedby="none" aria-labelledby="delete-alert-dialog-title">
         <div class="sheerly-alert-dialog-header">
-          <h3 class="sheerly-alert-dialog-title">Delete account?</h3>
+          <h3 class="sheerly-alert-dialog-title" id="delete-alert-dialog-title">Delete account?</h3>
           <p class="sheerly-alert-dialog-description">This will permanently delete your account and all associated data. This action cannot be undone.</p>
         </div>
         <div class="sheerly-alert-dialog-footer">
-          <button class="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="delete-alert-dialog" command="close">Cancel</button>
-          <button class="sheerly-button sheerly-alert-dialog-action" data-variant="destructive" commandfor="delete-alert-dialog" command="close">Delete Account</button>
+          <button class="sheerly-button sheerly-alert-dialog-cancel" type="button" data-variant="outline" commandfor="delete-alert-dialog" command="close">Cancel</button>
+          <button class="sheerly-button sheerly-alert-dialog-action" type="button" data-variant="destructive" commandfor="delete-alert-dialog" command="close">Delete Account</button>
         </div>
       </dialog>
 
       <!-- Small alert dialog -->
-      <dialog class="sheerly-alert-dialog" id="small-alert-dialog" data-size="sm" closedby="none">
+      <dialog class="sheerly-alert-dialog" id="small-alert-dialog" data-size="sm" closedby="none" aria-labelledby="small-alert-dialog-title">
         <div class="sheerly-alert-dialog-header">
-          <h3 class="sheerly-alert-dialog-title">Allow accessory to connect?</h3>
+          <h3 class="sheerly-alert-dialog-title" id="small-alert-dialog-title">Allow accessory to connect?</h3>
           <p class="sheerly-alert-dialog-description">Do you want to allow the USB accessory to connect to this device?</p>
         </div>
         <div class="sheerly-alert-dialog-footer">
-          <button class="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="small-alert-dialog" command="close">Don't Allow</button>
-          <button class="sheerly-button sheerly-alert-dialog-action" commandfor="small-alert-dialog" command="close">Allow</button>
+          <button class="sheerly-button sheerly-alert-dialog-cancel" type="button" data-variant="outline" commandfor="small-alert-dialog" command="close">Don't Allow</button>
+          <button class="sheerly-button sheerly-alert-dialog-action" type="button" commandfor="small-alert-dialog" command="close">Allow</button>
         </div>
       </dialog>
     </div>
@@ -1917,51 +1944,51 @@
         <button class="sheerly-button" data-variant="outline" commandfor="sheet-bottom" command="show-modal">Bottom</button>
       </div>
 
-      <dialog class="sheerly-sheet" id="sheet-right" data-side="right" closedby="any">
-        <button class="sheerly-sheet-close" commandfor="sheet-right" command="close" aria-label="Close"></button>
+      <dialog class="sheerly-sheet" id="sheet-right" data-side="right" closedby="any" aria-labelledby="sheet-right-title">
+        <button class="sheerly-sheet-close" type="button" commandfor="sheet-right" command="close" aria-label="Close"></button>
         <div class="sheerly-sheet-header">
-          <h3 class="sheerly-sheet-title">Edit profile</h3>
+          <h3 class="sheerly-sheet-title" id="sheet-right-title">Edit profile</h3>
           <p class="sheerly-sheet-description">Make changes to your profile here. Click save when you're done.</p>
         </div>
         <div class="sheerly-sheet-body">
-          <div style="display: grid; gap: 24px;">
-            <div style="display: grid; gap: 12px;">
+          <div style="display: grid; gap: 1.5rem;">
+            <div class="demo-grid-md">
               <label class="sheerly-label" for="sheet-name">Name</label>
               <input class="sheerly-input" id="sheet-name" type="text" value="Pedro Duarte" />
             </div>
-            <div style="display: grid; gap: 12px;">
+            <div class="demo-grid-md">
               <label class="sheerly-label" for="sheet-username">Username</label>
               <input class="sheerly-input" id="sheet-username" type="text" value="@peduarte" />
             </div>
           </div>
         </div>
         <div class="sheerly-sheet-footer">
-          <button class="sheerly-button">Save changes</button>
-          <button class="sheerly-button" data-variant="outline" commandfor="sheet-right" command="close">Close</button>
+          <button class="sheerly-button" type="button">Save changes</button>
+          <button class="sheerly-button" type="button" data-variant="outline" commandfor="sheet-right" command="close">Close</button>
         </div>
       </dialog>
 
-      <dialog class="sheerly-sheet" id="sheet-left" data-side="left" closedby="any">
-        <button class="sheerly-sheet-close" commandfor="sheet-left" command="close" aria-label="Close"></button>
+      <dialog class="sheerly-sheet" id="sheet-left" data-side="left" closedby="any" aria-labelledby="sheet-left-title">
+        <button class="sheerly-sheet-close" type="button" commandfor="sheet-left" command="close" aria-label="Close"></button>
         <div class="sheerly-sheet-header">
-          <h3 class="sheerly-sheet-title">Navigation</h3>
+          <h3 class="sheerly-sheet-title" id="sheet-left-title">Navigation</h3>
           <p class="sheerly-sheet-description">A left-side sheet.</p>
         </div>
         <div class="sheerly-sheet-body"></div>
       </dialog>
 
-      <dialog class="sheerly-sheet" id="sheet-top" data-side="top" closedby="any">
-        <button class="sheerly-sheet-close" commandfor="sheet-top" command="close" aria-label="Close"></button>
+      <dialog class="sheerly-sheet" id="sheet-top" data-side="top" closedby="any" aria-labelledby="sheet-top-title">
+        <button class="sheerly-sheet-close" type="button" commandfor="sheet-top" command="close" aria-label="Close"></button>
         <div class="sheerly-sheet-header">
-          <h3 class="sheerly-sheet-title">Notifications</h3>
+          <h3 class="sheerly-sheet-title" id="sheet-top-title">Notifications</h3>
           <p class="sheerly-sheet-description">A top-side sheet.</p>
         </div>
       </dialog>
 
-      <dialog class="sheerly-sheet" id="sheet-bottom" data-side="bottom" closedby="any">
-        <button class="sheerly-sheet-close" commandfor="sheet-bottom" command="close" aria-label="Close"></button>
+      <dialog class="sheerly-sheet" id="sheet-bottom" data-side="bottom" closedby="any" aria-labelledby="sheet-bottom-title">
+        <button class="sheerly-sheet-close" type="button" commandfor="sheet-bottom" command="close" aria-label="Close"></button>
         <div class="sheerly-sheet-header">
-          <h3 class="sheerly-sheet-title">Share</h3>
+          <h3 class="sheerly-sheet-title" id="sheet-bottom-title">Share</h3>
           <p class="sheerly-sheet-description">A bottom-side sheet.</p>
         </div>
       </dialog>
@@ -1971,7 +1998,7 @@
 <div class="section">
   <h2>Sidebar</h2>
   <p>Collapses to an icon rail via a hidden checkbox — click the panel trigger in the content header. Collapsed row labels appear as hover tooltips.</p>
-  <div class="sheerly-sidebar-wrapper" style="min-height: 0; height: 440px; overflow: hidden; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-lg);">
+  <div class="sheerly-sidebar-wrapper" style="min-height: 0; height: 27.5rem; overflow: hidden; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-lg);">
     <input type="checkbox" class="sheerly-sidebar-toggle-state" id="showcase-sb" />
     <aside class="sheerly-sidebar" style="height: 100%;">
       <div class="sheerly-sidebar-header">
@@ -2060,9 +2087,9 @@
     <main class="sheerly-sidebar-inset">
       <div style="display: flex; align-items: center; gap: calc(var(--sheerly-spacing) * 2); padding: calc(var(--sheerly-spacing) * 2); border-bottom: 1px solid var(--sheerly-border);">
         <label class="sheerly-sidebar-trigger" for="showcase-sb" aria-label="Toggle sidebar"></label>
-        <span style="font-size: 14px; font-weight: 500;">Playground</span>
+        <span style="font-size: 0.875rem; font-weight: 500;">Playground</span>
       </div>
-      <div style="padding: calc(var(--sheerly-spacing) * 3); font-size: 13px; color: var(--sheerly-muted-foreground);">
+      <div style="padding: calc(var(--sheerly-spacing) * 3); font-size: 0.8125rem; color: var(--sheerly-muted-foreground);">
         Main content area. The panel stays put while this column scrolls.
       </div>
     </main>
@@ -2128,49 +2155,13 @@
         }
       } catch (e) { /* storage unavailable */ }
     </script>
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var themeSelect = document.getElementById('theme-select');
-        var darkToggle = document.getElementById('dark-toggle');
+    <script type="module">
+      import { initThemeControls } from "./docs/theme.ts";
 
-        function applyTheme(theme) {
-          document.querySelectorAll('link[data-theme-name]').forEach(function (link) {
-            link.disabled = link.dataset.themeName !== theme;
-          });
-        }
-
-        // Reflect the prefs the head script already applied into the controls.
-        try {
-          var storedTheme = localStorage.getItem('sheerly-theme');
-          themeSelect.value = Array.from(themeSelect.options).some(function (option) { return option.value === storedTheme; }) ? storedTheme : 'default';
-        } catch (e) { /* storage unavailable */ }
-        darkToggle.setAttribute('aria-pressed', String(root.classList.contains('dark')));
-
-        themeSelect.addEventListener('change', function () {
-          applyTheme(themeSelect.value);
-          try { localStorage.setItem('sheerly-theme', themeSelect.value); } catch (e) { /* storage unavailable */ }
-        });
-
-        darkToggle.addEventListener('click', function () {
-          var dark = root.classList.toggle('dark');
-          darkToggle.setAttribute('aria-pressed', String(dark));
-          try { localStorage.setItem('sheerly-dark', dark ? '1' : '0'); } catch (e) { /* storage unavailable */ }
-        });
-
-        window.addEventListener('storage', function (event) {
-          if (event.key !== null && event.key !== 'sheerly-theme' && event.key !== 'sheerly-dark') return;
-          try {
-            if (event.storageArea !== localStorage) return;
-            var storedTheme = localStorage.getItem('sheerly-theme');
-            themeSelect.value = Array.from(themeSelect.options).some(function (option) { return option.value === storedTheme; }) ? storedTheme : 'default';
-            applyTheme(themeSelect.value);
-            var dark = localStorage.getItem('sheerly-dark') === '1';
-            root.classList.toggle('dark', dark);
-            darkToggle.setAttribute('aria-pressed', String(dark));
-          } catch (e) { /* storage unavailable */ }
-        });
-      })();
+      initThemeControls({
+        themeSelect: document.getElementById("theme-select"),
+        darkToggle: document.getElementById("dark-toggle"),
+      });
     </script>
   </body>
 </html>

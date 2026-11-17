@@ -26,7 +26,6 @@ export function Pagination<T extends ElementType = 'nav'>({
   const Tag = as ?? 'nav'
   return (
     <Tag
-      role="navigation"
       aria-label="pagination"
       className={cn('sheerly-pagination', className)}
       {...props}

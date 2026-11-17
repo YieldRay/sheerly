@@ -12,7 +12,7 @@
   flex-shrink: 0;
   white-space: nowrap;
   border-radius: var(--sheerly-radius-lg);
-  font: 500 14px/20px var(--sheerly-font-sans);
+  font: 500 0.875rem/1.4285714 var(--sheerly-font-sans);
   text-align: center;
   transition: all 0.15s ease;
   outline: none;
@@ -25,7 +25,7 @@
   background-color: var(--sheerly-primary);
   color: var(--sheerly-primary-foreground);
   padding: 0 calc(var(--sheerly-spacing) * 2.5);
-  height: calc(var(--sheerly-spacing) * 8);
+  min-height: calc(var(--sheerly-spacing) * 8);
 
   &:hover {
     background-color: oklch(from var(--sheerly-primary) l c h / 80%);
@@ -94,7 +94,7 @@
     color: var(--sheerly-secondary-foreground);
 
     &:hover {
-      background-color: color-mix(in oklch, var(--sheerly-secondary), var(--sheerly-foreground) 5%);
+      background-color: color-mix(in oklab, var(--sheerly-secondary), var(--sheerly-foreground) 5%);
     }
   }
 
@@ -114,7 +114,7 @@
     color: var(--sheerly-muted-foreground);
 
     &:hover {
-      background-color: color-mix(in oklch, var(--sheerly-muted), var(--sheerly-foreground) 5%);
+      background-color: color-mix(in oklab, var(--sheerly-muted), var(--sheerly-foreground) 5%);
     }
   }
 
@@ -148,6 +148,7 @@
     background-color: transparent;
     color: var(--sheerly-primary);
     padding: 0;
+    min-height: 0;
     height: auto;
     border: none;
     text-underline-offset: 4px;
@@ -161,10 +162,10 @@
 
   /* XS (24px) */
   &[data-size="xs"] {
-    height: calc(var(--sheerly-spacing) * 6);
+    min-height: calc(var(--sheerly-spacing) * 6);
     padding: 0 calc(var(--sheerly-spacing) * 2);
     gap: var(--sheerly-spacing);
-    font-size: 12px;
+    font-size: 0.75rem;
     border-radius: var(--sheerly-radius-md);
 
     & svg {
@@ -175,34 +176,36 @@
 
   /* SM (28px) */
   &[data-size="sm"] {
-    height: calc(var(--sheerly-spacing) * 7);
+    min-height: calc(var(--sheerly-spacing) * 7);
     padding: 0 calc(var(--sheerly-spacing) * 2.5);
     gap: var(--sheerly-spacing);
-    font-size: 13px;
+    font-size: 0.8125rem;
     border-radius: var(--sheerly-radius-md);
   }
 
   /* Default (32px) */
   &[data-size="default"] {
-    height: calc(var(--sheerly-spacing) * 8);
+    min-height: calc(var(--sheerly-spacing) * 8);
     padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   /* LG (36px) */
   &[data-size="lg"] {
-    height: calc(var(--sheerly-spacing) * 9);
+    min-height: calc(var(--sheerly-spacing) * 9);
     padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   /* Icon sizes */
   &[data-size="icon"] {
     width: calc(var(--sheerly-spacing) * 8);
+    min-height: calc(var(--sheerly-spacing) * 8);
     height: calc(var(--sheerly-spacing) * 8);
     padding: 0;
   }
 
   &[data-size="icon-xs"] {
     width: calc(var(--sheerly-spacing) * 6);
+    min-height: calc(var(--sheerly-spacing) * 6);
     height: calc(var(--sheerly-spacing) * 6);
     padding: 0;
     border-radius: var(--sheerly-radius-md);
@@ -215,6 +218,7 @@
 
   &[data-size="icon-sm"] {
     width: calc(var(--sheerly-spacing) * 7);
+    min-height: calc(var(--sheerly-spacing) * 7);
     height: calc(var(--sheerly-spacing) * 7);
     padding: 0;
     border-radius: var(--sheerly-radius-md);
@@ -222,6 +226,7 @@
 
   &[data-size="icon-lg"] {
     width: calc(var(--sheerly-spacing) * 9);
+    min-height: calc(var(--sheerly-spacing) * 9);
     height: calc(var(--sheerly-spacing) * 9);
     padding: 0;
   }

@@ -1,11 +1,12 @@
 /* Progress — native <progress> element (WebKit pseudo-elements only) */
 .sheerly-progress {
+  container-type: inline-size;
   width: 100%;
   height: calc(var(--sheerly-spacing) * 2);
   appearance: none;
   border: none;
   border-radius: var(--sheerly-radius-full);
-  overflow: hidden;
+  overflow: clip;
   background-color: var(--sheerly-border);
 
   /* WebKit track (background) */
@@ -25,6 +26,20 @@
   &:indeterminate {
     &::-webkit-progress-bar {
       background-color: var(--sheerly-border);
+    }
+
+    &::-webkit-progress-value {
+      inline-size: 30%;
+      margin-inline-end: auto;
+      animation: sheerly-progress-indeterminate 1.5s infinite linear;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation-duration: 10s;
+      }
+    }
+
+    &:dir(rtl)::-webkit-progress-value {
+      animation-direction: reverse;
     }
   }
 
@@ -103,4 +118,13 @@
   line-height: 20px;
   color: var(--sheerly-muted-foreground);
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheerly-progress-indeterminate {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
 }

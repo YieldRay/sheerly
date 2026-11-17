@@ -38,7 +38,7 @@ export function DropdownMenuContent<T extends ElementType = 'div'>({
   ...props
 }: DropdownMenuContentProps<T>) {
   const Tag = as ?? 'div'
-  return <Tag className={cn('sheerly-dropdown-menu-content', className)} {...props} />
+  return <Tag focusgroup="menu nomemory" className={cn('sheerly-dropdown-menu-content', className)} {...props} />
 }
 
 /** A semantic wrapper for a set of related items/labels. */
@@ -209,5 +209,5 @@ export function DropdownMenuSubContent<T extends ElementType = 'div'>({
   ...props
 }: DropdownMenuContentProps<T>) {
   const Tag = as ?? 'div'
-  return <Tag className={cn('sheerly-dropdown-menu-content', className)} {...props} />
+  return <Tag focusgroup="menu nomemory" className={cn('sheerly-dropdown-menu-content', className)} {...props} />
 }

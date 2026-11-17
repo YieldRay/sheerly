@@ -221,19 +221,19 @@ const buttonGroup: Component = {
     return (
       <div className="flex flex-col gap-6">
         <div className="sheerly-button-group" role="group" aria-label="Button group" data-orientation={s['data-orientation']}>
-          <button className="sheerly-button" data-variant={s['data-variant']}>Button</button>
+          <button type="button" className="sheerly-button" data-variant={s['data-variant']}>Button</button>
           {s.separator && (
             <div className="sheerly-button-group-separator" role="separator" data-orientation={vertical ? 'horizontal' : undefined} />
           )}
-          <button className="sheerly-button" data-variant={s['data-variant']}>Group</button>
-          <button className="sheerly-button" data-variant={s['data-variant']} data-size="icon" aria-label="Add">
+          <button type="button" className="sheerly-button" data-variant={s['data-variant']}>Group</button>
+          <button type="button" className="sheerly-button" data-variant={s['data-variant']} data-size="icon" aria-label="Add">
             <PlusIcon />
           </button>
         </div>
         <div className="sheerly-button-group" role="group" aria-label="Filter group" data-orientation={s['data-orientation']}>
           <span className="sheerly-button-group-text">Sort by</span>
           <input className="sheerly-input" type="text" placeholder="Type to filter…" aria-label="Filter" />
-          <button className="sheerly-button" data-variant={s['data-variant']}>Apply</button>
+          <button type="button" className="sheerly-button" data-variant={s['data-variant']}>Apply</button>
         </div>
       </div>
     )
@@ -278,6 +278,7 @@ const input: Component = {
     return (
       <input
         className="sheerly-input w-65"
+        aria-label={s.placeholder || 'Text input'}
         type={s.type}
         value={s.value ?? ''}
         onChange={(e) => { s.value = e.target.value }}
@@ -490,21 +491,32 @@ const progress: Component = {
     { name: 'data-size', type: '"sm" | "default" | "lg"', default: '"default"', desc: 'sm (4px), default (8px), lg (12px).' },
   ],
   render(s) {
-    const bar = (
-      <progress
-        className="sheerly-progress"
-        data-variant={s['data-variant']}
-        data-size={s['data-size']}
-        value={Number(s.value) || 0}
-        max={100}
-      />
-    )
-    if (!s.label) return <div className="w-70">{bar}</div>
+    if (!s.label) {
+      return (
+        <div className="w-70">
+          <progress
+            className="sheerly-progress"
+            aria-label="Progress"
+            data-variant={s['data-variant']}
+            data-size={s['data-size']}
+            value={Number(s.value) || 0}
+            max={100}
+          />
+        </div>
+      )
+    }
     return (
       <div className="sheerly-progress-group w-70">
-        <span className="sheerly-progress-label">{s.label}</span>
+        <label className="sheerly-progress-label" htmlFor="progress-demo">{s.label}</label>
         <span className="sheerly-progress-value">{Number(s.value) || 0}%</span>
-        {bar}
+        <progress
+          id="progress-demo"
+          className="sheerly-progress"
+          data-variant={s['data-variant']}
+          data-size={s['data-size']}
+          value={Number(s.value) || 0}
+          max={100}
+        />
       </div>
     )
   },
@@ -580,6 +592,7 @@ const textarea: Component = {
     return (
       <textarea
         className="sheerly-textarea w-75"
+        aria-label={s.placeholder || 'Message'}
         value={s.value ?? ''}
         onChange={(e) => { s.value = e.target.value }}
         placeholder={s.placeholder}
@@ -700,6 +713,7 @@ const slider: Component = {
       <input
         className={vertical ? 'sheerly-slider h-40' : 'sheerly-slider w-70'}
         type="range"
+        aria-label="Volume"
         min={0}
         max={100}
         value={Number(s.value) || 0}
@@ -745,6 +759,7 @@ const select: Component = {
     return (
       <select
         className="sheerly-select"
+        aria-label="Select option"
         data-size={s['data-size']}
         aria-invalid={s['aria-invalid']}
         disabled={s.disabled}
@@ -804,21 +819,24 @@ const tabs: Component = {
     const body = tabList.find(([id]) => id === active)?.[2]
     return (
       <div className="sheerly-tabs w-100" data-orientation={s['data-orientation']}>
-        <div className="sheerly-tabs-list" data-variant={s['data-variant']} role="tablist">
+        <div className="sheerly-tabs-list" data-variant={s['data-variant']} role="tablist" focusgroup="tablist nomemory" aria-label="Account settings">
           {tabList.map(([id, txt]) => (
             <button
               key={id}
+              id={`tab-${id}`}
+              type="button"
               className="sheerly-tabs-trigger"
               role="tab"
               aria-selected={active === id ? 'true' : 'false'}
               data-state={active === id ? 'active' : undefined}
+              focusgroupstart={active === id ? '' : undefined}
               onClick={() => { s.active = id }}
             >
               {txt}
             </button>
           ))}
         </div>
-        <div className="sheerly-tabs-content">
+        <div className="sheerly-tabs-content" role="tabpanel" aria-labelledby={`tab-${active}`} tabIndex={0}>
           <p className="py-2 text-sm">{body}</p>
         </div>
       </div>
@@ -1022,7 +1040,7 @@ const dropdownMenu: Component = {
     return (
       <span className="sheerly-dropdown-menu" style={style}>
         <button className="sheerly-button" data-variant="outline" commandfor="$menu" command="toggle-popover" aria-haspopup="menu">Open</button>
-        <div className="sheerly-dropdown-menu-content" id="$menu" popover="" role="menu">
+        <div className="sheerly-dropdown-menu-content" id="$menu" popover="" role="menu" focusgroup="menu nomemory">
           <div className="sheerly-dropdown-menu-group" role="group">
             <div className="sheerly-dropdown-menu-label">My Account</div>
             <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">
@@ -1044,7 +1062,7 @@ const dropdownMenu: Component = {
             {s.submenu && (
               <div className="sheerly-dropdown-menu-sub">
                 <button className="sheerly-dropdown-menu-sub-trigger" role="menuitem" popoverTarget="$submenu" popoverTargetAction="toggle" aria-haspopup="menu">Invite users</button>
-                <div className="sheerly-dropdown-menu-content" id="$submenu" popover="" role="menu">
+                <div className="sheerly-dropdown-menu-content" id="$submenu" popover="" role="menu" focusgroup="menu nomemory">
                   <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Email</button>
                   <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Message</button>
                   <div className="sheerly-dropdown-menu-separator" role="separator" />
@@ -1450,13 +1468,14 @@ const table: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-table-container max-w-130">
+      <div className="sheerly-table-container max-w-130" tabIndex={0} role="region" aria-labelledby="demo-table-caption">
         <table className="sheerly-table">
+          <caption id="demo-table-caption">Recent invoices</caption>
           <thead>
             <tr>
-              <th>Invoice</th>
-              <th>Status</th>
-              <th className="text-right">Amount</th>
+              <th scope="col">Invoice</th>
+              <th scope="col">Status</th>
+              <th scope="col" className="text-right">Amount</th>
             </tr>
           </thead>
           <tbody>
@@ -1642,7 +1661,7 @@ const pagination: Component = {
     const total = 5
     const iconsOnly = s['icons-only']
     return (
-      <nav className="sheerly-pagination" role="navigation" aria-label="pagination">
+      <nav className="sheerly-pagination" aria-label="pagination">
         <ul className="sheerly-pagination-content">
           <li className="sheerly-pagination-item">
             <a
@@ -1737,7 +1756,7 @@ const breadcrumb: Component = {
                     aria-haspopup="menu"
                     aria-label="Toggle menu"
                   />
-                  <div className="sheerly-dropdown-menu-content" id="$crumb-menu" popover="" role="menu">
+                  <div className="sheerly-dropdown-menu-content" id="$crumb-menu" popover="" role="menu" focusgroup="menu nomemory">
                     <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">Documentation</button>
                     <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">Themes</button>
                     <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">GitHub</button>
@@ -2198,6 +2217,7 @@ const inputGroup: Component = {
         <div className="sheerly-input-group w-75" role="group" aria-invalid={s['aria-invalid']}>
           <input
             className="sheerly-input-group-input"
+            aria-label="Website URL"
             type="text"
             value={s.value ?? ''}
             onChange={(e) => { s.value = e.target.value }}

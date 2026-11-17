@@ -77,11 +77,15 @@
   /* Popover animation — quick fade + zoom */
   opacity: 0;
   scale: 0.95;
-  transition:
-    opacity 0.1s ease,
-    scale 0.1s ease,
-    display 0.1s allow-discrete,
-    overlay 0.1s allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.1s ease,
+      scale 0.1s ease,
+      display 0.1s,
+      overlay 0.1s;
+    transition-behavior: allow-discrete;
+  }
 
   &:popover-open {
     opacity: 1;

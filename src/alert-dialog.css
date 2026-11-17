@@ -21,6 +21,7 @@
  * two-column footer at every viewport. Destructive confirmations put
  * data-variant="destructive" on the action button.
  */
+.sheerly-alert-dialog,
 .sheerly-alert-dialog-header,
 .sheerly-alert-dialog-title,
 .sheerly-alert-dialog-description,
@@ -56,6 +57,7 @@
   margin: 0;
   outline: none;
   overflow: hidden;
+  overscroll-behavior: contain;
   font-size: 14px;
   line-height: 20px;
 
@@ -64,11 +66,14 @@
   opacity: 0;
   scale: 0.95;
 
-  transition:
-    opacity 0.1s ease,
-    scale 0.1s ease,
-    display 0.1s allow-discrete,
-    overlay 0.1s allow-discrete;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.1s ease,
+      scale 0.1s ease,
+      display 0.1s,
+      overlay 0.1s;
+    transition-behavior: allow-discrete;
+  }
 
   &[open] {
     display: flex;
@@ -84,10 +89,16 @@
   }
 
   &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
     background-color: oklch(0 0 0 / 10%);
     backdrop-filter: blur(1px);
     opacity: 0;
-    transition: opacity 0.1s ease, overlay 0.1s allow-discrete, display 0.1s allow-discrete;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.1s ease, overlay 0.1s, display 0.1s;
+      transition-behavior: allow-discrete;
+    }
   }
 
   &[open]::backdrop {

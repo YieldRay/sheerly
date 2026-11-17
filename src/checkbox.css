@@ -1,5 +1,6 @@
 /* Checkbox — <input type="checkbox">; supports :checked and [data-state="checked"] */
 .sheerly-checkbox {
+  margin: 0;
   width: calc(var(--sheerly-spacing) * 4);
   height: calc(var(--sheerly-spacing) * 4);
   flex-shrink: 0;
@@ -30,6 +31,11 @@
     transition: transform 0.1s ease;
     background-color: var(--sheerly-background);
     clip-path: polygon(14% 44%, 0% 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: HighlightText;
+    }
   }
 
   &:hover {
@@ -49,6 +55,11 @@
   &:focus-visible {
     border-color: var(--sheerly-ring);
     box-shadow: var(--sheerly-focus-ring);
+
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
   }
 
   &:disabled {

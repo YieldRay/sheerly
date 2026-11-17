@@ -5,6 +5,16 @@
  * this file only contains variables, all prefixed with --sheerly to avoid conflict with shadcn
  */
 :root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
   /* Typography */
   --sheerly-font-sans: "Geist", "Geist Sans", system-ui, -apple-system, sans-serif;
   --sheerly-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
@@ -98,6 +108,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   /* Semantic colors (Nova dark) */
   --sheerly-background: oklch(0.145 0 0);
   --sheerly-foreground: oklch(0.985 0 0);

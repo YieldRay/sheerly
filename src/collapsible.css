@@ -18,6 +18,8 @@
  *   - `inert` on the trigger disables pointer and keyboard toggling.
  *     aria-disabled="true" supplies the matching disabled appearance only.
  */
+.sheerly-collapsible,
+.sheerly-collapsible-trigger,
 .sheerly-collapsible-content {
   box-sizing: border-box;
   margin: 0;
@@ -69,11 +71,14 @@
     height: 0;
     opacity: 0;
     overflow: hidden;
-    transition:
-      height 0.2s ease,
-      content-visibility 0.2s ease,
-      opacity 0.2s ease;
-    transition-behavior: allow-discrete;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        height 0.2s ease,
+        content-visibility 0.2s ease,
+        opacity 0.2s ease;
+      transition-behavior: allow-discrete;
+    }
   }
 
   &[open]::details-content {

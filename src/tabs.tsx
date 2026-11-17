@@ -47,7 +47,14 @@ export function TabsList<T extends ElementType = 'div'>({
   ...props
 }: TabsListProps<T>) {
   const Tag = as ?? 'div'
-  return <Tag role="tablist" className={cn('sheerly-tabs-list', className)} {...props} />
+  return (
+    <Tag
+      role="tablist"
+      focusgroup="tablist nomemory"
+      className={cn('sheerly-tabs-list', className)}
+      {...props}
+    />
+  )
 }
 
 export type TabsTriggerProps<T extends ElementType = 'button'> = PolymorphicProps<

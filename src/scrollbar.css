@@ -14,6 +14,7 @@
  * `::-webkit-scrollbar-*` for the fuller styled look.
  */
 .sheerly-scrollbar {
+  box-sizing: border-box;
   /* Standard properties (thin thumb tinted from the foreground). */
   scrollbar-width: thin;
   scrollbar-color: oklch(from var(--sheerly-foreground) l c h / 20%) transparent;

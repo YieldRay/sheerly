@@ -32,7 +32,10 @@
 .sheerly-tabs-list {
   display: inline-flex;
   width: fit-content;
-  height: calc(var(--sheerly-spacing) * 9);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: calc(var(--sheerly-spacing) * 9);
   align-items: center;
   justify-content: center;
   border-radius: var(--sheerly-radius-lg);
@@ -55,8 +58,8 @@
 .sheerly-tabs-trigger {
   position: relative;
   display: inline-flex;
-  flex: 1;
-  height: calc(100% - 1px);
+  flex: 1 0 auto;
+  min-height: calc(var(--sheerly-spacing) * 7.5);
   align-items: center;
   justify-content: center;
   gap: calc(var(--sheerly-spacing) * 1.5);
@@ -100,6 +103,10 @@
     background-color: var(--sheerly-background);
     color: var(--sheerly-foreground);
     box-shadow: var(--sheerly-shadow-sm);
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+    }
   }
 
   /* Line variant: triggers stay transparent, the ::after bar marks the active one */
@@ -108,8 +115,7 @@
     position: absolute;
     inset-inline: 0;
     bottom: -5px;
-    height: calc(var(--sheerly-spacing) * 0.5);
-    background-color: var(--sheerly-foreground);
+    border-block-end: calc(var(--sheerly-spacing) * 0.5) solid var(--sheerly-foreground);
     opacity: 0;
     transition: opacity 0.15s ease;
   }
@@ -118,8 +124,8 @@
     inset-inline: auto;
     inset-block: 0;
     right: calc(var(--sheerly-spacing) * -1);
-    width: calc(var(--sheerly-spacing) * 0.5);
-    height: auto;
+    border-block-end: 0;
+    border-inline-end: calc(var(--sheerly-spacing) * 0.5) solid var(--sheerly-foreground);
   }
 
   .sheerly-tabs-list[data-variant="line"] & {

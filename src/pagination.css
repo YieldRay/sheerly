@@ -2,7 +2,7 @@
  * Pagination — page navigation with previous / next links. <nav>
  *
  * Structure:
- *   <nav class="sheerly-pagination" role="navigation" aria-label="pagination">
+ *   <nav class="sheerly-pagination" aria-label="pagination">
  *     <ul class="sheerly-pagination-content">
  *       <li class="sheerly-pagination-item">
  *         <a class="sheerly-pagination-link" data-role="previous" href="#">Previous</a>
@@ -72,7 +72,7 @@
   gap: var(--sheerly-spacing);
   flex-shrink: 0;
   min-width: calc(var(--sheerly-spacing) * 8);
-  height: calc(var(--sheerly-spacing) * 8);
+  min-height: calc(var(--sheerly-spacing) * 8);
   padding: 0 calc(var(--sheerly-spacing) * 2.5);
   border: 1px solid transparent;
   border-radius: var(--sheerly-radius-lg);
@@ -154,14 +154,14 @@
   /* Sizes */
   &[data-size="sm"] {
     min-width: calc(var(--sheerly-spacing) * 7);
-    height: calc(var(--sheerly-spacing) * 7);
+    min-height: calc(var(--sheerly-spacing) * 7);
     padding: 0 calc(var(--sheerly-spacing) * 2);
     font-size: 13px;
   }
 
   &[data-size="lg"] {
     min-width: calc(var(--sheerly-spacing) * 9);
-    height: calc(var(--sheerly-spacing) * 9);
+    min-height: calc(var(--sheerly-spacing) * 9);
     padding: 0 calc(var(--sheerly-spacing) * 3);
   }
 }

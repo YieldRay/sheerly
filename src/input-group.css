@@ -226,6 +226,7 @@
   width: 100%;
   min-width: 0;
   min-height: calc(var(--sheerly-spacing) * 16);
+  max-block-size: 16lh;
   box-sizing: border-box;
   border: none;
   background-color: transparent;
@@ -335,7 +336,7 @@
     color: var(--sheerly-secondary-foreground);
 
     &:hover {
-      background-color: color-mix(in oklch, var(--sheerly-secondary), var(--sheerly-foreground) 5%);
+      background-color: color-mix(in oklab, var(--sheerly-secondary), var(--sheerly-foreground) 5%);
     }
   }
 
@@ -344,7 +345,7 @@
     color: var(--sheerly-muted-foreground);
 
     &:hover {
-      background-color: color-mix(in oklch, var(--sheerly-muted), var(--sheerly-foreground) 5%);
+      background-color: color-mix(in oklab, var(--sheerly-muted), var(--sheerly-foreground) 5%);
     }
   }
 

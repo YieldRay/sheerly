@@ -47,6 +47,7 @@ export function CodePanel({
       </CardHeader>
       <CardContent>
         <Code
+          tabIndex={0}
           className="sheerly-scrollbar max-h-[33vh] overflow-auto font-mono text-[13px] leading-5"
           language={lang === 'html' ? html : tsx}
         >

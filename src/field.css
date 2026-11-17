@@ -81,6 +81,7 @@
 
 /* Fieldset — semantic group; resets the native border/padding */
 .sheerly-field-set {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: calc(var(--sheerly-spacing) * 4);
@@ -190,6 +191,7 @@
 }
 
 .sheerly-field-label {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: calc(var(--sheerly-spacing) * 2);

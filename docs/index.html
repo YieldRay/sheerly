@@ -4,10 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="text-scale" content="scale" />
     <title>Sheerly — Components</title>
     <script>
       try {
-        document.documentElement.classList.toggle('dark', localStorage.getItem('sheerly-dark') === '1');
+        var darkPref = localStorage.getItem('sheerly-dark');
+        if (darkPref === '1' || darkPref === '0') {
+          var isDark = darkPref === '1';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.querySelector('meta[name="color-scheme"]').content = isDark ? 'dark' : 'light';
+        }
       } catch (e) { /* storage unavailable */ }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

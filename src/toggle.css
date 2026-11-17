@@ -13,6 +13,7 @@
  * data-state="on" is still supported for command-driven / controlled use.
  */
 .sheerly-toggle {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -33,7 +34,7 @@
   -webkit-tap-highlight-color: transparent;
 
   /* Default size (32px) */
-  height: calc(var(--sheerly-spacing) * 8);
+  min-height: calc(var(--sheerly-spacing) * 8);
   min-width: calc(var(--sheerly-spacing) * 8);
   padding: 0 calc(var(--sheerly-spacing) * 2.5);
 
@@ -99,13 +100,13 @@
   /* --- Sizes --- */
 
   &[data-size="default"] {
-    height: calc(var(--sheerly-spacing) * 8);
+    min-height: calc(var(--sheerly-spacing) * 8);
     min-width: calc(var(--sheerly-spacing) * 8);
     padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }
 
   &[data-size="sm"] {
-    height: calc(var(--sheerly-spacing) * 7);
+    min-height: calc(var(--sheerly-spacing) * 7);
     min-width: calc(var(--sheerly-spacing) * 7);
     padding: 0 calc(var(--sheerly-spacing) * 2.5);
     font-size: 12.8px;
@@ -118,7 +119,7 @@
   }
 
   &[data-size="lg"] {
-    height: calc(var(--sheerly-spacing) * 9);
+    min-height: calc(var(--sheerly-spacing) * 9);
     min-width: calc(var(--sheerly-spacing) * 9);
     padding: 0 calc(var(--sheerly-spacing) * 2.5);
   }

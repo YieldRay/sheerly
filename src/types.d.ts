@@ -1,30 +1,32 @@
 import 'react'
 import 'react/jsx-runtime'
 
-export {}
-
-// Sheerly leans on cutting-edge HTML that React's types don't cover yet:
+/**
+ * Sheerly leans on modern HTML that React's types don't cover yet:
+ * 
 //   - <selectedcontent> (customizable <select> API)
 //   - interestfor (invoker for tooltips/popovers)
 //   - popover="hint" (React types allow the popover attr but not "hint")
 //   - command/commandfor (Invoker Commands API) on buttons
 //   - <dialog closedby> (light-dismiss)
 //   - focusgroup (arrow-key roving focus)
-// This single declaration file is shared by both the library wrappers (src/)
-// and the docs explorer (docs/) — both are compiled by tsconfig.app.json.
+*/
+export {}
+
 declare module 'react' {
   interface HTMLAttributes<T> {
     interestfor?: string
     popover?: '' | 'auto' | 'manual' | 'hint'
-    // Focusgroup API (arrow-key roving focus) — not yet in React's types.
+    // Focusgroup API (arrow-key roving focus).
     focusgroup?: string
+    focusgroupstart?: string
   }
   // Invoker Commands API (command/commandfor) used by dialog, sheet, popover.
   interface ButtonHTMLAttributes<T> {
     command?: string
     commandfor?: string
   }
-  // <dialog closedby> (light-dismiss) — not yet in React's types.
+  // <dialog closedby> (light-dismiss).
   interface DialogHTMLAttributes<T> {
     closedby?: 'any' | 'closerequest' | 'none'
   }

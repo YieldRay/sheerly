@@ -61,7 +61,7 @@
   }
 
   &::file-selector-button:hover {
-    background-color: color-mix(in oklch, var(--sheerly-secondary), var(--sheerly-foreground) 5%);
+    background-color: color-mix(in oklab, var(--sheerly-secondary), var(--sheerly-foreground) 5%);
   }
 
   &[type="file"] {

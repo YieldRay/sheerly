@@ -101,6 +101,7 @@
     border: none;
     background: transparent;
     padding: 0;
+    min-height: 0;
     height: auto;
     gap: 4px;
     font-family: var(--font-sans);

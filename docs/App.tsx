@@ -9,6 +9,13 @@ import { Drawer } from './components/Drawer.tsx'
 import { Topbar } from './components/Topbar.tsx'
 import { CodePanel } from './components/CodePanel.tsx'
 import { PropsPanel } from './components/PropsPanel.tsx'
+import {
+  DARK_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  applyColorScheme,
+  applyTheme,
+  resolveThemeName,
+} from './theme.ts'
 
 const components: Component[] = Object.values(registry).filter(
   (v): v is Component =>
@@ -17,12 +24,6 @@ const components: Component[] = Object.values(registry).filter(
 
 const SLUGS = components.map((c) => c.slug)
 const CONTROL_PARSERS = Object.fromEntries(components.flatMap((c) => c.controls.map(({ key }) => [key, parseAsString])))
-
-function readTheme(value: string | null): string {
-  const available = Array.from(document.querySelectorAll<HTMLLinkElement>('link[data-theme-name]'))
-    .some((link) => link.dataset.themeName === value)
-  return value && available ? value : 'default'
-}
 
 function readFlag(value: string | null): boolean {
   return value === '1'
@@ -34,6 +35,23 @@ function writeFlag(value: boolean): string {
 
 function readLang(value: string | null): SnippetLang {
   return value === 'react' ? 'react' : 'html'
+}
+
+function writeDark(value: boolean | null): string {
+  return value === null ? '' : value ? '1' : '0'
+}
+
+function useSystemDark(): boolean {
+  const [sysDark, setSysDark] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = (e: MediaQueryListEvent) => setSysDark(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return sysDark
 }
 
 function useStoredPreference<T>(
@@ -67,7 +85,9 @@ function useStoredPreference<T>(
     setValue(next)
     // Write only local changes; restoring or syncing must not overwrite another tab.
     try {
-      localStorage.setItem(key, encode(next))
+      const encoded = encode(next)
+      if (encoded === '') localStorage.removeItem(key)
+      else localStorage.setItem(key, encoded)
     } catch {
       /* storage unavailable */
     }
@@ -122,8 +142,18 @@ function useComponentState(active: Component) {
 }
 
 export function App() {
-  const [dark, setDark] = useStoredPreference('sheerly-dark', false, readFlag, writeFlag)
-  const [theme, setTheme] = useStoredPreference('sheerly-theme', 'default', readTheme)
+  const sysDark = useSystemDark()
+  const [darkOverride, setDarkOverride] = useStoredPreference<boolean | null>(
+    DARK_STORAGE_KEY,
+    null,
+    (v) => (v === '1' ? true : v === '0' ? false : null),
+    writeDark,
+  )
+  const dark = darkOverride ?? sysDark
+  const setDark = useCallback((next: boolean) => {
+    setDarkOverride(next === sysDark ? null : next)
+  }, [setDarkOverride, sysDark])
+  const [theme, setTheme] = useStoredPreference(THEME_STORAGE_KEY, 'default', resolveThemeName)
   const [sheerlyOnly, setSheerlyOnly] = useStoredPreference('sheerly-only', false, readFlag, writeFlag)
   const [lang, setLang] = useStoredPreference<SnippetLang>('sheerly-snippet-lang', 'html', readLang)
   const [activeSlug, select] = useQueryState('@', parseAsStringLiteral(SLUGS).withDefault(SLUGS[0]))
@@ -133,11 +163,9 @@ export function App() {
   const snippet = useSnippet(stageRef, node, lang, sheerlyOnly)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    document.querySelectorAll<HTMLLinkElement>('link[data-theme-name]').forEach((link) => {
-      link.disabled = link.dataset.themeName !== theme
-    })
-  }, [dark, theme])
+    applyColorScheme(darkOverride, sysDark)
+    applyTheme(theme)
+  }, [darkOverride, sysDark, theme])
 
   const idx = components.findIndex((c) => c.slug === activeSlug)
   const go = (delta: number) => select(components[(idx + delta + components.length) % components.length].slug)

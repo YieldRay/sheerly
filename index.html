@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="text-scale" content="scale" />
     <title>sheerly</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,8 +15,23 @@
     />
     <link rel="stylesheet" href="/docs/reset.css" />
     <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      try {
+        var darkPref = localStorage.getItem('sheerly-dark');
+        if (darkPref === '1' || darkPref === '0') {
+          var isDark = darkPref === '1';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.querySelector('meta[name="color-scheme"]').content = isDark ? 'dark' : 'light';
+        }
+      } catch (e) { /* storage unavailable */ }
+    </script>
     <style>
-      * {
+      body,
+      h1,
+      h2,
+      p,
+      ul,
+      section {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -40,21 +57,23 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 24px;
-        gap: 20px;
+        padding: 1.5rem;
+        gap: 1.25rem;
       }
 
       nav {
         display: flex;
-        gap: 12px;
-        margin-top: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
       }
 
       /* Button icons, embedded as masked ::before (no <svg> children) */
       nav .sheerly-button[data-icon]::before {
         content: "";
-        width: 16px;
-        height: 16px;
+        width: 1rem;
+        height: 1rem;
         background-color: currentColor;
         mask: var(--icon) center / contain no-repeat;
       }
@@ -76,7 +95,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: 24px;
+        padding: 1.5rem;
         width: 100%;
         max-width: 64rem;
         margin-inline: auto;
@@ -89,15 +108,15 @@
       }
 
       section p {
-        margin-top: 8px;
+        margin-top: 0.5rem;
       }
 
       ul {
         list-style: none;
-        margin-top: 32px;
+        margin-top: 2rem;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px 16px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        gap: 1.5rem 1rem;
         width: 100%;
         text-align: left;
       }
@@ -109,8 +128,9 @@
       }
 
       ul a:hover {
-        border-bottom: 1.5px solid var(--sheerly-foreground);
-        border-offset: 2.5px;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.25rem;
       }
     </style>
   </head>
@@ -137,6 +157,8 @@
   </body>
   <script type="module">
     import * as registry from "./docs/registry.tsx";
+    import { initThemeControls } from "./docs/theme.ts";
+    initThemeControls();
     const components = Object.values(registry).filter(
       (v) => typeof v === "object" && v !== null && "slug" in v && "name" in v && "render" in v,
     );

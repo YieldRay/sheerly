@@ -4,10 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="text-scale" content="scale" />
     <title>sheerly — design tokens</title>
     <script>
       try {
-        document.documentElement.classList.toggle('dark', localStorage.getItem('sheerly-dark') === '1');
+        var darkPref = localStorage.getItem('sheerly-dark');
+        if (darkPref === '1' || darkPref === '0') {
+          var isDark = darkPref === '1';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.querySelector('meta[name="color-scheme"]').content = isDark ? 'dark' : 'light';
+        }
       } catch (e) { /* storage unavailable */ }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +26,17 @@
     <link rel="stylesheet" href="/docs/reset.css" />
     <link rel="stylesheet" href="/src/index.css" />
     <style>
-      * {
+      body,
+      h1,
+      h2,
+      p,
+      .page,
+      .toolbar,
+      .swatch,
+      .radius-item,
+      .misc-item,
+      .type-item,
+      .shadow-item {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -33,16 +50,16 @@
       .page {
         max-width: 72rem;
         margin-inline: auto;
-        padding: 40px 24px 80px;
+        padding: 2.5rem 1.5rem 5rem;
       }
 
       header.hero {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 24px;
+        gap: 1.5rem;
         flex-wrap: wrap;
-        margin-bottom: 8px;
+        margin-bottom: 0.5rem;
       }
 
       header.hero h1 {
@@ -53,22 +70,32 @@
       }
 
       header.hero p {
-        margin-top: 8px;
+        margin-top: 0.5rem;
         max-width: 40rem;
         color: var(--sheerly-muted-foreground);
         text-wrap: balance;
       }
 
+      .hero-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .hero-controls .sheerly-select {
+        width: 10rem;
+      }
+
       .toolbar {
         display: flex;
         align-items: center;
-        gap: 10px;
-        font-size: 13px;
+        gap: 0.625rem;
+        font-size: 0.8125rem;
         color: var(--sheerly-muted-foreground);
       }
 
       section {
-        margin-top: 48px;
+        margin-top: 3rem;
       }
 
       section > h2 {
@@ -78,27 +105,27 @@
       }
 
       section > p.section-desc {
-        margin-top: 4px;
-        margin-bottom: 20px;
+        margin-top: 0.25rem;
+        margin-bottom: 1.25rem;
         color: var(--sheerly-muted-foreground);
-        font-size: 14px;
+        font-size: 0.875rem;
       }
 
       /* Color swatch grid */
       .swatch-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-        gap: 16px;
+        gap: 1rem;
       }
 
       .swatch {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 0.625rem;
       }
 
       .swatch .chip {
-        height: 72px;
+        height: 4.5rem;
         border-radius: var(--sheerly-radius-lg);
         box-shadow: inset 0 0 0 1px oklch(from var(--sheerly-foreground) l c h / 12%);
       }
@@ -108,29 +135,29 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 13px;
+        font-size: 0.8125rem;
         font-weight: 500;
       }
 
       .swatch .meta {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 0.125rem;
       }
 
       .swatch .name {
-        font-size: 13px;
+        font-size: 0.8125rem;
         font-weight: 500;
       }
 
       .swatch .var {
-        font-size: 11.5px;
+        font-size: 0.71875rem;
         color: var(--sheerly-muted-foreground);
         word-break: break-all;
       }
 
       .swatch .val {
-        font-size: 11px;
+        font-size: 0.6875rem;
         color: var(--sheerly-muted-foreground);
       }
 
@@ -138,15 +165,15 @@
       .radius-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 16px;
+        gap: 1rem;
       }
 
       .radius-item {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
-        padding: 16px;
+        gap: 0.625rem;
+        padding: 1rem;
         border-radius: var(--sheerly-radius-lg);
         box-shadow: inset 0 0 0 1px var(--sheerly-border);
         text-align: center;
@@ -154,7 +181,7 @@
 
       .radius-item .box {
         width: 100%;
-        height: 56px;
+        height: 3.5rem;
         background-color: var(--sheerly-muted);
         box-shadow: inset 0 0 0 1px var(--sheerly-border);
       }
@@ -163,17 +190,21 @@
       .token-meta {
         display: flex;
         flex-direction: column;
-        gap: 1px;
+        gap: 0.0625rem;
+        text-align: left;
+      }
+
+      .token-meta--center {
         text-align: center;
       }
 
       .token-meta .var {
-        font-size: 12px;
+        font-size: 0.75rem;
         font-weight: 500;
       }
 
       .token-meta .val {
-        font-size: 11px;
+        font-size: 0.6875rem;
         color: var(--sheerly-muted-foreground);
       }
 
@@ -181,11 +212,11 @@
       .misc-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 16px;
+        gap: 1rem;
       }
 
       .misc-item {
-        padding: 20px;
+        padding: 1.25rem;
         border-radius: var(--sheerly-radius-lg);
         box-shadow: inset 0 0 0 1px var(--sheerly-border);
       }
@@ -194,21 +225,21 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 56px;
-        margin-bottom: 14px;
+        height: 3.5rem;
+        margin-bottom: 0.875rem;
       }
 
       .focus-demo {
-        width: 44px;
-        height: 44px;
+        width: 2.75rem;
+        height: 2.75rem;
         border-radius: var(--sheerly-radius-lg);
         background-color: var(--sheerly-background);
         box-shadow: var(--sheerly-focus-ring);
       }
 
       .pill-demo {
-        width: 72px;
-        height: 32px;
+        width: 4.5rem;
+        height: 2rem;
         border-radius: var(--sheerly-radius-full);
         background-color: var(--sheerly-primary);
       }
@@ -217,18 +248,22 @@
       .type-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 16px;
+        gap: 1rem;
       }
 
       .type-item {
-        padding: 20px;
+        padding: 1.25rem;
         border-radius: var(--sheerly-radius-lg);
         box-shadow: inset 0 0 0 1px var(--sheerly-border);
       }
 
+      .type-item--stacked {
+        margin-top: 1rem;
+      }
+
       .type-item .sample {
-        margin-bottom: 14px;
-        font-size: 20px;
+        margin-bottom: 0.875rem;
+        font-size: 1.25rem;
         line-height: 1.3;
         white-space: nowrap;
         overflow: hidden;
@@ -239,8 +274,8 @@
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
-        padding-block: 8px;
+        gap: 0.75rem;
+        padding-block: 0.5rem;
         border-bottom: 1px solid var(--sheerly-border);
       }
 
@@ -249,19 +284,19 @@
       }
 
       .track-row .val {
-        font-size: 11px;
+        font-size: 0.6875rem;
         color: var(--sheerly-muted-foreground);
       }
 
       .spacing-bars {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        margin-bottom: 14px;
+        gap: 0.5rem;
+        margin-bottom: 0.875rem;
       }
 
       .spacing-bars .bar {
-        height: 12px;
+        height: 0.75rem;
         border-radius: var(--sheerly-radius-sm);
         background-color: var(--sheerly-primary);
       }
@@ -269,15 +304,15 @@
       .shadow-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 16px;
+        gap: 1rem;
       }
 
       .shadow-item {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
-        padding: 16px;
+        gap: 0.625rem;
+        padding: 1rem;
         border-radius: var(--sheerly-radius-lg);
         box-shadow: inset 0 0 0 1px var(--sheerly-border);
         text-align: center;
@@ -285,16 +320,16 @@
 
       .shadow-item .box {
         width: 100%;
-        height: 56px;
+        height: 3.5rem;
         border-radius: var(--sheerly-radius-md);
         background-color: var(--sheerly-card);
       }
 
       .footer-note {
-        margin-top: 56px;
-        padding-top: 24px;
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
         border-top: 1px solid var(--sheerly-border);
-        font-size: 13px;
+        font-size: 0.8125rem;
         color: var(--sheerly-muted-foreground);
       }
 
@@ -314,10 +349,10 @@
             color tokens are resolved live from the stylesheet.
           </p>
         </div>
-        <div style="display: flex; align-items: center; gap: 16px">
+        <div class="hero-controls">
           <label class="toolbar" for="theme-select">
             <span>Theme</span>
-            <select class="sheerly-select" id="theme-select" data-size="sm" style="width: 10rem">
+            <select class="sheerly-select" id="theme-select" data-size="sm">
               <button><selectedcontent></selectedcontent></button>
               <option value="default" selected>Default</option>
               <option value="Terminal">Terminal</option>
@@ -371,27 +406,27 @@
         <div class="type-grid">
           <div class="type-item">
             <div class="sample" style="font-family: var(--sheerly-font-sans)">AaBbGgYy 123</div>
-            <div class="token-meta" style="text-align: left">
+            <div class="token-meta">
               <span class="var mono">--sheerly-font-sans</span>
               <span class="val" data-token="--sheerly-font-sans"></span>
             </div>
           </div>
           <div class="type-item">
             <div class="sample" style="font-family: var(--sheerly-font-serif)">AaBbGgYy 123</div>
-            <div class="token-meta" style="text-align: left">
+            <div class="token-meta">
               <span class="var mono">--sheerly-font-serif</span>
               <span class="val" data-token="--sheerly-font-serif"></span>
             </div>
           </div>
           <div class="type-item">
             <div class="sample" style="font-family: var(--sheerly-font-mono)">AaBbGgYy 123</div>
-            <div class="token-meta" style="text-align: left">
+            <div class="token-meta">
               <span class="var mono">--sheerly-font-mono</span>
               <span class="val" data-token="--sheerly-font-mono"></span>
             </div>
           </div>
         </div>
-        <div class="type-item" style="margin-top: 16px">
+        <div class="type-item type-item--stacked">
           <div class="track-row">
             <span style="letter-spacing: var(--sheerly-tracking-tighter)">Tracking tighter</span>
             <span class="val mono" data-token="--sheerly-tracking-tighter"></span>
@@ -433,7 +468,7 @@
               <div class="bar" style="width: calc(var(--sheerly-spacing) * 4)"></div>
               <div class="bar" style="width: calc(var(--sheerly-spacing) * 8)"></div>
             </div>
-            <div class="token-meta" style="text-align: left">
+            <div class="token-meta">
               <span class="var mono">--sheerly-spacing</span>
               <span class="val" data-token="--sheerly-spacing"></span>
             </div>
@@ -457,7 +492,7 @@
           single stop) and every shadow follows.
         </p>
         <div class="shadow-grid" id="shadows"></div>
-        <div class="type-item" style="margin-top: 16px">
+        <div class="type-item type-item--stacked">
           <div class="track-row">
             <span class="mono">--sheerly-shadow-color</span>
             <span class="val mono" data-token="--sheerly-shadow-color"></span>
@@ -489,14 +524,14 @@
         <div class="misc-grid">
           <div class="misc-item">
             <div class="demo"><div class="focus-demo"></div></div>
-            <div class="token-meta" style="text-align: left">
+            <div class="token-meta">
               <span class="var mono">--sheerly-focus-ring</span>
               <span class="val" id="focus-ring-val"></span>
             </div>
           </div>
           <div class="misc-item">
             <div class="demo"><div class="pill-demo"></div></div>
-            <div class="token-meta" style="text-align: left">
+            <div class="token-meta">
               <span class="var mono">--sheerly-radius-full</span>
               <span class="val" id="radius-full-val"></span>
             </div>
@@ -507,7 +542,7 @@
       <p class="footer-note">
         Usage: <code>color: var(--sheerly-foreground);</code> — apply the <code>.dark</code> class on any
         ancestor to switch to the dark palette. See the
-        <a href="./docs/index.html" class="sheerly-button" data-variant="link" style="padding: 0"
+        <a href="./docs/index.html" class="sheerly-button" data-variant="link"
           >component docs</a
         >
         for how these tokens compose into components.
@@ -540,6 +575,8 @@
       } catch (e) { /* storage unavailable */ }
     </script>
     <script type="module">
+      import { initThemeControls } from "./docs/theme.ts";
+
       // Token definitions — the single list of --sheerly-* tokens the library ships.
       // `fg` pairs a foreground token onto a surface chip so contrast is visible.
       const semantic = [
@@ -598,7 +635,7 @@
             el.className = "shadow-item";
             el.innerHTML = `
               <div class="box" style="box-shadow:var(${s.var})"></div>
-              <div class="token-meta">
+              <div class="token-meta token-meta--center">
                 <span class="var mono">${s.name}</span>
               </div>`;
             return el;
@@ -607,7 +644,7 @@
       }
 
       const root = document.documentElement;
-      // Read a resolved custom-property value from a probe element so we show the
+      // Read a resolved custom-property value from the root element so we show the
       // actual computed color/length (respecting the active .dark theme).
       const resolve = (token) => getComputedStyle(root).getPropertyValue(token).trim();
 
@@ -640,7 +677,7 @@
             el.className = "radius-item";
             el.innerHTML = `
               <div class="box" style="border-radius:var(${r.var})"></div>
-              <div class="token-meta">
+              <div class="token-meta token-meta--center">
                 <span class="var mono">${r.name}</span>
                 <span class="val" data-token="${r.var}"></span>
               </div>`;
@@ -665,42 +702,11 @@
       renderColors(charts, "colors-chart");
       renderRadii();
       renderShadows();
-      refreshValues();
 
-      const toggle = document.getElementById("dark-toggle");
-      toggle.checked = root.classList.contains("dark");
-      toggle.addEventListener("change", () => {
-        root.classList.toggle("dark", toggle.checked);
-        try { localStorage.setItem("sheerly-dark", toggle.checked ? "1" : "0"); } catch (e) { /* storage unavailable */ }
-        refreshValues();
-      });
-
-      const themeSelect = document.getElementById("theme-select");
-      try {
-        const storedTheme = localStorage.getItem("sheerly-theme");
-        themeSelect.value = Array.from(themeSelect.options).some((option) => option.value === storedTheme) ? storedTheme : "default";
-      } catch (e) { /* storage unavailable */ }
-      themeSelect.addEventListener("change", () => {
-        document.querySelectorAll("link[data-theme-name]").forEach((link) => {
-          link.disabled = link.dataset.themeName !== themeSelect.value;
-        });
-        try { localStorage.setItem("sheerly-theme", themeSelect.value); } catch (e) { /* storage unavailable */ }
-        refreshValues();
-      });
-
-      window.addEventListener("storage", (event) => {
-        if (event.key !== null && event.key !== "sheerly-theme" && event.key !== "sheerly-dark") return;
-        try {
-          if (event.storageArea !== localStorage) return;
-          const storedTheme = localStorage.getItem("sheerly-theme");
-          themeSelect.value = Array.from(themeSelect.options).some((option) => option.value === storedTheme) ? storedTheme : "default";
-          document.querySelectorAll("link[data-theme-name]").forEach((link) => {
-            link.disabled = link.dataset.themeName !== themeSelect.value;
-          });
-          toggle.checked = localStorage.getItem("sheerly-dark") === "1";
-          root.classList.toggle("dark", toggle.checked);
-          refreshValues();
-        } catch (e) { /* storage unavailable */ }
+      initThemeControls({
+        themeSelect: document.getElementById("theme-select"),
+        darkToggle: document.getElementById("dark-toggle"),
+        onUpdate: refreshValues,
       });
     </script>
   </body>

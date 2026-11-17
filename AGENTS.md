@@ -1,38 +1,31 @@
 # AGENTS.md
 
-Sheerly is **CSS-only**: `--sheerly-*` tokens and `.sheerly-*` classes style native HTML. The library has no Tailwind, shadcn runtime, or component JS; optional React wrappers are hookless. The docs app may use React hooks and Tailwind.
+Sheerly is **CSS-only**: `--sheerly-*` tokens and `.sheerly-*` classes style native HTML. No Tailwind, shadcn runtime, or component JS in `src/`. React wrappers are optional and hookless; `docs/` may use hooks and Tailwind.
 
-Target **latest Chrome only**, so use bleeding-edge CSS freely (`@starting-style`, `appearance: base-select`, nesting, `field-sizing`, anchor positioning, `::scroll-marker`, `interestfor`, invoker commands).
+**Target: latest Chrome only.** Use modern HTML/CSS freely (`@starting-style`, `appearance: base-select`, nesting, `field-sizing`, anchor positioning, `::scroll-marker`, `interestfor`, `focusgroup`, invoker commands) without JS polyfills or `@supports` fallbacks, while keeping platform safeguards (`color-scheme`, `text-scale`, `prefers-reduced-motion`, `forced-colors`, modal `overscroll-behavior`).
 
 ## Layout
 
-- `src/root.css`: tokens only; light `:root`, dark `.dark`. Names mirror shadcn with a `--sheerly-` prefix; default shadows match Tailwind's scale.
-- `src/root.{theme}.css`: token overrides imported **after** `index.css`, including fonts, spacing, radius, shadows, and colors.
-- `src/{component}.css` + `.tsx`: colocated stylesheet and wrapper; exported through `src/index.css` and `src/index.ts`.
-- `src/types.d.ts`: shared React augmentations for modern HTML. Keep reachable from the published type entry and free of Vite dependencies.
-- `show-case.html`: static component demos; `style.html`: live token reference.
+- `src/root.css`: tokens only; `:root` (`color-scheme: light dark`, honoring `meta[name="color-scheme"]`), `.dark` (`color-scheme: dark`). Names mirror shadcn (`--sheerly-*`); shadows match Tailwind's scale.
+- `src/root.{theme}.css`: token overrides imported **after** `index.css`.
+- `src/{component}.css` + `.tsx`: colocated styles and wrapper exported via `src/index.css` and `src/index.ts`.
+- `src/types.d.ts`: shared React augmentations for modern HTML, reachable from the published type entry and free of Vite deps.
+- `show-case.html` / `style.html`: static component demos and live token reference.
 
 ## CSS conventions
 
-- Each `src/{component}.css` opens with a usage header — the source of truth for that component's markup contract (required children, attributes, parts). Keep it current.
-- `.sheerly-{component}`, parts `.sheerly-{component}-{part}`. Variants/sizes via `data-variant`/`data-size`; the default needs **no** attribute.
-- Geometry uses `calc(var(--sheerly-spacing) * N)`; fonts use tokens. Scope `box-sizing: border-box` to components that need it; the library's only global output is tokens.
-- **Tag-independent visuals**: normalize native defaults in each component/part's CSS for supported tag substitutions (button/link surfaces, heading/paragraph text, lists, and hr separators). Use explicit class groups and property resets before component styling; preserve dedicated native-control styling and focus visibility. No global/prefix-selector reset, blanket `all: unset`, or dependency on consumer resets. Wrappers remain markup-only; consumers choose valid HTML and behavior attributes.
-- **Minimal resets**: reset only native defaults that affect the component's visuals; reuse its existing declarations and group shared properties locally. Do not copy exhaustive text-inheritance resets or reset text on purely visual parts. Compare minified and gzip CSS sizes when expanding resets.
-- **Reset verification**: compare computed styles across default and supported alternative tags in Chrome with only library CSS, without docs resets or Tailwind Preflight; check unclassed elements and native controls remain unchanged.
-- State uses **native selectors first** (`:checked`, `:open`, `[hidden]`, `:disabled`), with `data-state`/`aria-*` aliases. ARIA alone does not disable native activation; use `disabled` or `inert` where appropriate.
-- Built-in glyphs use masked CSS `::before`/`::after`; consumer icons may use SVG children. Conditional glyphs key off `:empty`, so children override them.
-- Floating layers use **popover + anchor positioning**: `popover="hint"` + `interestfor` for hover, invoker commands for click. Wrappers scope **`--sheerly-anchor-{component}`**; a unique inline anchor needs no wrapper.
-- Placement uses inline `--sheerly-position-area` (`as CSSProperties` in JSX); gap uses `--sheerly-side-offset`. Surfaces are borderless: outer `foreground/10%` ring + shadow `-md` (`-lg` for submenus/sheets); small lifts use `-sm`/`-xs`.
-- `aria-invalid` adds destructive border/ring; `aria-expanded` gives buttons a pressed look. `data-icon="inline-start" | "inline-end"` on an SVG tightens padding on that side.
-- Interactive classes with `:focus-visible` set `-webkit-tap-highlight-color: transparent` locally.
-- Visuals track **shadcn Nova**: oklch tokens, focus border + `0 0 0 3px ring/50%`, shadowless controls, ringed cards, tinted destructive states. Extra dark-mode styling goes in `.dark &` at the component's end.
-- Comments stay short and factual — explain non-obvious constraints only. No shadcn references, no cross-file pointers.
-- **Section badges**: use `/* --- Section title --- */` with exactly three ASCII hyphens on each side and sentence-case titles (`Variants`, `Sizes`, `Icon padding`). Keep badges on one line; put explanations in a separate ordinary comment immediately after them. Usage headers and explanatory comments are not badges.
+- **API & naming**: start each `src/{component}.css` with its usage header (markup contract). Classes: `.sheerly-{component}`, `.sheerly-{component}-{part}`. Variants/sizes use `data-variant`/`data-size` (none for default).
+- **Sizing & typography**: geometry uses `calc(var(--sheerly-spacing) * N)`; typography uses tokens, `rem`/`em`, and unitless `line-height` (leave `:root`/`html` `font-size` unset). Use `min-height` + `padding-block: 0` on `inline-flex` controls (`button`, `toggle`, `select`, `tabs`, `pagination-link`); keep `height` + `min-height` on square icon buttons. Cap `field-sizing: content` textareas with `max-block-size` (e.g., `16lh`).
+- **Scoped resets**: only tokens are global. Scope `box-sizing: border-box` to components and styled sub-elements (`base-select` `option`/`optgroup`/`legend`, `fieldset`, `label`, `.sheerly-scrollbar`); clear `margin: 0` on native inputs (`checkbox`, `radio`, `switch`). Normalize native defaults for substitute tags via explicit class groups and property resets before component styles, preserving native-control styling and focus visibility. Avoid `*`/prefix resets, `all: unset`, and consumer-reset dependencies in library CSS and HTML pages. Reset only visual-affecting defaults, reuse declarations, compare minified/gzip sizes, and verify computed styles in Chrome across substitute tags (with unclassed elements/controls unchanged) using library CSS alone.
+- **State & focus**: prefer native selectors (`:checked`, `:open`, `[hidden]`, `:disabled`) with `data-state`/`aria-*` aliases; use `disabled` or `inert` to block activation. Use `focusgroup` (`"menu nomemory"`, `"tablist nomemory"`) for roving focus. Interactive `:focus-visible` selectors set `-webkit-tap-highlight-color: transparent` locally.
+- **Glyphs & icons**: built-in glyphs use masked `::before`/`::after` keyed off `:empty` so SVG children override them. Keep text/state in the DOM, mark decorative SVGs `aria-hidden="true"`, and set `data-icon="inline-start" | "inline-end"` on SVGs to tighten side padding.
+- **Floating & modal layers**: popovers use `popover="hint"` + `interestfor` (hover) or invoker commands (click); keep tooltips hoverable (no `pointer-events: none`). Wrappers scope `--sheerly-anchor-{component}` (unique inline anchors need no wrapper); inline `--sheerly-position-area` (`as CSSProperties`) and `--sheerly-side-offset` set placement and gap. Surfaces are borderless (`foreground/10%` ring + shadow `-md`, `-lg` submenus/sheets, `-sm`/`-xs` small lifts). Modal `<dialog>` sets `overscroll-behavior: contain`; `::backdrop` sets `overflow: hidden; overscroll-behavior: contain`.
+- **Visuals, color & motion**: track **shadcn Nova** (`oklch` tokens, focus border + `0 0 0 3px ring/50%`, shadowless controls, ringed cards, tinted destructive states, `.dark &` at file end). Use `color-mix(in oklab, ...)` with neutrals (`in oklch` tints low-chroma neutrals pink). Support `@media (forced-colors: active)` on custom controls, active tabs, and focus rings via system keywords (`Highlight`, `HighlightText`, `CanvasText`, `ButtonText`, `GrayText`). Gate spatial, entry/exit, and `scroll-behavior: smooth` motion under `@media (prefers-reduced-motion: no-preference)` (or slow persistent animations under `reduce`), keeping static end states visible and declaring `transition-behavior: allow-discrete` after `transition`.
+- **Comments & badges**: comments stay short, factual, and limited to non-obvious constraints (no shadcn or cross-file pointers). Section badges: single-line `/* --- Section title --- */` (3 ASCII hyphens each side, sentence-case) with explanations on the following line.
 
 ## React wrappers
 
-Add classes, native markup, and types only. Docs inspect these functions directly, so keep them **hookless** and side-effect-free.
+Hookless, side-effect-free classes, markup, and types only (docs inspect these functions directly):
 
 ```tsx
 export type XProps<T extends ElementType = 'div'> = PolymorphicProps<T, { 'data-variant'?: 'line' }>
@@ -43,34 +36,31 @@ export function X<T extends ElementType = 'div'>({ as, className, ...props }: XP
 }
 ```
 
-- **Polymorphic by default**, with a semantic tag; generic default and `as ??` fallback must match. Component names such as `Card`, `Tabs`, and `Breadcrumb` do not justify fixed tags.
-- **Fixed native elements**: tag-named wrappers (`Input`, `Select`, `Table`, etc.), native aliases (`Checkbox`/`Radio`/`Switch`/`Slider`, `Accordion`, `Sheet`, `AvatarImage`), invoker buttons, and checkable menu labels use element-specific attribute types. `Toggle` is a fixed label wrapping a checkbox. **`Button` stays polymorphic** for `as="a"`.
-- Element-specific attributes alone do not prevent polymorphism; default-tag props already include them.
-- Put component-specific `data-*` in `Extra` as literal unions; React already types `aria-*`. Composite components export their parts (`Card`/`CardHeader`/…).
-- Consumers import the CSS themselves (`import 'sheerly/index.css'`); `tsconfig.app.json` covers `src`, so the build type-checks wrappers.
+- Polymorphic by default with a semantic tag; generic default and `as ??` fallback must match. Component names (`Card`, `Tabs`, `Breadcrumb`) and element-specific attributes (already in default-tag props) do not require fixed tags.
+- Fixed elements: tag-named wrappers (`Input`, `Select`, `Table`, …), native aliases (`Checkbox`/`Radio`/`Switch`/`Slider`, `Accordion`, `Sheet`, `AvatarImage`), invoker buttons, and checkable menu labels use element-specific props; `Toggle` is `<label>` wrapping a checkbox; **`Button` stays polymorphic** (`as="a"`).
+- Put `data-*` literal unions in `Extra`; export composite parts together (`Card`/`CardHeader`/…). Consumers import CSS themselves; `tsconfig.app.json` type-checks `src`.
 
-## Docs explorer (`docs/`)
+## Docs explorer (`docs/`) & HTML pages
 
-- **Registry**: before editing `docs/registry.tsx`, read its authoritative header for controls and `StateProxy`. Named component exports auto-surface in `App.tsx`.
-- **State**: use the nuqs queue for edits and cleanup; remove inactive control keys and invalid select values, preserving unrelated query parameters. Key previews by slug to reset native state.
-- **Snippets**: serialize mounted DOM; preserve mixed-content whitespace and live form values, reject stale async results, and fall back to native JSX when a wrapper cannot preserve attributes.
-- **Derivation**: `vite.config.doc.ts` extracts prop metadata from TypeScript at build time; `docs/lib/wrapper-map.ts` lazily inspects hookless wrappers for classes, tags, forwarding, and generated children. Keep these mappings derived, not hand-maintained.
-- **Preferences**: persist theme, dark mode, snippet language, and class filtering in localStorage with cross-tab synchronization.
-- **UI**: reuse Sheerly components; preserve `docs/app.css` layer order so utilities override geometry. Keep keyboard focus visible and label dialogs with `aria-labelledby`.
+- **Registry & state**: read `docs/registry.tsx`'s header before editing; named exports auto-surface in `App.tsx`. Edit/clean URL state via the nuqs queue (remove inactive keys and invalid select values, keep unrelated params) and key previews by slug.
+- **Snippets & derivation**: serialize mounted DOM (preserve whitespace and live values, reject stale async results, fall back to native JSX if a wrapper drops attributes). Keep prop metadata (`vite.config.doc.ts`) and wrapper inspection (`docs/lib/wrapper-map.ts`) derived.
+- **Preferences & dark mode**: declare `<meta name="color-scheme" content="light dark">` and `<meta name="text-scale" content="scale">`. Default to OS `prefers-color-scheme` (handle `change` events), store only explicit overrides in `localStorage` with cross-tab sync, and keep `meta[name="color-scheme"]` + toggle `aria-pressed` synced alongside theme, snippet language, and class-filter prefs.
+- **Semantics & accessibility**: reuse Sheerly components and preserve `docs/app.css` layer order. Use `type="button"` on non-submit buttons, `addEventListener` instead of inline handlers, `aria-labelledby` on dialogs/forms, `aria-hidden="true"` on decorative SVGs, `<caption>` + `<th scope>` on tables, `tabindex="0"` + `role="region"` + accessible name on scrollable code/tables, and omit redundant ARIA (`role="navigation"` on `<nav>`).
 
 ## Gotchas
 
-- **Polymorphic + attribute default:** never destructure a default (`{ role = 'tab', ... }`) — `TS2322`, since `ComponentProps<T>[string]` is opaque for unresolved `T`. Put it **before** the spread (`<Tag role="tab" {...props} />`); callers still win.
-- **Don't delegate between two polymorphic components** — `<PaginationLink {...props}>` inside a generic `PaginationPrevious<T>` won't typecheck. Render `<Tag>` directly and repeat the class.
-- **Dropdown submenus** need `popovertarget`/`popovertargetaction`, **not** `command`/`commandfor` (invoker commands light-dismiss the parent), and must be DOM-nested inside the parent `-content`.
-- **Carousel** sets no `flex-basis`/`gap` on slides: a fixed basis plus gap makes the first/last snap positions unreachable, silently breaking `::scroll-button():disabled` and `::scroll-marker:target-current`.
-- **`scale` on an anchored element breaks fixed-position pseudos** — any non-`none` `scale` makes the element the containing block for `position: fixed` descendants, so their anchor positioning resolves against the element instead of the anchor.
-- **`position-area: none` is the only keyword that clears an inherited area** — `normal` and `auto` are rejected and the base value wins.
-- **A definite `width` defeats `max-width: 100%` in shrink-to-fit parents** — a fixed width inflates the flex wrapper's automatic minimum; use `width: min(20rem, 100%)` so percentage resolution keeps the parent shrinkable.
-- **Avatar fallback**: hide or omit an unavailable image; CSS cannot detect failed network requests.
+- **Polymorphic + attribute default**: put defaults before the spread (`<Tag role="tab" {...props} />`), never destructured (`TS2322`); callers still win.
+- **Polymorphic delegation**: `<PaginationLink {...props}>` inside generic `PaginationPrevious<T>` fails typechecking; render `<Tag>` directly and repeat the class.
+- **Dropdown submenus**: use `popovertarget`/`popovertargetaction` (`command`/`commandfor` light-dismisses the parent) and nest inside parent `-content`.
+- **Carousel slides**: omit `flex-basis` and `gap` so first/last snap points stay reachable (`::scroll-button():disabled`, `::scroll-marker:target-current`).
+- **`scale` on anchored elements**: non-`none` `scale` traps `position: fixed` descendants to the element instead of the anchor.
+- **`position-area: none`**: only keyword that clears an inherited `position-area`.
+- **Shrink-to-fit widths**: definite `width` defeats `max-width: 100%`; use `width: min(20rem, 100%)`.
+- **`base-select` `<option>`**: UA sets `min-height: 24px`; `box-sizing: border-box` prevents vertical padding from inflating row height.
+- **Avatar fallback**: hide or omit unavailable images; CSS cannot detect failed loads.
 
 ## Adding a component
 
-1. `src/{component}.css` (usage header first), `@import`ed from `src/index.css`.
-2. `src/{component}.tsx` per the pattern above; export from `src/index.ts`.
-3. Add a component entry to `docs/registry.tsx` and its named export list; add a section in `show-case.html`.
+1. `src/{component}.css` (usage header first) → `@import` in `src/index.css`
+2. `src/{component}.tsx` → export in `src/index.ts`
+3. Entry + named export in `docs/registry.tsx` + section in `show-case.html`

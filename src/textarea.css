@@ -4,6 +4,7 @@
   display: block;
   width: 100%;
   min-height: calc(var(--sheerly-spacing) * 16);
+  max-block-size: 16lh;
   border-radius: var(--sheerly-radius-lg);
   border: 1px solid var(--sheerly-input);
   background-color: transparent;

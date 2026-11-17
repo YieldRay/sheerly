@@ -29,7 +29,7 @@
   -webkit-tap-highlight-color: transparent;
 
   /* Default size (32px) */
-  height: calc(var(--sheerly-spacing) * 8);
+  min-height: calc(var(--sheerly-spacing) * 8);
 
   &:focus-visible {
     border-color: var(--sheerly-ring);
@@ -52,11 +52,11 @@
   }
 
   &[data-size="sm"] {
-    height: calc(var(--sheerly-spacing) * 7);
+    min-height: calc(var(--sheerly-spacing) * 7);
   }
 
   &[data-size="lg"] {
-    height: calc(var(--sheerly-spacing) * 10);
+    min-height: calc(var(--sheerly-spacing) * 10);
     font-size: 16px;
   }
 }
@@ -105,7 +105,14 @@
   max-height: calc(var(--sheerly-spacing) * 64);
   overflow-y: auto;
   opacity: 0;
-  transition: all 0.2s allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.2s,
+      display 0.2s,
+      overlay 0.2s;
+    transition-behavior: allow-discrete;
+  }
 
   /* Sheerly-styled scrollbar (replaces the native one) */
   scrollbar-width: thin;
@@ -146,6 +153,7 @@
   display: flex;
   align-items: center;
   gap: calc(var(--sheerly-spacing) * 2);
+  box-sizing: border-box;
   border-radius: var(--sheerly-radius-md);
   padding: calc(var(--sheerly-spacing) * 1.5) calc(var(--sheerly-spacing) * 2);
   font-size: 14px;
@@ -199,10 +207,12 @@
 }
 
 .sheerly-select optgroup {
+  box-sizing: border-box;
   padding: var(--sheerly-spacing) 0;
 }
 
 .sheerly-select optgroup legend {
+  box-sizing: border-box;
   padding: var(--sheerly-spacing) calc(var(--sheerly-spacing) * 2);
   font-size: 12px;
   line-height: 16px;

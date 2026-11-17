@@ -29,8 +29,9 @@ export function PropsPanel({
         ))}
       </FieldGroup>
 
-      <TableContainer className="sheerly-scrollbar mt-7">
-        <Table className="docs-props-table" aria-label={`${active.name} props`}>
+      <TableContainer tabIndex={0} role="region" aria-label={`${active.name} props`} className="sheerly-scrollbar mt-7">
+        <Table className="docs-props-table">
+          <caption className="sr-only">{active.name} props</caption>
           {active.props.length > 0 && (
             <thead>
               <tr>
