@@ -2,8 +2,9 @@
  * Alert — a callout for user attention. <div role="alert">
  * The leading icon is embedded in CSS (via a masked ::before) and swaps
  * per variant, so no <svg> child is required. A direct child with
- * .sheerly-alert-icon replaces it: the embedded glyph drops out and the
- * child takes over the icon track — omit it to fall back to the builtin.
+ * .sheerly-alert-icon and content replaces it: the embedded glyph drops out
+ * and the child takes over the icon track — leave the slot absent or empty
+ * to keep the builtin.
  *
  * Usage:
  *   <div class="sheerly-alert" role="alert">
@@ -55,9 +56,10 @@
   text-align: left;
 
   /* Embedded leading icon (default: info) — spans both text rows. A custom
-     .sheerly-alert-icon child suppresses it (variants only swap mask-image,
-     which is inert once content drops out). */
-  &:not(:has(> .sheerly-alert-icon))::before {
+     .sheerly-alert-icon child with content suppresses it; an empty icon slot
+     falls back to the builtin (variants only swap mask-image, which is inert
+     while no content generates the pseudo). */
+  &:not(:has(> .sheerly-alert-icon:not(:empty)))::before {
     content: "";
     grid-row: 1 / span 2;
     align-self: start;

@@ -12,6 +12,18 @@
   list-style: none;
   width: 100%;
   overflow-x: auto;
+
+  /* The region is keyboard-focusable when it scrolls; draw the ring */
+  &:focus-visible {
+    box-shadow: var(--sheerly-focus-ring);
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
 }
 
 /* Table — semantic <table>, styled via element selectors */

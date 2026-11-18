@@ -1,0 +1,274 @@
+/*
+ * Scroller — a generic overflow container. The native scrollbar is hidden and
+ * the browser generates chevron buttons (::scroll-button) that appear while
+ * their direction has more content (they auto-disable at the ends): on
+ * hover/keyboard focus for hover-capable pointers, always for touch (hover:
+ * none — touch never fires hover). Put it on any element whose children may
+ * overflow. The chevrons float just outside the frame's edges, so leave room
+ * around the scroller (padding on a wrapper) to keep them clear of
+ * neighboring content; inside a scrollable pane, give the pane
+ * `contain: paint` so they clip to it instead of painting over page chrome.
+ *
+ *   <div class="sheerly-scroller">…children…</div>
+ *   <ul class="sheerly-scroller" data-affordance="fade">…chips…</ul>
+ *
+ * Children lay out in a flex row (column for data-orientation="vertical"),
+ * keep their size (flex-shrink: 0), and set their own widths. Snapping rules
+ * belong to the consumer (e.g. the carousel's mandatory snap).
+ * `data-affordance="fade"` replaces the buttons with scroll-driven gradient
+ * edge fades — the fade mask paints over the whole element, so the two
+ * variants are exclusive; "none" leaves plain scrolling. The element
+ * publishes `--sheerly-anchor-scroller` (anchor-name + anchor-scope) for
+ * parts that pin to it with anchor positioning.
+ * `--sheerly-scroll-button-size` (default: 2rem) sizes the chevrons; their
+ * edge placement and centering derive from it — override for short rows
+ * (tags, badges); keep >= 24px for the WCAG target-size minimum.
+ * data-button-visibility="always" forces the chevrons on for every pointer
+ * (the default "auto" follows the device's hover capability).
+ *
+ * Compose with component classes ("sheerly-carousel sheerly-scroller");
+ * import this file before files that override its declarations.
+ */
+
+@property --sheerly-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --sheerly-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.sheerly-scroller {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  list-style: none;
+
+  anchor-name: --sheerly-anchor-scroller;
+  anchor-scope: --sheerly-anchor-scroller;
+
+  /* Chevron size; edge placement and centering derive from it. */
+  --sheerly-scroll-button-size: calc(var(--sheerly-spacing) * 8);
+
+  display: flex;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Children are the scrollable content, sized by the author. No flex-basis
+   * or gap here — a fixed basis + gap breaks end snapping for snap-aligned
+   * consumers (buttons would stay enabled, dots wouldn't mark). */
+  & > * {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    list-style-type: none;
+  }
+
+  /* --- Scroll buttons --- */
+  &::scroll-button(*) {
+    all: unset;
+    position: fixed;
+    position-anchor: --sheerly-anchor-scroller;
+
+    box-sizing: border-box;
+    width: var(--sheerly-scroll-button-size);
+    height: var(--sheerly-scroll-button-size);
+    line-height: 0;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0;
+    color: var(--sheerly-foreground);
+    background-color: var(--sheerly-background);
+    border: 1px solid var(--sheerly-border);
+    border-radius: var(--sheerly-radius-full);
+    box-shadow: var(--sheerly-shadow-xs);
+    transition:
+      background-color 0.15s ease,
+      opacity 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Canvas;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+  }
+
+  /* pointer-events: none keeps :hover/:active off disabled buttons; they are
+   * not focusable, so :focus-visible cannot match them either. */
+  &::scroll-button(*):hover {
+    background-color: var(--sheerly-accent);
+  }
+
+  &::scroll-button(*):focus-visible {
+    border-color: var(--sheerly-ring);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+
+  &::scroll-button(*):active {
+    translate: 0 1px;
+  }
+
+  /* Disabled = that end has no more content: keep the button out of the way.
+   * :not(:disabled) is unreliable on ::scroll-button(), so out-rank the
+   * reveal rule by specificity and source order instead. */
+  &::scroll-button(*):disabled {
+    cursor: default;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Revealed while interacted with on hover-capable pointers; content that
+   * fits shows nothing. */
+  @media (hover: hover) {
+    &:is(:hover, :focus-within)::scroll-button(*) {
+      opacity: 1;
+    }
+
+    &:is(:hover, :focus-within)::scroll-button(*):disabled {
+      opacity: 0;
+    }
+  }
+
+  /* Touch: always shown while their direction has content (the base
+   * :disabled rule keeps the exhausted ends hidden). */
+  @media (hover: none) {
+    &::scroll-button(*) {
+      opacity: 1;
+    }
+  }
+
+  /* "always": forced on for every pointer. */
+  &[data-button-visibility="always"]::scroll-button(*) {
+    opacity: 1;
+  }
+
+  &[data-button-visibility="always"]::scroll-button(*):disabled {
+    opacity: 0;
+  }
+
+  /* Radix Icons — MIT LICENSE. Recolored via currentColor. */
+  &::scroll-button(left) {
+    content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.84182 3.13514C9.04327 3.32401 9.05348 3.64042 8.86462 3.84188L5.43521 7.49991L8.86462 11.1579C9.05348 11.3594 9.04327 11.6758 8.84182 11.8647C8.64036 12.0535 8.32394 12.0433 8.13508 11.8419L4.38508 7.84188C4.20477 7.64955 4.20477 7.35027 4.38508 7.15794L8.13508 3.15794C8.32394 2.95648 8.64036 2.94628 8.84182 3.13514Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Scroll left";
+    left: calc(anchor(left) - var(--sheerly-scroll-button-size) - var(--sheerly-spacing) * 2);
+    top: calc(anchor(center) - var(--sheerly-scroll-button-size) / 2);
+  }
+
+  &::scroll-button(right) {
+    content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.1584 3.13508C6.35985 2.94621 6.67627 2.95642 6.86514 3.15788L10.6151 7.15788C10.7954 7.3502 10.7954 7.64949 10.6151 7.84182L6.86514 11.8418C6.67627 12.0433 6.35985 12.0535 6.1584 11.8646C5.95694 11.6757 5.94673 11.3533 6.1356 11.1579L9.565 7.49985L6.1356 3.84182C5.94673 3.64036 5.95694 3.32394 6.1584 3.13508Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Scroll right";
+    right: calc(anchor(right) - var(--sheerly-scroll-button-size) - var(--sheerly-spacing) * 2);
+    top: calc(anchor(center) - var(--sheerly-scroll-button-size) / 2);
+  }
+
+  /* --- Vertical orientation --- */
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+    overflow: hidden auto;
+    overscroll-behavior-y: contain;
+
+    &::scroll-button(left),
+    &::scroll-button(right) {
+      content: none;
+    }
+
+    /* Same chevrons, rotated to point up/down and pinned above/below */
+    &::scroll-button(up) {
+      content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.84182 3.13514C9.04327 3.32401 9.05348 3.64042 8.86462 3.84188L5.43521 7.49991L8.86462 11.1579C9.05348 11.3594 9.04327 11.6758 8.84182 11.8647C8.64036 12.0535 8.32394 12.0433 8.13508 11.8419L4.38508 7.84188C4.20477 7.64955 4.20477 7.35027 4.38508 7.15794L8.13508 3.15794C8.32394 2.95648 8.64036 2.94628 8.84182 3.13514Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Scroll up";
+      left: calc(anchor(center) - var(--sheerly-scroll-button-size) / 2);
+      top: calc(anchor(top) - var(--sheerly-scroll-button-size) - var(--sheerly-spacing) * 2);
+      right: auto;
+      rotate: 90deg;
+    }
+
+    &::scroll-button(down) {
+      content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.1584 3.13508C6.35985 2.94621 6.67627 2.95642 6.86514 3.15788L10.6151 7.15788C10.7954 7.3502 10.7954 7.64949 10.6151 7.84182L6.86514 11.8418C6.67627 12.0433 6.35985 12.0535 6.1584 11.8646C5.95694 11.6757 5.94673 11.3533 6.1356 11.1579L9.565 7.49985L6.1356 3.84182C5.94673 3.64036 5.95694 3.32394 6.1584 3.13508Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Scroll down";
+      left: calc(anchor(center) - var(--sheerly-scroll-button-size) / 2);
+      top: calc(anchor(bottom) + var(--sheerly-spacing) * 2);
+      right: auto;
+      rotate: 90deg;
+    }
+  }
+
+  /* --- Affordance variants --- */
+  /* The fade mask paints over the whole element, so fades replace buttons. */
+  &:is([data-affordance="fade"], [data-affordance="none"])::scroll-button(*) {
+    display: none;
+  }
+
+  /* --- Edge fades --- */
+  /* Each band grows from 0 as the user scrolls away from its end and shrinks
+   * back at the other; a fitting element has an inactive timeline, no fade. */
+  &[data-affordance="fade"] {
+    --sheerly-fade-size: calc(var(--sheerly-spacing) * 10);
+    --sheerly-fade-dir: right;
+    --sheerly-fade-start-pos: 0 0;
+    --sheerly-fade-end-pos: 100% 0;
+
+    /* Focused/snapped children stop past the band, never inside it. */
+    scroll-padding-inline: var(--sheerly-fade-size);
+
+    /* Opaque layer minus the two bands; no-clip keeps paint outside the
+     * border box (focus rings) visible. */
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to var(--sheerly-fade-dir), black, transparent) var(--sheerly-fade-start-pos) / var(--sheerly-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to var(--sheerly-fade-dir), transparent, black) var(--sheerly-fade-end-pos) / var(--sheerly-fade-end) 100% no-repeat no-clip;
+
+    /* Longhands only: a minifier may hoist the timeline/range above the
+     * `animation` shorthand, whose reset would drop them. */
+    animation-name: sheerly-fade-reveal-start, sheerly-fade-hide-end;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--sheerly-fade-size), calc(100% - var(--sheerly-fade-size)) 100%;
+
+    &:dir(rtl) {
+      --sheerly-fade-dir: left;
+      --sheerly-fade-start-pos: 100% 0;
+      --sheerly-fade-end-pos: 0 0;
+    }
+
+    &[data-orientation="vertical"] {
+      scroll-padding-inline: 0;
+      scroll-padding-block: var(--sheerly-fade-size);
+
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to bottom, black, transparent) 0 0 / 100% var(--sheerly-fade-start) no-repeat no-clip,
+        linear-gradient(to bottom, transparent, black) 0 100% / 100% var(--sheerly-fade-end) no-repeat no-clip;
+
+      animation-timeline: scroll(self block);
+    }
+  }
+}
+
+@keyframes sheerly-fade-reveal-start {
+  to {
+    --sheerly-fade-start: var(--sheerly-fade-size);
+  }
+}
+
+@keyframes sheerly-fade-hide-end {
+  from {
+    --sheerly-fade-end: var(--sheerly-fade-size);
+  }
+}

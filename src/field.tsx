@@ -119,8 +119,11 @@ export function FieldError<T extends ElementType = 'p'>({
 export type FieldSeparatorProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
 /**
- * A hairline between field groups. Pass a
- * `<span className="sheerly-field-separator-content">` child for centered text.
+ * A hairline between field groups. Text children render centered over the
+ * hairline; the line is drawn around the content in CSS.
+ *
+ * @example
+ * <FieldSeparator>Or continue with</FieldSeparator>
  */
 export function FieldSeparator<T extends ElementType = 'div'>({
   as,

@@ -143,6 +143,8 @@
       .demo-scroll-row { background: var(--sheerly-muted); border-radius: var(--sheerly-radius-md); padding: 0.5rem 0.75rem; }
       .demo-scroll-tile { flex: 0 0 auto; width: 6rem; height: 4rem; background: var(--sheerly-muted); border-radius: var(--sheerly-radius-md); display: flex; align-items: center; justify-content: center; font-size: 0.875rem; }
       .demo-carousel-slide { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--sheerly-border); border-radius: var(--sheerly-radius-xl); font-size: 2.25rem; font-weight: 600; }
+      .demo-scroller { gap: 0.5rem; width: min(22rem, 100%); }
+      .demo-scroller-chip { scroll-snap-align: start; }
       .demo-tab-panel-text { font-size: 0.875rem; padding: 0.5rem 0; }
       .demo-table-id { font-weight: 500; }
       .demo-table-amount { text-align: right; }
@@ -387,8 +389,8 @@
           <button class="sheerly-button" data-variant="outline" commandfor="bg-dm" command="toggle-popover" aria-haspopup="menu" aria-label="More options">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="sheerly-dropdown-menu-content" id="bg-dm" popover role="menu">
-            <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="bg-dm" command="hide-popover">Mute Conversation</button>
+          <div class="sheerly-dropdown-menu-content" id="bg-dm" popover role="menu" focusgroup="menu nomemory">
+            <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="bg-dm" command="hide-popover" autofocus>Mute Conversation</button>
             <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="bg-dm" command="hide-popover">Mark as Read</button>
             <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="bg-dm" command="hide-popover">Report Conversation</button>
             <div class="sheerly-dropdown-menu-separator" role="separator"></div>
@@ -669,9 +671,7 @@
           <input class="sheerly-checkbox" type="checkbox" id="field-servers" />
           <label class="sheerly-field-label" for="field-servers">Connected servers</label>
         </div>
-        <div class="sheerly-field-separator">
-          <span class="sheerly-field-separator-content">More</span>
-        </div>
+        <div class="sheerly-field-separator">More</div>
         <div class="sheerly-field" role="group" data-orientation="horizontal">
           <input class="sheerly-checkbox" type="checkbox" id="field-sync" />
           <label class="sheerly-field-label" for="field-sync">Sync Desktop &amp; Documents folders</label>
@@ -1247,7 +1247,7 @@
     <div class="section">
       <h2>Carousel</h2>
       <div class="row" style="padding: 0 3rem;">
-        <ul class="sheerly-carousel" style="width: 100%;">
+        <ul class="sheerly-carousel sheerly-scroller" style="width: 100%;">
           <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 1">1</li>
           <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 2">2</li>
           <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 3">3</li>
@@ -1257,13 +1257,80 @@
 
         <p style="margin-top: 1rem; flex-basis: 100%;">Vertical</p>
         <div class="row" style="padding: 3rem 0; flex-basis: 100%;">
-          <ul class="sheerly-carousel" data-orientation="vertical" style="width: 100%; height: 20rem;">
+          <ul class="sheerly-carousel sheerly-scroller" data-orientation="vertical" style="width: 100%; height: 20rem;">
             <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 1">1</li>
             <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 2">2</li>
             <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 3">3</li>
             <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 4">4</li>
             <li class="sheerly-carousel-item demo-carousel-slide" data-name="Slide 5">5</li>
           </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroller -->
+    <div class="section">
+      <h2>Scroller</h2>
+      <div class="row" style="padding: 0 3rem;">
+        <div class="sheerly-scroller demo-scroller" style="scroll-snap-type: x proximity;">
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 1</button>
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 2</button>
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 3</button>
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 4</button>
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 5</button>
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 6</button>
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 7</button>
+          <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 8</button>
+        </div>
+
+        <p style="margin-top: 1.5rem; flex-basis: 100%;">Edge fades instead of buttons</p>
+        <div class="sheerly-scroller demo-scroller" data-affordance="fade">
+          <span class="sheerly-badge">Badge 1</span>
+          <span class="sheerly-badge" data-variant="secondary">Badge 2</span>
+          <span class="sheerly-badge">Badge 3</span>
+          <span class="sheerly-badge" data-variant="secondary">Badge 4</span>
+          <span class="sheerly-badge">Badge 5</span>
+          <span class="sheerly-badge" data-variant="secondary">Badge 6</span>
+          <span class="sheerly-badge">Badge 7</span>
+          <span class="sheerly-badge" data-variant="secondary">Badge 8</span>
+        </div>
+
+        <p style="margin-top: 1.5rem; flex-basis: 100%;">Small buttons (tags row)</p>
+        <div class="sheerly-scroller demo-scroller" style="--sheerly-scroll-button-size: calc(var(--sheerly-spacing) * 6);">
+          <span class="sheerly-badge">Tag 1</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 2</span>
+          <span class="sheerly-badge">Tag 3</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 4</span>
+          <span class="sheerly-badge">Tag 5</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 6</span>
+          <span class="sheerly-badge">Tag 7</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 8</span>
+        </div>
+
+        <p style="margin-top: 1.5rem; flex-basis: 100%;">Always-visible buttons</p>
+        <div class="sheerly-scroller demo-scroller" data-button-visibility="always">
+          <span class="sheerly-badge">Tag 1</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 2</span>
+          <span class="sheerly-badge">Tag 3</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 4</span>
+          <span class="sheerly-badge">Tag 5</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 6</span>
+          <span class="sheerly-badge">Tag 7</span>
+          <span class="sheerly-badge" data-variant="secondary">Tag 8</span>
+        </div>
+
+        <p style="margin-top: 1.5rem; flex-basis: 100%;">Vertical</p>
+        <div class="row" style="padding: 2.5rem 0; flex-basis: 100%;">
+          <div class="sheerly-scroller demo-scroller" data-orientation="vertical" style="width: 9rem; height: 11rem;">
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 1</button>
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 2</button>
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 3</button>
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 4</button>
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 5</button>
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 6</button>
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 7</button>
+            <button class="sheerly-button demo-scroller-chip" data-variant="outline" type="button">Item 8</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1278,7 +1345,7 @@
           <div class="sheerly-dropdown-menu-content" id="dm-basic" popover role="menu" focusgroup="menu nomemory">
             <div class="sheerly-dropdown-menu-group" role="group">
               <div class="sheerly-dropdown-menu-label">My Account</div>
-              <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-basic" command="hide-popover">Profile</button>
+              <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-basic" command="hide-popover" autofocus>Profile</button>
               <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-basic" command="hide-popover">Billing</button>
               <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-basic" command="hide-popover">Settings</button>
             </div>
@@ -1293,7 +1360,7 @@
         <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-shortcuts" command="toggle-popover" aria-haspopup="menu">Account</button>
           <div class="sheerly-dropdown-menu-content" id="dm-shortcuts" popover role="menu" focusgroup="menu nomemory">
-            <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-shortcuts" command="hide-popover">
+            <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-shortcuts" command="hide-popover" autofocus>
               Profile
               <span class="sheerly-dropdown-menu-shortcut">⇧⌘P</span>
             </button>
@@ -1314,7 +1381,7 @@
           <button class="sheerly-button" data-variant="outline" commandfor="dm-check" command="toggle-popover" aria-haspopup="menu">Checkboxes</button>
           <div class="sheerly-dropdown-menu-content" id="dm-check" popover role="menu" focusgroup="menu nomemory">
             <label class="sheerly-dropdown-menu-checkbox-item" role="menuitemcheckbox">
-              <input type="checkbox" checked /> Mark as Read
+              <input type="checkbox" checked autofocus /> Mark as Read
             </label>
             <label class="sheerly-dropdown-menu-checkbox-item" role="menuitemcheckbox">
               <input type="checkbox" /> Mute Conversation
@@ -1339,7 +1406,7 @@
         <span class="sheerly-dropdown-menu" style="--sheerly-position-area: block-end span-inline-end;">
           <button class="sheerly-button" data-variant="outline" commandfor="dm-sub" command="toggle-popover" aria-haspopup="menu">With submenu</button>
           <div class="sheerly-dropdown-menu-content" id="dm-sub" popover role="menu" focusgroup="menu nomemory">
-            <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-sub" command="hide-popover">Team</button>
+            <button class="sheerly-dropdown-menu-item" role="menuitem" commandfor="dm-sub" command="hide-popover" autofocus>Team</button>
             <div class="sheerly-dropdown-menu-sub">
               <button class="sheerly-dropdown-menu-sub-trigger" role="menuitem" popovertarget="dm-sub-invite" popovertargetaction="toggle" aria-haspopup="menu">Invite users</button>
               <div class="sheerly-dropdown-menu-content" id="dm-sub-invite" popover role="menu" focusgroup="menu nomemory">
@@ -1364,7 +1431,7 @@
       <div style="max-width: 25rem;">
         <p>Default variant</p>
         <div class="sheerly-tabs demo-stack">
-          <div class="sheerly-tabs-list" role="tablist">
+          <div class="sheerly-tabs-list sheerly-scroller" role="tablist">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Account</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false" disabled>Disabled</button>
@@ -1376,7 +1443,7 @@
 
         <p>Line variant</p>
         <div class="sheerly-tabs demo-stack">
-          <div class="sheerly-tabs-list" data-variant="line" role="tablist">
+          <div class="sheerly-tabs-list sheerly-scroller" data-variant="line" role="tablist">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Overview</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Analytics</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Reports</button>
@@ -1386,9 +1453,41 @@
           </div>
         </div>
 
+        <p>Overflowing (chevrons page + snap to tab edges)</p>
+        <div style="padding-inline: 2.5rem;">
+          <div class="sheerly-tabs demo-stack" style="max-width: 17rem;">
+          <div class="sheerly-tabs-list sheerly-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="Account settings">
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active" focusgroupstart>Account</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Notifications</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Appearance</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Billing</button>
+          </div>
+          <div class="sheerly-tabs-content">
+            <p class="demo-tab-panel-text">Make changes to your account here.</p>
+          </div>
+        </div>
+        </div>
+
+        <p>Overflowing (edge fades via data-affordance)</p>
+        <div style="padding-inline: 2.5rem;">
+          <div class="sheerly-tabs demo-stack" style="max-width: 17rem;">
+          <div class="sheerly-tabs-list sheerly-scroller" data-affordance="fade" role="tablist" focusgroup="tablist nomemory" aria-label="Account settings">
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active" focusgroupstart>Account</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Notifications</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Appearance</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Billing</button>
+          </div>
+          <div class="sheerly-tabs-content">
+            <p class="demo-tab-panel-text">Make changes to your account here.</p>
+          </div>
+        </div>
+        </div>
+
         <p>Vertical</p>
         <div class="sheerly-tabs demo-stack" data-orientation="vertical">
-          <div class="sheerly-tabs-list" role="tablist" aria-orientation="vertical">
+          <div class="sheerly-tabs-list sheerly-scroller" data-orientation="vertical" role="tablist" aria-orientation="vertical" focusgroup="tablist block nomemory">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Account</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Notifications</button>
@@ -1398,9 +1497,26 @@
           </div>
         </div>
 
+        <p>Vertical overflowing (up/down chevrons)</p>
+        <div class="sheerly-tabs demo-stack" data-orientation="vertical" style="padding-block: 2.5rem;">
+          <div class="sheerly-tabs-list sheerly-scroller" data-orientation="vertical" style="max-height: 10rem;" role="tablist" aria-orientation="vertical" focusgroup="tablist block nomemory" aria-label="Account settings">
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active" focusgroupstart>Account</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Password</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Notifications</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Appearance</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Billing</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Sessions</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Security</button>
+            <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Integrations</button>
+          </div>
+          <div class="sheerly-tabs-content">
+            <p class="demo-tab-panel-text">Make changes to your account here.</p>
+          </div>
+        </div>
+
         <p>Vertical line variant</p>
         <div class="sheerly-tabs demo-mt" data-orientation="vertical">
-          <div class="sheerly-tabs-list" data-variant="line" role="tablist" aria-orientation="vertical">
+          <div class="sheerly-tabs-list sheerly-scroller" data-orientation="vertical" data-variant="line" role="tablist" aria-orientation="vertical" focusgroup="tablist block nomemory">
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="true" data-state="active">Overview</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Analytics</button>
             <button class="sheerly-tabs-trigger" role="tab" aria-selected="false">Reports</button>
@@ -1602,7 +1718,7 @@
     <!-- Table -->
     <div class="section">
       <h2>Table</h2>
-      <div class="sheerly-table-container" style="max-width: 40rem;">
+      <div class="sheerly-table-container" style="max-width: 40rem;" tabindex="0" role="region" aria-label="Recent invoices">
         <table class="sheerly-table">
           <caption>A list of your recent invoices.</caption>
           <thead>
@@ -1735,7 +1851,7 @@
             </div>
           </details>
           <details class="sheerly-accordion" name="faq-bordered">
-            <summary aria-disabled="true">Premium feature information</summary>
+            <summary inert aria-disabled="true">Premium feature information</summary>
             <div class="sheerly-accordion-content">
               <p>This section contains information about premium features.</p>
             </div>
@@ -1769,7 +1885,7 @@
           </div>
         </details>
         <details class="sheerly-collapsible">
-          <summary class="sheerly-collapsible-trigger demo-collapsible-trigger" aria-disabled="true">Premium feature information</summary>
+          <summary class="sheerly-collapsible-trigger demo-collapsible-trigger" inert aria-disabled="true">Premium feature information</summary>
           <div class="sheerly-collapsible-content demo-collapsible-content" style="padding-bottom: 0;">
             <p>This section contains information about premium features.</p>
           </div>

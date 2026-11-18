@@ -35,10 +35,29 @@ export function Tabs<T extends ElementType = 'div'>({
 
 export type TabsListProps<T extends ElementType = 'div'> = PolymorphicProps<
   T,
-  { 'data-variant'?: 'line' }
+  {
+    'data-variant'?: 'line'
+    'data-affordance'?: 'fade' | 'none'
+    'data-button-visibility'?: 'auto' | 'always'
+    'data-orientation'?: 'horizontal' | 'vertical'
+  }
 >
 
 /**
+ * The tab bar. It composes the Scroller: triggers stay on one line and, when
+ * the row overflows, the browser generates prev/next chevrons that page
+ * through the row and settle on tab edges (mandatory snapping) — auto-hidden
+ * at the ends, always shown on touch, hover-revealed otherwise; arrow keys
+ * still move tab-by-tab (block-axis arrows once `data-orientation="vertical"`),
+ * and `data-button-visibility="always"` forces the chevrons on. Pass
+ * `data-affordance="fade"` for gradient edge fades instead of chevrons (keeps
+ * the tablist tab-only) or `"none"` for plain scrolling. For vertical tabs,
+ * pass `data-orientation="vertical"` here as well as on <Tabs> — the list
+ * switches to the block axis (up/down chevrons) and scrolls once you cap its
+ * height. The chevrons float outside the list: reserve block room around
+ * vertical lists, and inside a scrolling pane add `contain: paint` so they
+ * clip to it.
+ *
  * Polymorphic: pass `as` to change the rendered tag (defaults to `div`).
  */
 export function TabsList<T extends ElementType = 'div'>({
@@ -47,11 +66,12 @@ export function TabsList<T extends ElementType = 'div'>({
   ...props
 }: TabsListProps<T>) {
   const Tag = as ?? 'div'
+  const vertical = props['data-orientation'] === 'vertical'
   return (
     <Tag
       role="tablist"
-      focusgroup="tablist nomemory"
-      className={cn('sheerly-tabs-list', className)}
+      focusgroup={vertical ? 'tablist block nomemory' : 'tablist nomemory'}
+      className={cn('sheerly-tabs-list', 'sheerly-scroller', className)}
       {...props}
     />
   )

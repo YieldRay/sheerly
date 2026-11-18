@@ -14,6 +14,188 @@
 import type { CSSProperties, ReactNode } from 'react'
 import type { PositionArea } from './lib/position-area'
 import { PlusIcon, ItalicIcon, InboxIcon, ChevronRightIcon } from './components/icons'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionGroup,
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertIcon,
+  AlertTitle,
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+  Badge,
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Button,
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Carousel,
+  CarouselItem,
+  Checkbox,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandGroupHeading,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+  HoverCard,
+  HoverCardContent,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+  Kbd,
+  KbdGroup,
+  Label,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  Progress,
+  ProgressGroup,
+  ProgressLabel,
+  ProgressValue,
+  Radio,
+  RadioGroup,
+  Scrollbar,
+  Scroller,
+  Select,
+  Separator,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarSeparator,
+  SidebarToggleState,
+  SidebarTrigger,
+  SidebarWrapper,
+  Skeleton,
+  Slider,
+  Spinner,
+  Switch,
+  Table,
+  TableContainer,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+  Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
+  Tooltip,
+  TooltipContent,
+  Typography,
+} from '../src/index'
 
 export type Control = {
   key: string
@@ -175,8 +357,7 @@ const button: Component = {
   ],
   render(s) {
     return (
-      <button
-        className="sheerly-button"
+      <Button
         data-variant={s['data-variant']}
         data-size={s['data-size']}
         data-rounded={s['data-rounded']}
@@ -184,7 +365,7 @@ const button: Component = {
       >
         {s.icon && <PlusIcon data-icon="inline-start" />}
         {s.label}
-      </button>
+      </Button>
     )
   },
 }
@@ -220,21 +401,21 @@ const buttonGroup: Component = {
     const vertical = s['data-orientation'] === 'vertical'
     return (
       <div className="flex flex-col gap-6">
-        <div className="sheerly-button-group" role="group" aria-label="Button group" data-orientation={s['data-orientation']}>
-          <button type="button" className="sheerly-button" data-variant={s['data-variant']}>Button</button>
+        <ButtonGroup aria-label="Button group" data-orientation={s['data-orientation']}>
+          <Button data-variant={s['data-variant']} type="button">Button</Button>
           {s.separator && (
-            <div className="sheerly-button-group-separator" role="separator" data-orientation={vertical ? 'horizontal' : undefined} />
+            <ButtonGroupSeparator data-orientation={vertical ? 'horizontal' : undefined} />
           )}
-          <button type="button" className="sheerly-button" data-variant={s['data-variant']}>Group</button>
-          <button type="button" className="sheerly-button" data-variant={s['data-variant']} data-size="icon" aria-label="Add">
+          <Button data-variant={s['data-variant']} type="button">Group</Button>
+          <Button data-variant={s['data-variant']} data-size="icon" type="button" aria-label="Add">
             <PlusIcon />
-          </button>
-        </div>
-        <div className="sheerly-button-group" role="group" aria-label="Filter group" data-orientation={s['data-orientation']}>
-          <span className="sheerly-button-group-text">Sort by</span>
-          <input className="sheerly-input" type="text" placeholder="Type to filter…" aria-label="Filter" />
-          <button type="button" className="sheerly-button" data-variant={s['data-variant']}>Apply</button>
-        </div>
+          </Button>
+        </ButtonGroup>
+        <ButtonGroup aria-label="Filter group" data-orientation={s['data-orientation']}>
+          <ButtonGroupText>Sort by</ButtonGroupText>
+          <Input type="text" placeholder="Type to filter…" aria-label="Filter" />
+          <Button data-variant={s['data-variant']} type="button">Apply</Button>
+        </ButtonGroup>
       </div>
     )
   },
@@ -276,8 +457,8 @@ const input: Component = {
   ],
   render(s) {
     return (
-      <input
-        className="sheerly-input w-65"
+      <Input
+        className="w-65"
         aria-label={s.placeholder || 'Text input'}
         type={s.type}
         value={s.value ?? ''}
@@ -321,10 +502,10 @@ const badge: Component = {
   ],
   render(s) {
     return (
-      <span className="sheerly-badge" data-variant={s['data-variant']}>
+      <Badge data-variant={s['data-variant']}>
         {s.icon && <PlusIcon data-icon="inline-start" />}
         {s.label}
-      </span>
+      </Badge>
     )
   },
 }
@@ -356,18 +537,18 @@ const alert: Component = {
   ],
   props: [
     { name: 'data-variant', type: '"default" | "info" | "success" | "warning" | "destructive"', default: '"default"', desc: 'Color variant; also swaps the embedded icon.' },
-    { name: 'sheerly-alert-icon', type: 'class', default: NONE, desc: 'On a direct-child icon: replaces the embedded glyph.' },
+    { name: 'sheerly-alert-icon', type: 'class', default: NONE, desc: 'On a direct-child icon with content: replaces the embedded glyph (an empty slot keeps the builtin).' },
   ],
   render(s) {
     return (
-      <div className="sheerly-alert" role="alert" data-variant={s['data-variant']}>
-        {s.icon && <InboxIcon className="sheerly-alert-icon" aria-hidden="true" />}
-        <div className="sheerly-alert-title">{s.title}</div>
-        <div className="sheerly-alert-description">{s.description}</div>
-        <div className="sheerly-alert-action">
-          <button className="sheerly-button" data-variant="outline" data-size="sm">Undo</button>
-        </div>
-      </div>
+      <Alert data-variant={s['data-variant']}>
+        {s.icon && <AlertIcon as={InboxIcon} />}
+        <AlertTitle>{s.title}</AlertTitle>
+        <AlertDescription>{s.description}</AlertDescription>
+        <AlertAction>
+          <Button data-variant="outline" data-size="sm">Undo</Button>
+        </AlertAction>
+      </Alert>
     )
   },
 }
@@ -396,17 +577,14 @@ const switchComp: Component = {
   render(s) {
     return (
       <div className="flex items-center gap-2">
-        <input
-          className="sheerly-switch"
-          type="checkbox"
-          role="switch"
+        <Switch
           id="sw"
           data-size={s['data-size']}
           checked={s.checked}
           onChange={(e) => { s.checked = e.target.checked }}
           disabled={s.disabled}
         />
-        <label className="sheerly-label" htmlFor="sw">{s.label}</label>
+        <Label htmlFor="sw">{s.label}</Label>
       </div>
     )
   },
@@ -442,18 +620,18 @@ const avatar: Component = {
   render(s) {
     return (
       <div className="flex items-center gap-6">
-        <div className="sheerly-avatar" data-size={s['data-size']}>
+        <Avatar data-size={s['data-size']}>
           {s.kind === 'fallback'
-            ? <span className="sheerly-avatar-fallback">{s.initials}</span>
-            : <img src="https://github.com/shadcn.png" alt="avatar" />}
-          {s.badge && <span className="sheerly-avatar-badge" />}
-        </div>
-        <div className="sheerly-avatar-group">
-          <div className="sheerly-avatar"><img src="https://github.com/shadcn.png" alt="shadcn" /></div>
-          <div className="sheerly-avatar"><span className="sheerly-avatar-fallback">CN</span></div>
-          <div className="sheerly-avatar"><span className="sheerly-avatar-fallback">JD</span></div>
-          <span className="sheerly-avatar-group-count">+5</span>
-        </div>
+            ? <AvatarFallback>{s.initials}</AvatarFallback>
+            : <AvatarImage src="https://github.com/shadcn.png" alt="avatar" />}
+          {s.badge && <AvatarBadge />}
+        </Avatar>
+        <AvatarGroup>
+          <Avatar><AvatarImage src="https://github.com/shadcn.png" alt="shadcn" /></Avatar>
+          <Avatar><AvatarFallback>CN</AvatarFallback></Avatar>
+          <Avatar><AvatarFallback>JD</AvatarFallback></Avatar>
+          <AvatarGroupCount>+5</AvatarGroupCount>
+        </AvatarGroup>
       </div>
     )
   },
@@ -462,7 +640,7 @@ const avatar: Component = {
 const progress: Component = {
   slug: 'progress',
   name: 'Progress',
-  description: 'A native progress bar in five color variants and three sizes.',
+  description: 'A native progress bar in five color variants and three sizes. Compose label and value text with ProgressGroup, ProgressLabel, and ProgressValue.',
   controls: [
     { key: 'value', label: 'Value', type: 'text', default: '60' },
     {
@@ -494,8 +672,7 @@ const progress: Component = {
     if (!s.label) {
       return (
         <div className="w-70">
-          <progress
-            className="sheerly-progress"
+          <Progress
             aria-label="Progress"
             data-variant={s['data-variant']}
             data-size={s['data-size']}
@@ -506,18 +683,17 @@ const progress: Component = {
       )
     }
     return (
-      <div className="sheerly-progress-group w-70">
-        <label className="sheerly-progress-label" htmlFor="progress-demo">{s.label}</label>
-        <span className="sheerly-progress-value">{Number(s.value) || 0}%</span>
-        <progress
+      <ProgressGroup className="w-70">
+        <ProgressLabel htmlFor="progress-demo">{s.label}</ProgressLabel>
+        <ProgressValue>{Number(s.value) || 0}%</ProgressValue>
+        <Progress
           id="progress-demo"
-          className="sheerly-progress"
           data-variant={s['data-variant']}
           data-size={s['data-size']}
           value={Number(s.value) || 0}
           max={100}
         />
-      </div>
+      </ProgressGroup>
     )
   },
 }
@@ -540,7 +716,7 @@ const spinner: Component = {
   props: [{ name: 'data-size', type: '"sm" | "default" | "md" | "lg"', default: '"default"', desc: 'Size.' }],
   render(s) {
     return (
-      <span className="sheerly-spinner" data-size={s['data-size']} role="status" aria-label="Loading" />
+      <Spinner data-size={s['data-size']} role="status" aria-label="Loading" />
     )
   },
 }
@@ -565,9 +741,9 @@ const label: Component = {
   ],
   render(s) {
     return (
-      <label className="sheerly-label" data-disabled={s['data-disabled']}>
+      <Label data-disabled={s['data-disabled']}>
         {s.text}
-      </label>
+      </Label>
     )
   },
 }
@@ -590,8 +766,8 @@ const textarea: Component = {
   ],
   render(s) {
     return (
-      <textarea
-        className="sheerly-textarea w-75"
+      <Textarea
+        className="w-75"
         aria-label={s.placeholder || 'Message'}
         value={s.value ?? ''}
         onChange={(e) => { s.value = e.target.value }}
@@ -621,16 +797,14 @@ const checkbox: Component = {
   render(s) {
     return (
       <div className="flex items-center gap-2">
-        <input
-          className="sheerly-checkbox"
-          type="checkbox"
+        <Checkbox
           id="cb"
           checked={s.checked}
           onChange={(e) => { s.checked = e.target.checked }}
           aria-invalid={s['aria-invalid']}
           disabled={s.disabled}
         />
-        <label className="sheerly-label" htmlFor="cb">{s.label}</label>
+        <Label htmlFor="cb">{s.label}</Label>
       </div>
     )
   },
@@ -645,9 +819,9 @@ const kbd: Component = {
   render(s) {
     const keys = String(s.keys || '').split(',').map((k) => k.trim()).filter(Boolean)
     return (
-      <span className="sheerly-kbd-group">
-        {keys.map((k, i) => <kbd className="sheerly-kbd" key={i}>{k}</kbd>)}
-      </span>
+      <KbdGroup>
+        {keys.map((k, i) => <Kbd key={i}>{k}</Kbd>)}
+      </KbdGroup>
     )
   },
 }
@@ -671,7 +845,7 @@ const separator: Component = {
       return (
         <div className="flex h-6 items-center gap-3">
           <span className="text-sm">Docs</span>
-          <div className="sheerly-separator" data-orientation="vertical" />
+          <Separator data-orientation="vertical" />
           <span className="text-sm">Source</span>
         </div>
       )
@@ -679,7 +853,7 @@ const separator: Component = {
     return (
       <div className="w-70">
         <p className="text-sm">Above</p>
-        <div className="sheerly-separator my-2" />
+        <Separator className="my-2" />
         <p className="text-sm">Below</p>
       </div>
     )
@@ -710,9 +884,8 @@ const slider: Component = {
   render(s) {
     const vertical = s['data-orientation'] === 'vertical'
     return (
-      <input
-        className={vertical ? 'sheerly-slider h-40' : 'sheerly-slider w-70'}
-        type="range"
+      <Slider
+        className={vertical ? 'h-40' : 'w-70'}
         aria-label="Volume"
         min={0}
         max={100}
@@ -757,8 +930,7 @@ const select: Component = {
   ],
   render(s) {
     return (
-      <select
-        className="sheerly-select"
+      <Select
         aria-label="Select option"
         data-size={s['data-size']}
         aria-invalid={s['aria-invalid']}
@@ -766,12 +938,11 @@ const select: Component = {
         value={s.value || ''}
         onChange={(e) => { s.value = e.target.value }}
       >
-        <button><selectedcontent></selectedcontent></button>
         <option value="">Choose an option</option>
         <option value="1">Option 1</option>
         <option value="2">Option 2</option>
         <option value="3">Option 3</option>
-      </select>
+      </Select>
     )
   },
 }
@@ -779,13 +950,19 @@ const select: Component = {
 const tabs: Component = {
   slug: 'tabs',
   name: 'Tabs',
-  description: 'A tabbed interface in a default or line variant.',
+  description: 'A tabbed interface in a default or line variant. The list composes the Scroller: an overflowing tab bar stays on one line with prev/next chevrons that page through the row and settle on tab edges (mandatory snapping) — edge fades via data-affordance="fade". The chevrons float outside the list: reserve room around it (block padding for vertical lists), and inside a scrolling pane add contain: paint so they clip to it.',
   controls: [
     {
       key: 'active', label: 'Active tab', type: 'select', default: 'account',
       options: [
         { label: 'Account', value: 'account' },
         { label: 'Password', value: 'password' },
+        { label: 'Notifications', value: 'notifications' },
+        { label: 'Appearance', value: 'appearance' },
+        { label: 'Billing', value: 'billing' },
+        { label: 'Sessions', value: 'sessions' },
+        { label: 'Security', value: 'security' },
+        { label: 'Integrations', value: 'integrations' },
       ],
     },
     {
@@ -802,44 +979,75 @@ const tabs: Component = {
         { label: 'Vertical', value: 'vertical' },
       ],
     },
+    { key: 'narrow', label: 'Narrow (force overflow)', type: 'boolean' },
+    { key: 'tall', label: 'Tall (force vertical overflow)', type: 'boolean' },
+    {
+      key: 'data-affordance', label: 'Affordance', type: 'select',
+      options: [
+        { label: 'Buttons', value: '' },
+        { label: 'Fade', value: 'fade' },
+        { label: 'None', value: 'none' },
+      ],
+    },
   ],
   props: [
     { name: 'data-variant', type: '"line"', default: UNSET, desc: 'Variant (on the list); omit for the default style.' },
-    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Orientation (on the root); vertical stacks list and panels side by side.' },
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'On the root and the list for vertical: the root stacks list and panels side by side; the list switches the composed scroller to the block axis (up/down chevrons). Cap the list height to overflow.' },
+    { name: 'data-affordance', type: '"fade" | "none"', default: UNSET, desc: 'On the list (with the sheerly-scroller class): overflow affordance — default (unset) generates chevrons that page through the row, "fade" gradient edge fades, "none" neither.' },
+    { name: 'data-button-visibility', type: '"auto" | "always"', default: '"auto"', desc: 'On the list: chevron reveal; "auto" (default) follows the pointer — hover/focus on hover-capable devices, always-on for touch. "always" forces on.' },
     { name: 'aria-selected', type: '"true" | "false"', default: UNSET, desc: 'Marks the active trigger.' },
     { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disabled appearance; use disabled on button triggers to prevent activation.' },
     { name: 'data-icon', type: '"inline-start" | "inline-end"', default: UNSET, desc: 'On an svg child: tightens trigger padding on that side.' },
+    { name: 'contain: paint', type: 'CSS', default: NONE, desc: 'On a scrolling ancestor: makes it the clipping box for the floating chevrons, so a scrolled pane never lets them paint over surrounding chrome. Reserve room for the list inside it.' },
   ],
   render(s) {
     const active = s.active || 'account'
     const tabList: [string, string, string][] = [
       ['account', 'Account', 'Make changes to your account here.'],
       ['password', 'Password', 'Change your password here.'],
+      ['notifications', 'Notifications', 'Configure notification channels and frequency.'],
+      ['appearance', 'Appearance', 'Adjust theme, density, and motion.'],
+      ['billing', 'Billing', 'Manage your plan and payment method.'],
+      ['sessions', 'Sessions', 'Review and revoke active sessions.'],
+      ['security', 'Security', 'Two-factor authentication and recovery codes.'],
+      ['integrations', 'Integrations', 'Connected apps and webhooks.'],
     ]
     const body = tabList.find(([id]) => id === active)?.[2]
+    const vertical = s['data-orientation'] === 'vertical'
     return (
-      <div className="sheerly-tabs w-100" data-orientation={s['data-orientation']}>
-        <div className="sheerly-tabs-list" data-variant={s['data-variant']} role="tablist" focusgroup="tablist nomemory" aria-label="Account settings">
+      <Tabs
+        className="w-100"
+        data-orientation={s['data-orientation']}
+        style={{
+          ...(vertical ? { paddingBlock: '3rem' } : {}),
+          ...(s.narrow && !vertical ? { maxWidth: '17rem' } : {}),
+        }}
+      >
+        <TabsList
+          data-orientation={s['data-orientation']}
+          data-affordance={s['data-affordance'] || undefined}
+          data-variant={s['data-variant']}
+          style={vertical && s.tall ? { maxHeight: '13rem' } : undefined}
+          aria-label="Account settings"
+        >
           {tabList.map(([id, txt]) => (
-            <button
+            <TabsTrigger
               key={id}
               id={`tab-${id}`}
               type="button"
-              className="sheerly-tabs-trigger"
-              role="tab"
               aria-selected={active === id ? 'true' : 'false'}
               data-state={active === id ? 'active' : undefined}
               focusgroupstart={active === id ? '' : undefined}
               onClick={() => { s.active = id }}
             >
               {txt}
-            </button>
+            </TabsTrigger>
           ))}
-        </div>
-        <div className="sheerly-tabs-content" role="tabpanel" aria-labelledby={`tab-${active}`} tabIndex={0}>
+        </TabsList>
+        <TabsContent aria-labelledby={`tab-${active}`} tabIndex={0}>
           <p className="py-2 text-sm">{body}</p>
-        </div>
-      </div>
+        </TabsContent>
+      </Tabs>
     )
   },
 }
@@ -862,15 +1070,15 @@ const tooltip: Component = {
     const flatContentStyle = { ...style, positionAnchor: '--tip-flat' } as React.CSSProperties
     return (
       <div className="flex gap-4">
-        <span className="sheerly-tooltip" style={style}>
-          <button className="sheerly-button" data-variant="secondary" interestfor="tip-1">Hover me</button>
-          <span className="sheerly-tooltip-content" id="tip-1" popover="hint">
+        <Tooltip style={style}>
+          <Button data-variant="secondary" interestfor="tip-1">Hover me</Button>
+          <TooltipContent id="tip-1" popover="hint">
             {s.text}
-            {s.kbd && <> <kbd className="sheerly-kbd">⌘K</kbd></>}
-          </span>
-        </span>
-        <button className="sheerly-button" data-variant="secondary" interestfor="tip-2" style={{ anchorName: '--tip-flat' } as React.CSSProperties}>Hover me too</button>
-        <span className="sheerly-tooltip-content" id="tip-2" popover="hint" style={flatContentStyle}>Second tooltip</span>
+            {s.kbd && <> <Kbd>⌘K</Kbd></>}
+          </TooltipContent>
+        </Tooltip>
+        <Button data-variant="secondary" interestfor="tip-2" style={{ anchorName: '--tip-flat' } as React.CSSProperties}>Hover me too</Button>
+        <TooltipContent id="tip-2" popover="hint" style={flatContentStyle}>Second tooltip</TooltipContent>
       </div>
     )
   },
@@ -892,33 +1100,33 @@ const popover: Component = {
   render(s) {
     const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-end' })
     return (
-      <span className="sheerly-popover" style={style}>
-        <button className="sheerly-button" data-variant="outline" commandfor="$pop" command="toggle-popover">Open popover</button>
-        <div className="sheerly-popover-content" id="$pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
-          <div className="sheerly-popover-header">
-            <h4 className="sheerly-popover-title">Dimensions</h4>
-            <p className="sheerly-popover-description">Set the dimensions for the layer.</p>
-          </div>
+      <Popover style={style}>
+        <Button data-variant="outline" commandfor="$pop" command="toggle-popover">Open popover</Button>
+        <PopoverContent id="$pop" popover="" style={{ width: 320, maxWidth: 'none' }}>
+          <PopoverHeader>
+            <PopoverTitle>Dimensions</PopoverTitle>
+            <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+          </PopoverHeader>
           <div className="grid gap-2" style={{ marginTop: 12 }}>
             <div className="grid grid-cols-3 items-center gap-4">
-              <label className="sheerly-label" htmlFor="pop-w">Width</label>
-              <input className="sheerly-input col-span-2 h-8" id="pop-w" defaultValue="100%" />
+              <Label htmlFor="pop-w">Width</Label>
+              <Input className="col-span-2 h-8" id="pop-w" defaultValue="100%" />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
-              <label className="sheerly-label" htmlFor="pop-maxw">Max. width</label>
-              <input className="sheerly-input col-span-2 h-8" id="pop-maxw" defaultValue="300px" />
+              <Label htmlFor="pop-maxw">Max. width</Label>
+              <Input className="col-span-2 h-8" id="pop-maxw" defaultValue="300px" />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
-              <label className="sheerly-label" htmlFor="pop-h">Height</label>
-              <input className="sheerly-input col-span-2 h-8" id="pop-h" defaultValue="25px" />
+              <Label htmlFor="pop-h">Height</Label>
+              <Input className="col-span-2 h-8" id="pop-h" defaultValue="25px" />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
-              <label className="sheerly-label" htmlFor="pop-maxh">Max. height</label>
-              <input className="sheerly-input col-span-2 h-8" id="pop-maxh" defaultValue="none" />
+              <Label htmlFor="pop-maxh">Max. height</Label>
+              <Input className="col-span-2 h-8" id="pop-maxh" defaultValue="none" />
             </div>
           </div>
-        </div>
-      </span>
+        </PopoverContent>
+      </Popover>
     )
   },
 }
@@ -926,7 +1134,7 @@ const popover: Component = {
 const carousel: Component = {
   slug: 'carousel',
   name: 'Carousel',
-  description: 'A pure-CSS carousel (no JS) built on scroll-snap + ::scroll-button() + ::scroll-marker, per the MDN CSS Carousels guide. One slide per page; prev/next buttons and dot markers are browser-generated.',
+  description: 'A pure-CSS carousel (no JS) built on scroll-snap + ::scroll-button() + ::scroll-marker, per the MDN CSS Carousels guide. Composes the Scroller; one slide per page; prev/next buttons and dot markers are browser-generated.',
   controls: [
     { key: 'slides', label: 'Slides', type: 'text', default: '5' },
     {
@@ -964,16 +1172,89 @@ const carousel: Component = {
     }
     return (
       <div style={vertical ? { padding: '3rem 0' } : { padding: '0 3rem' }}>
-        <ul
-          className="sheerly-carousel"
+        <Carousel
+          as="ul"
           data-orientation={s['data-orientation']}
           data-align={s['data-align']}
           style={{ width: '20rem', ...(vertical ? { height: '20rem' } : {}) } as React.CSSProperties}
         >
           {items.map((i) => (
-            <li key={i} className="sheerly-carousel-item" data-name={`Slide ${i}`} style={itemStyle}>{i}</li>
+            <CarouselItem as="li" key={i} data-name={`Slide ${i}`} style={itemStyle}>{i}</CarouselItem>
           ))}
-        </ul>
+        </Carousel>
+      </div>
+    )
+  },
+}
+
+const scroller: Component = {
+  slug: 'scroller',
+  name: 'Scroller',
+  description: 'A generic overflow container: the scrollbar is hidden and browser-generated chevron buttons appear while their direction has more content — on hover/keyboard focus for hover-capable pointers, always on touch. data-affordance="fade" swaps them for scroll-driven gradient edge fades. The chevrons float just outside the frame: leave the scroller room, and inside a scrolling pane add contain: paint so they clip to it.',
+  controls: [
+    { key: 'items', label: 'Items', type: 'text', default: '10' },
+    {
+      key: 'data-affordance', label: 'Affordance', type: 'select',
+      options: [
+        { label: 'Buttons', value: '' },
+        { label: 'Fade', value: 'fade' },
+        { label: 'None', value: 'none' },
+      ],
+    },
+    {
+      key: 'data-orientation', label: 'Orientation', type: 'select', default: 'horizontal',
+      options: [
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Vertical', value: 'vertical' },
+      ],
+    },
+    { key: '--sheerly-scroll-button-size', label: 'Button size', type: 'text', default: 'calc(var(--sheerly-spacing) * 8)' },
+    {
+      key: 'data-button-visibility', label: 'Button visibility', type: 'select',
+      options: [
+        { label: 'Auto', value: '' },
+        { label: 'Always', value: 'always' },
+      ],
+    },
+  ],
+  props: [
+    { name: 'data-affordance', type: '"fade" | "none"', default: UNSET, desc: 'Overflow affordance; default (unset) generates hover-revealed scroll buttons, "fade" gradient edge fades, "none" neither.' },
+    { name: 'data-orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', desc: 'Scroll axis; vertical swaps the chevrons for up/down.' },
+    { name: 'data-button-visibility', type: '"auto" | "always"', default: '"auto"', desc: 'Chevron reveal; "auto" (default) follows the pointer — hover/focus on hover-capable devices, always-on for touch. "always" forces on everywhere.' },
+    { name: '--sheerly-scroll-button-size', type: '<length>', default: 'calc(var(--sheerly-spacing) * 8)', desc: 'CSS var: chevron size — edge placement and centering follow it; keep >= 24px for the WCAG target-size minimum.' },
+    { name: '--sheerly-fade-size', type: '<length>', default: 'calc(var(--sheerly-spacing) * 10)', desc: 'CSS var: reach of each edge fade (data-affordance="fade").' },
+    { name: 'scroll-snap-type', type: 'none | x proximity | x mandatory', default: NONE, desc: 'Consumer-side snapping (this file sets none); with a snap step the buttons advance item-by-item.' },
+    { name: 'contain: paint', type: 'CSS', default: NONE, desc: 'On a scrolling ancestor: makes it the clipping box for the floating chevrons, so a scrolled pane never lets them paint over surrounding chrome. Leave the scroller room inside it.' },
+  ],
+  render(s) {
+    const n = Math.max(1, Math.min(24, Number.parseInt(s.items ?? '10', 10) || 10))
+    const items = Array.from({ length: n }, (_, i) => i + 1)
+    const vertical = s['data-orientation'] === 'vertical'
+    const style = cssVars(
+      s,
+      ['--sheerly-fade-size', '--sheerly-scroll-button-size'],
+      {
+        '--sheerly-fade-size': 'calc(var(--sheerly-spacing) * 10)',
+        '--sheerly-scroll-button-size': 'calc(var(--sheerly-spacing) * 8)',
+      },
+      {
+        gap: 'calc(var(--sheerly-spacing) * 2)',
+        width: vertical ? '10rem' : '20rem',
+        ...(vertical ? { height: '12rem' } : {}),
+      },
+    )
+    return (
+      <div style={{ padding: vertical ? '3rem 0' : '0 3rem', display: 'flex', justifyContent: 'center' }}>
+        <Scroller
+          data-affordance={s['data-affordance'] || undefined}
+          data-orientation={s['data-orientation']}
+          data-button-visibility={s['data-button-visibility'] || undefined}
+          style={style}
+        >
+          {items.map((i) => (
+            <Button key={i} data-variant="outline">Item {i}</Button>
+          ))}
+        </Scroller>
       </div>
     )
   },
@@ -996,24 +1277,28 @@ const hoverCard: Component = {
   render(s) {
     const style = cssVars(s, ['--sheerly-position-area', '--sheerly-interest-delay'], { '--sheerly-position-area': 'block-end', '--sheerly-interest-delay': '0.2s' })
     return (
-      <span className="sheerly-hover-card" style={style}>
-        <button className="sheerly-button" data-variant="link" interestfor="$hc">@nextjs</button>
-        <div className="sheerly-hover-card-content" id="$hc" popover="hint" style={{ width: 320, maxWidth: 'none' }}>
+      <HoverCard style={style}>
+        <Button data-variant="link" interestfor="$hc">@nextjs</Button>
+        <HoverCardContent id="$hc" popover="hint" style={{ width: 320, maxWidth: 'none' }}>
           <div className="flex gap-4">
-            <div className="sheerly-avatar">
-              <span className="sheerly-avatar-fallback">VC</span>
-            </div>
+            <Avatar>
+              <AvatarFallback>VC</AvatarFallback>
+            </Avatar>
             <div className="flex flex-col gap-1">
               <h4 className="text-sm font-semibold leading-none">@nextjs</h4>
               <p className="text-sm">The React Framework – created and maintained by @vercel.</p>
               <span className="text-xs text-(--sheerly-muted-foreground)">Joined December 2021</span>
             </div>
           </div>
-        </div>
-      </span>
+        </HoverCardContent>
+      </HoverCard>
     )
   },
 }
+
+// The platform focuses the first [autofocus] item when a popover shows; the
+// lowercase attribute must reach the DOM (React's autoFocus only focuses on mount).
+const autofocusItem = { autofocus: '' } as React.HTMLAttributes<HTMLElement>
 
 const dropdownMenu: Component = {
   slug: 'dropdown-menu',
@@ -1031,6 +1316,8 @@ const dropdownMenu: Component = {
     { name: 'command', type: '"toggle-popover" | "show-popover" | "hide-popover"', default: NONE, desc: 'Invoker command on the root trigger or item; sub-triggers use popovertarget.' },
     { name: 'commandfor', type: 'string', default: NONE, desc: 'id of the root menu the button controls.' },
     { name: 'popover', type: '"auto" | "manual"', default: '"auto"', desc: 'Native popover attribute on .sheerly-dropdown-menu-content.' },
+    { name: 'autofocus', type: 'boolean', default: NONE, desc: 'On the first item of a top-level menu: the platform moves focus there when the popover opens, so arrows work immediately; submenus keep focus on their trigger.' },
+    { name: 'aria-expanded', type: '"true" | "false"', default: NONE, desc: 'On the invoker: the platform does not manage it — set it from your state; it also drives the pressed look.' },
     { name: 'data-variant', type: '"destructive"', default: UNSET, desc: 'Destructive styling on a .sheerly-dropdown-menu-item.' },
     { name: 'popovertarget', type: 'string', default: NONE, desc: 'On a .sheerly-dropdown-menu-sub-trigger: id of the submenu it opens (use with popovertargetaction="toggle").' },
     { name: '--sheerly-position-area', type: '<position-area>', default: '"block-end"', desc: 'CSS var: placement relative to the anchor — block-end, top, span-all, …' },
@@ -1038,71 +1325,71 @@ const dropdownMenu: Component = {
   render(s) {
     const style = cssVars(s, ['--sheerly-position-area'], { '--sheerly-position-area': 'block-end' })
     return (
-      <span className="sheerly-dropdown-menu" style={style}>
-        <button className="sheerly-button" data-variant="outline" commandfor="$menu" command="toggle-popover" aria-haspopup="menu">Open</button>
-        <div className="sheerly-dropdown-menu-content" id="$menu" popover="" role="menu" focusgroup="menu nomemory">
-          <div className="sheerly-dropdown-menu-group" role="group">
-            <div className="sheerly-dropdown-menu-label">My Account</div>
-            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">
+      <DropdownMenu style={style}>
+        <Button data-variant="outline" commandfor="$menu" command="toggle-popover" aria-haspopup="menu">Open</Button>
+        <DropdownMenuContent id="$menu" popover="" role="menu">
+          <DropdownMenuGroup role="group">
+            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuItem {...autofocusItem} role="menuitem" commandfor="$menu" command="hide-popover">
               Profile
-              <span className="sheerly-dropdown-menu-shortcut">⇧⌘P</span>
-            </button>
-            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">
+              <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem role="menuitem" commandfor="$menu" command="hide-popover">
               Billing
-              <span className="sheerly-dropdown-menu-shortcut">⌘B</span>
-            </button>
-            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover" disabled={s.disabled}>
+              <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem role="menuitem" commandfor="$menu" command="hide-popover" disabled={s.disabled}>
               Settings
-              <span className="sheerly-dropdown-menu-shortcut">⌘S</span>
-            </button>
-          </div>
-          <div className="sheerly-dropdown-menu-separator" role="separator" />
-          <div className="sheerly-dropdown-menu-group" role="group">
-            <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Team</button>
+              <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup role="group">
+            <DropdownMenuItem role="menuitem" commandfor="$menu" command="hide-popover">Team</DropdownMenuItem>
             {s.submenu && (
-              <div className="sheerly-dropdown-menu-sub">
-                <button className="sheerly-dropdown-menu-sub-trigger" role="menuitem" popoverTarget="$submenu" popoverTargetAction="toggle" aria-haspopup="menu">Invite users</button>
-                <div className="sheerly-dropdown-menu-content" id="$submenu" popover="" role="menu" focusgroup="menu nomemory">
-                  <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Email</button>
-                  <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">Message</button>
-                  <div className="sheerly-dropdown-menu-separator" role="separator" />
-                  <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$menu" command="hide-popover">More...</button>
-                </div>
-              </div>
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger role="menuitem" popoverTarget="$submenu" popoverTargetAction="toggle" aria-haspopup="menu">Invite users</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent id="$submenu" popover="" role="menu">
+                  <DropdownMenuItem role="menuitem" commandfor="$menu" command="hide-popover">Email</DropdownMenuItem>
+                  <DropdownMenuItem role="menuitem" commandfor="$menu" command="hide-popover">Message</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem role="menuitem" commandfor="$menu" command="hide-popover">More...</DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
             )}
-          </div>
+          </DropdownMenuGroup>
           {s.checkable && (
             <>
-              <div className="sheerly-dropdown-menu-separator" role="separator" />
-              <label className="sheerly-dropdown-menu-checkbox-item" role="menuitemcheckbox">
+              <DropdownMenuSeparator />
+              <DropdownMenuCheckboxItem>
                 <input type="checkbox" defaultChecked /> Mark as Read
-              </label>
-              <label className="sheerly-dropdown-menu-checkbox-item" role="menuitemcheckbox">
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem>
                 <input type="checkbox" /> Mute Conversation
-              </label>
-              <div className="sheerly-dropdown-menu-separator" role="separator" />
-              <div className="sheerly-dropdown-menu-group" role="group" aria-label="Label as">
-                <div className="sheerly-dropdown-menu-label">Label as…</div>
-                <label className="sheerly-dropdown-menu-radio-item" role="menuitemradio">
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup role="group" aria-label="Label as">
+                <DropdownMenuLabel>Label as…</DropdownMenuLabel>
+                <DropdownMenuRadioItem>
                   <input type="radio" name="$label" defaultChecked /> Personal
-                </label>
-                <label className="sheerly-dropdown-menu-radio-item" role="menuitemradio">
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem>
                   <input type="radio" name="$label" /> Work
-                </label>
-                <label className="sheerly-dropdown-menu-radio-item" role="menuitemradio">
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem>
                   <input type="radio" name="$label" /> Other
-                </label>
-              </div>
+                </DropdownMenuRadioItem>
+              </DropdownMenuGroup>
             </>
           )}
           {s.destructive && (
             <>
-              <div className="sheerly-dropdown-menu-separator" role="separator" />
-              <button className="sheerly-dropdown-menu-item" role="menuitem" data-variant="destructive" commandfor="$menu" command="hide-popover">Log out</button>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem role="menuitem" data-variant="destructive" commandfor="$menu" command="hide-popover">Log out</DropdownMenuItem>
             </>
           )}
-        </div>
-      </span>
+        </DropdownMenuContent>
+      </DropdownMenu>
     )
   },
 }
@@ -1130,23 +1417,23 @@ const card: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-card w-85" data-size={s['data-size']}>
-        <div className="sheerly-card-header" data-border={s.borderedHeader || undefined}>
-          <h3 className="sheerly-card-title">{s.title}</h3>
-          <p className="sheerly-card-description">{s.description}</p>
-          <div className="sheerly-card-action">
-            <button className="sheerly-button" data-variant="outline" data-size="sm">Manage</button>
-          </div>
-        </div>
-        <div className="sheerly-card-content">
+      <Card className="w-85" data-size={s['data-size']}>
+        <CardHeader data-border={s.borderedHeader || undefined}>
+          <CardTitle>{s.title}</CardTitle>
+          <CardDescription>{s.description}</CardDescription>
+          <CardAction>
+            <Button data-variant="outline" data-size="sm">Manage</Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
           <p className="text-sm">Manage how you receive updates.</p>
-        </div>
+        </CardContent>
         {s.footer && (
-          <div className="sheerly-card-footer">
-            <button className="sheerly-button">Save</button>
-          </div>
+          <CardFooter>
+            <Button>Save</Button>
+          </CardFooter>
         )}
-      </div>
+      </Card>
     )
   },
 }
@@ -1194,80 +1481,86 @@ const item: Component = {
     { name: 'data-variant', type: '"default" | "icon" | "image"', default: '"default"', desc: 'On .sheerly-item-media: sizes icons (16px) or the image box (40px; 32px sm, 24px xs).' },
   ],
   render(s) {
-    const Tag = s.link ? 'a' : 'div'
     const media =
       s.media === 'icon' ? (
-        <div className="sheerly-item-media" data-variant="icon"><InboxIcon /></div>
+        <ItemMedia data-variant="icon"><InboxIcon /></ItemMedia>
       ) : s.media === 'avatar' ? (
-        <div className="sheerly-item-media">
-          <span className="sheerly-avatar" data-size="lg">
-            <img src="https://github.com/shadcn.png" alt="" />
-          </span>
-        </div>
+        <ItemMedia>
+          <Avatar data-size="lg">
+            <AvatarImage src="https://github.com/shadcn.png" alt="" />
+          </Avatar>
+        </ItemMedia>
       ) : s.media === 'image' ? (
-        <div className="sheerly-item-media" data-variant="image">
+        <ItemMedia data-variant="image">
           <img src="https://avatar.vercel.sh/item.png" alt="" />
-        </div>
+        </ItemMedia>
       ) : null
 
     const actions = (
-      <div className="sheerly-item-actions">
+      <ItemActions>
         {s.link
           ? <ChevronRightIcon width="16" height="16" />
-          : <button className="sheerly-button" data-variant="outline" data-size="sm">Review</button>}
-      </div>
+          : <Button data-variant="outline" data-size="sm">Review</Button>}
+      </ItemActions>
     )
 
-    const row = (
-      <Tag
-        className="sheerly-item"
-        data-variant={s['data-variant']}
-        data-size={s['data-size']}
-        href={s.link ? '#' : undefined}
-      >
+    const rowContent = (
+      <>
         {s.header && (
-          <div className="sheerly-item-header">
+          <ItemHeader>
             <span className="text-xs font-medium text-(--sheerly-muted-foreground)">ACCOUNT</span>
-            <span className="sheerly-badge" data-variant="secondary">New</span>
-          </div>
+            <Badge data-variant="secondary">New</Badge>
+          </ItemHeader>
         )}
         {media}
-        <div className="sheerly-item-content">
-          <div className="sheerly-item-title">{s.title}</div>
-          <p className="sheerly-item-description">{s.description}</p>
-        </div>
+        <ItemContent>
+          <ItemTitle>{s.title}</ItemTitle>
+          <ItemDescription>{s.description}</ItemDescription>
+        </ItemContent>
         {actions}
         {s.footer && (
-          <div className="sheerly-item-footer">
+          <ItemFooter>
             <span className="text-xs text-(--sheerly-muted-foreground)">Updated 2h ago</span>
-            <button className="sheerly-button" data-variant="outline" data-size="sm">Save</button>
-          </div>
+            <Button data-variant="outline" data-size="sm">Save</Button>
+          </ItemFooter>
         )}
-      </Tag>
+      </>
     )
+
+    const row = s.link
+      ? (
+        <Item as="a" href="#" data-variant={s['data-variant']} data-size={s['data-size']}>
+          {rowContent}
+        </Item>
+      )
+      : (
+        <Item data-variant={s['data-variant']} data-size={s['data-size']}>
+          {rowContent}
+        </Item>
+      )
 
     if (!s.group) return <div className="w-80">{row}</div>
 
     return (
-      <div className="sheerly-item-group w-80">
+      <ItemGroup className="w-80">
         {row}
-        <div className="sheerly-item-separator" role="separator" />
-        <a className="sheerly-item" data-variant={s['data-variant']} data-size={s['data-size']} href="#">
-          <div className="sheerly-item-content">
-            <div className="sheerly-item-title">Visit our documentation</div>
-            <p className="sheerly-item-description">Learn how to get started with our components.</p>
-          </div>
-          <div className="sheerly-item-actions">
+        <ItemSeparator />
+        <Item as="a" data-variant={s['data-variant']} data-size={s['data-size']} href="#">
+          <ItemContent>
+            <ItemTitle>Visit our documentation</ItemTitle>
+            <ItemDescription>Learn how to get started with our components.</ItemDescription>
+          </ItemContent>
+          <ItemActions>
             <ChevronRightIcon width="16" height="16" />
-          </div>
-        </a>
-        <div className="sheerly-item" data-variant="muted" data-size={s['data-size']}>
-          <div className="sheerly-item-media" data-variant="icon"><InboxIcon /></div>
-          <div className="sheerly-item-content">
-            <div className="sheerly-item-title">Your profile has been verified.</div>
-          </div>
-        </div>
-      </div>
+          </ItemActions>
+        </Item>
+        <Item data-variant="muted" data-size={s['data-size']}>
+          <ItemMedia data-variant="icon"><InboxIcon /></ItemMedia>
+          <ItemContent>
+            <ItemTitle>Your profile has been verified.</ItemTitle>
+          </ItemContent>
+        </Item>
+      </ItemGroup>
     )
   },
 }
@@ -1288,27 +1581,29 @@ const accordion: Component = {
     { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disabled appearance only; use inert to prevent activation.' },
   ],
   render(s) {
-    return (
-      <div className={s.bordered ? 'sheerly-accordion-group w-80' : 'w-80'}>
-        <details
-          className="sheerly-accordion"
+    const items = (
+      <>
+        <Accordion
           name="faq"
           open={s.open}
           onToggle={(e) => { s.open = (e.currentTarget as HTMLDetailsElement).open }}
         >
           <summary>What are your shipping options?</summary>
-          <div className="sheerly-accordion-content">
+          <AccordionContent>
             <p>We offer standard, express, and overnight shipping.</p>
-          </div>
-        </details>
-        <details className="sheerly-accordion" name="faq">
+          </AccordionContent>
+        </Accordion>
+        <Accordion name="faq">
           <summary inert={s.disabled} aria-disabled={s.disabled ? 'true' : undefined}>What is your return policy?</summary>
-          <div className="sheerly-accordion-content">
+          <AccordionContent>
             <p>We accept returns within 30 days of purchase.</p>
-          </div>
-        </details>
-      </div>
+          </AccordionContent>
+        </Accordion>
+      </>
     )
+    return s.bordered
+      ? <AccordionGroup className="w-80">{items}</AccordionGroup>
+      : <div className="w-80">{items}</div>
   },
 }
 
@@ -1345,19 +1640,19 @@ const empty: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-empty" data-variant={s['data-variant']}>
-        <div className="sheerly-empty-header">
+      <Empty data-variant={s['data-variant']}>
+        <EmptyHeader>
           {s.media === 'icon' && (
-            <div className="sheerly-empty-media" data-variant="icon"><InboxIcon /></div>
+            <EmptyMedia data-variant="icon"><InboxIcon /></EmptyMedia>
           )}
-          <h3 className="sheerly-empty-title">{s.title}</h3>
-          <p className="sheerly-empty-description">{s.description}</p>
-        </div>
-        <div className="sheerly-empty-content">
-          <button className="sheerly-button" type="button">Create Project</button>
-          <button className="sheerly-button" type="button" data-variant="outline">Import Project</button>
-        </div>
-      </div>
+          <EmptyTitle>{s.title}</EmptyTitle>
+          <EmptyDescription>{s.description}</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button type="button">Create Project</Button>
+          <Button type="button" data-variant="outline">Import Project</Button>
+        </EmptyContent>
+      </Empty>
     )
   },
 }
@@ -1377,30 +1672,30 @@ const dialog: Component = {
   render(s) {
     return (
       <>
-        <button className="sheerly-button" commandfor="$dialog" command="show-modal">{s.title}</button>
-        <dialog className="sheerly-dialog" id="$dialog" closedby="any" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-          <button className="sheerly-dialog-close" commandfor="$dialog" command="close" aria-label="Close" />
-          <div className="sheerly-dialog-header">
-            <h3 className="sheerly-dialog-title" id="dialog-title">{s.title}</h3>
-            <p className="sheerly-dialog-description" id="dialog-description">Make changes here. Click save when you're done.</p>
-          </div>
-          <div className="sheerly-dialog-body">
+        <Button commandfor="$dialog" command="show-modal">{s.title}</Button>
+        <Dialog id="$dialog" closedby="any" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+          <DialogClose commandfor="$dialog" command="close" aria-label="Close" />
+          <DialogHeader>
+            <DialogTitle id="dialog-title">{s.title}</DialogTitle>
+            <DialogDescription id="dialog-description">Make changes here. Click save when you're done.</DialogDescription>
+          </DialogHeader>
+          <DialogBody>
             <form className="flex flex-col gap-4">
               <div className="grid gap-2">
-                <label className="sheerly-label" htmlFor="dialog-name">Name</label>
-                <input className="sheerly-input" id="dialog-name" type="text" defaultValue="Pedro Duarte" />
+                <Label htmlFor="dialog-name">Name</Label>
+                <Input id="dialog-name" type="text" defaultValue="Pedro Duarte" />
               </div>
               <div className="grid gap-2">
-                <label className="sheerly-label" htmlFor="dialog-username">Username</label>
-                <input className="sheerly-input" id="dialog-username" type="text" defaultValue="@peduarte" />
+                <Label htmlFor="dialog-username">Username</Label>
+                <Input id="dialog-username" type="text" defaultValue="@peduarte" />
               </div>
             </form>
-          </div>
-          <div className="sheerly-dialog-footer">
-            <button className="sheerly-button" data-variant="outline" commandfor="$dialog" command="close">Cancel</button>
-            <button className="sheerly-button" data-variant={s.destructive ? 'destructive' : undefined} commandfor="$dialog" command="close">Confirm</button>
-          </div>
-        </dialog>
+          </DialogBody>
+          <DialogFooter>
+            <Button data-variant="outline" commandfor="$dialog" command="close">Cancel</Button>
+            <Button data-variant={s.destructive ? 'destructive' : undefined} commandfor="$dialog" command="close">Confirm</Button>
+          </DialogFooter>
+        </Dialog>
       </>
     )
   },
@@ -1429,30 +1724,30 @@ const sheet: Component = {
   render(s) {
     return (
       <>
-        <button className="sheerly-button" data-variant="outline" commandfor="$sheet" command="show-modal">Open</button>
-        <dialog className="sheerly-sheet" id="$sheet" data-side={s['data-side']} closedby="any" aria-labelledby="sheet-title" aria-describedby="sheet-description">
-          <button className="sheerly-sheet-close" commandfor="$sheet" command="close" aria-label="Close" />
-          <div className="sheerly-sheet-header">
-            <h3 className="sheerly-sheet-title" id="sheet-title">Edit profile</h3>
-            <p className="sheerly-sheet-description" id="sheet-description">Make changes to your profile here. Click save when you're done.</p>
-          </div>
-          <div className="sheerly-sheet-body">
+        <Button data-variant="outline" commandfor="$sheet" command="show-modal">Open</Button>
+        <Sheet id="$sheet" data-side={s['data-side']} closedby="any" aria-labelledby="sheet-title" aria-describedby="sheet-description">
+          <SheetClose commandfor="$sheet" command="close" aria-label="Close" />
+          <SheetHeader>
+            <SheetTitle id="sheet-title">Edit profile</SheetTitle>
+            <SheetDescription id="sheet-description">Make changes to your profile here. Click save when you're done.</SheetDescription>
+          </SheetHeader>
+          <SheetBody>
             <div className="grid gap-6">
               <div className="grid gap-3">
-                <label className="sheerly-label" htmlFor="sheet-name">Name</label>
-                <input className="sheerly-input" id="sheet-name" type="text" defaultValue="Pedro Duarte" />
+                <Label htmlFor="sheet-name">Name</Label>
+                <Input id="sheet-name" type="text" defaultValue="Pedro Duarte" />
               </div>
               <div className="grid gap-3">
-                <label className="sheerly-label" htmlFor="sheet-username">Username</label>
-                <input className="sheerly-input" id="sheet-username" type="text" defaultValue="@peduarte" />
+                <Label htmlFor="sheet-username">Username</Label>
+                <Input id="sheet-username" type="text" defaultValue="@peduarte" />
               </div>
             </div>
-          </div>
-          <div className="sheerly-sheet-footer">
-            <button className="sheerly-button">Save changes</button>
-            <button className="sheerly-button" data-variant="outline" commandfor="$sheet" command="close">Close</button>
-          </div>
-        </dialog>
+          </SheetBody>
+          <SheetFooter>
+            <Button>Save changes</Button>
+            <Button data-variant="outline" commandfor="$sheet" command="close">Close</Button>
+          </SheetFooter>
+        </Sheet>
       </>
     )
   },
@@ -1468,8 +1763,8 @@ const table: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-table-container max-w-130" tabIndex={0} role="region" aria-labelledby="demo-table-caption">
-        <table className="sheerly-table">
+      <TableContainer className="max-w-130" tabIndex={0} role="region" aria-labelledby="demo-table-caption">
+        <Table>
           <caption id="demo-table-caption">Recent invoices</caption>
           <thead>
             <tr>
@@ -1498,8 +1793,8 @@ const table: Component = {
               </tr>
             </tfoot>
           )}
-        </table>
-      </div>
+        </Table>
+      </TableContainer>
     )
   },
 }
@@ -1520,14 +1815,14 @@ const skeleton: Component = {
   ],
   props: [{ name: 'style', type: 'Inline', default: NONE, desc: 'Set width / height / border-radius inline.' }],
   render(s) {
-    if (s.shape === 'line') return <div className="sheerly-skeleton h-[14px] w-[240px]" />
-    if (s.shape === 'circle') return <div className="sheerly-skeleton h-12 w-12 rounded-full" />
+    if (s.shape === 'line') return <Skeleton className="h-[14px] w-[240px]" />
+    if (s.shape === 'circle') return <Skeleton className="h-12 w-12 rounded-full" />
     return (
       <div className="flex items-center gap-4">
-        <div className="sheerly-skeleton h-10 w-10 rounded-full" />
+        <Skeleton className="h-10 w-10 rounded-full" />
         <div className="flex flex-col gap-2">
-          <div className="sheerly-skeleton h-[14px] w-[200px]" />
-          <div className="sheerly-skeleton h-[14px] w-[140px]" />
+          <Skeleton className="h-[14px] w-[200px]" />
+          <Skeleton className="h-[14px] w-[140px]" />
         </div>
       </div>
     )
@@ -1555,36 +1850,36 @@ const scrollbar: Component = {
     const horizontal = s['data-orientation'] === 'horizontal'
     if (horizontal) {
       return (
-        <div
-          className="sheerly-scrollbar w-70 rounded-lg border border-[var(--sheerly-border)] p-3"
+        <Scrollbar
+          className="w-70 rounded-lg border border-(--sheerly-border) p-3"
           data-orientation="horizontal"
         >
           <div className="flex gap-3">
             {Array.from({ length: 12 }, (_, i) => (
               <div
                 key={i}
-                className="flex h-16 w-24 shrink-0 items-center justify-center rounded-md bg-[var(--sheerly-muted)] text-sm"
+                className="flex h-16 w-24 shrink-0 items-center justify-center rounded-md bg-(--sheerly-muted) text-sm"
               >
                 Item {i + 1}
               </div>
             ))}
           </div>
-        </div>
+        </Scrollbar>
       )
     }
     return (
-      <div
-        className="sheerly-scrollbar w-70 max-h-40 rounded-lg border border-[var(--sheerly-border)] p-3"
+      <Scrollbar
+        className="w-70 max-h-40 rounded-lg border border-(--sheerly-border) p-3"
         data-orientation="vertical"
       >
         <div className="flex flex-col gap-2 text-sm">
           {Array.from({ length: 16 }, (_, i) => (
-            <div key={i} className="rounded-md bg-[var(--sheerly-muted)] px-3 py-2">
+            <div key={i} className="rounded-md bg-(--sheerly-muted) px-3 py-2">
               Row {i + 1}
             </div>
           ))}
         </div>
-      </div>
+      </Scrollbar>
     )
   },
 }
@@ -1613,12 +1908,10 @@ const radio: Component = {
     const selected = s.value || 'free'
     const opts: [string, string][] = [['free', 'Free'], ['pro', 'Pro'], ['ent', 'Enterprise']]
     return (
-      <div className="sheerly-radio-group">
+      <RadioGroup>
         {opts.map(([id, txt]) => (
           <div className="flex items-center gap-2" key={id}>
-            <input
-              className="sheerly-radio"
-              type="radio"
+            <Radio
               name="plan"
               id={id}
               value={id}
@@ -1626,10 +1919,10 @@ const radio: Component = {
               onChange={() => { s.value = id }}
               disabled={id === 'ent' && s.disabled}
             />
-            <label className="sheerly-label" htmlFor={id}>{txt}</label>
+            <Label htmlFor={id}>{txt}</Label>
           </div>
         ))}
-      </div>
+      </RadioGroup>
     )
   },
 }
@@ -1637,18 +1930,10 @@ const radio: Component = {
 const pagination: Component = {
   slug: 'pagination',
   name: 'Pagination',
-  description: 'Page navigation with previous / next links and an ellipsis.',
+  description: 'Page navigation with previous / next links; pages omitted from the row sit behind an ellipsis menu (a decorative span by default; pass as="button" to expose it).',
   controls: [
-    {
-      key: 'page', label: 'Current page', type: 'select', default: '2',
-      options: [
-        { label: '1', value: '1' },
-        { label: '2', value: '2' },
-        { label: '3', value: '3' },
-        { label: '4', value: '4' },
-        { label: '5', value: '5' },
-      ],
-    },
+    { key: 'page', label: 'Current page', type: 'text', default: '2' },
+    { key: 'pages', label: 'Max pages', type: 'text', default: '5' },
     { key: 'icons-only', label: 'Icons only', type: 'boolean' },
   ],
   props: [
@@ -1657,55 +1942,85 @@ const pagination: Component = {
     { name: 'aria-disabled', type: '"true"', default: UNSET, desc: 'Disables a link (e.g. at the first/last page).' },
   ],
   render(s) {
-    const page = Number(s.page) || 2
-    const total = 5
+    const total = Math.max(1, Number.parseInt(s.pages ?? '5', 10) || 5)
+    const rawPage = Number.parseInt(s.page ?? '2', 10)
+    const page = Number.isFinite(rawPage) ? Math.min(Math.max(1, rawPage), total) : 2
     const iconsOnly = s['icons-only']
+    const head = [1, 2, 3].filter((n) => n <= total)
+    const hidden = Array.from({ length: Math.max(0, total - head.length - 1) }, (_, i) => i + head.length + 1)
+    const last = total > head.length ? total : null
     return (
-      <nav className="sheerly-pagination" aria-label="pagination">
-        <ul className="sheerly-pagination-content">
-          <li className="sheerly-pagination-item">
-            <a
-              className="sheerly-pagination-link"
-              data-role="previous"
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious
               href="#"
-              aria-label="Go to previous page"
+              text={iconsOnly ? '' : undefined}
               aria-disabled={page <= 1 ? 'true' : undefined}
               onClick={(e) => { e.preventDefault(); if (page > 1) s.page = String(page - 1) }}
-            >
-              {iconsOnly ? '' : 'Previous'}
-            </a>
-          </li>
-          {!iconsOnly && Array.from({ length: total }, (_, i) => i + 1).map((n) => (
-            <li className="sheerly-pagination-item" key={n}>
-              <a
-                className="sheerly-pagination-link"
+            />
+          </PaginationItem>
+          {!iconsOnly && head.filter((n) => n <= total).map((n) => (
+            <PaginationItem key={n}>
+              <PaginationLink
                 href="#"
-                aria-current={n === page ? 'page' : undefined}
+                isActive={n === page}
                 onClick={(e) => { e.preventDefault(); s.page = String(n) }}
               >
                 {n}
-              </a>
-            </li>
+              </PaginationLink>
+            </PaginationItem>
           ))}
-          {!iconsOnly && (
-            <li className="sheerly-pagination-item">
-              <span className="sheerly-pagination-ellipsis" aria-hidden="true">&hellip;</span>
-            </li>
+          {!iconsOnly && hidden.length > 0 && (
+            <PaginationItem>
+              <DropdownMenu>
+                <PaginationEllipsis
+                  as="button"
+                  commandfor="$page-menu"
+                  command="toggle-popover"
+                  aria-haspopup="menu"
+                  aria-label="Show hidden pages"
+                />
+                {/* min-w-0 clears the surface's 8rem floor so the width tracks the hidden numbers. */}
+                <DropdownMenuContent id="$page-menu" className="min-w-0" popover="" role="menu">
+                  {hidden.map((n, i) => (
+                    <DropdownMenuItem
+                      key={n}
+                      {...(i === 0 ? autofocusItem : {})}
+                      role="menuitem"
+                      data-selected={n === page || undefined}
+                      commandfor="$page-menu"
+                      command="hide-popover"
+                      onClick={() => { s.page = String(n) }}
+                    >
+                      {n}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </PaginationItem>
           )}
-          <li className="sheerly-pagination-item">
-            <a
-              className="sheerly-pagination-link"
-              data-role="next"
+          {!iconsOnly && last !== null && (
+            <PaginationItem>
+              <PaginationLink
+                href="#"
+                isActive={page === last}
+                onClick={(e) => { e.preventDefault(); s.page = String(last) }}
+              >
+                {last}
+              </PaginationLink>
+            </PaginationItem>
+          )}
+          <PaginationItem>
+            <PaginationNext
               href="#"
-              aria-label="Go to next page"
+              text={iconsOnly ? '' : undefined}
               aria-disabled={page >= total ? 'true' : undefined}
               onClick={(e) => { e.preventDefault(); if (page < total) s.page = String(page + 1) }}
-            >
-              {iconsOnly ? '' : 'Next'}
-            </a>
-          </li>
-        </ul>
-      </nav>
+            />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
     )
   },
 }
@@ -1734,47 +2049,45 @@ const breadcrumb: Component = {
     const sep = s.separator || 'chevron'
     const glyph = sep === 'slash' ? '/' : sep === 'dot' ? '\u00B7' : ''
     const separator = (
-      <li className="sheerly-breadcrumb-separator" role="presentation" aria-hidden="true">
-        {glyph}
-      </li>
+      <BreadcrumbSeparator>{glyph}</BreadcrumbSeparator>
     )
     return (
-      <nav className="sheerly-breadcrumb" aria-label="breadcrumb">
-        <ol className="sheerly-breadcrumb-list">
-          <li className="sheerly-breadcrumb-item">
-            <a className="sheerly-breadcrumb-link" href="#" onClick={(e) => e.preventDefault()}>Home</a>
-          </li>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#" onClick={(e) => e.preventDefault()}>Home</BreadcrumbLink>
+          </BreadcrumbItem>
           {separator}
           {s.ellipsis && (
             <>
-              <li className="sheerly-breadcrumb-item">
-                <span className="sheerly-dropdown-menu">
-                  <button
-                    className="sheerly-breadcrumb-ellipsis"
+              <BreadcrumbItem>
+                <DropdownMenu>
+                  <BreadcrumbEllipsis
+                    as="button"
                     commandfor="$crumb-menu"
                     command="toggle-popover"
                     aria-haspopup="menu"
                     aria-label="Toggle menu"
                   />
-                  <div className="sheerly-dropdown-menu-content" id="$crumb-menu" popover="" role="menu" focusgroup="menu nomemory">
-                    <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">Documentation</button>
-                    <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">Themes</button>
-                    <button className="sheerly-dropdown-menu-item" role="menuitem" commandfor="$crumb-menu" command="hide-popover">GitHub</button>
-                  </div>
-                </span>
-              </li>
+                  <DropdownMenuContent id="$crumb-menu" popover="" role="menu">
+                    <DropdownMenuItem {...autofocusItem} role="menuitem" commandfor="$crumb-menu" command="hide-popover">Documentation</DropdownMenuItem>
+                    <DropdownMenuItem role="menuitem" commandfor="$crumb-menu" command="hide-popover">Themes</DropdownMenuItem>
+                    <DropdownMenuItem role="menuitem" commandfor="$crumb-menu" command="hide-popover">GitHub</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </BreadcrumbItem>
               {separator}
             </>
           )}
-          <li className="sheerly-breadcrumb-item">
-            <a className="sheerly-breadcrumb-link" href="#" onClick={(e) => e.preventDefault()}>Components</a>
-          </li>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#" onClick={(e) => e.preventDefault()}>Components</BreadcrumbLink>
+          </BreadcrumbItem>
           {separator}
-          <li className="sheerly-breadcrumb-item">
-            <span className="sheerly-breadcrumb-page" role="link" aria-disabled="true" aria-current="page">Breadcrumb</span>
-          </li>
-        </ol>
-      </nav>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
     )
   },
 }
@@ -1813,36 +2126,22 @@ const toggle: Component = {
   render(s) {
     return (
       <div focusgroup="toolbar wrap" aria-label="Text formatting" className="flex gap-2">
-        <label
-          className="sheerly-toggle"
+        <Toggle
           data-variant={s['data-variant']}
           data-size={s['data-size']}
+          pressed={s.checked}
+          onPressedChange={(pressed) => { s.checked = pressed }}
+          disabled={s.disabled}
         >
-          <input
-            type="checkbox"
-            checked={s.checked}
-            onChange={(e) => { s.checked = e.target.checked }}
-            disabled={s.disabled}
-          />
           {s.icon && <ItalicIcon data-icon="inline-start" />}
           {s.label}
-        </label>
-        <label
-          className="sheerly-toggle"
-          data-variant={s['data-variant']}
-          data-size={s['data-size']}
-        >
-          <input type="checkbox" />
+        </Toggle>
+        <Toggle data-variant={s['data-variant']} data-size={s['data-size']}>
           Bold
-        </label>
-        <label
-          className="sheerly-toggle"
-          data-variant={s['data-variant']}
-          data-size={s['data-size']}
-        >
-          <input type="checkbox" />
+        </Toggle>
+        <Toggle data-variant={s['data-variant']} data-size={s['data-size']}>
           Underline
-        </label>
+        </Toggle>
       </div>
     )
   },
@@ -1861,7 +2160,7 @@ const typography: Component = {
   ],
   render(s) {
     return (
-      <div className="sheerly-typography">
+      <Typography>
         <h1>{s.title}</h1>
         <p data-variant="lead">{s.lead}</p>
         <h2>The King's Plan</h2>
@@ -1903,7 +2202,7 @@ const typography: Component = {
           </tbody>
         </table>
         <p data-variant="muted">The moral: never underestimate a good laugh.</p>
-      </div>
+      </Typography>
     )
   },
 }
@@ -1930,19 +2229,19 @@ const collapsible: Component = {
   ],
   render(s) {
     return (
-      <details
-        className="sheerly-collapsible w-80"
+      <Collapsible
+        className="w-80"
         open={s.open}
         onToggle={(e) => { s.open = (e.currentTarget as HTMLDetailsElement).open }}
       >
-        <summary className="sheerly-collapsible-trigger flex items-center justify-between gap-4 py-2.5 text-sm font-medium" inert={s.disabled} aria-disabled={s.disabled ? 'true' : undefined}>
+        <CollapsibleTrigger className="flex items-center justify-between gap-4 py-2.5 text-sm font-medium" inert={s.disabled} aria-disabled={s.disabled ? 'true' : undefined}>
           {s.trigger}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 text-(--sheerly-muted-foreground)"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg>
-        </summary>
-        <div className="sheerly-collapsible-content text-sm text-(--sheerly-muted-foreground)">
+        </CollapsibleTrigger>
+        <CollapsibleContent className="text-sm text-(--sheerly-muted-foreground)">
           <p>{s.content}</p>
-        </div>
-      </details>
+        </CollapsibleContent>
+      </Collapsible>
     )
   },
 }
@@ -1983,8 +2282,7 @@ const field: Component = {
     // Responsive flips at a 28rem container — give it the full canvas width
     const responsive = s['data-orientation'] === 'responsive'
     const control = (
-      <input
-        className="sheerly-input"
+      <Input
         id="field-demo"
         type="email"
         value={s.value ?? ''}
@@ -1995,53 +2293,51 @@ const field: Component = {
       />
     )
     return (
-      <div className={responsive ? 'sheerly-field-group w-full' : 'sheerly-field-group w-70'}>
-        <div
-          className="sheerly-field"
-          role="group"
+      <FieldGroup className={responsive ? 'w-full' : 'w-70'}>
+        <Field
           data-orientation={s['data-orientation']}
           data-invalid={invalid ? 'true' : undefined}
         >
           {sideBySide ? (
             <>
-              <div className="sheerly-field-content">
-                <label className="sheerly-field-label" htmlFor="field-demo">{s.label}</label>
-                <p className="sheerly-field-description">{s.description}</p>
-              </div>
+              <FieldContent>
+                <FieldLabel htmlFor="field-demo">{s.label}</FieldLabel>
+                <FieldDescription>{s.description}</FieldDescription>
+              </FieldContent>
               {control}
             </>
           ) : (
             <>
-              <label className="sheerly-field-label" htmlFor="field-demo">{s.label}</label>
+              <FieldLabel htmlFor="field-demo">{s.label}</FieldLabel>
               {control}
-              <p className="sheerly-field-description">{s.description}</p>
+              <FieldDescription>{s.description}</FieldDescription>
             </>
           )}
-          {invalid && <p className="sheerly-field-error" role="alert">{s.error}</p>}
-        </div>
-        <div className="sheerly-field-separator"><span className="sheerly-field-separator-content">Notifications</span></div>
-        <fieldset className="sheerly-field-set">
-          <legend className="sheerly-field-legend" data-variant="label">Email preferences</legend>
-          <div className="sheerly-field" role="group" data-orientation="horizontal">
-            <input className="sheerly-checkbox" type="checkbox" id="field-demo-updates" defaultChecked />
-            <div className="sheerly-field-content">
-              <label className="sheerly-field-label" htmlFor="field-demo-updates">Product updates</label>
-              <p className="sheerly-field-description">New features and fixes.</p>
-            </div>
-          </div>
-          <div className="sheerly-field" role="group">
-            <p className="sheerly-field-title">Digest frequency</p>
-            <div className="sheerly-radio-group">
+          {invalid && <FieldError>{s.error}</FieldError>}
+        </Field>
+        <FieldSeparator>Notifications</FieldSeparator>
+        <FieldSet>
+          <FieldLegend data-variant="label">Email preferences</FieldLegend>
+          <Field data-orientation="horizontal">
+            <Checkbox id="field-demo-updates" defaultChecked />
+            <FieldContent>
+              <FieldLabel htmlFor="field-demo-updates">Product updates</FieldLabel>
+              <FieldDescription>New features and fixes.</FieldDescription>
+            </FieldContent>
+          </Field>
+          <Field>
+            <FieldTitle>Digest frequency</FieldTitle>
+            <RadioGroup>
               <label className="flex items-center gap-2 text-sm">
-                <input className="sheerly-radio" type="radio" name="field-demo-digest" defaultChecked />Daily
+                <Radio name="field-demo-digest" defaultChecked />Daily
               </label>
               <label className="flex items-center gap-2 text-sm">
-                <input className="sheerly-radio" type="radio" name="field-demo-digest" />Weekly
+                <Radio name="field-demo-digest" />Weekly
               </label>
-            </div>
-          </div>
-        </fieldset>
-      </div>
+            </RadioGroup>
+          </Field>
+        </FieldSet>
+      </FieldGroup>
     )
   },
 }
@@ -2117,9 +2413,7 @@ const toggleGroup: Component = {
   render(s) {
     if (s.mode === 'single') {
       return (
-        <div
-          className="sheerly-toggle-group"
-          role="group"
+        <ToggleGroup
           aria-label="Text alignment"
           data-variant={s['data-variant']}
           data-size={s['data-size']}
@@ -2127,7 +2421,7 @@ const toggleGroup: Component = {
           data-orientation={s['data-orientation']}
         >
           {(['left', 'center', 'right'] as const).map((v, i) => (
-            <label key={v} className="sheerly-toggle-group-item">
+            <ToggleGroupItem key={v}>
               <input
                 type="radio"
                 name="tg-align"
@@ -2137,22 +2431,20 @@ const toggleGroup: Component = {
                 disabled={s.disabled && i === 1}
               />
               {v[0].toUpperCase() + v.slice(1)}
-            </label>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
       )
     }
     return (
-      <div
-        className="sheerly-toggle-group"
-        role="group"
+      <ToggleGroup
         aria-label="Text formatting"
         data-variant={s['data-variant']}
         data-size={s['data-size']}
         data-spacing={s['data-spacing']}
         data-orientation={s['data-orientation']}
       >
-        <label className="sheerly-toggle-group-item" aria-label="Toggle bold">
+        <ToggleGroupItem aria-label="Toggle bold">
           <input
             type="checkbox"
             value="bold"
@@ -2160,8 +2452,8 @@ const toggleGroup: Component = {
             onChange={(e) => { s.bold = e.target.checked }}
           />
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" /><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" /></svg>
-        </label>
-        <label className="sheerly-toggle-group-item" aria-label="Toggle italic">
+        </ToggleGroupItem>
+        <ToggleGroupItem aria-label="Toggle italic">
           <input
             type="checkbox"
             value="italic"
@@ -2170,8 +2462,8 @@ const toggleGroup: Component = {
             disabled={s.disabled}
           />
           <ItalicIcon />
-        </label>
-        <label className="sheerly-toggle-group-item" aria-label="Toggle underline">
+        </ToggleGroupItem>
+        <ToggleGroupItem aria-label="Toggle underline">
           <input
             type="checkbox"
             value="underline"
@@ -2179,8 +2471,8 @@ const toggleGroup: Component = {
             onChange={(e) => { s.underline = e.target.checked }}
           />
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4" /><line x1="4" x2="20" y1="20" y2="20" /></svg>
-        </label>
-      </div>
+        </ToggleGroupItem>
+      </ToggleGroup>
     )
   },
 }
@@ -2214,9 +2506,8 @@ const inputGroup: Component = {
   render(s) {
     return (
       <div className="flex flex-col gap-6">
-        <div className="sheerly-input-group w-75" role="group" aria-invalid={s['aria-invalid']}>
-          <input
-            className="sheerly-input-group-input"
+        <InputGroup className="w-75" aria-invalid={s['aria-invalid']}>
+          <InputGroupInput
             aria-label="Website URL"
             type="text"
             value={s.value ?? ''}
@@ -2224,20 +2515,20 @@ const inputGroup: Component = {
             placeholder={s.placeholder}
             disabled={s.disabled}
           />
-          <div className="sheerly-input-group-addon" role="group" data-align={s['data-align']}>
-            <span className="sheerly-input-group-text">https://</span>
-          </div>
-          <div className="sheerly-input-group-addon" role="group" data-align="inline-end">
-            <button className="sheerly-input-group-button" type="button">Go</button>
-          </div>
-        </div>
-        <div className="sheerly-input-group w-75" role="group">
-          <textarea className="sheerly-input-group-textarea" defaultValue="Sheerly makes forms easy." aria-label="Comment" />
-          <div className="sheerly-input-group-addon" role="group" data-align="block-end">
-            <span className="sheerly-input-group-text">Markdown supported</span>
-            <kbd className="sheerly-kbd ml-auto">⌘↵</kbd>
-          </div>
-        </div>
+          <InputGroupAddon data-align={s['data-align']}>
+            <InputGroupText>https://</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupAddon data-align="inline-end">
+            <InputGroupButton type="button">Go</InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <InputGroup className="w-75">
+          <InputGroupTextarea defaultValue="Sheerly makes forms easy." aria-label="Comment" />
+          <InputGroupAddon data-align="block-end">
+            <InputGroupText>Markdown supported</InputGroupText>
+            <Kbd className="ml-auto">⌘↵</Kbd>
+          </InputGroupAddon>
+        </InputGroup>
       </div>
     )
   },
@@ -2271,8 +2562,7 @@ const sidebar: Component = {
   render(s) {
     const size = s['data-size'] === 'default' ? undefined : s['data-size']
     return (
-      <div
-        className="sheerly-sidebar-wrapper"
+      <SidebarWrapper
         style={{
           minHeight: 0,
           height: 460,
@@ -2281,94 +2571,92 @@ const sidebar: Component = {
           borderRadius: 'var(--sheerly-radius-lg)',
         }}
       >
-        <input
-          type="checkbox"
-          className="sheerly-sidebar-toggle-state"
+        <SidebarToggleState
           id="sidebar-demo"
           checked={s.collapsed}
           onChange={(e) => { s.collapsed = e.target.checked }}
         />
-        <aside className="sheerly-sidebar" style={{ height: '100%' }}>
-          <div className="sheerly-sidebar-header">
-            <ul className="sheerly-sidebar-menu">
-              <li className="sheerly-sidebar-menu-item">
-                <a className="sheerly-sidebar-menu-button" data-size="lg" href="#">
+        <Sidebar style={{ height: '100%' }}>
+          <SidebarHeader>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton data-size="lg" href="#">
                   <InboxIcon />
                   <span>Acme Inc</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className="sheerly-sidebar-content">
-            <div className="sheerly-sidebar-group">
-              <p className="sheerly-sidebar-group-label">Platform</p>
-              <div className="sheerly-sidebar-group-content">
-                <ul className="sheerly-sidebar-menu">
-                  <li className="sheerly-sidebar-menu-item">
-                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#" aria-current="page">
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarHeader>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Platform</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton data-size={size} href="#" aria-current="page">
                       <InboxIcon />
                       <span>Playground</span>
-                    </a>
-                  </li>
-                  <li className="sheerly-sidebar-menu-item">
-                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton data-size={size} href="#">
                       <InboxIcon />
                       <span>Models</span>
-                    </a>
-                    <span className="sheerly-sidebar-menu-badge">6</span>
-                  </li>
-                  <li className="sheerly-sidebar-menu-item">
-                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                    </SidebarMenuButton>
+                    <SidebarMenuBadge>6</SidebarMenuBadge>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton data-size={size} href="#">
                       <InboxIcon />
                       <span>Documentation</span>
-                    </a>
-                    <button className="sheerly-sidebar-menu-action" data-show-on-hover aria-label="More" />
-                  </li>
-                  <li className="sheerly-sidebar-menu-item">
-                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                    </SidebarMenuButton>
+                    <SidebarMenuAction data-show-on-hover aria-label="More" />
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton data-size={size} href="#">
                       <InboxIcon />
                       <span>Settings</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div className="sheerly-sidebar-separator" role="separator" />
-            <div className="sheerly-sidebar-group">
-              <p className="sheerly-sidebar-group-label">Projects</p>
-              <button className="sheerly-sidebar-group-action" aria-label="Add project" />
-              <div className="sheerly-sidebar-group-content">
-                <ul className="sheerly-sidebar-menu">
-                  <li className="sheerly-sidebar-menu-item">
-                    <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+            <SidebarSeparator />
+            <SidebarGroup>
+              <SidebarGroupLabel>Projects</SidebarGroupLabel>
+              <SidebarGroupAction aria-label="Add project" />
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton data-size={size} href="#">
                       <InboxIcon />
                       <span>Design system</span>
-                    </a>
-                    <ul className="sheerly-sidebar-menu-sub">
-                      <li className="sheerly-sidebar-menu-sub-item">
-                        <a className="sheerly-sidebar-menu-sub-button" href="#">Components</a>
-                      </li>
-                      <li className="sheerly-sidebar-menu-sub-item">
-                        <a className="sheerly-sidebar-menu-sub-button" href="#">Tokens</a>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div className="sheerly-sidebar-footer">
-            <ul className="sheerly-sidebar-menu">
-              <li className="sheerly-sidebar-menu-item">
-                <a className="sheerly-sidebar-menu-button" data-size={size} href="#">
+                    </SidebarMenuButton>
+                    <SidebarMenuSub>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton href="#">Components</SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton href="#">Tokens</SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    </SidebarMenuSub>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </SidebarContent>
+          <SidebarFooter>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton data-size={size} href="#">
                   <InboxIcon />
                   <span>Account</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </aside>
-        <main className="sheerly-sidebar-inset">
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarFooter>
+        </Sidebar>
+        <SidebarInset>
           <div
             style={{
               display: 'flex',
@@ -2378,14 +2666,14 @@ const sidebar: Component = {
               borderBottom: '1px solid var(--sheerly-border)',
             }}
           >
-            <label className="sheerly-sidebar-trigger" htmlFor="sidebar-demo" aria-label="Toggle sidebar" />
+            <SidebarTrigger htmlFor="sidebar-demo" aria-label="Toggle sidebar" />
             <span style={{ fontSize: 14, fontWeight: 500 }}>Playground</span>
           </div>
           <div style={{ padding: 'calc(var(--sheerly-spacing) * 3)', fontSize: 12, color: 'var(--sheerly-muted-foreground)' }}>
             Main content. Toggle the icon rail with the panel button above.
           </div>
-        </main>
-      </div>
+        </SidebarInset>
+      </SidebarWrapper>
     )
   },
 }
@@ -2416,33 +2704,31 @@ const alertDialog: Component = {
   render(s) {
     return (
       <>
-        <button
-          className="sheerly-button"
+        <Button
           data-variant={s.destructive ? 'destructive' : 'outline'}
           commandfor="$alert-dialog"
           command="show-modal"
         >
           {s.destructive ? 'Delete account' : 'Show dialog'}
-        </button>
-        <dialog className="sheerly-alert-dialog" id="$alert-dialog" closedby="none" data-size={s['data-size']} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
-          <div className="sheerly-alert-dialog-header">
-            <h3 className="sheerly-alert-dialog-title" id="alert-dialog-title">{s.title}</h3>
-            <p className="sheerly-alert-dialog-description" id="alert-dialog-description">
+        </Button>
+        <AlertDialog id="$alert-dialog" data-size={s['data-size']} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
+          <AlertDialogHeader>
+            <AlertDialogTitle id="alert-dialog-title">{s.title}</AlertDialogTitle>
+            <AlertDialogDescription id="alert-dialog-description">
               This action cannot be undone. This will permanently delete your account and remove your data from our servers.
-            </p>
-          </div>
-          <div className="sheerly-alert-dialog-footer">
-            <button className="sheerly-button sheerly-alert-dialog-cancel" data-variant="outline" commandfor="$alert-dialog" command="close">Cancel</button>
-            <button
-              className="sheerly-button sheerly-alert-dialog-action"
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel commandfor="$alert-dialog" command="close">Cancel</AlertDialogCancel>
+            <AlertDialogAction
               data-variant={s.destructive ? 'destructive' : undefined}
               commandfor="$alert-dialog"
               command="close"
             >
               {s.destructive ? 'Delete' : 'Continue'}
-            </button>
-          </div>
-        </dialog>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialog>
       </>
     )
   },
@@ -2478,53 +2764,48 @@ const command: Component = {
     const visSet = settings.filter((i) => show(i.label))
     return (
       <>
-        <button className="sheerly-button" data-variant="outline" commandfor="$command" command="show-modal">Open command palette</button>
-        <dialog className="sheerly-command-dialog" id="$command" closedby="any" aria-label="Command palette">
-          <div className="sheerly-command">
-            <div className="sheerly-command-input-wrapper">
-              <input
-                className="sheerly-command-input"
-                placeholder="Type a command or search…"
-                value={s.query}
-                onChange={(e) => { s.query = e.target.value }}
-              />
-            </div>
-            <div className="sheerly-command-list">
-              <div className="sheerly-command-empty" hidden={visSugg.length + visSet.length > 0}>
+        <Button data-variant="outline" commandfor="$command" command="show-modal">Open command palette</Button>
+        <CommandDialog id="$command" closedby="any" aria-label="Command palette">
+          <Command>
+            <CommandInput
+              placeholder="Type a command or search…"
+              value={s.query}
+              onChange={(e) => { s.query = e.target.value }}
+            />
+            <CommandList>
+              <CommandEmpty hidden={visSugg.length + visSet.length > 0}>
                 No results found.
-              </div>
-              <div className="sheerly-command-group">
-                <div className="sheerly-command-group-heading">Suggestions</div>
+              </CommandEmpty>
+              <CommandGroup>
+                <CommandGroupHeading>Suggestions</CommandGroupHeading>
                 {suggestions.map((label, i) => (
-                  <div
+                  <CommandItem
                     key={label}
-                    className="sheerly-command-item"
                     hidden={!show(label)}
-                    data-selected={i === 0 ? 'true' : undefined}
-                    data-checked={label === 'Calendar' && s.checked ? 'true' : undefined}
+                    data-selected={i === 0 || undefined}
+                    data-checked={label === 'Calendar' && s.checked ? true : undefined}
                   >
                     {label}
-                  </div>
+                  </CommandItem>
                 ))}
-              </div>
-              {visSugg.length > 0 && visSet.length > 0 && <div className="sheerly-command-separator" role="separator" />}
-              <div className="sheerly-command-group">
-                <div className="sheerly-command-group-heading">Settings</div>
+              </CommandGroup>
+              {visSugg.length > 0 && visSet.length > 0 && <CommandSeparator />}
+              <CommandGroup>
+                <CommandGroupHeading>Settings</CommandGroupHeading>
                 {settings.map((i) => (
-                  <div
+                  <CommandItem
                     key={i.label}
-                    className="sheerly-command-item"
                     hidden={!show(i.label)}
                     aria-disabled={i.label === 'Settings' && s.disabled ? 'true' : undefined}
                   >
                     {i.label}
-                    <span className="sheerly-command-shortcut">{i.shortcut}</span>
-                  </div>
+                    <CommandShortcut>{i.shortcut}</CommandShortcut>
+                  </CommandItem>
                 ))}
-              </div>
-            </div>
-          </div>
-        </dialog>
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </CommandDialog>
       </>
     )
   },
@@ -2535,5 +2816,5 @@ export {
   separator, input, inputGroup, label, field,
   kbd, progress, radio, scrollbar, select, skeleton, slider, spinner, switchComp, table,
   tabs, textarea, tooltip, avatar, popover, hoverCard, sheet, sidebar, pagination, breadcrumb, toggle, toggleGroup,
-  carousel, typography,
+  carousel, scroller, typography,
 }

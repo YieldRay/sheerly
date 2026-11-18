@@ -35,6 +35,8 @@
 @import "./tooltip.css";
 @import "./popover.css";
 @import "./hover-card.css";
+/* scroller.css precedes carousel.css/tabs.css, which override its declarations. */
+@import "./scroller.css";
 @import "./carousel.css";
 @import "./tabs.css";
 @import "./toggle.css";

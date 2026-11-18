@@ -1,4 +1,6 @@
-/* Progress — native <progress> element (WebKit pseudo-elements only) */
+/* Progress — native <progress> element (WebKit pseudo-elements only)
+   Group: .sheerly-progress-group lays out .sheerly-progress-label and
+   .sheerly-progress-value beside the bar; the bar spans its own row. */
 .sheerly-progress {
   container-type: inline-size;
   width: 100%;

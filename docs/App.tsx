@@ -199,7 +199,7 @@ export function App() {
           onToggleSheerlyOnly={setSheerlyOnly}
         />
 
-        <div className="sheerly-scrollbar flex-1 overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8">
+        <div className="sheerly-scrollbar flex-1 overflow-auto p-10 max-[900px]:px-5 max-[900px]:py-8 contain-paint">
           <div key={active.slug} className="min-h-full flex items-center justify-center" ref={stageRef}>{node}</div>
         </div>
 

@@ -1,27 +1,26 @@
 /*
  * Carousel — pure-CSS, no JS. Built on the CSS Overflow scroll features
- * (scroll-snap + `::scroll-button()` + `::scroll-marker`/`::scroll-marker-group`)
- * plus anchor positioning, per the MDN CSS Carousels guide:
- * https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels
+ * (scroll-snap + `::scroll-marker`/`::scroll-marker-group`), per the MDN CSS
+ * Carousels guide: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels
  * Latest Chrome only.
  *
- * The carousel element IS the scroll container; its direct children ARE the
- * slides — no per-slide class is required (a `<ul>` of `<li>`s or a `<div>` of
- * `<div>`s both work; `.sheerly-carousel-item` is optional sugar). The browser
- * generates the prev/next buttons (Radix chevrons, revealed on hover) and the
- * dot markers (a pill group pinned to the bottom).
+ * Composes the Scroller (markup contract: class="sheerly-carousel
+ * sheerly-scroller"; the React wrapper adds it): the scroller supplies the
+ * overflow, chevron buttons, and the `--sheerly-anchor-scroller` anchor this
+ * file pins the marker group to. This file adds mandatory snapping, dot
+ * markers, and slide sizing.
  *
- *   <ul class="sheerly-carousel">
+ *   <ul class="sheerly-carousel sheerly-scroller">
  *     <li data-name="Slide 1" style="width: 100%">…</li>
  *     <li data-name="Slide 2" style="width: 100%">…</li>
  *   </ul>
  *
  * `data-name` on a slide supplies its marker's accessible name (WCAG).
  * Slide width: `.sheerly-carousel-item` defaults to `width: 100%` (one per
- * page); override with your own `width` (e.g. 50% for two). Bare children get
- * no default. The component sets NO gap and no width on `& > *` (a fixed basis
- * + gap breaks first/last snapping, so buttons wouldn't disable / dots
- * wouldn't highlight). Set height/aspect-ratio on the items yourself.
+ * page); override with your own `width` (e.g. 50% for two). The component
+ * sets NO gap (a fixed basis + gap breaks first/last snapping, so buttons
+ * wouldn't disable / dots wouldn't highlight). Set height/aspect-ratio on
+ * the items yourself.
  */
 
 .sheerly-carousel,
@@ -39,39 +38,14 @@
 }
 
 .sheerly-carousel {
-  anchor-name: --sheerly-anchor-carousel;
-  anchor-scope: --sheerly-anchor-carousel;
-
-  overflow: auto hidden;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
+  display: flex;
   scroll-snap-type: x mandatory;
   scroll-marker-group: after;
 
-  @media (prefers-reduced-motion: no-preference) {
-    scroll-behavior: smooth;
-  }
-
-  display: flex;
-
-  &::scroll-button(*),
-  &::scroll-marker-group {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* A scroller's direct children ARE the slides: non-shrinking snap targets.
-   * The AUTHOR sets each slide's width (e.g. `width: 100%` for one-per-page,
-   * `50%` for two). Don't force a flex-basis here or gap — a fixed basis + gap
-   * makes the first/last snap positions unreachable, so the browser can't
-   * disable the prev/next buttons or mark the first/last dot :target-current. */
+  /* A scroller's direct children ARE the slides: snap targets (box-sizing,
+   * flex-shrink, and list resets come from the scroller). The AUTHOR sets
+   * each slide's width (e.g. `width: 100%` for one-per-page, 50% for two). */
   & > * {
-    box-sizing: border-box;
-    flex-shrink: 0;
-    list-style-type: none;
     scroll-snap-align: center;
   }
 
@@ -91,71 +65,6 @@
     scroll-snap-align: end;
   }
 
-  /* --- Scroll buttons --- */
-  &::scroll-button(*) {
-    all: unset;
-    position: fixed;
-    position-anchor: --sheerly-anchor-carousel;
-
-    box-sizing: border-box;
-    width: calc(var(--sheerly-spacing) * 8);
-    height: calc(var(--sheerly-spacing) * 8);
-    line-height: 0;
-    text-align: center;
-    cursor: pointer;
-    color: var(--sheerly-foreground);
-    background-color: var(--sheerly-background);
-    border: 1px solid var(--sheerly-border);
-    border-radius: var(--sheerly-radius-full);
-    box-shadow: var(--sheerly-shadow-xs);
-    transition:
-      background-color 0.15s ease,
-      opacity 0.15s ease;
-
-    @media (forced-colors: active) {
-      forced-color-adjust: none;
-      background-color: Canvas;
-      color: ButtonText;
-      border-color: ButtonText;
-    }
-  }
-
-  &::scroll-button(*):not(:disabled):hover {
-    background-color: var(--sheerly-accent);
-  }
-
-  &::scroll-button(*):not(:disabled):focus-visible {
-    border-color: var(--sheerly-ring);
-    box-shadow: var(--sheerly-focus-ring);
-  }
-
-  &::scroll-button(*):not(:disabled):active {
-    translate: 0 1px;
-  }
-
-  &::scroll-button(*):disabled {
-    cursor: not-allowed;
-    opacity: 0.4;
-  }
-
-  /* Radix Icons — MIT LICENSE. Recolored via currentColor. */
-  &::scroll-button(left) {
-    content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.84182 3.13514C9.04327 3.32401 9.05348 3.64042 8.86462 3.84188L5.43521 7.49991L8.86462 11.1579C9.05348 11.3594 9.04327 11.6758 8.84182 11.8647C8.64036 12.0535 8.32394 12.0433 8.13508 11.8419L4.38508 7.84188C4.20477 7.64955 4.20477 7.35027 4.38508 7.15794L8.13508 3.15794C8.32394 2.95648 8.64036 2.94628 8.84182 3.13514Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Previous slide";
-    left: calc(anchor(left) - 2.5rem);
-    top: anchor(center);
-  }
-
-  &::scroll-button(right) {
-    content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.1584 3.13508C6.35985 2.94621 6.67627 2.95642 6.86514 3.15788L10.6151 7.15788C10.7954 7.3502 10.7954 7.64949 10.6151 7.84182L6.86514 11.8418C6.67627 12.0433 6.35985 12.0535 6.1584 11.8646C5.95694 11.6757 5.94673 11.3593 6.1356 11.1579L9.565 7.49985L6.1356 3.84182C5.94673 3.64036 5.95694 3.32394 6.1584 3.13508Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Next slide";
-    right: calc(anchor(right) - 2.5rem);
-    top: anchor(center);
-  }
-
-  /* Reveal on hover / keyboard focus only. */
-  &:not(:hover):not(:focus-within)::scroll-button(*) {
-    opacity: 0;
-  }
-
   /* --- Dot markers --- */
   /* The pill group is pinned to the bottom. */
   &:empty::scroll-marker-group {
@@ -163,8 +72,9 @@
   }
 
   &::scroll-marker-group {
+    -webkit-tap-highlight-color: transparent;
     position: absolute;
-    position-anchor: --sheerly-anchor-carousel;
+    position-anchor: --sheerly-anchor-scroller;
     position-area: bottom center;
     transform: translateY(-0.75rem);
 
@@ -230,33 +140,8 @@
 
   /* --- Vertical orientation --- */
   &[data-orientation="vertical"] {
-    overflow: hidden auto;
-    overscroll-behavior-y: contain;
     scroll-snap-type: y mandatory;
     scroll-marker-group: before;
-    flex-direction: column;
-
-    /* Same chevrons, rotated to point up/down and pinned above/below */
-    &::scroll-button(left),
-    &::scroll-button(right) {
-      content: none;
-    }
-
-    &::scroll-button(up) {
-      content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.84182 3.13514C9.04327 3.32401 9.05348 3.64042 8.86462 3.84188L5.43521 7.49991L8.86462 11.1579C9.05348 11.3594 9.04327 11.6758 8.84182 11.8647C8.64036 12.0535 8.32394 12.0433 8.13508 11.8419L4.38508 7.84188C4.20477 7.64955 4.20477 7.35027 4.38508 7.15794L8.13508 3.15794C8.32394 2.95648 8.64036 2.94628 8.84182 3.13514Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Previous slide";
-      left: anchor(center);
-      top: calc(anchor(top) - 2.5rem);
-      right: auto;
-      rotate: 90deg;
-    }
-
-    &::scroll-button(down) {
-      content: url('data:image/svg+xml;utf8,<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.1584 3.13508C6.35985 2.94621 6.67627 2.95642 6.86514 3.15788L10.6151 7.15788C10.7954 7.3502 10.7954 7.64949 10.6151 7.84182L6.86514 11.8418C6.67627 12.0433 6.35985 12.0535 6.1584 11.8646C5.95694 11.6757 5.94673 11.3593 6.1356 11.1579L9.565 7.49985L6.1356 3.84182C5.94673 3.64036 5.95694 3.32394 6.1584 3.13508Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>') / "Next slide";
-      left: anchor(center);
-      top: calc(anchor(bottom) + 0.5rem);
-      right: auto;
-      rotate: 90deg;
-    }
 
     /* Marker pill moves to the right edge, flowing vertically — centered on
        the frame edge, mirroring the horizontal pill's straddle */

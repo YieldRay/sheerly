@@ -150,6 +150,10 @@ export function PaginationNext<T extends ElementType = 'a'>({
 export type PaginationEllipsisProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
 /**
+ * Collapsed-pages indicator. Decorative by default (`aria-hidden`); rendered
+ * as `button`/`a` it drops that so an interactive trigger (e.g. a jump-to-page
+ * menu) is exposed — supply the control's own name there.
+ *
  * Polymorphic: pass `as` to change the rendered tag (defaults to `span`).
  */
 export function PaginationEllipsis<T extends ElementType = 'span'>({
@@ -158,8 +162,13 @@ export function PaginationEllipsis<T extends ElementType = 'span'>({
   ...props
 }: PaginationEllipsisProps<T>) {
   const Tag = as ?? 'span'
+  const decorative = Tag !== 'button' && Tag !== 'a'
   return (
-    <Tag aria-hidden className={cn('sheerly-pagination-ellipsis', className)} {...props}>
+    <Tag
+      aria-hidden={decorative ? true : undefined}
+      className={cn('sheerly-pagination-ellipsis', className)}
+      {...props}
+    >
       &hellip;
     </Tag>
   )

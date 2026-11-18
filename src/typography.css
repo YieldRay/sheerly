@@ -97,6 +97,17 @@
     &:hover {
       color: oklch(from var(--sheerly-primary) l c h / 80%);
     }
+
+    &:focus-visible {
+      border-radius: var(--sheerly-radius-sm);
+      box-shadow: var(--sheerly-focus-ring);
+      outline: none;
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+    }
   }
 
   & blockquote {

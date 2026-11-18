@@ -13,6 +13,15 @@
  * when the submenu opens, whereas popovertarget preserves the nested chain.
  * Anchored to the sub-trigger, opening inline-end.
  *
+ * Keyboard: the first [autofocus] item receives focus when a popover shows —
+ * put `autofocus` on the first item of a top-level menu so arrows work
+ * immediately. Leave submenu items without it: focus stays on the sub-trigger
+ * (Tab enters the submenu, arrows rove inside, Esc returns focus there).
+ * The focusgroup="menu nomemory" content roves with the arrows; Esc light-
+ * dismisses and restores focus to the invoker. The platform does not manage
+ * aria-expanded on the invoker — set it from your state (it also drives the
+ * invoker's pressed look).
+ *
  * Usage:
  *   <span class="sheerly-dropdown-menu">
  *     <button class="sheerly-button" data-variant="outline"
@@ -102,6 +111,7 @@
   line-height: 20px;
   overflow-x: hidden;
   overflow-y: auto;
+  max-block-size: calc(var(--sheerly-spacing) * 64);
 
   /* Enter/exit animation (shadcn: fade-in-0 zoom-in-95) */
   opacity: 0;
@@ -250,7 +260,9 @@
   cursor: default;
   user-select: none;
 
-  &:hover {
+  /* The nested input is visually hidden; mirror its keyboard focus on the row. */
+  &:hover,
+  &:has(> input:focus-visible) {
     background-color: var(--sheerly-accent);
     color: var(--sheerly-accent-foreground);
   }

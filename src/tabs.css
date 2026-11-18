@@ -1,7 +1,19 @@
 /* Tabs — <div> container; list + triggers + content panels.
    Triggers may be buttons or links. Lists may use ul/ol with li wrappers;
    style the li wrappers to preserve trigger sizing.
-   data-orientation="vertical" on the root stacks list and panels side by side. */
+   data-orientation="vertical" on the root stacks list and panels side by side.
+   The list composes the Scroller (class="sheerly-tabs-list sheerly-scroller"):
+   triggers stay on one line and, when the row overflows, the browser
+   generates prev/next chevrons that page through the row and settle on tab
+   edges (mandatory snapping) — auto-hidden at the ends, always shown on
+   touch, hover-revealed otherwise; arrow keys still move tab-by-tab.
+   data-affordance="fade" swaps the chevrons for gradient edge fades and
+   "none" leaves plain scrolling. The generated chevrons are Tab stops inside
+   the tablist element; use a data-affordance to keep the list tab-only.
+   Vertical: data-orientation="vertical" goes on the root (list beside
+   panels) AND the list (switches the composed scroller to the block axis —
+   up/down chevrons); cap the list's height to make it overflow, and rove
+   with focusgroup="tablist block nomemory" (plain "tablist" is inline). */
 .sheerly-tabs,
 .sheerly-tabs-list,
 .sheerly-tabs-trigger,
@@ -35,13 +47,25 @@
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
+  /* Chevrons page through the row; mandatory makes every scroll (click,
+   * wheel, focus) settle on a tab's start edge. */
+  scroll-snap-type: x mandatory;
+  /* Focus-reveal threshold: a focused tab clipped more than this scrolls
+   * into view (the fade affordance layers its own larger value on top). */
+  scroll-padding-inline: calc(var(--sheerly-spacing) * 4);
   min-height: calc(var(--sheerly-spacing) * 9);
   align-items: center;
-  justify-content: center;
+  /* safe: plain center clips the first triggers once the row overflows. */
+  justify-content: safe center;
   border-radius: var(--sheerly-radius-lg);
   padding: 3px;
   background-color: var(--sheerly-muted);
   color: var(--sheerly-muted-foreground);
+
+  /* Every direct child is a snap target (triggers, or li wrappers). */
+  & > * {
+    scroll-snap-align: start;
+  }
 
   &[data-variant="line"] {
     border-radius: 0;
@@ -49,9 +73,22 @@
     background-color: transparent;
   }
 
-  .sheerly-tabs[data-orientation="vertical"] & {
+  /* Vertical: the root's orientation (list beside panels) or the list's own
+   * (which also switches the composed scroller's axis — up/down chevrons). */
+  .sheerly-tabs[data-orientation="vertical"] &,
+  &[data-orientation="vertical"] {
     height: fit-content;
     flex-direction: column;
+    /* Vertical lists scroll on the block axis (the scroller defaults to inline). */
+    overflow: hidden auto;
+    scroll-snap-type: y mandatory;
+    scroll-padding-inline: 0;
+    scroll-padding-block: calc(var(--sheerly-spacing) * 4);
+
+    /* Keep the fade's larger band padding in charge when both apply. */
+    &[data-affordance="fade"] {
+      scroll-padding-block: var(--sheerly-fade-size);
+    }
   }
 }
 

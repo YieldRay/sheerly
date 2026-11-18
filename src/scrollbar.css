@@ -18,6 +18,7 @@
   /* Standard properties (thin thumb tinted from the foreground). */
   scrollbar-width: thin;
   scrollbar-color: oklch(from var(--sheerly-foreground) l c h / 20%) transparent;
+  scrollbar-gutter: stable;
 
   /* WebKit/Blink styled scrollbar. */
   &::-webkit-scrollbar {

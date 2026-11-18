@@ -122,6 +122,12 @@ export function BreadcrumbSeparator<T extends ElementType = 'li'>({
 export type BreadcrumbEllipsisProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
 /**
+ * Collapsed-items indicator. Decorative by default (`role="presentation"` +
+ * `aria-hidden`, labeled "More"); rendered as `button`/`a` it drops those so
+ * an interactive trigger (e.g. a menu of the hidden crumbs) is exposed —
+ * supply the control's own name there. Custom tags keep the decorative
+ * defaults; pass role/aria-hidden to opt out.
+ *
  * Polymorphic: pass `as` to change the rendered tag (defaults to `span`).
  */
 export function BreadcrumbEllipsis<T extends ElementType = 'span'>({
@@ -130,11 +136,12 @@ export function BreadcrumbEllipsis<T extends ElementType = 'span'>({
   ...props
 }: BreadcrumbEllipsisProps<T>) {
   const Tag = as ?? 'span'
+  const decorative = Tag !== 'button' && Tag !== 'a'
   return (
     <Tag
-      role="presentation"
-      aria-hidden="true"
-      aria-label="More"
+      role={decorative ? 'presentation' : undefined}
+      aria-hidden={decorative ? 'true' : undefined}
+      aria-label={decorative ? 'More' : undefined}
       className={cn('sheerly-breadcrumb-ellipsis', className)}
       {...props}
     />

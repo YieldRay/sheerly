@@ -184,8 +184,28 @@
   justify-content: center;
   width: calc(var(--sheerly-spacing) * 8);
   height: calc(var(--sheerly-spacing) * 8);
+  border-radius: var(--sheerly-radius-lg);
   color: var(--sheerly-muted-foreground);
   font-size: 14px;
   line-height: 1;
   user-select: none;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  /* Interactive (button / dropdown trigger): ghost-button hover + focus. */
+  &:is(button, [role="button"], a) {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover {
+      background-color: var(--sheerly-accent);
+      color: var(--sheerly-accent-foreground);
+    }
+
+    &:focus-visible {
+      background-color: var(--sheerly-accent);
+      color: var(--sheerly-accent-foreground);
+      box-shadow: var(--sheerly-focus-ring);
+    }
+  }
 }
