@@ -1,7 +1,7 @@
-import { Code } from '@vortexlabs/kirari-react'
+import { Code } from 'kirari-react'
 import { useEffect, useRef, useState } from 'react'
-import { html } from '@vortexlabs/kirari/languages/html'
-import { tsx } from '@vortexlabs/kirari/languages/tsx'
+import { html } from 'kirari/languages/html'
+import { tsx } from 'kirari/languages/tsx'
 import { Button, Card, CardAction, CardContent, CardHeader, CardTitle } from '../../src/index'
 import { CopyIcon } from './icons.tsx'
 

@@ -3,7 +3,7 @@
 @import "tailwindcss";
 @import "../src/index.css" layer(sheerly);
 @import "./reset.css" layer(base);
-@import "@vortexlabs/kirari/theme.css" layer(components);
+@import "kirari/theme.css" layer(components);
 
 /* matches Sheerly's dark-mode convention */
 @custom-variant dark (&:where(.dark, .dark *));
