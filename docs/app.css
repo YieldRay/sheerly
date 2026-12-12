@@ -96,27 +96,6 @@
     flex-shrink: 0;
   }
 
-  /* Bare trigger; the customizable picker keeps its component styling. */
-  .ctl-select.sheerly-select {
-    border: none;
-    background: transparent;
-    padding: 0;
-    min-height: 0;
-    height: auto;
-    gap: 4px;
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--sheerly-foreground);
-  }
-
-  .ctl-select.sheerly-select:focus-visible {
-    border: none;
-    box-shadow: none;
-    outline: 2px solid var(--sheerly-ring);
-    outline-offset: 4px;
-  }
-
   .ctl-select.sheerly-select::picker-icon {
     color: var(--sheerly-muted-foreground);
     width: 12px;
@@ -239,4 +218,26 @@
   .kirari-punctuation {
     color: var(--sheerly-muted-foreground);
   }
+}
+
+/* Theme component rules are unlayered; keep the docs select triggers bare. */
+.docs-controls .ctl-select.sheerly-select {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  min-height: 0;
+  height: auto;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sheerly-foreground);
+}
+
+.docs-controls .ctl-select.sheerly-select:focus-visible {
+  border: none;
+  box-shadow: none;
+  outline: 2px solid var(--sheerly-ring);
+  outline-offset: 4px;
 }

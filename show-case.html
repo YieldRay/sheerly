@@ -9,7 +9,7 @@
     <title>Sheerly Components</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/docs/reset.css" />
     <link rel="stylesheet" href="./src/index.css" />
     <script>
@@ -174,20 +174,12 @@
           <select class="sheerly-select" id="theme-select">
             <button><selectedcontent></selectedcontent></button>
             <option value="default" selected>Default</option>
-            <option value="Terminal">Terminal</option>
-            <option value="Solarized">Solarized</option>
             <option value="Catppuccin">Catppuccin</option>
-            <option value="Rosé Pine">Rosé Pine</option>
-            <option value="Gruvbox">Gruvbox</option>
-            <option value="Everforest">Everforest</option>
-            <option value="Kanagawa">Kanagawa</option>
-            <option value="Tokyo Night">Tokyo Night</option>
-            <option value="One Dark">One Dark</option>
             <option value="GitHub">GitHub</option>
-            <option value="Ayu">Ayu</option>
-            <option value="Night Owl">Night Owl</option>
-            <option value="Dracula">Dracula</option>
+            <option value="Mist">Mist</option>
             <option value="Nord">Nord</option>
+            <option value="Solarized">Solarized</option>
+            <option value="Terminal">Terminal</option>
           </select>
           <button class="sheerly-button" id="dark-toggle" data-variant="outline" data-size="icon" aria-label="Toggle dark mode" aria-pressed="false">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -251,7 +243,7 @@
       <div class="row">
         <button class="sheerly-button" data-rounded="full">Get Started</button>
         <button class="sheerly-button" data-variant="secondary" data-rounded="full">Learn More</button>
-        <button class="sheerly-button" data-size="icon" data-rounded="full" aria-label="Scroll to top">
+        <button class="sheerly-button" data-size="icon" aria-label="Scroll to top">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
         </button>
       </div>
@@ -844,7 +836,7 @@
             <progress class="sheerly-progress" data-variant="success" value="100" max="100"></progress>
           </div>
           <div class="sheerly-card-footer">
-            <button class="sheerly-button" data-variant="secondary">View Logs</button>
+            <button class="sheerly-button" data-variant="outline">View Logs</button>
             <button class="sheerly-button">Redeploy</button>
           </div>
         </div>
@@ -2246,20 +2238,12 @@
     </main>
 
     <!-- Theme overrides: the header select toggles `disabled` on these links (`data-theme-name`; "default" = all off). -->
-    <link rel="stylesheet" href="./src/root.terminal.css" data-theme-name="Terminal" disabled />
-    <link rel="stylesheet" href="./src/root.solarized.css" data-theme-name="Solarized" disabled />
     <link rel="stylesheet" href="./src/root.catppuccin.css" data-theme-name="Catppuccin" disabled />
-    <link rel="stylesheet" href="./src/root.rosepine.css" data-theme-name="Rosé Pine" disabled />
-    <link rel="stylesheet" href="./src/root.gruvbox.css" data-theme-name="Gruvbox" disabled />
-    <link rel="stylesheet" href="./src/root.everforest.css" data-theme-name="Everforest" disabled />
-    <link rel="stylesheet" href="./src/root.kanagawa.css" data-theme-name="Kanagawa" disabled />
-    <link rel="stylesheet" href="./src/root.tokyonight.css" data-theme-name="Tokyo Night" disabled />
-    <link rel="stylesheet" href="./src/root.onedark.css" data-theme-name="One Dark" disabled />
     <link rel="stylesheet" href="./src/root.github.css" data-theme-name="GitHub" disabled />
-    <link rel="stylesheet" href="./src/root.ayu.css" data-theme-name="Ayu" disabled />
-    <link rel="stylesheet" href="./src/root.nightowl.css" data-theme-name="Night Owl" disabled />
-    <link rel="stylesheet" href="./src/root.dracula.css" data-theme-name="Dracula" disabled />
+    <link rel="stylesheet" href="./src/root.mist.css" data-theme-name="Mist" disabled />
     <link rel="stylesheet" href="./src/root.nord.css" data-theme-name="Nord" disabled />
+    <link rel="stylesheet" href="./src/root.solarized.css" data-theme-name="Solarized" disabled />
+    <link rel="stylesheet" href="./src/root.terminal.css" data-theme-name="Terminal" disabled />
     <script>
       // Restore the persisted theme before first paint.
       try {

@@ -1,20 +1,20 @@
-/* GitHub theme — GitHub light / dark dimmed, Primer blue accent.
+/* GitHub theme — GitHub light / dark, Primer canvas with green primary actions.
    Theme override: import AFTER the base library so these tokens win.
      @import "sheerly/index.css";
      @import "sheerly/root.github.css"; */
 
-/* Palette (hex):
-   light: #ffffff #1f2328 #0969da #f6f8fa #59636e #d1242f #d1d9e0
-   dark: #212830 #d1d7e0 #262c36 #478be6 #1c2128 #2d333b #9198a1 #e5534b #3d444d */
+/* Palette (hex, Primer):
+   light: #ffffff #1f2328 #1f883d #f6f8fa #59636e #d1242f #d1d9e0 #0969da
+   dark:  #0d1117 #f0f6fc #238636 #151b23 #9198a1 #f85149 #3d444d #1f6feb */
 
 :root {
-  /* Radius — derived radii scale automatically */
+  /* Radius — Primer controls are 6px; derived radii scale from here. */
   --sheerly-radius: 0.375rem;
 
   /* Typography */
-  --sheerly-font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --sheerly-font-sans: "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   --sheerly-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --sheerly-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sheerly-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Letter-spacing */
   --sheerly-letter-spacing: 0em;
@@ -22,15 +22,21 @@
   /* Spacing */
   --sheerly-spacing: 0.25rem;
 
-  /* Elevation */
-  --sheerly-shadow-color: oklch(0.2542 0.0111 254.04);
+  /* Focus ring — Primer uses a solid 2px outline */
+  --sheerly-focus-ring: 0 0 0 2px var(--sheerly-ring);
+
+  /* Elevation — Primer resting and floating shadows */
+  --sheerly-shadow-color: oklch(0.279 0.0109 254.0158);  /* #25292e */
   --sheerly-shadow-opacity: 0.12;
   --sheerly-shadow-offset-x: 0px;
-  --sheerly-shadow-offset-y: 4px;
-  --sheerly-shadow-blur: 12px;
-  --sheerly-shadow-spread: -2px;
+  --sheerly-shadow-offset-y: 1px;
+  --sheerly-shadow-blur: 3px;
+  --sheerly-shadow-spread: 0px;
+  --sheerly-shadow-sm: 0 1px 1px 0 #25292e1a, 0 3px 6px 0 #25292e1f;
+  --sheerly-shadow-md: 0 0 0 1px #d1d9e0, 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
+  --sheerly-shadow-lg: 0 0 0 1px #d1d9e0, 0 8px 16px -4px #25292e14, 0 4px 32px -4px #25292e14, 0 24px 48px -12px #25292e14, 0 48px 96px -24px #25292e14;
 
-  /* Semantic colors */
+  /* Semantic colors (GitHub light) */
   --sheerly-background: oklch(1 0 89.88);  /* #ffffff */
   --sheerly-foreground: oklch(0.2542 0.0111 254.04);  /* #1f2328 */
   --sheerly-card: oklch(1 0 89.88);  /* #ffffff */
@@ -40,7 +46,7 @@
   --sheerly-primary: oklch(0.5399 0.1906 257.48);  /* #0969da */
   --sheerly-primary-foreground: oklch(1 0 89.88);  /* #ffffff */
   --sheerly-secondary: oklch(0.9782 0.0034 247.86);  /* #f6f8fa */
-  --sheerly-secondary-foreground: oklch(0.2542 0.0111 254.04);  /* #1f2328 */
+  --sheerly-secondary-foreground: oklch(0.279 0.0109 254.0158);  /* #25292e */
   --sheerly-muted: oklch(0.9782 0.0034 247.86);  /* #f6f8fa */
   --sheerly-muted-foreground: oklch(0.4951 0.0215 250.78);  /* #59636e */
   --sheerly-accent: oklch(0.9782 0.0034 247.86);  /* #f6f8fa */
@@ -51,11 +57,11 @@
   --sheerly-ring: oklch(0.5399 0.1906 257.48);  /* #0969da */
 
   /* Chart palette */
-  --sheerly-chart-1: oklch(0.5399 0.200 257.5);
-  --sheerly-chart-2: oklch(0.5399 0.200 329.5);
-  --sheerly-chart-3: oklch(0.5399 0.200 41.5);
-  --sheerly-chart-4: oklch(0.5399 0.200 113.5);
-  --sheerly-chart-5: oklch(0.5399 0.200 185.5);
+  --sheerly-chart-1: oklch(0.5399 0.1906 257.4815);  /* #0969da */
+  --sheerly-chart-2: oklch(0.5244 0.1401 148.0394);  /* #1a7f37 */
+  --sheerly-chart-3: oklch(0.5572 0.1601 44.7195);  /* #bc4c00 */
+  --sheerly-chart-4: oklch(0.5631 0.2069 294.9694);  /* #8250df */
+  --sheerly-chart-5: oklch(0.5655 0.1871 348.0283);  /* #bf3989 */
 
   /* Sidebar */
   --sheerly-sidebar: oklch(1 0 89.88);
@@ -69,44 +75,72 @@
 }
 
 .dark {
-  /* Elevation */
-  --sheerly-shadow-color: oklch(0 0 0);
+  /* Elevation — darker Primer shadows against the dark canvas */
+  --sheerly-shadow-color: oklch(0.1039 0.0194 248.345);  /* #010409 */
   --sheerly-shadow-opacity: 0.4;
+  --sheerly-shadow-sm: 0 1px 1px 0 #01040966, 0 3px 6px 0 #010409cc;
+  --sheerly-shadow-md: 0 0 0 1px #3d444d, 0 6px 12px -3px #01040966, 0 6px 18px 0 #01040966;
+  --sheerly-shadow-lg: 0 0 0 1px #3d444d, 0 8px 16px -4px #01040966, 0 4px 32px -4px #01040966, 0 24px 48px -12px #01040966, 0 48px 96px -24px #01040966;
 
-  /* Semantic colors */
-  --sheerly-background: oklch(0.2735 0.0179 251.92);  /* #212830 */
-  --sheerly-foreground: oklch(0.8772 0.014 258.35);  /* #d1d7e0 */
-  --sheerly-card: oklch(0.2916 0.0202 260.62);  /* #262c36 */
-  --sheerly-card-foreground: oklch(0.8772 0.014 258.35);  /* #d1d7e0 */
-  --sheerly-popover: oklch(0.2916 0.0202 260.62);  /* #262c36 */
-  --sheerly-popover-foreground: oklch(0.8772 0.014 258.35);  /* #d1d7e0 */
-  --sheerly-primary: oklch(0.6362 0.1537 256.5);  /* #478be6 */
-  --sheerly-primary-foreground: oklch(0.2458 0.0153 256.81);  /* #1c2128 */
-  --sheerly-secondary: oklch(0.3186 0.0165 255.64);  /* #2d333b */
-  --sheerly-secondary-foreground: oklch(0.8772 0.014 258.35);  /* #d1d7e0 */
-  --sheerly-muted: oklch(0.3186 0.0165 255.64);  /* #2d333b */
-  --sheerly-muted-foreground: oklch(0.6769 0.0155 254.64);  /* #9198a1 */
-  --sheerly-accent: oklch(0.3186 0.0165 255.64);  /* #2d333b */
-  --sheerly-accent-foreground: oklch(0.8772 0.014 258.35);  /* #d1d7e0 */
-  --sheerly-destructive: oklch(0.6374 0.1829 26.71);  /* #e5534b */
-  --sheerly-border: oklch(0.3837 0.0179 254.74);  /* #3d444d */
-  --sheerly-input: oklch(0.3837 0.0179 254.74);  /* #3d444d */
-  --sheerly-ring: oklch(0.6362 0.1537 256.5);  /* #478be6 */
+  /* Semantic colors (GitHub dark) */
+  --sheerly-background: oklch(0.1763 0.014 258.3572);  /* #0d1117 */
+  --sheerly-foreground: oklch(0.9703 0.0103 247.932);  /* #f0f6fc */
+  --sheerly-card: oklch(0.1763 0.014 258.3572);  /* #0d1117 */
+  --sheerly-card-foreground: oklch(0.9703 0.0103 247.932);  /* #f0f6fc */
+  --sheerly-popover: oklch(0.1039 0.0194 248.345);  /* #010409 */
+  --sheerly-popover-foreground: oklch(0.9703 0.0103 247.932);  /* #f0f6fc */
+  --sheerly-primary: oklch(0.6632 0.1692 255.9173);  /* #4493f8 */
+  --sheerly-primary-foreground: oklch(1 0 89.88);  /* #ffffff */
+  --sheerly-secondary: oklch(0.2735 0.0179 251.9179);  /* #212830 */
+  --sheerly-secondary-foreground: oklch(0.9703 0.0103 247.932);  /* #f0f6fc */
+  --sheerly-muted: oklch(0.2198 0.0182 255.7145);  /* #151b23 */
+  --sheerly-muted-foreground: oklch(0.6769 0.0155 254.6448);  /* #9198a1 */
+  --sheerly-accent: oklch(0.2735 0.0179 251.9179);  /* #212830 */
+  --sheerly-accent-foreground: oklch(0.9703 0.0103 247.932);  /* #f0f6fc */
+  --sheerly-destructive: oklch(0.6651 0.2046 26.9596);  /* #f85149 */
+  --sheerly-border: oklch(0.3837 0.0179 254.744);  /* #3d444d */
+  --sheerly-input: oklch(0.3837 0.0179 254.744);  /* #3d444d */
+  --sheerly-ring: oklch(0.5686 0.2023 259.6677);  /* #1f6feb */
 
   /* Chart palette */
-  --sheerly-chart-1: oklch(0.6362 0.200 256.5);
-  --sheerly-chart-2: oklch(0.6362 0.200 328.5);
-  --sheerly-chart-3: oklch(0.6362 0.200 40.5);
-  --sheerly-chart-4: oklch(0.6362 0.200 112.5);
-  --sheerly-chart-5: oklch(0.6362 0.200 184.5);
+  --sheerly-chart-1: oklch(0.6632 0.1692 255.9173);  /* #4493f8 */
+  --sheerly-chart-2: oklch(0.6951 0.1809 145.6213);  /* #3fb950 */
+  --sheerly-chart-3: oklch(0.654 0.1582 48.3615);  /* #db6d28 */
+  --sheerly-chart-4: oklch(0.6879 0.1781 298.9103);  /* #ab7df8 */
+  --sheerly-chart-5: oklch(0.662 0.168 349.5237);  /* #db61a2 */
 
   /* Sidebar */
-  --sheerly-sidebar: oklch(0.2735 0.0179 251.92);
-  --sheerly-sidebar-foreground: oklch(0.8772 0.014 258.35);
-  --sheerly-sidebar-primary: oklch(0.6362 0.1537 256.5);
-  --sheerly-sidebar-primary-foreground: oklch(0.2458 0.0153 256.81);
-  --sheerly-sidebar-accent: oklch(0.3186 0.0165 255.64);
-  --sheerly-sidebar-accent-foreground: oklch(0.8772 0.014 258.35);
-  --sheerly-sidebar-border: oklch(0.3837 0.0179 254.74);
-  --sheerly-sidebar-ring: oklch(0.6362 0.1537 256.5);
+  --sheerly-sidebar: oklch(0.1763 0.014 258.3572);
+  --sheerly-sidebar-foreground: oklch(0.9703 0.0103 247.932);
+  --sheerly-sidebar-primary: oklch(0.6632 0.1692 255.9173);
+  --sheerly-sidebar-primary-foreground: oklch(1 0 89.88);
+  --sheerly-sidebar-accent: oklch(0.2735 0.0179 251.9179);
+  --sheerly-sidebar-accent-foreground: oklch(0.9703 0.0103 247.932);
+  --sheerly-sidebar-border: oklch(0.3837 0.0179 254.744);
+  --sheerly-sidebar-ring: oklch(0.5686 0.2023 259.6677);
+}
+
+/* Primer keeps blue for links and green for primary actions. The base theme
+   maps primary to the accent, so paint primary buttons with the CTA green. */
+.sheerly-button:is(:not([data-variant]), [data-variant="primary"]) {
+  background-color: oklch(0.5517 0.145 148.2151);  /* #1f883d */
+  color: oklch(1 0 89.88);
+
+  &:hover {
+    background-color: oklch(0.5308 0.1403 148.1713);  /* #1c8139 */
+  }
+
+  &:focus-visible {
+    border-color: transparent;
+    box-shadow: inset 0 0 0 2px oklch(1 0 89.88), 0 0 0 2px var(--sheerly-ring);
+  }
+}
+
+.dark .sheerly-button:is(:not([data-variant]), [data-variant="primary"]) {
+  background-color: oklch(0.546 0.1474 146.258);  /* #238636 */
+  color: oklch(1 0 89.88);
+
+  &:hover {
+    background-color: oklch(0.5761 0.1541 146.0436);  /* #29903b */
+  }
 }

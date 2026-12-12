@@ -1,0 +1,685 @@
+/* Mist theme — soft neutral canvas, hairline control shadows, blue accent.
+   Theme override: import AFTER the base library so these tokens win.
+     @import "sheerly/index.css";
+     @import "sheerly/root.mist.css"; */
+
+/* @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"); */
+
+/* Palette (hex):
+   light: #fafafa #161616 #3b5cf6 #f2f2f2 #808080 #b82d35 #dbdbdb #054dfd
+   dark:  #080808 #fafafa #3b5cf6 #242424 #a0a0a0 #f17471 #ffffff1a #1456f7 */
+
+:root {
+  /* Radius — 6px controls, 8px cards and menus */
+  --sheerly-radius: 0.375rem;
+  --sheerly-radius-md: 0.375rem;
+  --sheerly-radius-xl: 0.5rem;
+
+  /* Typography */
+  --sheerly-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sheerly-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --sheerly-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Letter-spacing */
+  --sheerly-letter-spacing: 0em;
+
+  /* Spacing */
+  --sheerly-spacing: 0.25rem;
+
+  /* Focus ring — a flush 2px blue outline, no offset */
+  --sheerly-focus-ring: 0 0 0 2px rgba(5, 77, 253, 0.99);
+
+  /* Control shadow — the hairline ring and short drop shadow on buttons and fields */
+  --mist-control-shadow: 0 1px 1.5px 0 rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+  --mist-control-shadow-hover: 0 1px 2px 0 rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.2);
+
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0 0 0);
+  --sheerly-shadow-opacity: 0.1;
+  --sheerly-shadow-offset-x: 0px;
+  --sheerly-shadow-offset-y: 1px;
+  --sheerly-shadow-blur: 2px;
+  --sheerly-shadow-spread: 0px;
+  --sheerly-shadow-xs: 0 1px 2px -0.5px rgba(0, 0, 0, 0.04), 0 0.5px 1.5px 0 rgba(0, 0, 0, 0.02), 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  --sheerly-shadow-sm: var(--mist-control-shadow);
+  --sheerly-shadow-md: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 6px 12px -2px rgba(0, 0, 0, 0.075), 0 4px 8px -2px rgba(0, 0, 0, 0.075), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --sheerly-shadow-lg: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 16px 32px 0 rgba(0, 0, 0, 0.04), 0 8px 16px 0 rgba(0, 0, 0, 0.08);
+
+  /* Semantic colors (Mist light) */
+  --sheerly-background: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-foreground: oklch(0.2002 0 89.88);  /* #161616 */
+  --sheerly-card: oklch(1 0 89.88);  /* #ffffff */
+  --sheerly-card-foreground: oklch(0.2002 0 89.88);  /* #161616 */
+  --sheerly-popover: oklch(1 0 89.88);  /* #ffffff */
+  --sheerly-popover-foreground: oklch(0.2002 0 89.88);  /* #161616 */
+  --sheerly-primary: oklch(0.5502 0.2319 268.1135);  /* #3b5cf6 */
+  --sheerly-primary-foreground: oklch(1 0 89.88);  /* #ffffff */
+  --sheerly-secondary: oklch(0.9612 0 89.88);  /* #f2f2f2 */
+  --sheerly-secondary-foreground: oklch(0.2002 0 89.88);  /* #161616 */
+  --sheerly-muted: oklch(0.9612 0 89.88);  /* #f2f2f2 */
+  --sheerly-muted-foreground: oklch(0.5999 0 89.88);  /* #808080 */
+  --sheerly-accent: oklch(0.9612 0 89.88);  /* #f2f2f2 */
+  --sheerly-accent-foreground: oklch(0.2002 0 89.88);  /* #161616 */
+  --sheerly-destructive: oklch(0.519 0.1751 22.9957);  /* #b82d35 */
+  --sheerly-border: oklch(0.8914 0 89.88);  /* #dbdbdb */
+  --sheerly-input: oklch(0.8914 0 89.88);  /* #dbdbdb */
+  --sheerly-ring: oklch(0.5187 0.2653 263.4109);  /* #054dfd */
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.5502 0.2319 268.1135);  /* #3b5cf6 */
+  --sheerly-chart-2: oklch(0.56 0.1451 150.027);  /* #198b43 */
+  --sheerly-chart-3: oklch(0.6906 0.1704 45.788);  /* #ee7330 */
+  --sheerly-chart-4: oklch(0.5843 0.1901 350.0707);  /* #c83d8b */
+  --sheerly-chart-5: oklch(0.5079 0.2346 285.1425);  /* #623be2 */
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.9851 0 89.88);
+  --sheerly-sidebar-foreground: oklch(0.2002 0 89.88);
+  --sheerly-sidebar-primary: oklch(0.5502 0.2319 268.1135);
+  --sheerly-sidebar-primary-foreground: oklch(1 0 89.88);
+  --sheerly-sidebar-accent: oklch(0.9461 0 89.88);  /* #ededed */
+  --sheerly-sidebar-accent-foreground: oklch(0.2002 0 89.88);
+  --sheerly-sidebar-border: oklch(0.8914 0 89.88);
+  --sheerly-sidebar-ring: oklch(0.5187 0.2653 263.4109);
+}
+
+.dark {
+  /* Focus ring — a flush 2px blue outline, no offset */
+  --sheerly-focus-ring: 0 0 0 2px rgba(20, 86, 247, 0.9);
+
+  /* Control shadow — white hairline over the dark canvas */
+  --mist-control-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 -0.5px 0 0 rgba(255, 255, 255, 0.1);
+  --mist-control-shadow-hover: 0 1px 2px 0 rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.26), 0 -0.5px 0 0 rgba(255, 255, 255, 0.12);
+
+  /* Elevation */
+  --sheerly-shadow-color: oklch(0 0 0);
+  --sheerly-shadow-opacity: 0.3;
+  --sheerly-shadow-xs: 0 1px 2px -0.5px rgba(0, 0, 0, 0.06), 0 0.5px 1.5px 0 rgba(0, 0, 0, 0.08), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --sheerly-shadow-sm: var(--mist-control-shadow);
+  --sheerly-shadow-md: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 6px 12px -2px rgba(0, 0, 0, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --sheerly-shadow-lg: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 16px 32px 0 rgba(0, 0, 0, 0.3), 0 8px 16px 0 rgba(0, 0, 0, 0.3), 0 -0.5px 0 0 rgba(255, 255, 255, 0.06);
+
+  /* Semantic colors (Mist dark) */
+  --sheerly-background: oklch(0.1344 0 89.88);  /* #080808 */
+  --sheerly-foreground: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-card: oklch(0.2002 0 89.88);  /* #161616 */
+  --sheerly-card-foreground: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-popover: oklch(0.2603 0 89.88);  /* #242424 */
+  --sheerly-popover-foreground: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-primary: oklch(0.5502 0.2319 268.1135);  /* #3b5cf6 */
+  --sheerly-primary-foreground: oklch(1 0 89.88);  /* #ffffff */
+  --sheerly-secondary: oklch(0.2603 0 89.88);  /* #242424 */
+  --sheerly-secondary-foreground: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-muted: oklch(0.2264 0 89.88);  /* #1c1c1c */
+  --sheerly-muted-foreground: oklch(0.7058 0 89.88);  /* #a0a0a0 */
+  --sheerly-accent: oklch(0.3012 0 89.88);  /* #2e2e2e */
+  --sheerly-accent-foreground: oklch(0.9851 0 89.88);  /* #fafafa */
+  --sheerly-destructive: oklch(0.705 0.1548 23.219);  /* #f17471 */
+  --sheerly-border: oklch(1 0 0 / 10%);  /* #ffffff1a */
+  --sheerly-input: oklch(1 0 0 / 10%);  /* #ffffff1a */
+  --sheerly-ring: oklch(0.5295 0.2474 263.3894);  /* #1456f7 */
+
+  /* Chart palette */
+  --sheerly-chart-1: oklch(0.8006 0.0998 267.7869);  /* #a2bcff */
+  --sheerly-chart-2: oklch(0.7899 0.1495 150.0689);  /* #6bd586 */
+  --sheerly-chart-3: oklch(0.6906 0.1704 45.788);  /* #ee7330 */
+  --sheerly-chart-4: oklch(0.7916 0.1243 350.1604);  /* #f799c6 */
+  --sheerly-chart-5: oklch(0.8049 0.0857 285.0545);  /* #b9b8f5 */
+
+  /* Sidebar */
+  --sheerly-sidebar: oklch(0.1344 0 89.88);
+  --sheerly-sidebar-foreground: oklch(0.9851 0 89.88);
+  --sheerly-sidebar-primary: oklch(0.5502 0.2319 268.1135);
+  --sheerly-sidebar-primary-foreground: oklch(1 0 89.88);
+  --sheerly-sidebar-accent: oklch(0.2603 0 89.88);
+  --sheerly-sidebar-accent-foreground: oklch(0.9851 0 89.88);
+  --sheerly-sidebar-border: oklch(1 0 0 / 10%);
+  --sheerly-sidebar-ring: oklch(0.5295 0.2474 263.3894);
+}
+
+/* Default controls match the 28px / 13px control scale. */
+.sheerly-button:is(:not([data-size]), [data-size="default"]):not([data-variant="link"]) {
+  min-height: calc(var(--sheerly-spacing) * 7);
+  padding-inline: calc(var(--sheerly-spacing) * 2.75);
+  font-size: 0.8125rem;
+}
+
+.sheerly-button[data-size="icon"] {
+  width: calc(var(--sheerly-spacing) * 7);
+  min-height: calc(var(--sheerly-spacing) * 7);
+  height: calc(var(--sheerly-spacing) * 7);
+}
+
+.sheerly-input:is(:not([data-size]), [data-size="default"]) {
+  height: calc(var(--sheerly-spacing) * 7);
+}
+
+.sheerly-input,
+.sheerly-textarea {
+  padding-inline: calc(var(--sheerly-spacing) * 2);
+  font-size: 0.8125rem;
+}
+
+.sheerly-select:is(:not([data-size]), [data-size="default"]) {
+  min-height: calc(var(--sheerly-spacing) * 7);
+}
+
+.sheerly-select {
+  padding-inline: calc(var(--sheerly-spacing) * 2.75);
+  font-size: 0.8125rem;
+}
+
+/* Primary actions use the app's contrast fill, elevation ring, and insets. */
+.sheerly-button:is(:not([data-variant]), [data-variant="primary"]) {
+  --mist-contrast-bg: #242424;
+  border-width: 0;
+  background-color: #1d1917;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, var(--mist-contrast-bg) 0%, var(--mist-contrast-bg) 100%);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 0.5px #3a3a3a,
+    0 1px 1.5px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.06);
+
+  &:hover {
+    --mist-contrast-bg: #2e2e2e;
+    color: #ffffff;
+  }
+}
+
+.dark .sheerly-button:is(:not([data-variant]), [data-variant="primary"]) {
+  --mist-contrast-bg: #f0f0f0;
+  border-width: 0;
+  background-color: #f0f0f0;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, var(--mist-contrast-bg) 0%, var(--mist-contrast-bg) 100%);
+  color: var(--sheerly-background);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.2),
+    0 1px 2px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    --mist-contrast-bg: #fafafa;
+    color: var(--sheerly-background);
+  }
+}
+
+.sheerly-button:is(:not([data-variant]), [data-variant="primary"])[data-size^="icon"] {
+  color: #808080;
+}
+
+.sheerly-button:is(:not([data-variant]), [data-variant="primary"])[data-size^="icon"] svg {
+  color: #ffffff;
+}
+
+.dark .sheerly-button:is(:not([data-variant]), [data-variant="primary"])[data-size^="icon"] svg {
+  color: var(--sheerly-background);
+}
+
+.sheerly-button:is(:not([data-variant]), [data-variant="primary"])[data-size="icon"] {
+  padding: calc(var(--sheerly-spacing) * 1.5);
+}
+
+.sheerly-button:is(:not([data-variant]), [data-variant="primary"]):focus-visible {
+  border-color: transparent;
+  box-shadow: var(--sheerly-focus-ring);
+}
+
+.sheerly-button[data-variant="outline"] {
+  background-color: var(--sheerly-card);
+  color: var(--sheerly-foreground);
+  border-color: transparent;
+  box-shadow: var(--mist-control-shadow);
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--sheerly-card), var(--sheerly-foreground) 3%);
+    color: var(--sheerly-foreground);
+    box-shadow: var(--mist-control-shadow-hover);
+  }
+
+  &:focus-visible {
+    border-color: transparent;
+    box-shadow: var(--sheerly-focus-ring);
+  }
+}
+
+.sheerly-input,
+.sheerly-textarea {
+  border-color: transparent;
+  background-color: var(--sheerly-card);
+  box-shadow: var(--mist-control-shadow);
+
+  &:focus-visible {
+    border-color: transparent;
+    box-shadow: var(--mist-control-shadow), var(--sheerly-focus-ring);
+  }
+}
+
+/* Search and select triggers use the app's filled muted surface. */
+.sheerly-input[type="search"],
+.sheerly-select {
+  border-color: transparent;
+  background-color: var(--sheerly-muted);
+  box-shadow: none;
+  background-image: none;
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--sheerly-muted), var(--sheerly-foreground) 3%);
+  }
+
+  &:focus-visible {
+    border-color: transparent;
+    background-color: var(--sheerly-muted);
+    box-shadow: var(--sheerly-focus-ring);
+  }
+}
+
+.sheerly-select:is(:focus-visible, :has(> button:focus-visible)) {
+  border-color: transparent;
+  background-color: var(--sheerly-muted);
+  box-shadow: var(--sheerly-focus-ring);
+}
+
+/* Input groups are one field: one hairline shadow and one focus ring. */
+.sheerly-input-group {
+  border-width: 0;
+  border-color: transparent;
+  background-color: var(--sheerly-card);
+  box-shadow: var(--mist-control-shadow);
+  font-size: 0.8125rem;
+
+  &:not([aria-invalid="true"]):not(:has([aria-invalid="true"])):focus-within {
+    border-color: transparent;
+    box-shadow: var(--mist-control-shadow), var(--sheerly-focus-ring);
+  }
+}
+
+/* Only the single-line groups get the compact height; block and textarea
+   groups keep the library's auto height so the ring wraps every row. */
+.sheerly-input-group:not(:has(> .sheerly-input-group-textarea)):not(:has(> [data-align="block-start"])):not(:has(> [data-align="block-end"])) {
+  height: calc(var(--sheerly-spacing) * 7);
+}
+
+.sheerly-input-group-input,
+.sheerly-input-group-textarea,
+.sheerly-input-group-text {
+  font-size: 0.8125rem;
+}
+
+.sheerly-input-group-input {
+  height: calc(var(--sheerly-spacing) * 7);
+}
+
+.sheerly-input-group .sheerly-input-group-button:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.sheerly-input-group .sheerly-select {
+  background-color: transparent;
+}
+
+/* Switches match the compact 24x16 track with the inset shadow */
+.sheerly-switch:is(:not([data-size]), [data-size="default"]) {
+  width: calc(var(--sheerly-spacing) * 6);
+  height: calc(var(--sheerly-spacing) * 4);
+  border-radius: 4px;
+
+  &::before {
+    width: calc(var(--sheerly-spacing) * 3);
+    height: calc(var(--sheerly-spacing) * 3);
+    border-radius: 2px;
+  }
+
+  &:is(:checked, [data-state="checked"])::before {
+    transform: translateX(calc(var(--sheerly-spacing) * 2)) translateY(-50%);
+  }
+}
+
+.sheerly-switch {
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(0, 0, 0, 0.08);
+
+  &::before {
+    background-color: var(--sheerly-card);
+    box-shadow: 0 0.5px 0.5px rgba(0, 0, 0, 0.4);
+  }
+
+  &:is(:checked, [data-state="checked"]) {
+    background-color: var(--sheerly-primary);
+
+    &::before {
+      background-color: oklch(0.9461 0 89.88);  /* #ededed */
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14), var(--sheerly-focus-ring);
+  }
+}
+
+.dark .sheerly-switch {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), inset 0 -0.5px 0 rgba(255, 255, 255, 0.1);
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), var(--sheerly-focus-ring);
+  }
+}
+
+/* Fused button groups own the single control ring; their segments stay bare. */
+.sheerly-button-group:not(:has(> .sheerly-button-group)) {
+  border-radius: var(--sheerly-radius-lg);
+  background-color: var(--sheerly-card);
+  box-shadow: var(--mist-control-shadow);
+
+  &:focus-within {
+    box-shadow: var(--mist-control-shadow), var(--sheerly-focus-ring);
+  }
+}
+
+.sheerly-button-group > :is(.sheerly-button, .sheerly-input, .sheerly-select) {
+  border-color: transparent;
+  box-shadow: none;
+
+  &:focus-visible {
+    box-shadow: none;
+  }
+}
+
+.sheerly-button-group > :is(.sheerly-input, .sheerly-select) {
+  background-color: transparent;
+}
+
+.sheerly-button-group > .sheerly-button:hover {
+  box-shadow: none;
+}
+
+.sheerly-button-group > :is(.sheerly-dropdown-menu, .sheerly-popover) > .sheerly-button {
+  border-color: transparent;
+  box-shadow: none;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: none;
+  }
+}
+
+.sheerly-button-group > .sheerly-button-group-text {
+  border-color: transparent;
+  box-shadow: none;
+  padding-inline: calc(var(--sheerly-spacing) * 2.75);
+  font-size: 0.8125rem;
+}
+
+/* Spaced nested groups keep their own full corners. */
+.sheerly-button-group:not([data-orientation="vertical"]) > .sheerly-button-group,
+.sheerly-button-group[data-orientation="vertical"] > .sheerly-button-group {
+  border-radius: var(--sheerly-radius-lg);
+}
+
+/* Checkboxes and radios share the switch's blue-on neutral treatment. */
+.sheerly-checkbox,
+.sheerly-radio {
+  border-color: transparent;
+  background-color: var(--sheerly-card);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1.5px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    border-color: transparent;
+  }
+
+  &:is(:checked, [data-state="checked"]) {
+    background-color: var(--sheerly-primary);
+
+    &:not([aria-invalid="true"]) {
+      border-color: transparent;
+    }
+  }
+
+  &:not([aria-invalid="true"]):focus-visible {
+    border-color: transparent;
+    box-shadow: var(--mist-control-shadow), var(--sheerly-focus-ring);
+  }
+}
+
+.dark .sheerly-checkbox,
+.dark .sheerly-radio {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Tabs — 28px segmented bar with 13px labels, active tab lifted on a hairline. */
+.sheerly-tabs-trigger {
+  font-size: 0.8125rem;
+}
+
+.sheerly-tabs-list {
+  --sheerly-scroll-button-size: calc(var(--sheerly-spacing) * 6);
+}
+
+.sheerly-tabs-list:not([data-variant="line"]) {
+  min-height: calc(var(--sheerly-spacing) * 7);
+  padding: 2px;
+
+  & .sheerly-tabs-trigger {
+    min-height: calc(var(--sheerly-spacing) * 6);
+    padding-inline: calc(var(--sheerly-spacing) * 2);
+    line-height: 1;
+  }
+}
+
+.sheerly-tabs-trigger:not([aria-invalid="true"]):focus-visible {
+  border-color: transparent;
+  box-shadow: var(--sheerly-focus-ring);
+}
+
+.sheerly-tabs-trigger:is([aria-selected="true"], [data-state="active"]) {
+  background-color: var(--sheerly-card);
+}
+
+.dark .sheerly-tabs-trigger:is([aria-selected="true"], [data-state="active"]) {
+  border-color: transparent;
+  background-color: var(--sheerly-card);
+  color: var(--sheerly-foreground);
+}
+
+/* Cards and table panels use the app's inset hairline panel edge. */
+.sheerly-card {
+  background-color: var(--sheerly-card);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  font-size: 0.8125rem;
+}
+
+.sheerly-table-container {
+  border-radius: var(--sheerly-radius-xl);
+  background-color: var(--sheerly-background);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  padding-inline: calc(var(--sheerly-spacing) * 2);
+}
+
+.dark .sheerly-card,
+.dark .sheerly-table-container {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+.dark .sheerly-table-container {
+  background-color: var(--sheerly-card);
+}
+
+/* Table — a compact list with hairline separators and muted headers. */
+.sheerly-table,
+.sheerly-table caption {
+  font-size: 0.8125rem;
+}
+
+.sheerly-table thead tr,
+.sheerly-table tbody tr,
+.sheerly-table tfoot {
+  border-bottom-width: 0.5px;
+}
+
+.sheerly-table tfoot {
+  border-top-width: 0.5px;
+}
+
+.sheerly-table th {
+  height: calc(var(--sheerly-spacing) * 9);
+  color: var(--sheerly-muted-foreground);
+}
+
+/* Accordion — flat rows with a soft hover instead of underlined summaries. */
+.sheerly-accordion:not(:last-of-type) {
+  border-bottom-width: 0.5px;
+}
+
+.sheerly-accordion summary {
+  padding-block: calc(var(--sheerly-spacing) * 2.5);
+  font-size: 0.8125rem;
+
+  &:hover {
+    text-decoration: none;
+    background-color: var(--sheerly-accent);
+  }
+
+  &:not([aria-invalid="true"]):focus-visible {
+    border-color: transparent;
+    box-shadow: var(--sheerly-focus-ring);
+  }
+}
+
+.sheerly-accordion .sheerly-accordion-content {
+  font-size: 0.8125rem;
+}
+
+.sheerly-accordion-group {
+  border-width: 0.5px;
+  border-radius: var(--sheerly-radius-xl);
+}
+
+/* Toggle buttons and toggle groups use the compact control scale. */
+.sheerly-toggle:is(:not([data-size]), [data-size="default"]) {
+  min-height: calc(var(--sheerly-spacing) * 7);
+  min-width: calc(var(--sheerly-spacing) * 7);
+  padding-inline: calc(var(--sheerly-spacing) * 2.75);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.sheerly-toggle-group-item {
+  min-height: calc(var(--sheerly-spacing) * 7);
+  min-width: calc(var(--sheerly-spacing) * 7);
+  padding-inline: calc(var(--sheerly-spacing) * 2.75);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.sheerly-toggle[data-variant="outline"] {
+  border-color: transparent;
+  background-color: var(--sheerly-card);
+  box-shadow: var(--mist-control-shadow);
+}
+
+.sheerly-toggle:is(:has(> input:checked), [aria-pressed="true"], [data-state="on"]),
+.sheerly-toggle-group-item:is(:has(> input:checked), [aria-pressed="true"], [data-state="on"]) {
+  background-color: var(--sheerly-sidebar-accent);
+}
+
+.sheerly-toggle:not([aria-invalid="true"]):is(:focus-visible, :has(> input:focus-visible)),
+.sheerly-toggle-group-item:not([aria-invalid="true"]):is(:focus-visible, :has(> input:focus-visible)) {
+  border-color: transparent;
+  box-shadow: var(--sheerly-focus-ring);
+}
+
+/* Slider thumbs use the accent edge and hairline shadow. */
+.sheerly-slider::-webkit-slider-thumb {
+  background-color: var(--sheerly-card);
+  border: 1px solid var(--sheerly-primary);
+  box-shadow: var(--mist-control-shadow);
+}
+
+.dark .sheerly-slider::-webkit-slider-thumb {
+  background-color: var(--sheerly-card);
+  border-color: var(--sheerly-primary);
+}
+
+.sheerly-slider:focus-visible::-webkit-slider-thumb {
+  border-color: transparent;
+  box-shadow: var(--mist-control-shadow), var(--sheerly-focus-ring);
+}
+
+/* Selected menu rows use the app's blue tint and text. */
+.sheerly-dropdown-menu-checkbox-item:has(> input:checked),
+.sheerly-dropdown-menu-radio-item:has(> input:checked),
+.sheerly-dropdown-menu-checkbox-item[aria-checked="true"],
+.sheerly-dropdown-menu-radio-item[aria-checked="true"],
+.sheerly-dropdown-menu-item[data-selected] {
+  background-color: color-mix(in oklab, var(--sheerly-primary) 10%, transparent);
+  color: var(--sheerly-primary);
+}
+
+.dark .sheerly-dropdown-menu-checkbox-item:has(> input:checked),
+.dark .sheerly-dropdown-menu-radio-item:has(> input:checked),
+.dark .sheerly-dropdown-menu-checkbox-item[aria-checked="true"],
+.dark .sheerly-dropdown-menu-radio-item[aria-checked="true"],
+.dark .sheerly-dropdown-menu-item[data-selected] {
+  background-color: color-mix(in oklab, var(--sheerly-chart-1) 14%, transparent);
+  color: var(--sheerly-chart-1);
+}
+
+.sheerly-select option:checked {
+  background-color: color-mix(in oklab, var(--sheerly-primary) 10%, transparent);
+  color: var(--sheerly-primary);
+}
+
+.dark .sheerly-select option:checked {
+  background-color: color-mix(in oklab, var(--sheerly-chart-1) 14%, transparent);
+  color: var(--sheerly-chart-1);
+}
+
+/* Tooltips sit on the white popover surface. */
+.sheerly-tooltip-content {
+  background-color: var(--sheerly-popover);
+  color: var(--sheerly-foreground);
+  border-radius: var(--sheerly-radius-lg);
+  box-shadow: var(--sheerly-shadow-md);
+  font-size: 0.8125rem;
+}
+
+.sheerly-tooltip-content .sheerly-kbd {
+  background-color: var(--sheerly-muted);
+  color: var(--sheerly-muted-foreground);
+}
+
+.dark .sheerly-tooltip-content .sheerly-kbd {
+  background-color: var(--sheerly-muted);
+  color: var(--sheerly-muted-foreground);
+}
+
+/* Menus, dialogs, and breadcrumbs follow the same 13px scale. */
+.sheerly-dropdown-menu-item,
+.sheerly-dropdown-menu-sub-trigger,
+.sheerly-breadcrumb,
+.sheerly-pagination {
+  font-size: 0.8125rem;
+}
+
+.sheerly-dialog,
+.sheerly-alert-dialog {
+  border-radius: var(--sheerly-radius-lg);
+  box-shadow: var(--sheerly-shadow-lg);
+}
+
+.sheerly-dialog-description,
+.sheerly-dialog-body,
+.sheerly-alert-dialog-description,
+.sheerly-alert-dialog-body {
+  font-size: 0.8125rem;
+}
+
+.sheerly-pagination-link:not([data-size]) {
+  min-height: calc(var(--sheerly-spacing) * 7);
+}

@@ -7,7 +7,7 @@ Sheerly is **CSS-only**: `--sheerly-*` tokens and `.sheerly-*` classes style nat
 ## Layout
 
 - `src/root.css`: tokens only; `:root` (`color-scheme: light dark`, honoring `meta[name="color-scheme"]`), `.dark` (`color-scheme: dark`). Names mirror shadcn (`--sheerly-*`); shadows match Tailwind's scale.
-- `src/root.{theme}.css`: token overrides imported **after** `index.css`.
+- `src/root.{theme}.css`: token and component overrides imported **after** `index.css`.
 - `src/{component}.css` + `.tsx`: colocated styles and wrapper exported via `src/index.css` and `src/index.ts`.
 - `src/types.d.ts`: shared React augmentations for modern HTML, reachable from the published type entry and free of Vite deps.
 - `show-case.html` / `style.html`: static component demos and live token reference.
