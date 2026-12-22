@@ -2,15 +2,14 @@ import 'react'
 import 'react/jsx-runtime'
 
 /**
- * Sheerly leans on modern HTML that React's types don't cover yet:
- * 
-//   - <selectedcontent> (customizable <select> API)
-//   - interestfor (invoker for tooltips/popovers)
-//   - popover="hint" (React types allow the popover attr but not "hint")
-//   - command/commandfor (Invoker Commands API) on buttons
-//   - <dialog closedby> (light-dismiss)
-//   - focusgroup (arrow-key roving focus)
-*/
+ * Modern HTML attributes that React's built-in JSX types do not declare yet:
+ *   - <selectedcontent> (customizable <select> API)
+ *   - interestfor (invoker for tooltips/popovers)
+ *   - command/commandfor (Invoker Commands API) on buttons
+ *   - focusgroup (arrow-key roving focus)
+ * React 19.3 already types `popover` (including "hint") and `<dialog closedby>`;
+ * the declarations below keep older React type versions covered too.
+ */
 export {}
 
 declare module 'react' {

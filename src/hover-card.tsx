@@ -12,6 +12,13 @@ export type HoverCardProps<T extends ElementType = 'span'> = PolymorphicProps<T>
  *   <a href="/user/ada" interestfor="hc">@ada</a>
  *   <HoverCardContent id="hc" popover="hint">Ada Lovelace — 1815</HoverCardContent>
  * </HoverCard>
+ *
+ * Place the card with --sheerly-position-area on the wrapper (any
+ * <position-area>, default block-end; flips block/inline when out of room):
+ *   style={{ '--sheerly-position-area': 'block-end span-inline-start' } as React.CSSProperties}
+ * Open/close delay uses --sheerly-interest-delay on the wrapper or trigger
+ * (default 0.2s):
+ *   style={{ '--sheerly-interest-delay': '0.1s 0.3s' } as React.CSSProperties}
  */
 export function HoverCard<T extends ElementType = 'span'>({
   as,
@@ -24,7 +31,12 @@ export function HoverCard<T extends ElementType = 'span'>({
 
 export type HoverCardContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-/** The floating card. Give it `popover="hint"` and an `id` matched by the trigger's `interestfor`. */
+/**
+ * The floating card. Give it `popover="hint"` and an `id` matched by the
+ * trigger's `interestfor`. Set the content margin with --sheerly-side-offset
+ * on the content (default calc(var(--sheerly-spacing) * 1.5)):
+ *   style={{ '--sheerly-side-offset': '0.25rem' } as React.CSSProperties}
+ */
 export function HoverCardContent<T extends ElementType = 'div'>({
   as,
   className,

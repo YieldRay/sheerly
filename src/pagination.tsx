@@ -67,6 +67,7 @@ export type PaginationLinkProps<T extends ElementType = 'a'> = PolymorphicProps<
     /** Marks the current page (renders like the outline button). */
     isActive?: boolean
     'data-role'?: 'previous' | 'next'
+    'data-size'?: 'sm' | 'lg'
   }
 >
 

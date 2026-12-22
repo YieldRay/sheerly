@@ -1,9 +1,19 @@
-/* Typography — a prose wrapper that styles all its children.
+/*
+ * Typography — a prose wrapper that styles all its children.
+ *
+ * Usage:
+ *   <div class="sheerly-typography">
+ *     <h1>Title</h1>
+ *     <p>Paragraph with <a href="#">a link</a> and <code>inline code</code>.</p>
+ *     <blockquote>Quote</blockquote>
+ *     <ul><li>Item</li></ul>
+ *   </div>
  *
  * Unlike shadcn (which ships per-element utility classes), Sheerly applies one
  * `.sheerly-typography` class to a container and styles every descendant
  * element (h1–h4, p, a, blockquote, ul/ol, li, code, table, small, etc.).
- * Follows the shadcn Nova typography scale. */
+ * Follows the shadcn Nova typography scale.
+ */
 .sheerly-typography {
   box-sizing: border-box;
   margin: 0;

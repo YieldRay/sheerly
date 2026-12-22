@@ -1,5 +1,20 @@
-/* Avatar — circular image over an initials fallback. Hide or omit an unavailable
-   image to reveal the fallback; CSS cannot detect a failed image request. */
+/*
+ * Avatar — circular image over an initials fallback.
+ *
+ * Usage:
+ *   <div class="sheerly-avatar" data-size="default">
+ *     <img src="/avatar.png" alt="Ada Lovelace" />
+ *     <span class="sheerly-avatar-fallback">AL</span>
+ *     <span class="sheerly-avatar-badge"></span>
+ *   </div>
+ *   <div class="sheerly-avatar-group">
+ *     <div class="sheerly-avatar"><span class="sheerly-avatar-fallback">AL</span></div>
+ *     <span class="sheerly-avatar-group-count">+3</span>
+ *   </div>
+ *
+ * Sizes: default, sm, lg, xl. Hide or omit an unavailable image to reveal the
+ * fallback; CSS cannot detect a failed image request.
+ */
 .sheerly-avatar,
 .sheerly-avatar-fallback,
 .sheerly-avatar-group,

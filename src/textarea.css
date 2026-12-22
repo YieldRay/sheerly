@@ -1,4 +1,10 @@
-/* Textarea — <textarea> that auto-grows via field-sizing: content */
+/*
+ * Textarea — <textarea> that auto-grows via field-sizing: content.
+ *
+ * Usage:
+ *   <textarea class="sheerly-textarea" placeholder="Write a message..."></textarea>
+ *   <textarea class="sheerly-textarea" aria-invalid="true" disabled></textarea>
+ */
 .sheerly-textarea {
   box-sizing: border-box;
   display: block;

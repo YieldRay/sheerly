@@ -1,5 +1,5 @@
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '../../src/index'
-import { type Component } from '../registry.tsx'
+import { type Component } from '../../src/utils/docs-kit.ts'
 
 export function NavList({
   components,

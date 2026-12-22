@@ -1,5 +1,19 @@
-/* Button — button or a; defaults to primary variant, default size (32px).
-   Use type="button" for non-submit buttons and href on links. */
+/*
+ * Button — button or a; defaults to primary variant, default size (32px).
+ *
+ * Usage:
+ *   <button class="sheerly-button" type="button" data-variant="primary" data-size="default">Save</button>
+ *   <a class="sheerly-button" data-variant="outline" href="/docs">Docs</a>
+ *   <button class="sheerly-button" data-size="icon" aria-label="Open">
+ *     <svg data-icon="inline-start" aria-hidden="true">…</svg>
+ *   </button>
+ *
+ * Use type="button" for non-submit buttons and href on links. Variants:
+ * default/primary, secondary, tertiary, ghost, muted, destructive/error,
+ * outline, link. Sizes: xs, sm, default, lg, icon, icon-xs, icon-sm, icon-lg.
+ * data-rounded="full" gives a pill shape; aria-expanded and aria-invalid style
+ * pressed and invalid states.
+ */
 .sheerly-button {
   box-sizing: border-box;
   margin: 0;

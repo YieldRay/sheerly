@@ -1,4 +1,10 @@
-/* Slider — native <input type="range"> (WebKit pseudo-elements only) */
+/*
+ * Slider — native <input type="range"> (WebKit pseudo-elements only).
+ *
+ * Usage:
+ *   <input class="sheerly-slider" type="range" min="0" max="100" value="50" />
+ *   <input class="sheerly-slider" type="range" data-orientation="vertical" />
+ */
 .sheerly-slider {
   -webkit-appearance: none;
   appearance: none;

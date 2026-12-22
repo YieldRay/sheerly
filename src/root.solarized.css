@@ -1,7 +1,7 @@
 /* Solarized theme — Ethan Schoonover's palette (sepia light, deep-teal dark, blue accent).
    Theme override: import AFTER the base library so these tokens win.
-     @import "sheerly/index.css";
-     @import "sheerly/root.solarized.css"; */
+     @import "sheerly/lib/index.css";
+     @import "sheerly/lib/root.solarized.css"; */
 
 /* Palette (hex → oklch):
    base03 #002b36 · base02 #073642 · base01 #586e75 · base00 #657b83

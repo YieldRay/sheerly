@@ -1,4 +1,11 @@
-/* Separator — thin dividing line; div or hr. */
+/*
+ * Separator — thin dividing line; div or hr.
+ *
+ * Usage:
+ *   <div class="sheerly-separator" role="separator"></div>
+ *   <hr class="sheerly-separator" />
+ *   <div class="sheerly-separator" data-orientation="vertical" role="separator"></div>
+ */
 .sheerly-separator {
   box-sizing: border-box;
   margin: 0;

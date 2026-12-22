@@ -10,8 +10,12 @@ export type PopoverProps<T extends ElementType = 'span'> = PolymorphicProps<T>
  * @example
  * <Popover>
  *   <Button commandfor="p" command="toggle-popover">Open</Button>
- *   <PopoverContent id="p" popover>Place content here.</PopoverContent>
+ *   <PopoverContent id="p" popover="">Place content here.</PopoverContent>
  * </Popover>
+ *
+ * Place the panel with --sheerly-position-area on the wrapper (any
+ * <position-area>, default block-end; flips block/inline when out of room):
+ *   style={{ '--sheerly-position-area': 'block-end span-inline-start' } as React.CSSProperties}
  */
 export function Popover<T extends ElementType = 'span'>({
   as,
@@ -24,7 +28,12 @@ export function Popover<T extends ElementType = 'span'>({
 
 export type PopoverContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
-/** The floating panel. Give it `popover` and an `id` matched by the trigger's `commandfor`. */
+/**
+ * The floating panel. Give it `popover` and an `id` matched by the trigger's
+ * `commandfor`. Set the content margin with --sheerly-side-offset on the
+ * content (default calc(var(--sheerly-spacing) * 1.5)):
+ *   style={{ '--sheerly-side-offset': '0.25rem' } as React.CSSProperties}
+ */
 export function PopoverContent<T extends ElementType = 'div'>({
   as,
   className,

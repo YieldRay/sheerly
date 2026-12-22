@@ -1,4 +1,14 @@
-/* Badge — pill-shaped span label; a/button for an interactive badge. */
+/*
+ * Badge — pill-shaped span label; a/button for an interactive badge.
+ *
+ * Usage:
+ *   <span class="sheerly-badge">Badge</span>
+ *   <span class="sheerly-badge" data-variant="success">Active</span>
+ *   <a class="sheerly-badge" data-variant="outline" href="/tags">Tag</a>
+ *
+ * Variants: default, secondary, destructive, outline, ghost, link, success,
+ * warning, error, blue.
+ */
 .sheerly-badge {
   box-sizing: border-box;
   margin: 0;

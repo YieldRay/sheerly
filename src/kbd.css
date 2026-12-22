@@ -1,4 +1,13 @@
-/* Kbd — <kbd> key hint */
+/*
+ * Kbd — <kbd> key hint.
+ *
+ * Usage:
+ *   <kbd class="sheerly-kbd">⌘K</kbd>
+ *   <span class="sheerly-kbd-group">
+ *     <kbd class="sheerly-kbd">⌘</kbd>
+ *     <kbd class="sheerly-kbd">K</kbd>
+ *   </span>
+ */
 .sheerly-kbd-group {
   box-sizing: border-box;
   margin: 0;

@@ -1,5 +1,6 @@
 import { Button } from '../../src/index'
-import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from './icons.tsx'
+import { ChevronRightIcon } from '../../src/utils/docs-icons.tsx'
+import { ChevronLeftIcon, MenuIcon } from './icons.tsx'
 import { OptionsMenu, type OptionsMenuProps } from './OptionsMenu.tsx'
 
 export function Topbar({

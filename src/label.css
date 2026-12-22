@@ -1,4 +1,10 @@
-/* Label — <label>; data-disabled="true" mutes it */
+/*
+ * Label — <label>; data-disabled="true" mutes it.
+ *
+ * Usage:
+ *   <label class="sheerly-label" for="email">Email</label>
+ *   <label class="sheerly-label" data-disabled="true">Disabled</label>
+ */
 .sheerly-label {
   display: flex;
   align-items: center;

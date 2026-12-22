@@ -1,4 +1,12 @@
-/* Checkbox — <input type="checkbox">; supports :checked and [data-state="checked"] */
+/*
+ * Checkbox — <input type="checkbox">; supports :checked and [data-state="checked"].
+ *
+ * Usage:
+ *   <label>
+ *     <input class="sheerly-checkbox" type="checkbox" checked />
+ *     Accept terms
+ *   </label>
+ */
 .sheerly-checkbox {
   margin: 0;
   width: calc(var(--sheerly-spacing) * 4);

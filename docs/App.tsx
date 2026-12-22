@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { parseAsString, parseAsStringLiteral, useQueryState, useQueryStates } from 'nuqs'
-import * as registry from './registry.tsx'
-import { type Component, type State, type StateProxy } from './registry.tsx'
+import { components } from './component-docs.ts'
+import { type Component, type State, type StateProxy } from '../src/utils/docs-kit.ts'
 import { useSnippet } from './lib/snippet.ts'
 import { type SnippetLang } from './components/CodePanel.tsx'
 import { Sidebar } from './components/Sidebar.tsx'
@@ -16,11 +16,6 @@ import {
   applyTheme,
   resolveThemeName,
 } from './theme.ts'
-
-const components: Component[] = Object.values(registry).filter(
-  (v): v is Component =>
-    typeof v === 'object' && v !== null && 'slug' in v && 'name' in v && 'render' in v,
-)
 
 const SLUGS = components.map((c) => c.slug)
 const CONTROL_PARSERS = Object.fromEntries(components.flatMap((c) => c.controls.map(({ key }) => [key, parseAsString])))

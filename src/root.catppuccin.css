@@ -1,7 +1,7 @@
 /* Catppuccin theme — Latte light, Mocha dark, mauve accent.
    Theme override: import AFTER the base library so these tokens win.
-     @import "sheerly/index.css";
-     @import "sheerly/root.catppuccin.css"; */
+     @import "sheerly/lib/index.css";
+     @import "sheerly/lib/root.catppuccin.css"; */
 
 /* Palette (hex):
    light: #eff1f5 #4c4f69 #8839ef #ccd0da #6c6f85 #d20f39

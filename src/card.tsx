@@ -30,7 +30,10 @@ export function Card<T extends ElementType = 'div'>({
   return <Tag className={cn('sheerly-card', className)} {...props} />
 }
 
-export type CardHeaderProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+export type CardHeaderProps<T extends ElementType = 'div'> = PolymorphicProps<
+  T,
+  { 'data-border'?: boolean }
+>
 
 export function CardHeader<T extends ElementType = 'div'>({
   as,

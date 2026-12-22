@@ -1,7 +1,7 @@
 /* Nord theme — Snow Storm light, Polar Night dark, frost-blue accent.
    Theme override: import AFTER the base library so these tokens win.
-     @import "sheerly/index.css";
-     @import "sheerly/root.nord.css"; */
+     @import "sheerly/lib/index.css";
+     @import "sheerly/lib/root.nord.css"; */
 
 /* Palette (hex):
    light: #eceff4 #2e3440 #5e81ac #e5e9f0 #4c566a #bf616a #d8dee9 #81a1c1

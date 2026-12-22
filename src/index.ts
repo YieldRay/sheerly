@@ -1,6 +1,6 @@
 // Sheerly React — optional, hookless typed wrappers around the CSS components.
 // The core library is CSS-only; import this entry only if you want typed JSX.
-// You still need to import the stylesheet: `import 'sheerly/index.css'`.
+// You still need to import the stylesheet: `import 'sheerly/lib/index.css'`.
 
 export type {} from './types'
 

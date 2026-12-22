@@ -1,6 +1,17 @@
-/* Button Group — <div role="group"> fusing related controls into one bar.
-   Children collapse shared borders/radii; nested groups get spacing instead.
-   data-orientation="vertical" stacks children top to bottom. */
+/*
+ * Button Group — <div role="group"> fusing related controls into one bar.
+ *
+ * Usage:
+ *   <div class="sheerly-button-group" role="group" aria-label="Actions">
+ *     <button class="sheerly-button" data-variant="outline">Copy</button>
+ *     <div class="sheerly-button-group-separator" role="separator"></div>
+ *     <button class="sheerly-button" data-variant="outline">Paste</button>
+ *     <span class="sheerly-button-group-text">Actions</span>
+ *   </div>
+ *
+ * Children collapse shared borders/radii; nested groups get spacing instead.
+ * data-orientation="vertical" stacks children top to bottom.
+ */
 .sheerly-button-group,
 .sheerly-button-group-text,
 .sheerly-button-group-separator {
@@ -85,10 +96,24 @@
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
     }
+
+    /* Stretch square icon buttons to the stack width */
+    & > .sheerly-button[data-size^="icon"] {
+      width: auto;
+    }
+
+    & > .sheerly-button-group-text {
+      min-height: calc(var(--sheerly-spacing) * 8);
+    }
+
+    /* A column has no free inline space; keep the input at its own height */
+    & > .sheerly-input {
+      flex: 0 0 auto;
+    }
   }
 
-  /* Text inputs fill the group's free space */
-  & > .sheerly-input {
+  /* Text inputs fill the group's free inline space */
+  &:not([data-orientation="vertical"]) > .sheerly-input {
     flex: 1;
   }
 }

@@ -21,6 +21,7 @@ export default defineConfig({
     react(),
     dts({
       include: ["src"],
+      exclude: ["src/**/*.docs.tsx", "src/utils/docs-kit.ts", "src/utils/docs-icons.tsx", "src/utils/position-area.ts"],
       copyDtsFiles: true,
       clearPureImport: false,
       tsconfigPath: resolve(import.meta.dirname, "tsconfig.app.json"),

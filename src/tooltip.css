@@ -7,7 +7,7 @@
  *     <span class="sheerly-tooltip-content" id="my-tip" popover="hint">Tooltip text</span>
  *   </span>
  *
- * Position via --sheerly-position-area: block-start | block-end | inline-start | inline-end
+ * Position via --sheerly-position-area: any <position-area> (default block-start)
  */
 
 .sheerly-tooltip,

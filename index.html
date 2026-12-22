@@ -156,12 +156,9 @@
     </main>
   </body>
   <script type="module">
-    import * as registry from "./docs/registry.tsx";
+    import { components } from "./docs/component-docs.ts";
     import { initThemeControls } from "./docs/theme.ts";
     initThemeControls();
-    const components = Object.values(registry).filter(
-      (v) => typeof v === "object" && v !== null && "slug" in v && "name" in v && "render" in v,
-    );
     const componentsList = document.getElementById("components-list");
     components.forEach((component) => {
       const li = document.createElement("li");

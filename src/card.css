@@ -1,5 +1,21 @@
-/* Card — content container; div/article, or a/button for an interactive surface.
-   Interactive cards must not contain other interactive elements. */
+/*
+ * Card — content container; div/article, or a/button for an interactive surface.
+ *
+ * Usage:
+ *   <div class="sheerly-card" data-size="default">
+ *     <div class="sheerly-card-header" data-border>
+ *       <h3 class="sheerly-card-title">Title</h3>
+ *       <p class="sheerly-card-description">Description.</p>
+ *       <div class="sheerly-card-action">…</div>
+ *     </div>
+ *     <div class="sheerly-card-content">…</div>
+ *     <div class="sheerly-card-footer" data-direction="column">…</div>
+ *   </div>
+ *
+ * data-size="sm" tightens spacing; data-border on the header adds a divider;
+ * data-direction="column" stacks footer children at full width. Interactive
+ * cards must not contain other interactive elements.
+ */
 .sheerly-card,
 .sheerly-card-header,
 .sheerly-card-title,
@@ -88,7 +104,7 @@
   }
 
   /* Bordered header: divider + matching padding */
-  &[data-border] {
+  &[data-border]:not([data-border="false"]) {
     border-bottom: 1px solid var(--sheerly-border);
     padding-bottom: var(--sheerly-card-spacing);
   }

@@ -1,4 +1,13 @@
-/* Input — <input> text field */
+/*
+ * Input — <input> text field.
+ *
+ * Usage:
+ *   <input class="sheerly-input" type="email" placeholder="you@example.com" />
+ *   <input class="sheerly-input" type="text" data-size="sm" aria-invalid="true" />
+ *
+ * Sizes: sm, lg (unset is the 32px default); states: aria-invalid="true",
+ * disabled.
+ */
 .sheerly-input {
   width: 100%;
   min-width: 0;

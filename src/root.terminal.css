@@ -1,8 +1,8 @@
 /* Terminal theme — IBM Plex Mono everywhere, square corners, inverse-video
    primary, ANSI chart colors, and bracketed text controls (`[x]`, `(*)`, `[ on ]`).
    Theme override: import AFTER the base library so these tokens win.
-     @import "sheerly/index.css";
-     @import "sheerly/root.terminal.css"; */
+     @import "sheerly/lib/index.css";
+     @import "sheerly/lib/root.terminal.css"; */
 
 /* @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"); */
 

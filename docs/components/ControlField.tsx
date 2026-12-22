@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { Field, FieldLabel, Input, Select, Switch } from '../../src/index'
-import { type Control } from '../registry.tsx'
+import { type Control } from '../../src/utils/docs-kit.ts'
 
 export function ControlField({ control, value, present, onChange }: {
   control: Control

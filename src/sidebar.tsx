@@ -7,6 +7,8 @@ import type {
 import { cn } from './utils/cn'
 import type { PolymorphicProps } from './utils/polymorphic'
 
+export type SidebarWrapperProps<T extends ElementType = 'div'> = PolymorphicProps<T>
+
 /**
  * The flex shell: collapse toggle input + Sidebar + SidebarInset.
  *
@@ -16,9 +18,11 @@ import type { PolymorphicProps } from './utils/polymorphic'
  *   <Sidebar>…</Sidebar>
  *   <SidebarInset><SidebarTrigger htmlFor="sb" />…</SidebarInset>
  * </SidebarWrapper>
+ *
+ * Collapsed rail tooltips open inline-end; set --sheerly-side-offset on the
+ * wrapper to change their gap (default calc(var(--sheerly-spacing) * 1.5)):
+ *   style={{ '--sheerly-side-offset': '0.25rem' } as React.CSSProperties}
  */
-export type SidebarWrapperProps<T extends ElementType = 'div'> = PolymorphicProps<T>
-
 export function SidebarWrapper<T extends ElementType = 'div'>({
   as,
   className,
@@ -64,9 +68,9 @@ export function Sidebar<T extends ElementType = 'aside'>({
   return <Tag className={cn('sheerly-sidebar', className)} {...props} />
 }
 
-/** The main content area next to the panel. */
 export type SidebarInsetProps<T extends ElementType = 'main'> = PolymorphicProps<T>
 
+/** The main content area next to the panel. */
 export function SidebarInset<T extends ElementType = 'main'>({
   as,
   className,
@@ -76,13 +80,13 @@ export function SidebarInset<T extends ElementType = 'main'>({
   return <Tag className={cn('sheerly-sidebar-inset', className)} {...props} />
 }
 
+export interface SidebarTriggerProps extends LabelHTMLAttributes<HTMLLabelElement> {}
+
 /**
  * Collapse toggle. Renders a real <label> — required, since label activation
  * is what toggles the hidden SidebarToggleState checkbox without JS. Empty
  * renders the embedded panel-left glyph.
  */
-export interface SidebarTriggerProps extends LabelHTMLAttributes<HTMLLabelElement> {}
-
 export function SidebarTrigger({ className, ...props }: SidebarTriggerProps) {
   return <label className={cn('sheerly-sidebar-trigger', className)} {...props} />
 }
@@ -98,9 +102,9 @@ export function SidebarHeader<T extends ElementType = 'div'>({
   return <Tag className={cn('sheerly-sidebar-header', className)} {...props} />
 }
 
-/** The scrollable region between header and footer; holds the groups. */
 export type SidebarContentProps<T extends ElementType = 'div'> = PolymorphicProps<T>
 
+/** The scrollable region between header and footer; holds the groups. */
 export function SidebarContent<T extends ElementType = 'div'>({
   as,
   className,
@@ -160,9 +164,9 @@ export function SidebarGroupLabel<T extends ElementType = 'p'>({
   return <Tag className={cn('sheerly-sidebar-group-label', className)} {...props} />
 }
 
-/** Corner action on a group (e.g. "add"). Empty renders an embedded plus. */
 export interface SidebarGroupActionProps extends ButtonHTMLAttributes<HTMLButtonElement> {}
 
+/** Corner action on a group (e.g. "add"). Empty renders an embedded plus. */
 export function SidebarGroupAction({
   className,
   type = 'button',
@@ -206,6 +210,15 @@ export function SidebarMenuItem<T extends ElementType = 'li'>({
   return <Tag className={cn('sheerly-sidebar-menu-item', className)} {...props} />
 }
 
+export type SidebarMenuButtonProps<T extends ElementType = 'a'> = PolymorphicProps<
+  T,
+  {
+    'data-size'?: 'sm' | 'lg'
+    'data-variant'?: 'outline'
+    'data-active'?: boolean
+  }
+>
+
 /**
  * A menu row. Polymorphic, defaulting to `a` (it is usually a link; pass
  * `as="button"` for actions). Mark the current page with
@@ -216,15 +229,6 @@ export function SidebarMenuItem<T extends ElementType = 'li'>({
  *   <PlayIcon /><span>Playground</span>
  * </SidebarMenuButton>
  */
-export type SidebarMenuButtonProps<T extends ElementType = 'a'> = PolymorphicProps<
-  T,
-  {
-    'data-size'?: 'sm' | 'lg'
-    'data-variant'?: 'outline'
-    'data-active'?: boolean
-  }
->
-
 export function SidebarMenuButton<T extends ElementType = 'a'>({
   as,
   className,
@@ -234,15 +238,15 @@ export function SidebarMenuButton<T extends ElementType = 'a'>({
   return <Tag className={cn('sheerly-sidebar-menu-button', className)} {...props} />
 }
 
+export interface SidebarMenuActionProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  'data-show-on-hover'?: boolean
+}
+
 /**
  * Per-row action pinned to the trailing edge of the menu item (often a
  * dropdown invoker). Renders a real <button>. Empty renders an embedded
  * ellipsis; `data-show-on-hover` reveals it on row hover/focus only.
  */
-export interface SidebarMenuActionProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  'data-show-on-hover'?: boolean
-}
-
 export function SidebarMenuAction({
   className,
   type = 'button',
@@ -253,9 +257,9 @@ export function SidebarMenuAction({
   )
 }
 
-/** A count/label chip pinned to the trailing edge of the menu item. */
 export type SidebarMenuBadgeProps<T extends ElementType = 'span'> = PolymorphicProps<T>
 
+/** A count/label chip pinned to the trailing edge of the menu item. */
 export function SidebarMenuBadge<T extends ElementType = 'span'>({
   as,
   className,

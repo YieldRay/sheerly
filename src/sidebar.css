@@ -371,7 +371,7 @@
 
   /* Active page (native aria-current; data-active as the alias) */
   &[aria-current="page"],
-  &[data-active] {
+  &[data-active]:not([data-active="false"]) {
     background-color: var(--sheerly-sidebar-accent);
     color: var(--sheerly-sidebar-accent-foreground);
     font-weight: 500;
@@ -471,7 +471,7 @@
 /* The badge sits on the accent surface when its row is hovered or active */
 .sheerly-sidebar-menu-button:hover ~ .sheerly-sidebar-menu-badge,
 .sheerly-sidebar-menu-button[aria-current="page"] ~ .sheerly-sidebar-menu-badge,
-.sheerly-sidebar-menu-button[data-active] ~ .sheerly-sidebar-menu-badge {
+.sheerly-sidebar-menu-button[data-active]:not([data-active="false"]) ~ .sheerly-sidebar-menu-badge {
   color: var(--sheerly-sidebar-accent-foreground);
 }
 
@@ -525,18 +525,18 @@
   }
 
   /* Reveal on row hover/focus only */
-  &[data-show-on-hover] {
+  &[data-show-on-hover]:not([data-show-on-hover="false"]) {
     opacity: 0;
   }
 
-  &[data-show-on-hover]:focus-visible,
-  &[data-show-on-hover][aria-expanded="true"] {
+  &[data-show-on-hover]:not([data-show-on-hover="false"]):focus-visible,
+  &[data-show-on-hover]:not([data-show-on-hover="false"])[aria-expanded="true"] {
     opacity: 1;
   }
 }
 
-.sheerly-sidebar-menu-item:hover > .sheerly-sidebar-menu-action[data-show-on-hover],
-.sheerly-sidebar-menu-item:focus-within > .sheerly-sidebar-menu-action[data-show-on-hover] {
+.sheerly-sidebar-menu-item:hover > .sheerly-sidebar-menu-action[data-show-on-hover]:not([data-show-on-hover="false"]),
+.sheerly-sidebar-menu-item:focus-within > .sheerly-sidebar-menu-action[data-show-on-hover]:not([data-show-on-hover="false"]) {
   opacity: 1;
 }
 
@@ -588,7 +588,7 @@
   }
 
   &[aria-current="page"],
-  &[data-active] {
+  &[data-active]:not([data-active="false"]) {
     background-color: var(--sheerly-sidebar-accent);
     color: var(--sheerly-sidebar-accent-foreground);
   }

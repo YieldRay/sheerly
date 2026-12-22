@@ -1,4 +1,10 @@
-/* Switch — <input type="checkbox" role="switch"> */
+/*
+ * Switch — <input type="checkbox" role="switch">.
+ *
+ * Usage:
+ *   <input class="sheerly-switch" type="checkbox" role="switch" id="notifications" />
+ *   <input class="sheerly-switch" type="checkbox" role="switch" data-size="sm" checked />
+ */
 .sheerly-switch {
   margin: 0;
   display: inline-flex;

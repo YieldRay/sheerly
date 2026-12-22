@@ -1,5 +1,5 @@
 import { Sidebar as SheerlySidebar, SidebarContent, SidebarFooter, SidebarHeader } from '../../src/index'
-import { type Component } from '../registry.tsx'
+import { type Component } from '../../src/utils/docs-kit.ts'
 import { Logo } from './icons.tsx'
 import { NavList } from './NavList.tsx'
 

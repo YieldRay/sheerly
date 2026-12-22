@@ -10,15 +10,20 @@
  *   <div class="sheerly-scrollbar" data-orientation="vertical" style="max-height: 200px">…</div>
  *   <div class="sheerly-scrollbar" data-orientation="horizontal">…</div>
  *
- * Latest Chrome only — uses standard `scrollbar-width`/`scrollbar-color` plus
- * `::-webkit-scrollbar-*` for the fuller styled look.
+ * Latest Chrome only — styles the scrollbar through `::-webkit-scrollbar-*`.
  */
 .sheerly-scrollbar {
   box-sizing: border-box;
-  /* Standard properties (thin thumb tinted from the foreground). */
+  /* Standard thin scrollbar fallback for browsers without ::-webkit-scrollbar. */
   scrollbar-width: thin;
   scrollbar-color: oklch(from var(--sheerly-foreground) l c h / 20%) transparent;
   scrollbar-gutter: stable;
+
+  /* Chrome ignores ::-webkit-scrollbar once a standard property is set or inherited. */
+  @supports selector(::-webkit-scrollbar) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
 
   /* WebKit/Blink styled scrollbar. */
   &::-webkit-scrollbar {

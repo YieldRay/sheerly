@@ -47,17 +47,15 @@ export function OptionsMenu({
   onToggleSheerlyOnly,
 }: OptionsMenuProps) {
   return (
-    <DropdownMenu className={className}>
+    <DropdownMenu
+      className={className}
+      style={{ '--sheerly-position-area': 'block-end span-inline-start' } as CSSProperties}
+    >
       <Button type="button" data-variant="ghost" data-size="icon-sm" commandfor="docs-options" command="toggle-popover" aria-haspopup="menu" aria-label="Options">
         <SettingsIcon />
       </Button>
       {/* Align the content's inline-end edge with the trigger. */}
-      <DropdownMenuContent
-        id="docs-options"
-        popover=""
-        role="menu"
-        style={{ '--sheerly-position-area': 'block-end span-inline-start' } as CSSProperties}
-      >
+      <DropdownMenuContent id="docs-options" popover="" role="menu">
         <DropdownMenuGroup role="group">
           <DropdownMenuCheckboxItem>
             <input type="checkbox" checked={dark} onChange={(e) => onToggleDark(e.target.checked)} />

@@ -1,7 +1,7 @@
 /* Mist theme — soft neutral canvas, hairline control shadows, blue accent.
    Theme override: import AFTER the base library so these tokens win.
-     @import "sheerly/index.css";
-     @import "sheerly/root.mist.css"; */
+     @import "sheerly/lib/index.css";
+     @import "sheerly/lib/root.mist.css"; */
 
 /* @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"); */
 
@@ -616,7 +616,7 @@
 .sheerly-dropdown-menu-radio-item:has(> input:checked),
 .sheerly-dropdown-menu-checkbox-item[aria-checked="true"],
 .sheerly-dropdown-menu-radio-item[aria-checked="true"],
-.sheerly-dropdown-menu-item[data-selected] {
+.sheerly-dropdown-menu-item[data-selected]:not([data-selected="false"]) {
   background-color: color-mix(in oklab, var(--sheerly-primary) 10%, transparent);
   color: var(--sheerly-primary);
 }
@@ -625,7 +625,7 @@
 .dark .sheerly-dropdown-menu-radio-item:has(> input:checked),
 .dark .sheerly-dropdown-menu-checkbox-item[aria-checked="true"],
 .dark .sheerly-dropdown-menu-radio-item[aria-checked="true"],
-.dark .sheerly-dropdown-menu-item[data-selected] {
+.dark .sheerly-dropdown-menu-item[data-selected]:not([data-selected="false"]) {
   background-color: color-mix(in oklab, var(--sheerly-chart-1) 14%, transparent);
   color: var(--sheerly-chart-1);
 }

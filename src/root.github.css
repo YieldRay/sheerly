@@ -1,7 +1,7 @@
 /* GitHub theme — GitHub light / dark, Primer canvas with green primary actions.
    Theme override: import AFTER the base library so these tokens win.
-     @import "sheerly/index.css";
-     @import "sheerly/root.github.css"; */
+     @import "sheerly/lib/index.css";
+     @import "sheerly/lib/root.github.css"; */
 
 /* Palette (hex, Primer):
    light: #ffffff #1f2328 #1f883d #f6f8fa #59636e #d1242f #d1d9e0 #0969da

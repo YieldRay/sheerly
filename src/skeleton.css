@@ -1,4 +1,13 @@
-/* Skeleton — pulsing loading placeholder */
+/*
+ * Skeleton — pulsing loading placeholder.
+ *
+ * Usage:
+ *   <div class="sheerly-skeleton" style="width: 12rem; height: 1rem"></div>
+ *   <div class="sheerly-skeleton" aria-hidden="true"></div>
+ *
+ * Size it with inline styles or utilities; the component supplies radius,
+ * surface color, and the reduced-motion-aware pulse.
+ */
 .sheerly-skeleton {
   box-sizing: border-box;
   margin: 0;

@@ -1,6 +1,16 @@
-/* Accordion — native <details>; shared name attribute makes items exclusive.
-   Content/group tags may vary; details and summary remain native.
-   Set inert on a summary to disable activation; aria-disabled only styles it. */
+/*
+ * Accordion — native <details>; shared name attribute makes items exclusive.
+ *
+ * Usage:
+ *   <details class="sheerly-accordion" name="faq" open>
+ *     <summary>Question</summary>
+ *     <div class="sheerly-accordion-content">Answer</div>
+ *   </details>
+ *   <div class="sheerly-accordion-group">…</div>
+ *
+ * Content/group tags may vary; details and summary remain native.
+ * Set inert on a summary to disable activation; aria-disabled only styles it.
+ */
 .sheerly-accordion,
 .sheerly-accordion-content,
 .sheerly-accordion-group {

@@ -3,6 +3,7 @@ import { cn } from './utils/cn'
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   'data-size'?: 'sm' | 'default' | 'lg'
+  'data-placeholder'?: boolean
 }
 
 /**

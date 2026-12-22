@@ -1,4 +1,22 @@
-/* Wrapper enabling horizontal scroll on overflow */
+/*
+ * Table — semantic <table> styled through element selectors, wrapped in a
+ * horizontally scrollable container.
+ *
+ * Usage:
+ *   <div class="sheerly-table-container" tabindex="0" role="region" aria-label="Invoices">
+ *     <table class="sheerly-table">
+ *       <caption>Recent invoices</caption>
+ *       <thead>
+ *         <tr><th scope="col">Invoice</th><th scope="col">Status</th></tr>
+ *       </thead>
+ *       <tbody>
+ *         <tr><td>INV-001</td><td>Paid</td></tr>
+ *       </tbody>
+ *     </table>
+ *   </div>
+ *
+ * The container handles horizontal overflow and the focus ring.
+ */
 .sheerly-table-container {
   box-sizing: border-box;
   margin: 0;
